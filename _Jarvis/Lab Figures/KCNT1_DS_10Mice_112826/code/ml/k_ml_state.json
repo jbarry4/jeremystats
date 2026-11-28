@@ -1,0 +1,121 @@
+{
+ "runs": [
+  {
+   "name": "Halo \u00b7 all events, with the raw event",
+   "rid": "r001",
+   "n": 354,
+   "amber": 1,
+   "resubmitted": false,
+   "done": true,
+   "last": "r001 Halo \u00b7 all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 all events, with the raw event",
+   "rid": "r002",
+   "n": 354,
+   "amber": 2,
+   "resubmitted": false,
+   "done": true,
+   "last": "r002 Strict \u00b7 all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 all events, labels shuffled 1 (yardstick)",
+   "rid": "r003",
+   "n": 354,
+   "amber": 3,
+   "resubmitted": false,
+   "done": true,
+   "last": "r003 Halo \u00b7 all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 all events, labels shuffled 2 (yardstick)",
+   "rid": "r004",
+   "n": 354,
+   "amber": 4,
+   "resubmitted": false,
+   "done": true,
+   "last": "r004 Halo \u00b7 all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 all events, labels shuffled 3 (yardstick)",
+   "rid": "r005",
+   "n": 354,
+   "amber": 5,
+   "resubmitted": false,
+   "done": true,
+   "last": "r005 Halo \u00b7 all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 all events, with the raw event",
+   "rid": "r006",
+   "n": 354,
+   "amber": 6,
+   "resubmitted": false,
+   "done": true,
+   "last": "r006 Contact 43 \u00b7 all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 all events, labels shuffled 1 (yardstick)",
+   "rid": "r007",
+   "n": 354,
+   "amber": 7,
+   "resubmitted": false,
+   "done": true,
+   "last": "r007 Contact 43 \u00b7 all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 all events, labels shuffled 2 (yardstick)",
+   "rid": "r008",
+   "n": 354,
+   "amber": 8,
+   "resubmitted": false,
+   "done": true,
+   "last": "r008 Contact 43 \u00b7 all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 all events, labels shuffled 3 (yardstick)",
+   "rid": "r009",
+   "n": 354,
+   "amber": 9,
+   "resubmitted": false,
+   "done": true,
+   "last": "r009 Contact 43 \u00b7 all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 DS1 vs DS2",
+   "rid": "r010",
+   "n": 35,
+   "amber": 6,
+   "resubmitted": false,
+   "done": true,
+   "last": "r010 Contact 43 \u00b7 DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 DS1 minus DS2 per mouse",
+   "rid": "r011",
+   "n": 180,
+   "amber": 6,
+   "resubmitted": true,
+   "done": true,
+   "last": "r011 Contact 43 \u00b7 DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 one DS type at a time",
+   "rid": "r012",
+   "n": 882,
+   "amber": 6,
+   "resubmitted": true,
+   "done": true,
+   "last": "r012 Contact 43 \u00b7 one DS type at a time: 567/882 answered {'done': 567, 'running': 0, 'queued': 0, 'failed': 315, 'unknown': 0}"
+  },
+  {
+   "name": "Contact 43 \u00b7 random twins (yardstick)",
+   "rid": "r013",
+   "n": 882,
+   "amber": 6,
+   "resubmitted": true,
+   "done": true,
+   "last": "r013 Contact 43 \u00b7 random twins (yardstick): 567/882 answered {'done': 567, 'running': 0, 'queued': 0, 'failed': 315, 'unknown': 0}"
+  }
+ ]
+}

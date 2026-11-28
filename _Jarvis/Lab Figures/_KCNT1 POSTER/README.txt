@@ -7,14 +7,17 @@ Built 2026-11-25. Files here:
   draft1_assets/             every image the poster places, at print size, plus sizes.json
   code/                      the scripts that cut the images and build the deck
   Poster Resources/          what you supplied (old posters, papers, behavior figure, seizure figure)
-  Video/                     "Watching a seizure spread", a standalone video of mouse 459's seizure for the 2026
-                             KCNT1 Family & Professional Conference: 1080p MP4, a thumbnail, every word on screen
-                             with its time. _v2 (2026-11-27) is the one to show: 4:46, an original score and sound
-                             effects, this poster's colours, the cells drawn into their layers, the whole seizure at a
-                             glance before its steps, the loop as a map, the spread across the brain step by step.
-                             _v1 (2026-11-26) is the silent 3:13 first cut. Made from Seahorse by
-                             _Jarvis/app/tools/seahorse/film/render_film.py; the words are in film.js there, the
-                             sound in soundtrack.py.
+  Video/                     "Watching a seizure spread", a standalone video of mouse 459's seizure for the 2026 KCNT1
+                             Family & Professional Conference: 1080p MP4, a thumbnail, every word on screen with its
+                             time. _v3 (2026-11-28) is the one to show: 4:51, an original score and sound effects, this
+                             poster's colours, the cells drawn into their layers, the whole seizure at a glance before
+                             its steps, the loop as a map, the spread across the brain step by step, every region
+                             outlined as it is named, smooth layer edges on the section, nothing popping in or out. In
+                             the seizure the whole loop fires as one, at mouse 459's own discharges (slowed 5x): CA1
+                             hears each about 15 ms after the dentate gyrus, measured on the recording (measure_lag.py).
+                             _v2 (4:46) is the cut before it; _v1 (2026-11-26) the silent 3:13 first cut. Made from
+                             Seahorse by _Jarvis/app/tools/seahorse/film/render_film.py; the words are in film.js there,
+                             the sound in soundtrack.py.
 
 Layout: three columns, left to right.
   1  INTRODUCTION (what KCNT1 is, SST vs PV, the hilar SST circuit, the hypothesis) and METHODS

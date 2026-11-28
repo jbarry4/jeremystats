@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KCNT1 Hom IED Review</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2433; --soft: #5a6273; --faint: #9aa1ad; --line: #e3e6eb;
+  --pass: #1b7f4b; --pass-bg: #e6f4ec; --fail: #b5361f; --fail-bg: #fbe9e5; --unsure: #a0700a; --unsure-bg: #fbf1dc;
+  --hom: #6a3d9a; --accent: #2f6db5; --focus: #e08a1e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --panel: #1d2129; --ink: #e8eaee; --soft: #a9b0bc; --faint: #6c7380; --line: #2e333d;
+    --pass: #5cc48d; --pass-bg: #17332a; --fail: #f08a74; --fail-bg: #3a1f1a; --unsure: #e5b64e; --unsure-bg: #3a2f14;
+    --hom: #b48ce0; --accent: #7aa8e6; --focus: #f0a446;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --panel: #1d2129; --ink: #e8eaee; --soft: #a9b0bc; --faint: #6c7380; --line: #2e333d;
+  --pass: #5cc48d; --pass-bg: #17332a; --fail: #f08a74; --fail-bg: #3a1f1a; --unsure: #e5b64e; --unsure-bg: #3a2f14;
+  --hom: #b48ce0; --accent: #7aa8e6; --focus: #f0a446;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+header h1 { font-size: 16px; margin: 0; }
+.prog { flex: 1 1 220px; min-width: 180px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.small { font-size: 12px; color: var(--soft); }
+button, select, input[type=text] { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 10px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--faint); }
+main { max-width: 1500px; margin: 0 auto; padding: 16px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+section h2 { font-size: 15px; margin: 0 0 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--soft); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+.scatters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.scatter h3 { font-size: 13px; margin: 0 0 4px; }
+.scatter svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--soft); margin-top: 8px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.notes p { margin: 0 0 8px; max-width: 110ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 12px; margin-top: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.card.cur { outline: 2px solid var(--focus); outline-offset: 1px; }
+.card.pass { border-color: var(--pass); }
+.card.fail { border-color: var(--fail); }
+.card.unsure { border-color: var(--unsure); }
+.card img { width: 100%; height: auto; border-radius: 6px; background: #fff; cursor: zoom-in; }
+.top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.id { font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--soft); }
+.badge.scan { border-color: var(--accent); color: var(--accent); }
+.badge.rc { border-color: var(--hom); color: var(--hom); }
+.nums { font-size: 12px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.mine { font-size: 12.5px; border-left: 3px solid var(--line); padding: 2px 8px; }
+.mine.IED { border-color: var(--pass); }
+.mine.not { border-color: var(--fail); }
+.mine.unsure { border-color: var(--unsure); }
+.mine b { font-weight: 600; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.acts button.on.p { background: var(--pass-bg); border-color: var(--pass); color: var(--pass); font-weight: 600; }
+.acts button.on.f { background: var(--fail-bg); border-color: var(--fail); color: var(--fail); font-weight: 600; }
+.acts button.on.u { background: var(--unsure-bg); border-color: var(--unsure); color: var(--unsure); font-weight: 600; }
+.acts input { flex: 1 1 140px; min-width: 0; }
+#zoom { position: fixed; inset: 0; background: rgba(0,0,0,.82); display: none; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+#zoom img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; }
+.keys { font-size: 12px; color: var(--soft); }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } main { padding: 10px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>KCNT1 Hom · IEDs, round 3: fail anything odd</h1>
+  <div class="prog"><div class="bar"><div id="barfill"></div></div><div class="small" id="progtext">loading</div></div>
+  <span class="small" id="saved"></span>
+  <a href="borders.html" style="font-weight:600">IED border: old vs new →</a>
+  <button id="export">Export CSV</button>
+  <button id="theme" title="Light or dark">Theme</button>
+</header>
+<main>
+  <section>
+    <h2>Overview</h2>
+    <div class="tablewrap"><table id="overview"></table></div>
+    <p class="small" id="ovnote"></p>
+  </section>
+  <section class="notes">
+    <h2>What I would do</h2>
+    <div id="mynotes"></div>
+  </section>
+  <section>
+    <h2>Where the candidates sit</h2>
+    <div class="filters" style="margin-bottom:8px"><label>Plane <select id="plane"><option value="amp">amplitude and fast power</option>
+      <option value="shape">shank reach and after-wave</option></select></label></div>
+    <div class="scatters" id="scatters"></div>
+    <div class="legend">
+      <span><i style="background:var(--faint);opacity:.5"></i>Lock event</span>
+      <span><i style="border:1px solid var(--accent);background:transparent"></i>scan peak, not a Lock event</span>
+      <span><i style="background:var(--pass)"></i>passed (yours, else my IED call)</span>
+      <span><i style="background:var(--fail)"></i>failed (yours, else my not-IED call)</span>
+      <span><i style="background:var(--unsure)"></i>unsure</span>
+    </div>
+  </section>
+  <section>
+    <h2>Review</h2>
+    <div class="filters">
+      <label>Mouse <select id="fm"></select></label>
+      <label>Source <select id="fs"><option value="">all</option><option value="lock">Lock</option><option value="scan">scan only</option></select></label>
+      <label>My call <select id="fc"><option value="">all</option><option>IED</option><option value="not IED">not IED</option><option>unsure</option></select></label>
+      <label>Yours <select id="fy"><option value="">all</option><option value="none">not yet reviewed</option><option>pass</option><option>fail</option><option>unsure</option><option value="disagree">disagrees with mine</option></select></label>
+      <label>Sort <select id="so"><option value="mine">my call (IED first)</option><option value="xmed">size against the median DS</option><option value="score">IED score</option><option value="time">time in recording</option></select></label>
+      <span class="keys"><kbd>J</kbd>/<kbd>K</kbd> next/previous · <kbd>P</kbd> pass · <kbd>F</kbd> fail · <kbd>U</kbd> unsure · <kbd>Z</kbd> enlarge</span>
+    </div>
+    <div class="small" id="count" style="margin-top:8px"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+let CARDS = [], SUM = {}, DEC = {}, cur = 0, shown = [], saveTimer = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const f1 = v => v == null || isNaN(v) ? "n/a" : Number(v).toFixed(1);
+const f0 = v => v == null || isNaN(v) ? "n/a" : Math.round(v).toLocaleString();
+try { const t = localStorage.getItem("iedTheme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+async function load() {
+  CARDS = await (await fetch("cards.json", {cache: "no-store"})).json();
+  SUM = await (await fetch("summary.json", {cache: "no-store"})).json();
+  try { DEC = await (await fetch("/api/decisions", {cache: "no-store"})).json(); } catch (e) { DEC = {}; }
+  delete DEC._saved;
+  const labs = [...new Set(CARDS.map(c => c.lab))];
+  $("#fm").innerHTML = '<option value="">all</option>' + labs.map(l => `<option>${l}</option>`).join("");
+  ["#fm", "#fs", "#fc", "#fy", "#so"].forEach(s => $(s).addEventListener("change", () => { cur = 0; render(); }));
+  $("#plane").addEventListener("change", scatters);
+  $("#mynotes").innerHTML = (SUM._notes || []).map(p => `<p>${p}</p>`).join("");
+  render();
+}
+function yours(c) { return (DEC[c.id] || {}).call || null; }
+function shownCall(c) {
+  const y = yours(c);
+  if (y) return y;
+  return c.my_call === "IED" ? "pass" : c.my_call === "not IED" ? "fail" : "unsure";
+}
+function setCall(id, call) {
+  const d = DEC[id] || {};
+  d.call = d.call === call ? null : call;
+  d.at = new Date().toISOString();
+  DEC[id] = d;
+  queueSave();
+}
+function setNote(id, note) { const d = DEC[id] || {}; d.note = note; DEC[id] = d; queueSave(); }
+function queueSave() {
+  $("#saved").textContent = "saving";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const r = await fetch("/api/decisions", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(DEC)});
+      $("#saved").textContent = r.ok ? "saved to decisions.json" : "NOT saved: is server.py running?";
+    } catch (e) { $("#saved").textContent = "NOT saved: is server.py running?"; }
+  }, 300);
+  overview(); scatters(); progress();
+}
+function progress() {
+  const n = CARDS.filter(c => yours(c)).length;
+  $("#barfill").style.width = (100 * n / Math.max(1, CARDS.length)) + "%";
+  $("#progtext").textContent = `${n} of ${CARDS.length} reviewed`;
+}
+function overview() {
+  const labs = [...new Set(CARDS.map(c => c.lab))];
+  const rows = labs.map(l => {
+    const cs = CARDS.filter(c => c.lab === l), s = SUM[l] || {};
+    const cnt = k => cs.filter(c => yours(c) === k).length;
+    const rev = cs.filter(c => yours(c) && c.my_call !== "unsure");
+    const agree = rev.filter(c => (yours(c) === "pass") === (c.my_call === "IED")).length;
+    return `<tr><td><b>${l}</b> ${esc(s.session || "")}</td><td>${f0(s.duration_s / 60)} min</td><td>${f0(s.n_lock)}</td><td>${f0(s.n_scan_new)}</td>
+      <td>${cs.length}</td><td>${cs.filter(c => c.my_call === "IED").length}</td><td>${cs.filter(c => c.my_call === "unsure").length}</td>
+      <td>${cnt("pass")}</td><td>${cnt("fail")}</td><td>${cnt("unsure")}</td><td>${rev.length ? agree + " of " + rev.length : "n/a"}</td></tr>`;
+  }).join("");
+  $("#overview").innerHTML = `<tr><th>Mouse</th><th>Recording</th><th>Lock events</th><th>Scan-only peaks</th><th>To review</th><th>My IED calls</th>
+    <th>My unsure</th><th>Your pass</th><th>Your fail</th><th>Your unsure</th><th>You agree with me</th></tr>` + rows;
+  $("#ovnote").textContent = SUM._source_note || "";
+}
+function scatters() {
+  const labs = [...new Set(CARDS.map(c => c.lab))];
+  const css = getComputedStyle(document.documentElement);
+  const col = k => css.getPropertyValue(k).trim();
+  $("#scatters").innerHTML = labs.map(l => {
+    const s = SUM[l] || {}, W = 340, H = 230, L = 44, B = 30, shape = $("#plane").value === "shape";
+    // each event: [amplitude, fast power, spread, after-wave]
+    const px = p => shape ? p[2] : Math.log10(Math.max(1, p[0])), py = p => shape ? p[3] : p[1];
+    const cx = c => shape ? c.spread : Math.log10(Math.max(1, c.amp)), cy = c => shape ? c.after_wave : c.hf_db;
+    const all = (s.lock || []).concat(s.scan || []);
+    const q = (a, f) => { const v = a.slice().sort((x, y) => x - y); return v[Math.floor(f * (v.length - 1))]; };
+    const xs = all.map(px), ys = all.map(py);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = shape ? Math.max(-0.6, q(ys, 0.005)) : Math.min(...ys), y1 = shape ? Math.min(1.2, q(ys, 0.999)) : Math.max(...ys);
+    const X = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - 8);
+    const Y = v => H - B - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0 || 1) * (H - B - 8);
+    let g = (s.lock || []).map(p => `<circle cx="${X(px(p)).toFixed(1)}" cy="${Y(py(p)).toFixed(1)}" r="1.6" fill="${col("--faint")}" opacity=".45"/>`).join("");
+    g += (s.scan || []).map(p => `<circle cx="${X(px(p)).toFixed(1)}" cy="${Y(py(p)).toFixed(1)}" r="2.2" fill="none" stroke="${col("--accent")}" stroke-width=".7" opacity=".7"/>`).join("");
+    g += CARDS.filter(c => c.lab === l).map(c => {
+      const k = shownCall(c), fill = col(k === "pass" ? "--pass" : k === "fail" ? "--fail" : "--unsure");
+      return `<circle cx="${X(cx(c)).toFixed(1)}" cy="${Y(cy(c)).toFixed(1)}" r="3.2" fill="${fill}" stroke="${col("--panel")}" stroke-width=".6"><title>${c.id}: ${esc(c.my_call)}</title></circle>`;
+    }).join("");
+    const xt = shape ? [0.2, 0.4, 0.6, 0.8, 1.0] : [100, 200, 500, 1000, 2000, 5000, 10000].map(v => Math.log10(v));
+    const ax = xt.filter(v => v >= x0 && v <= x1).map(v => `<text x="${X(v)}" y="${H - B + 13}" font-size="9" text-anchor="middle" fill="${col("--soft")}">${shape ? v.toFixed(1) : Math.round(10 ** v).toLocaleString()}</text>`).join("");
+    const yv = shape ? [-0.5, 0, 0.5, 1.0] : [0, 10, 20, 30, 40];
+    const yt = yv.filter(v => v >= y0 && v <= y1).map(v => `<text x="${L - 5}" y="${Y(v) + 3}" font-size="9" text-anchor="end" fill="${col("--soft")}">${v}</text>`).join("");
+    const xl = shape ? "share of the shank the spike reaches" : "amplitude, 10-150 Hz (µV, log)";
+    const yl = shape ? "after-wave (spike = 1)" : "fast power (dB over median)";
+    return `<div class="scatter"><h3>${l}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${l}: ${xl} against ${yl}">
+      <line x1="${L}" y1="${H - B}" x2="${W - 4}" y2="${H - B}" stroke="${col("--line")}"/><line x1="${L}" y1="6" x2="${L}" y2="${H - B}" stroke="${col("--line")}"/>
+      ${g}${ax}${yt}
+      <text x="${(W + L) / 2}" y="${H - 3}" font-size="10" text-anchor="middle" fill="${col("--soft")}">${xl}</text>
+      <text x="11" y="${(H - B) / 2}" font-size="10" text-anchor="middle" fill="${col("--soft")}" transform="rotate(-90 11 ${(H - B) / 2})">${yl}</text></svg></div>`;
+  }).join("");
+}
+function render() {
+  overview(); scatters(); progress();
+  const fm = $("#fm").value, fs = $("#fs").value, fc = $("#fc").value, fy = $("#fy").value, so = $("#so").value;
+  shown = CARDS.filter(c => (!fm || c.lab === fm) && (!fs || c.source === fs) && (!fc || c.my_call === fc) &&
+    (!fy || (fy === "none" ? !yours(c) : fy === "disagree" ? (yours(c) && c.my_call !== "unsure" && (yours(c) === "pass") !== (c.my_call === "IED")) : yours(c) === fy)));
+  const order = {"IED": 0, "unsure": 1, "not IED": 2};
+  shown.sort(so === "time" ? (a, b) => a.lab.localeCompare(b.lab) || a.t_peak - b.t_peak :
+             so === "xmed" ? (a, b) => (b.x_median || 0) - (a.x_median || 0) :
+             so === "mine" ? (a, b) => order[a.my_call] - order[b.my_call] || (b.x_median || 0) - (a.x_median || 0) : (a, b) => b.score - a.score);
+  $("#count").textContent = `${shown.length} shown`;
+  $("#grid").innerHTML = shown.map((c, i) => {
+    const y = yours(c) || "";
+    const src = c.source === "scan" ? `<span class="badge scan">scan only (${f0(c.near_lock_ms)} ms from a Lock event)</span>` : `<span class="badge">Lock · ${esc(c.origin)}</span>`;
+    const rc = c.rc_class ? `<span class="badge rc">Root Canal: ${esc(c.rc_class)}</span>` : "";
+    const why = `<span class="badge${c.why === "solo spike" || c.why === "very large" ? " rc" : ""}">${esc(c.why)}</span>` +
+      (c.n_spikes > 1 ? `<span class="badge">${c.n_spikes === 2 ? "double" : c.n_spikes === 3 ? "triple" : c.n_spikes + "x"} spike</span>` : "") +
+      (c.train ? `<span class="badge rc">in a discharge train</span>` : "") + (c.clipped ? `<span class="badge rc">clipped</span>` : "") +
+      (c.seen_by_eye ? "" : `<span class="badge">rule only</span>`);
+    const mc = c.my_call === "IED" ? "IED" : c.my_call === "not IED" ? "not" : "unsure";
+    return `<div class="card ${y}" id="c${i}" data-i="${i}">
+      <div class="top"><span class="id">${c.id} · ${f1(c.t_peak)} s</span><div class="badges">${src}${rc}${why}</div></div>
+      <img loading="lazy" src="${c.img}" alt="${c.id}">
+      <div class="nums">${c.x_median ? `<span><b>${Number(c.x_median).toFixed(2)}× the median DS</b></span>` : ""}${c.isolation ? `<span>${Number(c.isolation).toFixed(1)}× anything within 1 s</span>` : ""}${c.csd_ms != null ? `<span><b>CSD sink lasts ${Number(c.csd_ms).toFixed(1)} ms</b></span>` : ""}<span>reaches ${Math.round(100 * c.spread)}% of the shank</span><span>after-wave ${Number(c.after_wave).toFixed(2)}</span>
+        <span>amplitude ${f0(c.amp)} µV (${f1(c.amp_sd)} SD)</span><span>fast power ${f1(c.hf_db)} dB</span><span>half-width ${f1(c.hw)} ms</span>
+        <span>IED score ${f1(c.score)}</span><span>deepest sink: contact ${c.sink_contact}</span>${c.rc_amp ? `<span>Root Canal ${f0(c.rc_amp)} µV, ${f1(c.rc_hf)} dB, ${f1(c.rc_hw)} ms</span>` : ""}</div>
+      <div class="mine ${mc}"><b>Mine: ${esc(c.my_call)}.</b> ${esc(c.my_reason)}</div>
+      <div class="acts"><button class="p ${y === "pass" ? "on" : ""}" data-call="pass">Pass</button><button class="f ${y === "fail" ? "on" : ""}" data-call="fail">Fail</button>
+        <button class="u ${y === "unsure" ? "on" : ""}" data-call="unsure">Unsure</button><input type="text" placeholder="note" value="${esc((DEC[c.id] || {}).note || "")}"></div></div>`;
+  }).join("");
+  document.querySelectorAll(".card").forEach(el => {
+    const c = shown[+el.dataset.i];
+    el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { cur = +el.dataset.i; setCall(c.id, b.dataset.call); refreshCard(cur); }));
+    el.querySelector("input").addEventListener("change", e => setNote(c.id, e.target.value));
+    el.querySelector("img").addEventListener("click", () => zoom(c.img));
+    el.addEventListener("click", () => { cur = +el.dataset.i; mark(); });
+  });
+  mark();
+}
+function refreshCard(i) {
+  const el = $("#c" + i), c = shown[i], y = yours(c) || "";
+  el.className = "card " + y + (i === cur ? " cur" : "");
+  el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.call === y));
+}
+function mark() { document.querySelectorAll(".card").forEach(el => el.classList.toggle("cur", +el.dataset.i === cur)); }
+function go(d) { cur = Math.max(0, Math.min(shown.length - 1, cur + d)); mark(); const el = $("#c" + cur); if (el) el.scrollIntoView({block: "center", behavior: "smooth"}); }
+function zoom(src) { $("#zoom img").src = src; $("#zoom").style.display = "flex"; }
+$("#zoom").addEventListener("click", () => $("#zoom").style.display = "none");
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const k = e.key.toLowerCase();
+  if (k === "escape") $("#zoom").style.display = "none";
+  if (!shown.length) return;
+  if (k === "j") go(1);
+  else if (k === "k") go(-1);
+  else if (k === "z") zoom(shown[cur].img);
+  else if ("pfu".includes(k) && k.length === 1) { setCall(shown[cur].id, {p: "pass", f: "fail", u: "unsure"}[k]); refreshCard(cur); go(1); }
+});
+$("#export").addEventListener("click", () => {
+  const head = ["id", "mouse", "time_s", "source", "origin", "root_canal_class", "amplitude_uV", "fast_power_dB", "half_width_ms", "score", "my_call", "my_reason", "your_call", "your_note"];
+  const rows = CARDS.map(c => [c.id, c.lab, c.t_peak, c.source, c.origin, c.rc_class || "", c.amp, c.hf_db, c.hw, c.score, c.my_call, c.my_reason, yours(c) || "", (DEC[c.id] || {}).note || ""]);
+  const csv = [head].concat(rows).map(r => r.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = "KCNT1_Hom_IED_review.csv";
+  a.click();
+});
+$("#theme").addEventListener("click", () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("iedTheme", r.dataset.theme); } catch (e) {}
+  scatters();
+});
+load();
+</script>
+</body>
+</html>

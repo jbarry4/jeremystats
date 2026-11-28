@@ -1,18 +1,22 @@
 {
   "_at": {
     "added": "2026-11-27T22:56:56.989024+00:00",
-    "deleted": "2026-11-27T22:58:18.950030+00:00",
+    "deleted": "2026-11-28T05:15:10.049106+00:00",
     "id": "2026-11-27T22:56:56.989024+00:00",
     "kind": "2026-11-27T22:56:56.989024+00:00",
     "name": "2026-11-27T22:56:56.989024+00:00",
-    "nickname": "2026-11-27T22:58:18.950030+00:00",
+    "nickname": "2026-11-28T05:15:10.049106+00:00",
     "schema": "2026-11-27T22:56:56.989024+00:00",
     "subject": "2026-11-27T22:56:56.989024+00:00",
     "subject_key": "2026-11-27T22:56:56.989024+00:00",
-    "version": "2026-11-27T22:58:18.950030+00:00"
+    "version": "2026-11-28T05:15:10.049106+00:00"
   },
   "_keys": {
     "versions": {
+      "29b4ca7b8fba": [
+        "set",
+        "2026-11-28T05:08:12.469643+00:00"
+      ],
       "cd2dc944288f": [
         "set",
         "2026-11-27T22:56:56.989024+00:00"
@@ -20,11 +24,15 @@
       "d4e481b0bc3d": [
         "set",
         "2026-11-27T22:58:18.950030+00:00"
+      ],
+      "f823f403a523": [
+        "set",
+        "2026-11-28T05:15:10.049106+00:00"
       ]
     }
   },
   "_shard": {
-    "at": "2026-11-27T22:58:18.950030+00:00",
+    "at": "2026-11-28T05:15:10.049106+00:00",
     "machine": "home-14fe",
     "schema": 1
   },
@@ -53,7 +61,7 @@
     "room_name": "Dentate Spike KCNT1"
   },
   "subject_key": "extraction|dentate_spike_kcnt1",
-  "version": 2,
+  "version": 4,
   "versions": [
     {
       "app_version": "2026.11.27.1",
@@ -110,6 +118,62 @@
       },
       "params_hash": "0aabd15543d1",
       "v": 2
+    },
+    {
+      "app_version": "2026.11.27.1",
+      "at": "2026-11-28T00:08:11-05:00",
+      "by": "Shahriar Tafti",
+      "commit": "a14c5d75",
+      "digest": "d71a3432ccf0",
+      "id": "29b4ca7b8fba",
+      "inputs": [
+        {
+          "artifact_id": "dc508a37b24a",
+          "version": 3
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "events": 4528,
+        "folder": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom) Halo set",
+        "recordings": 10,
+        "room": "dentate_spike_kcnt1"
+      },
+      "note": null,
+      "params": {
+        "folder": "xm-44fcfa16ac",
+        "round": "direct"
+      },
+      "params_hash": "31555a58c7e3",
+      "v": 3
+    },
+    {
+      "app_version": "2026.11.27.1",
+      "at": "2026-11-28T00:15:08-05:00",
+      "by": "Shahriar Tafti",
+      "commit": "a14c5d75",
+      "digest": "85f297331a54",
+      "id": "f823f403a523",
+      "inputs": [
+        {
+          "artifact_id": "5296fb36b6d1",
+          "version": 2
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "events": 3904,
+        "folder": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom) Strict set",
+        "recordings": 10,
+        "room": "dentate_spike_kcnt1"
+      },
+      "note": null,
+      "params": {
+        "folder": "xm-2db8feb0bc",
+        "round": "direct"
+      },
+      "params_hash": "33c1832c2b78",
+      "v": 4
     }
   ]
 }
