@@ -324,6 +324,7 @@
 /* Sextant: the placed probe, the cloud of probes still plausible, what the recording found */
 .sh-sext-over { position: absolute; z-index: 4; pointer-events: none; animation: sh-fade 0.4s var(--sh-ease) both; }
 .sh-sext-over svg { position: absolute; inset: 0; overflow: visible; }
+.sh-sext-over canvas.sh-sext-theta { position: absolute; left: 0; top: 0; }
 .sh-sext-over .sext-cloud line { stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; transition: opacity 0.3s; }
 .sh-sext-over .shank-halo { stroke: rgba(4, 7, 10, 0.6); stroke-width: 5; stroke-linecap: round; }
 .sh-sext-over .shank { stroke: #f2ead8; stroke-width: 1.8; stroke-linecap: round; }
@@ -348,6 +349,18 @@
 .sh-sext-word.outside { color: var(--warn); background: var(--warn-soft); }
 .sh-sext-word.normal:not(.outside) { color: var(--ok); background: var(--ok-soft); }
 .sh-sext-acc { color: var(--ok); font-weight: 650; }
+.sh-sext-steps { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; line-height: 1.45; }
+.sh-sext-steps .sh-sext-st b { font-size: 13.5px; }
+.sh-sext-l { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
+.sh-sext-l .k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-3); }
+.sh-sext-l.so .k { color: var(--accent); }
+.sh-sext-l.out .k { color: light-dark(#b0501a, #ffb06a); }
+.sh-sext-steps.card { margin: 2px 0 6px; }
+.sh-sext-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 2px 0; }
+.sh-sext-bar { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 6px; font-size: 11px; color: var(--text-2); }
+.sh-sext-bar .track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--sh-ink-1); overflow: hidden; margin-top: 3px; }
+.sh-sext-bar .track i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.sh-sext-bar b { grid-row: 1; grid-column: 2; text-align: right; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .sh-story-words { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .sh-story-words .sh-sword {
   left: 0; top: 0; color: #f4eee2; font-size: 11.5px;

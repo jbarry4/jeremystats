@@ -15,6 +15,36 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.11.28.2 - Sextant finds the hilus, starts at once, and plays theta
+
+A page reload is enough for Seahorse; the refit route needs a restart.
+
+- **The hilus is back in the placements.** Most placements put the probe
+  through the dentate's crest, where the two granule layers meet and there
+  is no hilus. The fit only matched the two dentate-spike sinks. It now also
+  reads where the dentate spike's current comes back out between those
+  sinks. Two bands with a quiet stretch between them are the two granule
+  layers, with the hilus between (m60: contacts 38 and 47). One band means
+  the granule layers are close together, as at the crest. The atlas side is
+  the centre of each granule run on the line. All 17 recordings were placed
+  again.
+- **"Place a probe" starts at once.** On a fresh visit, Sextant used to wait
+  4.5 s for every section volume before its first stop moved. The 3D stops
+  now need only the brain, plus a 20 KB grid of the brain's surface
+  (`web/seahorse/sextant/brain_surface.json`, from
+  `tools/sextant/surface.py`). The section's volumes load quietly behind
+  them. The menu also opens from a copy of the recording list fetched in
+  advance.
+- **Theta, played down the shank.** At "The layers on each contact", 4 s of
+  the recording's strongest walking theta play beside the probe at half
+  speed (made by `tools/sextant/theta_clip.py`, 4–12 Hz). Its current is
+  drawn as a raster with one row per contact, with the atlas's layer
+  boundaries dashed across it. The newest moment lights the contacts and
+  spreads into the layers. Playing / Paused sits in the dock.
+- `tools/sextant/ds_side_by_side.py`: one page per recording, with the
+  DS1/DS2 quality check's final optimized separation beside Sextant's probe
+  on its section.
+
 ## 2026.11.27.1 - Sextant: where was the probe?
 
 Needs a restart and a reload.

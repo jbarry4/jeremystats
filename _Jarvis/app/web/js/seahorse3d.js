@@ -1598,6 +1598,61 @@ export function create(host, opts) {
     dirty = true;
   }
 
+  /* ---------- Sextant's shapes: the skull and its hole, the cylinder and cone of
+     possible probes. Made once by id, then only their opacity changes. ---------- */
+  G.shapes = new THREE.Group();
+  sceneC.add(G.shapes);
+  const shapes = {};
+  function setShape(id, spec) {
+    const old = shapes[id];
+    if (old) { G.shapes.remove(old); old.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); delete shapes[id]; }
+    if (!spec) { dirty = true; return; }
+    const grp = new THREE.Group();
+    const mat = (c, a, o) => new THREE.MeshBasicMaterial(Object.assign({ color: c, transparent: true, opacity: a, depthWrite: false, side: THREE.DoubleSide }, o || {}));
+    if (spec.kind === 'skull') {
+      const g = new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5);
+      const m = new THREE.Mesh(g, mat(spec.color || '#efe6d2', spec.opacity == null ? 0.55 : spec.opacity));
+      m.scale.set(spec.r[0], spec.r[1], spec.r[2]);
+      m.position.set(spec.c[0], spec.c[1], spec.c[2]);
+      grp.add(m);
+      const edge = new THREE.Mesh(new THREE.SphereGeometry(1.002, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), mat('#8a7d66', 0.25, { wireframe: true }));
+      edge.scale.copy(m.scale); edge.position.copy(m.position); grp.add(edge);
+      if (spec.hole) {
+        const h = new THREE.Mesh(new THREE.CircleGeometry(spec.holeR || 0.45, 48), mat('#1b1410', 0.92));
+        h.position.set(spec.hole[0], spec.hole[1], spec.hole[2]); h.rotation.x = -Math.PI / 2; h.renderOrder = 41; grp.add(h);
+        const rim = new THREE.Mesh(new THREE.RingGeometry(spec.holeR || 0.45, (spec.holeR || 0.45) + 0.06, 48), mat(spec.rim || '#e5a823', 0.95));
+        rim.position.copy(h.position); rim.position.y += 0.002; rim.rotation.x = -Math.PI / 2; rim.renderOrder = 42; grp.add(rim);
+      }
+      if (spec.bregma) {
+        const b = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.11, 24), mat('#c0392b', 0.95));
+        b.position.set(spec.bregma[0], spec.bregma[1], spec.bregma[2]); b.rotation.x = -Math.PI / 2; b.renderOrder = 42; grp.add(b);
+      }
+    } else if (spec.kind === 'cyl' || spec.kind === 'cone') {
+      const H = spec.h;
+      const g = spec.kind === 'cyl' ? new THREE.CylinderGeometry(1, 1, H, 48, 1, true) : new THREE.ConeGeometry(1, H, 48, 1, true);
+      const m = new THREE.Mesh(g, mat(spec.color || '#e5a823', spec.opacity == null ? 0.16 : spec.opacity));
+      // a cone's apex is at +y: at the hole, widening downward with depth
+      m.scale.set(spec.rx, 1, spec.rz);
+      m.position.set(spec.top[0], spec.top[1] - H / 2, spec.top[2]);
+      m.renderOrder = 38;
+      grp.add(m);
+      const w = new THREE.Mesh(g.clone(), mat(spec.color || '#e5a823', 0.22, { wireframe: true }));
+      w.rotation.copy(m.rotation); w.scale.copy(m.scale); w.position.copy(m.position); grp.add(w);
+    }
+    grp.userData.base = [];
+    grp.traverse((o) => { if (o.material) grp.userData.base.push([o.material, o.material.opacity]); });
+    shapes[id] = grp;
+    G.shapes.add(grp);
+    dirty = true;
+  }
+  function shapeOpacity(id, f) {
+    const g = shapes[id];
+    if (!g) return;
+    g.userData.base.forEach(([m, a]) => { m.opacity = a * f; });
+    g.visible = f > 0.01;
+    dirty = true;
+  }
+
   /* ---------- fx: flares, volleys, drawn paths ---------- */
   function flare(p, color, ms) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ color: color || '#fff4c2', transparent: true, depthTest: false, opacity: 1,
@@ -2407,7 +2462,7 @@ export function create(host, opts) {
     addBrain, addHpf, addLamina, addCells, setVolumes, setLuts, setHighlights, setSliceMode,
     setLevel, setCut, setView, setSlice, sliceToCcf, ccfToSlicePx,
     focus, glowCells, markArbor, hoverGlow, highlight, setPulse, setPath, pulsePath, screenToSection, setVisible, setStory, setCrowd, showCrowd, explode, setProbe,
-    setCloud,
+    setCloud, setShape, shapeOpacity,
     flare, flareAt: (c, col, ms) => flare(new THREE.Vector3(c[0], c[1], c[2]), col, ms), volley, pulseCell, fly, frameOn, getCam, setCam, project, cellSomaW, cellBounds, centroid, bounds, camDir,
     setHeat, glowBrain, beacon, clearBeacons, fadeCells, fadeCrowd, setPulseSide,
     ride, pauseRide, stepRide, setRideAuto, stopRide, settle, reframe, setDark,
