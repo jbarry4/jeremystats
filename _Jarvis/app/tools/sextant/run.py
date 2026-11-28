@@ -77,6 +77,12 @@ def one(mouse, normal=False):
                 a["words"]["ap"], a["words"]["ml"], a["words"]["depth"], a["words"]["tilt"], time.time() - t0))
 
 
+def _is_placement(name):
+    """<gid>.json (s + 12 hex), not index/normal/planted/brain_surface."""
+    import re
+    return re.fullmatch(r"s[0-9a-f]{12}\.json", name) is not None
+
+
 def write_normal():
     """normal.json: each control's dentate stretch, fitted free, and the
     range they span -- what a PTEN mouse's stretch is read against."""
@@ -96,7 +102,7 @@ def write_normal():
         json.dump(out, f, indent=1)
     # every PTEN placement says where its stretch falls
     for name in os.listdir(WEB):
-        if not name.startswith("s") or not name.endswith(".json"):
+        if not _is_placement(name):
             continue
         fp = os.path.join(WEB, name)
         d = json.load(open(fp, encoding="utf-8"))
@@ -115,8 +121,8 @@ def write_normal():
 def write_index():
     items = []
     for name in sorted(os.listdir(WEB)) if os.path.isdir(WEB) else []:
-        if not name.endswith(".json") or name == "index.json":
-            continue
+        if not _is_placement(name):
+            continue                    # index, normal, planted: not recordings
         try:
             d = json.load(open(os.path.join(WEB, name), encoding="utf-8"))
         except (OSError, ValueError):

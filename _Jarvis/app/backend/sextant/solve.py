@@ -45,7 +45,7 @@ FAMILIES = [
     ("ca1", "CA1's cell layer", ("sp", "spw_rev", "sp_above"), ("rip", "mua")),
     ("spw", "The sharp wave", ("sr_sink", "slm_src"), ("spw",)),
     ("theta", "Theta", ("fissure",), ("theta",)),
-    ("ds", "Dentate spikes", ("ml_a", "ml_b", "dg_core", "dg_end"), ("ds",)),
+    ("ds", "Dentate spikes", ("ml_a", "ml_b", "gc_a", "gc_b", "dg_core", "dg_end"), ("ds",)),
     ("path", "P-spikes and borderline transients",
      ("ps_ml_a", "ps_ml_b", "ps_dg_core", "bt_ml_a", "bt_ml_b", "bt_dg_core"), ("ps", "bt")),
     ("below", "Below the hippocampus", ("th_top",), ()),
@@ -241,8 +241,12 @@ def place(atl, ev, lms, bad, log=print, rng=None, stretch=False):
     # drop one signal
     drops = []
     all_lm = sorted(found_keys)
+    # the two granule layers are one signal (the DS return current): dropped together
+    groups = {}
     for key in all_lm:
-        T, _c, _b = sol.total(keep_lm=set(all_lm) - {key})
+        groups.setdefault("gc" if key in ("gc_a", "gc_b") else key, set()).add(key)
+    for key, ks in groups.items():
+        T, _c, _b = sol.total(keep_lm=set(all_lm) - ks)
         drops.append({"kind": "landmark", "key": key, "pose": sol.pose(*sol.best(T))})
     for key in ll_parts:
         T, _c, _b = sol.total(keep_prof=set(ll_parts) - {key})

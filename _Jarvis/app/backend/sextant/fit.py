@@ -52,9 +52,10 @@ MATCH = {
     "dg_core": ("core", 0.0), "ps_dg_core": ("core", 0.5), "bt_dg_core": ("core", 0.5),
     "hil_gam": ("core", 0.0),
     "ml_b": ("mlb", 0.0), "ps_ml_b": ("mlb", 0.5), "bt_ml_b": ("mlb", 0.5),
+    "gc_a": ("gca", 0.0), "gc_b": ("gcb", 0.0),
     "dg_end": ("dge", 0.0), "th_top": ("tht", 0.0),
 }
-ATLAS_KEYS = ("sp_c", "sr_c", "slm_c", "fis", "mla", "core", "mlb", "dge", "tht")
+ATLAS_KEYS = ("sp_c", "sr_c", "slm_c", "fis", "mla", "core", "mlb", "gca", "gcb", "dge", "tht")
 # a landmark the recording shows but the line does not have: as a 4-sigma miss
 MISS = 16.0
 # a landmark the line puts on the shank that the recording should have shown
@@ -178,6 +179,22 @@ def atlas_landmarks(codes, t):
         else:
             continue
         out["core"][i] = np.interp(c, np.arange(T), t)
+    # the granule layers between the two molecular-layer runs: the first
+    # granule run's centre (upper) and the last one's (lower). Where the
+    # line crosses one granule run only -- the crest, where the blades meet,
+    # or blades touching with no hilus between -- both are its centre.
+    gcm = isin(GCL)
+    for i in np.flatnonzero(oka & okb):
+        seg = np.flatnonzero(gcm[i, a1[i]:b0[i]])
+        if not seg.size:
+            continue
+        brk = np.flatnonzero(np.diff(seg) > 1)
+        first_end = seg[brk[0]] if brk.size else seg[-1]
+        last_start = seg[brk[-1] + 1] if brk.size else seg[0]
+        ca = a1[i] + (seg[0] + first_end) / 2.0
+        cb = a1[i] + (last_start + seg[-1]) / 2.0
+        out["gca"][i] = np.interp(ca, np.arange(T), t)
+        out["gcb"][i] = np.interp(cb, np.arange(T), t)
     # end of the dentate: last dentate voxel of the stretch
     last = np.where(okb, b1, np.where(oka, a1, -1))
     for i in np.flatnonzero(last >= 0):

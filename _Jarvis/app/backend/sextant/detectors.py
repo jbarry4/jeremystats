@@ -272,6 +272,8 @@ def detect(ev):
             lms.append(_lm(tag + "ml_b" if tag else "ml_b", b, sig,
                            "%s' lower sink: the other blade's molecular layer" % name,
                            "Bragin et al. 1995; Senzai & Buzsaki 2017"))
+            if kind == "ds":
+                lms.extend(granule_bands(ev["ds_peak"], bad, a, b))
         elif core is not None:
             # one blade only: its return current (granule cells) is the second
             # fix; with two sinks the core adds nothing they do not say
@@ -320,3 +322,55 @@ def detect(ev):
 
 
 _dentate_pattern = E.dentate_pattern
+
+
+def granule_bands(peak, bad, a, b):
+    """The two granule layers, from where a dentate spike's current comes back
+    out between its two sinks (added 2026-11-28: the user saw most placements
+    skip the hilus, and the DS current shows why they should not).
+
+    Between the upper and the lower molecular-layer sinks the current returns
+    through the granule cells; the hilus between the two granule layers
+    carries little (Bragin et al. 1995). So the source has two bands with a
+    quiet stretch between them when the probe crosses a hilus -- m60: sources
+    at contacts 38 and 47, near zero between -- and one band where the blades
+    meet at the crest, or the hilus is too thin to separate them (m61, m2).
+
+    Two bands: the two largest local maxima of the source, each at least a
+    quarter of the largest, 4 or more contacts apart, with the current between
+    them dipping below 60% of the smaller. They become gc_a (upper granule
+    layer) and gc_b (lower). One band: gc_a and gc_b both at its peak, looser
+    (sigma 3), which says "the two granule layers are within ~60 um here"."""
+    c = E.csd(np.asarray(peak, float), np.asarray(bad, bool))
+    lo, hi = int(np.floor(a)) + 2, int(np.ceil(b)) - 2
+    if hi - lo < 3:
+        return []
+    seg = c[lo:hi + 1]
+    if not np.isfinite(seg).any() or np.nanmax(seg) <= 0:
+        return []
+    cmax = float(np.nanmax(seg))
+    peaks = [k for k in range(lo + 1, hi)
+             if np.isfinite(c[k]) and c[k] >= 0.25 * cmax
+             and c[k] >= np.nan_to_num(c[k - 1], nan=-np.inf) and c[k] >= np.nan_to_num(c[k + 1], nan=-np.inf)]
+    if not peaks:
+        return []
+    peaks.sort(key=lambda k: -c[k])
+    k1 = peaks[0]
+    k2 = None
+    for k in peaks[1:]:
+        if abs(k - k1) < 4:
+            continue
+        u, d = min(k, k1), max(k, k1)
+        if np.nanmin(c[u:d + 1]) < 0.6 * min(c[k], c[k1]):
+            k2 = k
+            break
+    why_a = "dentate spikes' current returning through the upper granule layer (Bragin et al. 1995)"
+    why_b = "dentate spikes' current returning through the lower granule layer; the hilus lies between"
+    if k2 is None:
+        x = _parabolic(c, k1)
+        one = "one return band only: the two granule layers are within about 60 um here (the crest, or a thin hilus)"
+        return [_lm("gc_a", x, 3.0, one, "Bragin et al. 1995", one=True),
+                _lm("gc_b", x, 3.0, one, "Bragin et al. 1995", one=True)]
+    u, d = sorted((k1, k2))
+    return [_lm("gc_a", _parabolic(c, u), 1.5, why_a, "Bragin et al. 1995"),
+            _lm("gc_b", _parabolic(c, d), 1.5, why_b, "Bragin et al. 1995; Senzai & Buzsaki 2017")]
