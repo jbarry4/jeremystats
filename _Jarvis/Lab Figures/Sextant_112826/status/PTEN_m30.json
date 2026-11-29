@@ -1,0 +1,17 @@
+{
+ "i": 16,
+ "mouse": "m30",
+ "gid": "s7ab0f7b6d949",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m30  PTEN L  entry AP -2.69 ML -1.65  tilts 0.0/-5.0  size 1.00  depth c1 910 c64 2150  [guess/guess/guess/guess]  71 s",
+ "ok": true
+}

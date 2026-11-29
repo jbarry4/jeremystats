@@ -135,7 +135,8 @@ def local(logs_dir, web_dir, gid, line):
     worst.sort(reverse=True)
     words = {"sp": "CA1's cell layer", "spw_rev": "the sharp wave's reversal", "sr_sink": "radiatum",
              "slm_src": "lacunosum-moleculare", "fissure": "the fissure", "ml_a": "the upper molecular layer",
-             "ml_b": "the lower molecular layer", "dg_core": "the granule cells", "dg_end": "the dentate's edge",
+             "ml_b": "the lower molecular layer", "gc_a": "the upper granule layer",
+             "gc_b": "the lower granule layer", "dg_core": "the granule cells", "dg_end": "the dentate's edge",
              "th_top": "the thalamus"}
     bad_ones = [words.get(k, k) for z, k in worst[:2] if z > 2.0]
     return {"ok": True, "line": best, "moved_um": round(moved, 1), "score": round(best_score, 2),

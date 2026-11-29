@@ -1,0 +1,20 @@
+{
+ "i": 42,
+ "mouse": "m486",
+ "gid": "sef13dbbadd44",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahLastConfiguration.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m486 Hom  L  entry AP -2.15 ML -1.30  tilts -5.0/5.0  size 0.95  depth c1 989 c64 2249  [guess/guess/guess/guess]  61 s",
+ "ok": true
+}

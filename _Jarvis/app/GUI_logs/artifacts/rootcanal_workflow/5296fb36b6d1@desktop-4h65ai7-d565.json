@@ -1,0 +1,121 @@
+{
+  "_at": {
+    "added": "2026-11-28T18:02:36.730334+00:00",
+    "deleted": "2026-11-28T18:02:36.730334+00:00",
+    "id": "2026-11-28T18:02:36.730334+00:00",
+    "kind": "2026-11-28T18:02:36.730334+00:00",
+    "name": "2026-11-28T18:02:36.730334+00:00",
+    "nickname": "2026-11-28T18:02:36.730334+00:00",
+    "schema": "2026-11-28T18:02:36.730334+00:00",
+    "subject": "2026-11-28T18:02:36.730334+00:00",
+    "subject_key": "2026-11-28T18:02:36.730334+00:00",
+    "version": "2026-11-28T18:02:36.730334+00:00"
+  },
+  "_keys": {
+    "versions": {
+      "a039c261d8af": [
+        "set",
+        "2026-11-28T18:02:36.730334+00:00"
+      ],
+      "fd12d07ff930": [
+        "set",
+        "2026-11-28T18:02:36.730334+00:00"
+      ]
+    }
+  },
+  "_shard": {
+    "at": "2026-11-28T18:02:36.730334+00:00",
+    "machine": "desktop-4h65ai7-d565",
+    "schema": 1
+  },
+  "added": {
+    "at": "2026-11-27T23:32:17-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+  },
+  "cited": [],
+  "deleted": null,
+  "id": "5296fb36b6d1",
+  "kind": "rootcanal_workflow",
+  "name": "Ambiguous \u00b7 KCNT1 10 mice Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+  "nickname": "KCNT1 10 mice Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+  "schema": "arc.artifact/1",
+  "subject": {
+    "kind": "ambiguous",
+    "name": "Ambiguous \u00b7 KCNT1 10 mice Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+    "workflow_key": "844a7ea653a9498f997fa302cde7a2d8"
+  },
+  "subject_key": "rootcanal_workflow|844a7ea653a9498f997fa302cde7a2d8",
+  "version": 2,
+  "versions": [
+    {
+      "app_version": "2026.11.27.1",
+      "at": "2026-11-27T23:32:17-05:00",
+      "by": "Shahriar Tafti",
+      "commit": "63701799",
+      "digest": "6eb50bae5f02",
+      "id": "a039c261d8af",
+      "inputs": [],
+      "machine": "Homebarry",
+      "n_summary": {
+        "bank": null,
+        "events": null,
+        "grace": null,
+        "kept": null,
+        "kind": "ambiguous",
+        "ran": false,
+        "target": "KCNT1 10 mice WT, Het and Hom Baseline (Optimized parameters)"
+      },
+      "nickname": "defined",
+      "nickname_at": "2026-11-27T23:32:17-05:00",
+      "note": null,
+      "params": {
+        "kind": "ambiguous"
+      },
+      "params_hash": "ba15d5531fb3",
+      "v": 1
+    },
+    {
+      "app_version": "2026.11.27.1",
+      "at": "2026-11-27T23:32:20-05:00",
+      "by": "Shahriar Tafti",
+      "commit": "63701799",
+      "digest": "9cc96630382e",
+      "id": "fd12d07ff930",
+      "inputs": [
+        {
+          "artifact_id": "de9c0c173b91",
+          "kind": "rootcanal_pool",
+          "version": 1
+        },
+        {
+          "artifact_id": "1d38d19d9e00",
+          "kind": "rootcanal_workflow",
+          "version": 2
+        },
+        {
+          "artifact_id": "4e5ce690d4b1",
+          "kind": "rootcanal_workflow",
+          "version": 2
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "bank": null,
+        "events": 4708,
+        "grace": null,
+        "kept": 793,
+        "kind": "ambiguous",
+        "ran": true,
+        "target": "KCNT1 10 mice WT, Het and Hom Baseline (Optimized parameters)"
+      },
+      "note": "Run",
+      "params": {
+        "grace": null,
+        "kind": "ambiguous"
+      },
+      "params_hash": "d641b95abdb1",
+      "v": 2
+    }
+  ]
+}

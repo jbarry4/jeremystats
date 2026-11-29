@@ -1,0 +1,20 @@
+{
+ "i": 48,
+ "mouse": "m526",
+ "gid": "s44851809ecd5",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2025-11-12_15-08-56_wheel_test.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m526 WT   L  entry AP -2.49 ML -1.82  tilts -10.0/-5.0  size 0.95  depth c1 1305 c64 2565  [guess/guess/guess/guess]  120 s",
+ "ok": true
+}

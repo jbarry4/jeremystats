@@ -30,7 +30,7 @@ def log(*a):
 
 def main(argv):
     st.configure(LOGS)
-    st.LFP_KEEP_BYTES = 12 * 1024 ** 3
+    st.LFP_KEEP_BYTES = int(float(os.environ.get("SEXTANT_LFP_KEEP_GB", "12")) * 1024 ** 3)
     recs = cohort.recordings(LOGS, only=set(argv) or None)
     log("recordings:", len(recs))
     for r in recs:

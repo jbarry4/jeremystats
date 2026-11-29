@@ -70,6 +70,18 @@ def evidence_of(true, codes, t, alm, rng, noise=0.2):
             continue
         sig = SIGMA[key]
         lms.append({"key": key, "x": float(x + rng.normal(0, sig)), "sigma": sig})
+    # the granule layers (the DS return current): two bands, or one when they
+    # are closer than the detector can separate (4 contacts)
+    if np.isfinite(alm["gca"][0]) and np.isfinite(alm["gcb"][0]) and any(l["key"] == "ml_b" for l in lms):
+        xa = (alm["gca"][0] - true["o"]) / (F.PITCH * true["s"])
+        xb = (alm["gcb"][0] - true["o"]) / (F.PITCH * true["s"])
+        if 0.5 < xa < F.NC - 1.5 and 0.5 < xb < F.NC - 1.5:
+            if xb - xa < 4:
+                m = float((xa + xb) / 2 + rng.normal(0, 1.0))
+                lms += [{"key": "gc_a", "x": m, "sigma": 3.0}, {"key": "gc_b", "x": m, "sigma": 3.0}]
+            else:
+                lms += [{"key": "gc_a", "x": float(xa + rng.normal(0, 1.5)), "sigma": 1.5},
+                        {"key": "gc_b", "x": float(xb + rng.normal(0, 1.5)), "sigma": 1.5}]
     # profiles from the pathways on the true line
     V, ind = B.bases(codes)
     tc = true["o"] + F.PITCH * true["s"] * np.arange(F.NC)

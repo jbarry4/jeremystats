@@ -1,0 +1,20 @@
+{
+ "i": 27,
+ "mouse": "m56",
+ "gid": "se7d688078e3b",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahLastConfiguration.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m56  DKO  L  entry AP -2.18 ML -1.04  tilts 7.5/5.0  size 0.90  depth c1 1711 c64 3224  [guess/guess/guess/guess]  135 s",
+ "ok": true
+}

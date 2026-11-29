@@ -15,6 +15,53 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.11.28.2 - Sextant finds the hilus, starts at once, and plays theta
+
+A page reload is enough for Seahorse; the refit route needs a restart.
+
+- **The hilus is back in the placements.** Most placements put the probe
+  through the dentate's crest, where the two granule layers meet and there
+  is no hilus. The fit only matched the two dentate-spike sinks. It now also
+  reads where the dentate spike's current comes back out between those
+  sinks. Two bands with a quiet stretch between them are the two granule
+  layers, with the hilus between (m60: contacts 38 and 47). One band means
+  the granule layers are close together, as at the crest. The atlas side is
+  the centre of each granule run on the line. All 17 recordings were placed
+  again.
+- **"Place a probe" starts at once.** On a fresh visit, Sextant used to wait
+  4.5 s for every section volume before its first stop moved. The 3D stops
+  now need only the brain, plus a 20 KB grid of the brain's surface
+  (`web/seahorse/sextant/brain_surface.json`, from
+  `tools/sextant/surface.py`). The section's volumes load quietly behind
+  them. The menu also opens from a copy of the recording list fetched in
+  advance.
+- **Theta, played down the shank.** At "The layers on each contact", 4 s of
+  the recording's strongest walking theta play beside the probe at half
+  speed (made by `tools/sextant/theta_clip.py`, 4–12 Hz). Its current is
+  drawn as a raster with one row per contact, with the atlas's layer
+  boundaries dashed across it. The newest moment lights the contacts and
+  spreads into the layers. Playing / Paused sits in the dock.
+- `tools/sextant/ds_side_by_side.py`: one page per recording, with the
+  DS1/DS2 quality check's final optimized separation beside Sextant's probe
+  on its section.
+
+## 2026.11.28.1 - Two writers of the end-of-day report no longer collide
+
+Needs a restart. A page reload is not enough: the change is in the server.
+
+- **The end-of-day report and its stamps file are written through a
+  scratch file of each writer's own.** Every writer used to share one
+  `<file>.tmp`. When two wrote at once, the second one's rename found the
+  scratch file already gone and filed "dayreport.write: [WinError 2] The
+  system cannot find the file specified" (Homebarry, 11-27 18:00:12).
+  Two writers at once is ordinary: a second Jarvis on the same computer,
+  the Errors view's "write it now", or any tool that starts its own Jarvis
+  server, such as the Seahorse film renderer or `tools/ui_shots.py`. Each
+  of those starts its own report loop. Windows also refuses a rename for a
+  moment while another process has the file open, so the rename is now
+  tried again before anything is filed (backend/app.py, `_dayreport_put`).
+- Check: `python tools/check_dayreport_race.py`.
+
 ## 2026.11.27.1 - Sextant: where was the probe?
 
 Needs a restart and a reload.

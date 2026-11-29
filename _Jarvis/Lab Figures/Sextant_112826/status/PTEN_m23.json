@@ -1,0 +1,21 @@
+{
+ "i": 11,
+ "mouse": "m23",
+ "gid": "sa3a686a58537",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2024-07-03_11-46-54 (H3 Acute Video New).cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m23  CTL  R  entry AP -2.24 ML 1.65  tilts 0.0/-5.0  size 0.85  depth c1 1400 c64 2660  [guess/guess/guess/guess]  61 s",
+ "normal": "m23  normal-range fit: dentate stretch k 0.95 [0.95, 1.60]",
+ "ok": true
+}

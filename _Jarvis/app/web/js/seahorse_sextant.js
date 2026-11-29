@@ -55,6 +55,7 @@ BARRY.shSextant = (function () {
     sp: 'CA1’s cell layer', spw_rev: 'the sharp wave’s reversal', sp_above: 'CA1’s cell layer (above the top)',
     sr_sink: 'stratum radiatum', slm_src: 'lacunosum-moleculare', fissure: 'the fissure',
     ml_a: 'the upper molecular layer', ml_b: 'the lower molecular layer', dg_core: 'the granule cells',
+    gc_a: 'the upper granule layer', gc_b: 'the lower granule layer', gc: 'the two granule layers',
     dg_end: 'the dentate’s lower edge', th_top: 'the thalamus', hil_gam: 'dentate gamma',
     ps_ml_a: 'P-spikes, upper sink', ps_ml_b: 'P-spikes, lower sink', ps_dg_core: 'P-spikes, return',
     bt_ml_a: 'BTs, upper sink', bt_ml_b: 'BTs, lower sink', bt_dg_core: 'BTs, return',
@@ -74,7 +75,7 @@ BARRY.shSextant = (function () {
   CURVES.brain = CURVES.both;
   const LM_OF = {
     ca1: ['sp', 'spw_rev', 'sp_above'], spw: ['sr_sink', 'slm_src'], theta: ['fissure'],
-    ds: ['ml_a', 'ml_b', 'dg_core', 'dg_end', 'hil_gam'], path: ['ps_ml_a', 'ps_ml_b', 'ps_dg_core', 'bt_ml_a', 'bt_ml_b', 'bt_dg_core'],
+    ds: ['ml_a', 'ml_b', 'gc_a', 'gc_b', 'dg_core', 'dg_end', 'hil_gam'], path: ['ps_ml_a', 'ps_ml_b', 'ps_dg_core', 'bt_ml_a', 'bt_ml_b', 'bt_dg_core'],
     below: ['th_top'],
   };
 

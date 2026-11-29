@@ -1,0 +1,20 @@
+{
+ "i": 66,
+ "mouse": "m1616",
+ "gid": "s6d78535801b4",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2026-06-01_wheel_H3.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m1616 Het  None  entry AP -1.90 ML 1.50  tilts 0.0/0.0  size 1.05  depth c1 848 c64 2108  [guess/guess/guess/guess]  61 s",
+ "ok": true
+}

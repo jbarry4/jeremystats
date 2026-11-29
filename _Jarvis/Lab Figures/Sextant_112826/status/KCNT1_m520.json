@@ -1,0 +1,20 @@
+{
+ "i": 43,
+ "mouse": "m520",
+ "gid": "s5c46877c6808",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2026-06-01_wheel_H3.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m520 Het  L  entry AP -2.18 ML -1.98  tilts -5.0/-5.0  size 1.15  depth c1 965 c64 2225  [guess/guess/guess/guess]  61 s",
+ "ok": true
+}

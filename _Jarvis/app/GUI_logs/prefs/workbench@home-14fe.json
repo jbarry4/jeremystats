@@ -21,7 +21,7 @@
     "spotter_at": "2026-11-20T23:11:42.678447+00:00",
     "spotter_light": "2026-10-16T17:21:44.827873+00:00",
     "support_panels_lab": "2026-11-19T22:36:55.108889+00:00",
-    "updated": "2026-11-27T22:16:41.027389+00:00",
+    "updated": "2026-11-28T04:32:52.214909+00:00",
     "vacc_signed_ack": "2026-11-26T01:09:03.088565+00:00",
     "xf_simplify_curate": "2026-10-21T21:43:37.927942+00:00",
     "xf_simplify_lock": "2026-11-27T18:19:32.605576+00:00",
@@ -184,9 +184,17 @@
         "set",
         "2026-11-13T17:24:24.082187+00:00"
       ],
+      "xm-2db8feb0bc": [
+        "set",
+        "2026-11-28T04:32:52.214909+00:00"
+      ],
       "xm-320ab6681b": [
         "set",
         "2026-11-21T22:01:21.351000+00:00"
+      ],
+      "xm-44fcfa16ac": [
+        "set",
+        "2026-11-28T04:32:51.406813+00:00"
       ],
       "xm-4a4025594c": [
         "set",
@@ -1259,7 +1267,7 @@
     }
   },
   "_shard": {
-    "at": "2026-11-27T22:16:41.027389+00:00",
+    "at": "2026-11-28T04:32:52.214909+00:00",
     "machine": "home-14fe",
     "schema": 1
   },
@@ -2003,6 +2011,18 @@
         "version": 2
       }
     },
+    "xm-2db8feb0bc": {
+      "at": "2026-11-27T23:32:52-05:00",
+      "by": "Shahriar Tafti",
+      "name": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom) Strict set",
+      "source": {
+        "artifact_id": "5296fb36b6d1",
+        "grace": null,
+        "kind": "ambiguous",
+        "nickname": "KCNT1 10 mice Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+        "version": 2
+      }
+    },
     "xm-320ab6681b": {
       "archived": true,
       "archived_at": "2026-11-21T00:00:00",
@@ -2015,6 +2035,18 @@
         "kind": "ambiguous",
         "nickname": "PTEN and CTL Baseline (Optimized Paramters/Snap/10% Grace[Extraction Room; No P-spikes]))",
         "version": 4
+      }
+    },
+    "xm-44fcfa16ac": {
+      "at": "2026-11-27T23:32:51-05:00",
+      "by": "Shahriar Tafti",
+      "name": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom) Halo set",
+      "source": {
+        "artifact_id": "dc508a37b24a",
+        "grace": null,
+        "kind": "ambiguous",
+        "nickname": "KCNT1 10 mice Ambiguous Halo set (Optimized Parameters/Snap; PTEN P-spike border)",
+        "version": 3
       }
     },
     "xm-4a4025594c": {
@@ -3729,7 +3761,7 @@
     "ip0af5d200.int.uvm.edu": "thanksgiving",
     "samarasahagia": "slate"
   },
-  "updated": "2026-11-27T17:16:41-05:00",
+  "updated": "2026-11-27T23:32:52-05:00",
   "vacc": {
     "BarryLab": true,
     "DESKTOP-4H65AI7": true,

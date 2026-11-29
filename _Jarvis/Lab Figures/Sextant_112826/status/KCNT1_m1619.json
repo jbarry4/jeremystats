@@ -1,0 +1,20 @@
+{
+ "i": 67,
+ "mouse": "m1619",
+ "gid": "sdcedca6715fb",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2026-06-01_wheel_H3.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m1619 WT   R  entry AP -2.50 ML 1.58  tilts -2.5/-5.0  size 0.95  depth c1 1358 c64 2618  [guess/guess/guess/guess]  95 s",
+ "ok": true
+}

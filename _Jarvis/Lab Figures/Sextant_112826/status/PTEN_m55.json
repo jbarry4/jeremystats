@@ -1,0 +1,20 @@
+{
+ "i": 26,
+ "mouse": "m55",
+ "gid": "sa9275263c832",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2025-04-17_10-59-12(H3AcuteVideoSaved).cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m55  DKO  R  entry AP -2.00 ML 1.10  tilts 0.0/10.0  size 1.10  depth c1 1400 c64 2620  [guess/guess/guess/guess]  68 s",
+ "ok": true
+}
