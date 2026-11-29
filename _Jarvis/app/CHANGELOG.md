@@ -45,6 +45,23 @@ A page reload is enough for Seahorse; the refit route needs a restart.
   DS1/DS2 quality check's final optimized separation beside Sextant's probe
   on its section.
 
+## 2026.11.28.1 - Two writers of the end-of-day report no longer collide
+
+Needs a restart. A page reload is not enough: the change is in the server.
+
+- **The end-of-day report and its stamps file are written through a
+  scratch file of each writer's own.** Every writer used to share one
+  `<file>.tmp`. When two wrote at once, the second one's rename found the
+  scratch file already gone and filed "dayreport.write: [WinError 2] The
+  system cannot find the file specified" (Homebarry, 11-27 18:00:12).
+  Two writers at once is ordinary: a second Jarvis on the same computer,
+  the Errors view's "write it now", or any tool that starts its own Jarvis
+  server, such as the Seahorse film renderer or `tools/ui_shots.py`. Each
+  of those starts its own report loop. Windows also refuses a rename for a
+  moment while another process has the file open, so the rename is now
+  tried again before anything is filed (backend/app.py, `_dayreport_put`).
+- Check: `python tools/check_dayreport_race.py`.
+
 ## 2026.11.27.1 - Sextant: where was the probe?
 
 Needs a restart and a reload.

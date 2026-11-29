@@ -35131,6 +35131,39 @@ def _dayreport_stamps_path():
     return os.path.join(REPORTS_DIR, "stamps@%s.json" % shards.machine_id())
 
 
+def _dayreport_put(path, text, newline=None):
+    """Write `text` to `path` through a scratch file of this writer's own,
+    then rename it over the target.
+
+    More than one writer can get here at once: the report loop and the
+    Errors view's "write it now" in one server, a second Jarvis on the same
+    computer (start.py gives it the next port), or any script that imports
+    backend.app and outlives the loop's first 90 s, since each starts its
+    own report loop. With one shared "<path>.tmp", the second writer's
+    rename found its scratch file already renamed by the first: "[WinError
+    2] ... stamps@home-14fe.json.tmp" (Homebarry, 2026-11-27 18:00:12).
+    They write the same day's report, so the last rename winning loses
+    nothing. Windows also refuses a rename while another process has the
+    target open for a moment (the next tick reading the stamps), so that is
+    tried again rather than filed as a fault, as shards._write_json does."""
+    tmp = "%s.%d.%s.tmp" % (path, os.getpid(), uuid.uuid4().hex[:6])
+    with open(tmp, "w", encoding="utf-8", newline=newline) as fh:
+        fh.write(text)
+    last = None
+    for attempt in range(6):
+        try:
+            os.replace(tmp, path)
+            return
+        except OSError as exc:
+            last = exc
+            time.sleep(0.05 * (attempt + 1))
+    try:
+        os.remove(tmp)
+    except OSError:
+        pass
+    raise last
+
+
 def _dayreport_write(day, force=False):
     """Write (or rewrite) this computer's report for `day`. Returns
     {path, n, distinct, written} -- `written` False when it was up to date
@@ -35168,17 +35201,13 @@ def _dayreport_write(day, force=False):
             build_id=" ".join(x for x in (ver, commit) if x) or None,
             tests_left_out=len(tests), resolved=marks)
         os.makedirs(REPORTS_DIR, exist_ok=True)
-        with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-        os.replace(path + ".tmp", path)
+        _dayreport_put(path, text, newline="\n")
         stamps[day] = want
         # A month of stamps is plenty; older days are never rewritten.
         keep = sorted(stamps)[-31:]
         stamps = {k: stamps[k] for k in keep}
-        with open(_dayreport_stamps_path() + ".tmp", "w",
-                  encoding="utf-8") as fh:
-            json.dump(stamps, fh, indent=1, sort_keys=True)
-        os.replace(_dayreport_stamps_path() + ".tmp", _dayreport_stamps_path())
+        _dayreport_put(_dayreport_stamps_path(),
+                       json.dumps(stamps, indent=1, sort_keys=True))
         STORE._stage(path)
         STORE._stage(_dayreport_stamps_path())
         return {"path": path, "n": len(errs),

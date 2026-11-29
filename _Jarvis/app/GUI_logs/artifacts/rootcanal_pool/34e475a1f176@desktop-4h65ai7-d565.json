@@ -1,0 +1,265 @@
+{
+  "_at": {
+    "added": "2026-11-28T18:02:36.589675+00:00",
+    "deleted": "2026-11-28T18:02:36.589675+00:00",
+    "id": "2026-11-28T18:02:36.589675+00:00",
+    "kind": "2026-11-28T18:02:36.589675+00:00",
+    "name": "2026-11-28T18:02:36.589675+00:00",
+    "nickname": "2026-11-28T18:02:36.589675+00:00",
+    "schema": "2026-11-28T18:02:36.589675+00:00",
+    "subject": "2026-11-28T18:02:36.589675+00:00",
+    "subject_key": "2026-11-28T18:02:36.589675+00:00",
+    "version": "2026-11-28T18:02:36.589675+00:00"
+  },
+  "_keys": {
+    "cited": {
+      "34e475a1f176:9f4589a9ff76>1d38d19d9e00:2": [
+        "set",
+        "2026-11-28T18:02:36.589675+00:00"
+      ],
+      "34e475a1f176:9f4589a9ff76>e3dd4e2f2259:2": [
+        "set",
+        "2026-11-28T18:02:36.589675+00:00"
+      ]
+    },
+    "versions": {
+      "9f4589a9ff76": [
+        "set",
+        "2026-11-28T18:02:36.589675+00:00"
+      ]
+    }
+  },
+  "_shard": {
+    "at": "2026-11-28T18:02:36.589675+00:00",
+    "machine": "desktop-4h65ai7-d565",
+    "schema": 1
+  },
+  "added": {
+    "at": "2026-11-27T23:31:14-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+  },
+  "cited": [
+    {
+      "at": "2026-11-28T04:31:57+00:00",
+      "by_id": "e3dd4e2f2259",
+      "by_version": 2,
+      "digest": "6f3d5e9548c2",
+      "id": "34e475a1f176:9f4589a9ff76>e3dd4e2f2259:2",
+      "version": 1,
+      "version_id": "9f4589a9ff76"
+    },
+    {
+      "at": "2026-11-28T04:32:06+00:00",
+      "by_id": "1d38d19d9e00",
+      "by_version": 2,
+      "digest": "6f3d5e9548c2",
+      "id": "34e475a1f176:9f4589a9ff76>1d38d19d9e00:2",
+      "version": 1,
+      "version_id": "9f4589a9ff76"
+    }
+  ],
+  "deleted": null,
+  "id": "34e475a1f176",
+  "kind": "rootcanal_pool",
+  "name": "Root Canal pool \u00b7 KCNT1 \u00b7 3 recordings, 3 mice",
+  "nickname": "KCNT1 10 mice WT Baseline (Optimized parameters)",
+  "schema": "arc.artifact/1",
+  "subject": {
+    "gids": [
+      "s44851809ecd5",
+      "s69cf561a98cf",
+      "sdcedca6715fb"
+    ],
+    "n_mice": 3,
+    "n_recordings": 3,
+    "name": "Root Canal pool \u00b7 KCNT1 \u00b7 3 recordings, 3 mice",
+    "pool_key": "7167929335d4473d9a4d6e5056e2f411",
+    "projects": [
+      "KCNT1"
+    ]
+  },
+  "subject_key": "rootcanal_pool|7167929335d4473d9a4d6e5056e2f411",
+  "version": 1,
+  "versions": [
+    {
+      "app_version": "2026.11.27.1",
+      "at": "2026-11-27T23:31:14-05:00",
+      "by": "Shahriar Tafti",
+      "commit": "63701799",
+      "digest": "6f3d5e9548c2",
+      "id": "9f4589a9ff76",
+      "inputs": [
+        {
+          "banked": false,
+          "entry_id": "ac407abaa569",
+          "key": "u:ac407abaa569:64b4d692a7b8",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "64b4d692a7b8",
+          "rows_digest": "003c4dd58cdf"
+        },
+        {
+          "banked": false,
+          "entry_id": "22749a284641",
+          "key": "u:22749a284641:4c2d452a245b",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "4c2d452a245b",
+          "rows_digest": "42cd783982db"
+        },
+        {
+          "banked": false,
+          "entry_id": "41ef63b03da9",
+          "key": "u:41ef63b03da9:e72784c718ce",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "e72784c718ce",
+          "rows_digest": "7b00ba87ab85"
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "delta_bic": 370.1576617361907,
+        "events": 980,
+        "members": 3,
+        "mice": 3,
+        "stats": null,
+        "switch_rate": 0.08979591836734693,
+        "unbanked": 3
+      },
+      "note": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom). Reads made on the VACC (Root Canal batch), measured with the PTEN pools' Optimized parameters.",
+      "params": {
+        "all_ds": false,
+        "band": [
+          240.0,
+          420.0
+        ],
+        "band_pool": false,
+        "cluster_calls": {},
+        "cluster_names": {},
+        "complete_only": false,
+        "dbic_scale": [
+          [
+            2.0,
+            "no support for two groups"
+          ],
+          [
+            6.0,
+            "positive support for two groups"
+          ],
+          [
+            10.0,
+            "strong support for two groups"
+          ],
+          [
+            null,
+            "very strong support for two groups"
+          ]
+        ],
+        "drawn": [],
+        "gmm": {
+          "compare": [
+            1,
+            2
+          ],
+          "covariance": "full",
+          "min_n": 20,
+          "n_init": 5,
+          "random_state": 0
+        },
+        "k": 2,
+        "margin_mode": null,
+        "measure": {
+          "band_hi": 420.0,
+          "band_lo": 240.0,
+          "cross_ms": 75.0,
+          "filt": "custom",
+          "filter_label": "custom filter, 10\u2013150 Hz, 60 Hz mains out",
+          "hi_hz": 150.0,
+          "lo_hz": 10.0,
+          "mains_out": true,
+          "order": 3,
+          "win_ms": 33.0
+        },
+        "n_init": 10,
+        "random_state": 0,
+        "scale": "pooled raw"
+      },
+      "params_hash": "fcb1ecc5e687",
+      "v": 1
+    }
+  ]
+}
