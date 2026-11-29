@@ -60,3 +60,17 @@ make_wt_json.py, wt_check.py and its sbatch on the VACC, hom_clip.py, shape_extr
 ROUND 3 (what the page shows now): 90 single spikes with a thin CSD sink (the deepest sink lasts 10 ms or less at half
 depth): m1603 6, m306 36, m1604 48, from round 2's IEDs and the user's round-2 passes, minus anything failed. Every card starts
 as Pass; the user fails anything odd. Round 2 (with the double / triple spikes and wide sinks) is kept in round2/.
+
+DS1/DS2 SEPARATION CHECK (sep.html, added 2026-11-28)
+Per recording: the 11-28 classification page (contact 43 raw) beside the new one (KCNT1 IED border, your band, contact 43 filled
+from 41/42/44/45). Mark each looks right / wrong / unsure, with a note. Saves to sep.json (previous kept as sep.prev.json).
+
+POSTER STORIES (stories.html, added 2026-11-29)
+Twenty candidate stories from the round 2 reports, each set against the KCNT1 poster. Keep ten with the buttons; notes
+save to stories_pick.json (previous kept as stories_pick.prev.json). stories.json and img/stories/ come from
+KCNT1_DS_10Mice_IED_112826/code/menus/kstories.py.
+
+POSTER STORIES, ROUND 3 (stories.html, 2026-11-29)
+Three stories from round 3 (PTEN borders, the 87 hand-sorted IEDs out of the pool), each with a poster-style figure, the
+numbers, how sure, where it goes on the poster and a caption to paste. Figures: img/stories/r3_fig*.png (also as PDF in
+KCNT1_DS_10Mice_IED_112826/story/). "Use it" and notes save to stories_pick.json.

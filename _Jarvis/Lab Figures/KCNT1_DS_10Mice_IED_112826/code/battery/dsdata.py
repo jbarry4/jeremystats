@@ -16,6 +16,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 SPACING_UM = 20.0               # KCNT1: Cambridge H3, 20 um per contact (the PTEN copy kept 50)
+# KCNT1 (2026-11-28, user: "calculate DS1/DS2 anyway"): KMIN_N=2 lowers the 5-event, 5%-of-events floor a type needs
+MIN_N = int(os.environ.get("KMIN_N", "5"))
+MIN_SHARE = 0.05 if MIN_N >= 5 else 0.0
 MIN_EVENTS = 20                 # a recording under this is left out of every test (m51)
 # KCNT1 (2026-11-28): a check, never the main run. KFIX_CONTACTS="43" puts each listed contact back at the gain of its
 # neighbours before anything is measured: its gain is the slope of its LFP on the cubic prediction from two neighbours a
@@ -165,24 +168,32 @@ class Rec(object):
         self.winner, self.winner_row, self.winner_si = None, None, None
         if self.n < MIN_EVENTS or self.landmarks is None:
             return
-        el = lambda k: self.has(k) and self.eligible(k)
-        room = [k for k in CLASSIFIERS[:15] if el(k)]
-        plane = [k for k in ("pca", "pca_gmm_line", "pca_gmm_curve") if self.has(k)]
-        rows = {1: max(room, key=self.si) if room else None,
-                2: max([k for k in plane if el(k)] or plane, key=self.si) if plane else None,
-                3: "opt_curve" if self.has("opt_curve") else None}
-        fin = {}
-        for row, k in rows.items():
-            if k is None:
-                continue
-            t = self.types(k)
-            s = (self.ds3w.get(k) or {}).get("score")
-            m3 = np.zeros(self.n, bool) if s is None else (np.isfinite(np.asarray(s, float)) & (np.abs(np.asarray(s, float)) <= 0.5))
-            t3 = np.where(m3, 3, t)
-            if min((t3 == 1).sum(), (t3 == 2).sum()) >= 5:
-                v = self._si_without(t3)
-                if v is not None:
-                    fin[row] = v
+        # KMIN_N < 5 (2026-11-28 review): the usual floor first (a type 5 events and 5% of events, 5 events without DS3);
+        # only a recording where nothing passes it gets its DS1/DS2 worked out under the lower floor, and is marked
+        # (self.under_floor). Choosing among tiny splits everywhere would reward a type of 2 or 3 events.
+        self.under_floor = False
+        for floor in ((5,) if MIN_N >= 5 else (5, MIN_N)):
+            el = lambda k: self.has(k) and self.eligible(k, floor)
+            room = [k for k in CLASSIFIERS[:15] if el(k)]
+            plane = [k for k in ("pca", "pca_gmm_line", "pca_gmm_curve") if self.has(k)]
+            rows = {1: max(room, key=self.si) if room else None,
+                    2: max([k for k in plane if el(k)] or plane, key=self.si) if plane else None,
+                    3: "opt_curve" if self.has("opt_curve") else None}
+            fin = {}
+            for row, k in rows.items():
+                if k is None:
+                    continue
+                t = self.types(k)
+                s = (self.ds3w.get(k) or {}).get("score")
+                m3 = np.zeros(self.n, bool) if s is None else (np.isfinite(np.asarray(s, float)) & (np.abs(np.asarray(s, float)) <= 0.5))
+                t3 = np.where(m3, 3, t)
+                if min((t3 == 1).sum(), (t3 == 2).sum()) >= floor:
+                    v = self._si_without(t3)
+                    if v is not None:
+                        fin[row] = v
+            if fin:
+                self.under_floor = floor < 5
+                break
         if not fin:
             return
         top = max(fin.values())
@@ -208,9 +219,12 @@ class Rec(object):
     def si(self, clf):
         return self.labels[clf]["si"]
 
-    def eligible(self, clf):
-        """Each type holds 5% of events or more (and 5 events or more)."""
-        return bool(self.labels[clf]["eligible"])
+    def eligible(self, clf, floor=5):
+        """Each type holds 5% of events or more (and 5 events or more); with a lower floor (KMIN_N), that many events."""
+        e = self.labels[clf]
+        if floor < 5:
+            return min(int(e.get("n1", 0)), int(e.get("n2", 0))) >= floor
+        return bool(e["eligible"])
 
     def separable(self, clf=None):
         clf = clf or self.used
@@ -496,6 +510,9 @@ def load(event_set="v6"):
             r.ds3_gap_um, r.ds3_score, r.ds3_score_jarvis = b.ds3_gap_um, b.ds3_score, b.ds3_score_jarvis
             r.used, r.conv, r.opt = b.used, b.conv, b.opt
             r.winner, r.winner_row, r.winner_si = b.winner, b.winner_row, b.winner_si
+            # THE LAYERS ARE HELD TOO (2026-11-28, user): the sinks and sources were set once, on the Halo set inside
+            # the hand-drawn band; a filter changes the measurements, never where the layers are.
+            r.landmarks = b.landmarks
     return recs
 
 

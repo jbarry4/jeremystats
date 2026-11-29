@@ -87,7 +87,10 @@ R["rc_events_small"] = {c: _h[c].to_numpy() if c in ("amp", "hf", "hw") else _h[
 # ================================================================= Jeremy's questions 1 to 5 and 7 (j1 / j2)
 B = {"old": load("jeremy_battery.pkl"), "tight": load("jeremy_battery_tight.pkl")}
 FQ = {"old": load("jeremy_freq.pkl"), "tight": load("jeremy_freq_tight.pkl")}
-FREQS = next(iter(FQ["old"]["mice"].values()))["freqs"]
+# KCNT1 IED-border run, 2026-11-28 (user: the tight layer rule only): j1 / j2 run under the tight rule alone, so the
+# layer-free measures (q1, q2) come from the tight run (j1 changes only the MML / OML contacts between the two rules).
+BASE = "tight" if B["tight"] is not None else "old"
+FREQS = next(iter(FQ[BASE]["mice"].values()))["freqs"]
 
 
 def fast_metrics(db, lo=100, hi=500, glo=250):
@@ -121,12 +124,12 @@ for rule in ("old", "tight"):
         for key, (blade, lay) in zip(("uMML", "uOML", "lMML", "lOML"), LAYKEYS):
             put("q3|%s|%s" % (tag, key), {l: P[l]["all"]["layers"][(blade, lay)] / ref for l in P if l in LABS},
                 "%s blade %s sink (WT average deepest sink = 1)" % (blade.capitalize(), lay), "", "q3")
-        if rule == "old":
+        if rule == BASE:
             put("q1|sink|%s" % es, {l: P[l]["all"]["sink"] / ref for l in P if l in LABS}, "DS sink at its peak (WT average = 1)", "", "q1")
             put("q1|slope|%s" % es, {l: P[l]["all"]["slope"] / ref for l in P if l in LABS}, "10-90% rise slope of the sink (WT = 1)", "", "q1")
             put("q1|rise|%s" % es, {l: P[l]["all"]["rise"] for l in P if l in LABS}, "10-90% rise time of the sink", "ms", "q1")
             put("q1|decay|%s" % es, {l: P[l]["all"]["decay"] for l in P if l in LABS}, "90-10% decay time of the sink", "ms", "sst")
-b = B["old"]
+b = B[BASE]
 ref = b["ref"]["v6"]
 EV = b["events_v6"]
 put("q1|out", {l: es_fit(EV[l], ref)[0] for l in LABS if l in EV}, "Fast power for a standard sink (the WT-average sink)", "dB", "pv")

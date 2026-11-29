@@ -31,7 +31,7 @@ STATE = os.path.join(S, "k_ml_state.json")
 SHUF = os.path.join(S, "k_ml_shuffles.json")
 QUEUE_CAP = 950
 R.CONCURRENCY = 120        # tasks of one array running at once (Jarvis's default is 60)
-HALO, STRICT = 10, 11        # the KCNT1 IED-border bundles (v1 / v2 are the PTEN-border run's, 2026-11-28 morning)
+HALO, STRICT = 15, 16        # round 2 (contacts 42 and 43 made again; tight layers): v10-v14 were round 1's, v1 / v2 the PTEN-border run's
 N_SHUF = 3
 KT = E.KCNT1_TARGETS
 
@@ -181,6 +181,22 @@ def plan():
     for i, v in enumerate(sv.get(str(HALO), [])):
         out.append({"name": "Halo · all events, labels shuffled %d (yardstick)" % (i + 1), "amber": v, "tasks": E.grid(KT, allv, E.MODELS),
                     "explain": False, "drop": False, "part": "short", "time": "03:00:00"})
+    # Round 2 (2026-11-28 night, the user's answers in code/iedv/next_run_answers.md): the DS-type runs on BOTH sets, as the
+    # PTEN program did, plus DS3 against DS1 and DS2 together (DS3 alone for genotype is the "@ds3" subset of the type runs).
+    for nm, av in (("Halo", HALO), ("Strict", STRICT)):
+        out += [
+            {"name": "%s · DS1 vs DS2" % nm, "amber": av, "tasks": TY.grid_type12(), "explain": True, "drop": True, "part": "general",
+             "time": "12:00:00"},
+            {"name": "%s · DS3 vs DS1 and DS2" % nm, "amber": av, "tasks": TY.grid_type12(target="ds3_vs_ds12"), "explain": True,
+             "drop": True, "part": "general", "time": "12:00:00"},
+            {"name": "%s · DS1 minus DS2 per mouse" % nm, "amber": av, "tasks": TY.grid_contrast(KT, E.MODELS), "explain": True,
+             "drop": True, "part": "general", "time": "12:00:00"},
+            {"name": "%s · one DS type at a time" % nm, "amber": av, "tasks": TY.grid_types(KT, E.MODELS), "explain": True, "drop": False,
+             "part": "general", "time": "12:00:00"},
+            {"name": "%s · random twins (yardstick)" % nm, "amber": av, "tasks": TY.grid_types(KT, E.MODELS, subsets=TY.TWINS),
+             "explain": False, "drop": False, "part": "short", "time": "03:00:00"},
+        ]
+    return out
     cv = c43()
     if cv:
         out.append({"name": "Contact 43 · all events, with the raw event", "amber": cv, "tasks": E.grid(KT, allv, E.MODELS), "explain": True,
@@ -268,7 +284,7 @@ if __name__ == "__main__":
                     say("DONE WITH GAPS", x["rid"], x["name"], "missing", len(miss))
             json.dump(st, open(STATE, "w"), indent=1)
         P = plan()
-        if c43() and len(st["runs"]) == len(P) and all(x["done"] for x in st["runs"]):
+        if len(st["runs"]) == len(P) and all(x["done"] for x in st["runs"]):
             say("ALL RUNS DONE")
             break
         time.sleep(240)

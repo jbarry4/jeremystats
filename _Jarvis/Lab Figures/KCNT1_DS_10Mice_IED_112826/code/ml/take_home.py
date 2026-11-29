@@ -20,13 +20,14 @@ from backend import vacc  # noqa: E402
 AMBER = os.path.join(os.environ["LOCALAPPDATA"], "Jarvis", "er2", "amber")
 cfg = vacc.load_config(os.path.join(APP, "GUI_logs"))
 V = "/gpfs2/scratch/sakhava1/kcnt1_n10/iedv"
-PLAN = [(V + "/er2home/Jarvis/er2/amber", "v6", 10), (V + "/er2home/Jarvis/er2/amber", "v8", 11), (V + "/er2home43/Jarvis/er2/amber", "v6", 12)]
+PLAN = [(V + "/er2home/Jarvis/er2/amber", "v6", 15), (V + "/er2home/Jarvis/er2/amber", "v8", 16)]   # round 2   # no contact 43 bundle: 43 is fixed in every read
 for root, es, want in PLAN:
     dst = os.path.join(AMBER, "v%d" % want)
     if os.path.isdir(dst):
         sys.exit("v%d is already taken in %s" % (want, AMBER))
     lst = vacc._ssh(cfg, "bash -s", stdin="cd %s && for d in v*; do python3 -c \"import json;m=json.load(open('$d/manifest.json'));print('$d',m['event_set'])\"; done" % root, timeout=120)
-    src = next(ln.split()[0] for ln in lst.splitlines() if ln.strip().endswith(" " + es))
+    print(lst.strip())
+    src = next(ln.split()[0] for ln in lst.splitlines() if len(ln.split()) > 1 and ln.split()[1] == es)
     txt = vacc._ssh(cfg, "bash -s", stdin="cd %s/%s && tar -cf - manifest.json amber.npz | base64 -w0" % (root, src), timeout=3600)
     os.makedirs(dst)
     with tarfile.open(fileobj=io.BytesIO(base64.b64decode("".join(txt.split())))) as tar:
@@ -37,4 +38,3 @@ for root, es, want in PLAN:
     man["study"] = "ds_kcnt1"
     json.dump(man, open(os.path.join(dst, "manifest.json"), "w"), indent=1)
     print("v%d <- %s/%s (%s): %d events, mice %s" % (want, root, src, es, man["n_events"], [m["lab"] for m in man["mice"]]))
-json.dump({"version": 12}, open(os.path.join(S, "k_ml_c43.json"), "w"))

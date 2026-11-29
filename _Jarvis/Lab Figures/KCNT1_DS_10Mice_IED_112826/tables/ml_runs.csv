@@ -1,0 +1,107 @@
+run,rid,answered,tasks,target,models,at_the_bar,best_score,best_view,best_model,placement_only_best
+"Halo · all events, with the raw event",r023,354,354,dose,54,0,0.5523398999523438,raw,linear,0.5077963596336064
+"Halo · all events, with the raw event",r023,354,354,geno3,54,0,0.3529100529100529,mouse,mlp,0.5291005291005292
+"Halo · all events, with the raw event",r023,354,354,het_vs_hom,54,0,0.75,events_all,forest,1.0
+"Halo · all events, with the raw event",r023,354,354,wt_vs_het,54,0,0.5,core,lasso,0.5
+"Halo · all events, with the raw event",r023,354,354,wt_vs_hom,54,1,0.8333333333333334,events_all,boosting,0.6666666666666666
+"Halo · all events, with the raw event",r023,354,354,wt_vs_mut,54,0,0.6428571428571429,raw,attention,0.5
+"Strict · all events, with the raw event",r024,354,354,dose,54,0,0.24944382578492943,everything,mlp,0.5077963596336064
+"Strict · all events, with the raw event",r024,354,354,geno3,54,0,0.4068783068783069,everything,lasso,0.5291005291005292
+"Strict · all events, with the raw event",r024,354,354,het_vs_hom,54,2,0.9166666666666666,mouse,boosting,1.0
+"Strict · all events, with the raw event",r024,354,354,wt_vs_het,54,0,0.625,core,attention,0.5
+"Strict · all events, with the raw event",r024,354,354,wt_vs_hom,54,1,0.8333333333333334,raw,boosting,0.6666666666666666
+"Strict · all events, with the raw event",r024,354,354,wt_vs_mut,54,0,0.6428571428571429,raw,attention,0.5
+"Halo · all events, labels shuffled 1 (yardstick)",r025,354,354,dose,54,0,0.46325281931486895,filters,linear,0.8106924338010206
+"Halo · all events, labels shuffled 1 (yardstick)",r025,354,354,geno3,54,1,0.8116402116402117,filters,mlp,0.34470899470899474
+"Halo · all events, labels shuffled 1 (yardstick)",r025,354,354,het_vs_hom,54,6,1.0,filters,lasso,0.5833333333333334
+"Halo · all events, labels shuffled 1 (yardstick)",r025,354,354,wt_vs_het,54,9,0.875,context,linear,0.9375
+"Halo · all events, labels shuffled 1 (yardstick)",r025,354,354,wt_vs_hom,54,26,1.0,core,attention,0.8333333333333334
+"Halo · all events, labels shuffled 1 (yardstick)",r025,354,354,wt_vs_mut,54,15,1.0,core,linear,0.9285714285714286
+"Halo · all events, labels shuffled 2 (yardstick)",r026,354,354,dose,54,0,0.3652570306136466,raw,mlp,0.05345224838248488
+"Halo · all events, labels shuffled 2 (yardstick)",r026,354,354,geno3,54,2,0.9153439153439153,events_all,mlp,0.658994708994709
+"Halo · all events, labels shuffled 2 (yardstick)",r026,354,354,het_vs_hom,54,16,1.0,filters,forest,1.0
+"Halo · all events, labels shuffled 2 (yardstick)",r026,354,354,wt_vs_het,54,32,1.0,core,linear,0.875
+"Halo · all events, labels shuffled 2 (yardstick)",r026,354,354,wt_vs_hom,54,22,1.0,core,boosting,0.8333333333333334
+"Halo · all events, labels shuffled 2 (yardstick)",r026,354,354,wt_vs_mut,54,34,1.0,core,linear,0.7142857142857143
+"Halo · all events, labels shuffled 3 (yardstick)",r027,354,354,dose,54,1,0.7572401854185358,raw,mlp,-0.7661488934822832
+"Halo · all events, labels shuffled 3 (yardstick)",r027,354,354,geno3,54,0,0.6658730158730158,events_all,lasso,0.2518518518518518
+"Halo · all events, labels shuffled 3 (yardstick)",r027,354,354,het_vs_hom,54,12,0.9166666666666666,core,lasso,1.0
+"Halo · all events, labels shuffled 3 (yardstick)",r027,354,354,wt_vs_het,54,7,1.0,before_after,boosting,1.0
+"Halo · all events, labels shuffled 3 (yardstick)",r027,354,354,wt_vs_hom,54,13,1.0,events_all,attention,0.5
+"Halo · all events, labels shuffled 3 (yardstick)",r027,354,354,wt_vs_mut,54,18,1.0,filters,boosting,0.2857142857142857
+Halo · DS1 vs DS2,r028,35,35,ds1_vs_ds2,35,0,0.750352787056361,shape,linear,
+Halo · DS3 vs DS1 and DS2,r029,35,35,ds3_vs_ds12,35,0,0.6501863307683963,context,boosting,
+Halo · DS1 minus DS2 per mouse,r030,90,180,dose contrast,30,0,0.6172133998483676,contrast:before_after,mlp,
+Halo · DS1 minus DS2 per mouse,r030,90,180,geno3 contrast,30,0,0.5,contrast:raw,linear,
+Halo · DS1 minus DS2 per mouse,r030,90,180,het_vs_hom contrast,30,2,0.8888888888888888,contrast:before_after,linear,
+Halo · one DS type at a time,r031,525,882,dose@ds1,49,0,0.46291004988627577,before_after@ds1,mlp,
+Halo · one DS type at a time,r031,525,882,dose@ds2,49,0,0.3857583749052298,filters@ds2,mlp,
+Halo · one DS type at a time,r031,525,882,dose@ds3,49,0,0.4472135954999579,before_after@ds3,attention,
+Halo · one DS type at a time,r031,525,882,geno3@ds1,49,0,0.3333333333333333,raw@ds1,lasso,
+Halo · one DS type at a time,r031,525,882,geno3@ds2,49,0,0.638888888888889,filters@ds2,attention,
+Halo · one DS type at a time,r031,525,882,geno3@ds3,49,0,0.75,raw@ds3,linear,
+Halo · one DS type at a time,r031,525,882,het_vs_hom@ds1,49,0,0.6666666666666666,before_after@ds1,linear,
+Halo · one DS type at a time,r031,525,882,het_vs_hom@ds2,49,1,0.8888888888888888,context@ds2,attention,
+Halo · one DS type at a time,r031,525,882,het_vs_hom@ds3,49,4,1.0,before_after@ds3,deepsets,
+Halo · one DS type at a time,r031,525,882,wt_vs_het@ds1,14,6,1.0,filters@ds1,deepsets,
+Halo · one DS type at a time,r031,525,882,wt_vs_het@ds2,14,2,1.0,events_all@ds2,attention,
+Halo · one DS type at a time,r031,525,882,wt_vs_hom@ds1,14,0,0.6666666666666666,core@ds1,deepsets,
+Halo · one DS type at a time,r031,525,882,wt_vs_hom@ds2,14,4,1.0,core@ds2,deepsets,
+Halo · one DS type at a time,r031,525,882,wt_vs_mut@ds1,14,1,0.8333333333333334,before_after@ds1,attention,
+Halo · one DS type at a time,r031,525,882,wt_vs_mut@ds2,14,2,0.8333333333333334,core@ds2,deepsets,
+Halo · random twins (yardstick),r032,672,882,dose@twin1,49,0,0.5786375623578447,events_all@twin1,mlp,
+Halo · random twins (yardstick),r032,672,882,dose@twin2,49,1,0.8100925873009827,events_all@twin2,mlp,
+Halo · random twins (yardstick),r032,672,882,dose@twin3,49,3,0.8944271909999159,everything@twin3,linear,
+Halo · random twins (yardstick),r032,672,882,geno3@twin1,49,0,0.3333333333333333,filters@twin1,lasso,
+Halo · random twins (yardstick),r032,672,882,geno3@twin2,49,0,0.47222222222222215,raw@twin2,lasso,
+Halo · random twins (yardstick),r032,672,882,geno3@twin3,49,3,1.0,everything@twin3,mlp,
+Halo · random twins (yardstick),r032,672,882,het_vs_hom@twin1,49,0,0.6666666666666666,raw@twin1,attention,
+Halo · random twins (yardstick),r032,672,882,het_vs_hom@twin2,49,1,0.8888888888888888,everything@twin2,boosting,
+Halo · random twins (yardstick),r032,672,882,het_vs_hom@twin3,49,2,0.875,context@twin3,linear,
+Halo · random twins (yardstick),r032,672,882,wt_vs_het@twin1,14,8,1.0,before_after@twin1,deepsets,
+Halo · random twins (yardstick),r032,672,882,wt_vs_het@twin2,14,6,1.0,core@twin2,deepsets,
+Halo · random twins (yardstick),r032,672,882,wt_vs_het@twin3,49,0,,,,
+Halo · random twins (yardstick),r032,672,882,wt_vs_hom@twin1,14,1,1.0,core@twin1,deepsets,
+Halo · random twins (yardstick),r032,672,882,wt_vs_hom@twin2,14,1,1.0,core@twin2,deepsets,
+Halo · random twins (yardstick),r032,672,882,wt_vs_hom@twin3,49,0,,,,
+Halo · random twins (yardstick),r032,672,882,wt_vs_mut@twin1,14,4,0.8333333333333334,before_after@twin1,deepsets,
+Halo · random twins (yardstick),r032,672,882,wt_vs_mut@twin2,14,3,0.8333333333333334,core@twin2,deepsets,
+Halo · random twins (yardstick),r032,672,882,wt_vs_mut@twin3,49,0,,,,
+Strict · DS1 vs DS2,r033,35,35,ds1_vs_ds2,35,2,0.816513684569546,shape,lasso,
+Strict · DS3 vs DS1 and DS2,r034,35,35,ds3_vs_ds12,35,0,0.6674872487585456,no_shape,boosting,
+Strict · DS1 minus DS2 per mouse,r035,90,180,dose contrast,30,0,0.6172133998483678,contrast:events_all,mlp,
+Strict · DS1 minus DS2 per mouse,r035,90,180,geno3 contrast,30,0,0.5185185185185185,contrast:events_all,linear,
+Strict · DS1 minus DS2 per mouse,r035,90,180,het_vs_hom contrast,30,8,1.0,contrast:before_after,linear,
+Strict · one DS type at a time,r036,525,882,dose@ds1,49,0,0.6943650748294137,everything@ds1,linear,
+Strict · one DS type at a time,r036,525,882,dose@ds2,49,0,0.5554920598635309,everything@ds2,mlp,
+Strict · one DS type at a time,r036,525,882,dose@ds3,49,0,0.4472135954999579,before_after@ds3,mlp,
+Strict · one DS type at a time,r036,525,882,geno3@ds1,49,0,0.3611111111111111,context@ds1,attention,
+Strict · one DS type at a time,r036,525,882,geno3@ds2,49,0,0.7166666666666667,filters@ds2,attention,
+Strict · one DS type at a time,r036,525,882,geno3@ds3,49,0,0.75,raw@ds3,linear,
+Strict · one DS type at a time,r036,525,882,het_vs_hom@ds1,49,0,0.5555555555555556,before_after@ds1,linear,
+Strict · one DS type at a time,r036,525,882,het_vs_hom@ds2,49,18,1.0,core@ds2,linear,
+Strict · one DS type at a time,r036,525,882,het_vs_hom@ds3,49,4,1.0,before_after@ds3,deepsets,
+Strict · one DS type at a time,r036,525,882,wt_vs_het@ds1,14,4,1.0,core@ds1,attention,
+Strict · one DS type at a time,r036,525,882,wt_vs_het@ds2,14,2,1.0,events_all@ds2,attention,
+Strict · one DS type at a time,r036,525,882,wt_vs_hom@ds1,14,0,0.6666666666666666,core@ds1,deepsets,
+Strict · one DS type at a time,r036,525,882,wt_vs_hom@ds2,14,5,1.0,core@ds2,deepsets,
+Strict · one DS type at a time,r036,525,882,wt_vs_mut@ds1,14,0,0.6666666666666666,before_after@ds1,attention,
+Strict · one DS type at a time,r036,525,882,wt_vs_mut@ds2,14,4,1.0,events_all@ds2,attention,
+Strict · random twins (yardstick),r037,672,882,dose@twin1,49,0,0.34718253741470684,raw@twin1,mlp,
+Strict · random twins (yardstick),r037,672,882,dose@twin2,49,0,0.5554920598635309,context@twin2,mlp,
+Strict · random twins (yardstick),r037,672,882,dose@twin3,49,5,0.8944271909999159,context@twin3,mlp,
+Strict · random twins (yardstick),r037,672,882,geno3@twin1,49,0,0.5833333333333334,filters@twin1,attention,
+Strict · random twins (yardstick),r037,672,882,geno3@twin2,49,0,0.513888888888889,filters@twin2,mlp,
+Strict · random twins (yardstick),r037,672,882,geno3@twin3,49,1,1.0,everything@twin3,mlp,
+Strict · random twins (yardstick),r037,672,882,het_vs_hom@twin1,49,0,0.6666666666666666,core@twin1,forest,
+Strict · random twins (yardstick),r037,672,882,het_vs_hom@twin2,49,16,1.0,core@twin2,linear,
+Strict · random twins (yardstick),r037,672,882,het_vs_hom@twin3,49,1,1.0,before_after@twin3,attention,
+Strict · random twins (yardstick),r037,672,882,wt_vs_het@twin1,14,11,1.0,context@twin1,deepsets,
+Strict · random twins (yardstick),r037,672,882,wt_vs_het@twin2,14,5,1.0,core@twin2,deepsets,
+Strict · random twins (yardstick),r037,672,882,wt_vs_het@twin3,49,0,,,,
+Strict · random twins (yardstick),r037,672,882,wt_vs_hom@twin1,14,6,1.0,core@twin1,deepsets,
+Strict · random twins (yardstick),r037,672,882,wt_vs_hom@twin2,14,6,1.0,core@twin2,deepsets,
+Strict · random twins (yardstick),r037,672,882,wt_vs_hom@twin3,49,0,,,,
+Strict · random twins (yardstick),r037,672,882,wt_vs_mut@twin1,14,8,1.0,before_after@twin1,deepsets,
+Strict · random twins (yardstick),r037,672,882,wt_vs_mut@twin2,14,2,0.8,core@twin2,deepsets,
+Strict · random twins (yardstick),r037,672,882,wt_vs_mut@twin3,49,0,,,,

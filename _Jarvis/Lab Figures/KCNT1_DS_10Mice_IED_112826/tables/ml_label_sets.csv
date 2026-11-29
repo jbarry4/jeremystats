@@ -1,0 +1,5 @@
+label_set,version,shuffled,het_hom_pairs_in_band_order,dose_abs_rho_with_band_start,het_vs_hom_at_the_bar,het_vs_hom_models,dose_at_the_bar,dose_models,labels
+"Halo · all events, with the raw event",round 2 (ML not rerun),False,1.0,0.5659849671597714,0,54,0,54,"m1603 Hom, m1604 Hom, m1606 Het, m1609 Het, m1619 WT, m306 Hom, m526 WT, m530 Het, m576 Het"
+"Halo · all events, labels shuffled 1 (yardstick)",round 2 (ML not rerun),True,0.5416666666666666,0.25604081847703947,6,54,0,54,"m1603 Hom, m1604 WT, m1606 Het, m1609 Het, m1619 Hom, m306 Het, m526 WT, m530 Hom, m576 Het"
+"Halo · all events, labels shuffled 2 (yardstick)",round 2 (ML not rerun),True,0.875,0.5435252462407328,16,54,0,54,"m1603 WT, m1604 Het, m1606 Hom, m1609 Hom, m1619 WT, m306 Het, m526 Het, m530 Hom, m576 Het"
+"Halo · all events, labels shuffled 3 (yardstick)",round 2 (ML not rerun),True,0.7083333333333333,0.2335810975580009,12,54,1,54,"m1603 Hom, m1604 WT, m1606 Het, m1609 Hom, m1619 Het, m306 WT, m526 Het, m530 Het, m576 Hom"

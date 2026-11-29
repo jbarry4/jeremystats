@@ -16,7 +16,7 @@ import kmice  # noqa: E402
 import kstats as K  # noqa: E402
 
 OUT_OF_TESTS = ("m531",)
-VERSION = 2          # 2 (2026-11-28): DS2's share is missing, not 0, for a mouse with no DS types
+VERSION = 3          # 2 (2026-11-28): DS2's share is missing, not 0, for a mouse with no DS types; 3: stale fix43 measures out
 
 
 def no_types_missing(R):
@@ -31,8 +31,19 @@ def no_types_missing(R):
     return R
 
 
+def no_stale_fix43(R):
+    """Round 2 (2026-11-28 night): the contact 43 gain-only check was dropped, but kcompute2 still read its old results folder on the
+    VACC (round 1's), so its measures (sec 'fix43', keys ending '|fix43') are stale: they are taken out here."""
+    for k in [k for k, m in R["m"].items() if k.endswith("|fix43") or m.get("sec") == "fix43"]:
+        R["m"].pop(k, None)
+        R["t"].pop(k, None)
+    for k in ("fix43_agree", "fix43_gains", "fix43_tests"):
+        R[k] = None
+    return R
+
+
 def retest(R):
-    R = no_types_missing(R)
+    R = no_stale_fix43(no_types_missing(R))
     for k, m in R["m"].items():
         v = {l: (np.nan if l in OUT_OF_TESTS else x) for l, x in m["values"].items()}
         R["t"][k] = K.run(v, kmice.GENO, kmice.DOSE, kmice.SEX)
