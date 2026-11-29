@@ -1,0 +1,26 @@
+{
+ "i": 5,
+ "mouse": "m8",
+ "gid": "sba57286bdee3",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "-* NOTICE  *- 2024/02/06 17:02:56 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 10, Command Line: -SetDataDirectory \"D:\\Jeremy3\\HeadfixPilot\\M2_PTENCTL\\M2s8jan2",
+  "-* NOTICE  *- 2024/02/06 17:02:56 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 11, Command Line: -SetCreateNewFilesPerRecording False, Filename: C:\\CheetahData",
+  "-* NOTICE  *- 2024/02/06 17:02:56 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 12, Command Line: -SetMaxFileLength 0, Filename: C:\\CheetahData\\Jeremy\\Cheetah20",
+  "-* NOTICE  *- 2024/02/06 17:02:56 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 16, Command Line: -CreateHardwareSubSystem \"AcqSystem1\" DigitalLynxSX \"30000\" \"1",
+  "-* NOTICE  *- 2024/02/06 17:02:56 - ConfigFileProcessor::ProcessScript() - Started Processing Filename: C:\\CheetahData\\Jeremy\\Cheetah2024-01-26_17-58-25_H3Acute_video.cfg",
+  "-* NOTICE  *- 2024/02/06 17:03:09 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 17, Command Line: -SetInputCalibrationOffset \"AcqSystem1\" 0 0 0 0 0 0 0 0 0 0 0 ",
+  "-* NOTICE  *- 2024/02/06 17:03:09 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 18, Command Line: -SetInputCalibrationGain \"AcqSystem1\" 1 1 1 1 1 1 1 1 1 1 1 1 ",
+  "-* NOTICE  *- 2024/02/06 17:03:09 - ConfigFileProcessor::ProcessScript() - Next Ascii Command to Process.  Line Number: 26, Command Line: -CreateVideoTracker \"VT1\" \"7510-00-f0905ff9\", Filename: C:\\Che"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m8   PTEN L  entry AP -1.51 ML -1.83  tilts -20.0/17.5  size 1.10  depth c1 1091 c64 2315  [likely/guess/guess/likely]  139 s",
+ "ok": true
+}

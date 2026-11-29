@@ -1,0 +1,20 @@
+{
+ "i": 31,
+ "mouse": "m306",
+ "gid": "s9619387fd35c",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "CheetahLastConfiguration.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m306 Hom  L  entry AP -2.08 ML -1.82  tilts -15.0/10.0  size 0.95  depth c1 1200 c64 2460  [likely/guess/guess/likely]  120 s",
+ "ok": true
+}

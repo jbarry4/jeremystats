@@ -53,7 +53,7 @@ def one(mouse, normal=False):
     lms, notes = detectors.detect(ev)
     bad = np.asarray(ev["is_bad"], bool) | detectors.noisy(ev)
     atl = A.load()
-    stretch = normal or rec["group"] != "CTL"
+    stretch = normal or rec["group"] in cohort.STRETCH_GROUPS
     out = solve.place(atl, ev, lms, bad, log=lambda *a: log(mouse, *a), stretch=stretch)
     rep = report.build(atl, rec, ev, lms, notes, out, bad)
     if normal:
@@ -88,9 +88,9 @@ def write_normal():
     range they span -- what a PTEN mouse's stretch is read against."""
     from backend.sextant import cohort
     rows = []
-    for m, g, gid in cohort.COHORT:
+    for m, g, gid in cohort.entries():
         p = os.path.join(CACHE, gid, "normal.json")
-        if g == "CTL" and os.path.exists(p):
+        if g in cohort.CONTROL_GROUPS and os.path.exists(p):
             rows.append(json.load(open(p, encoding="utf-8")))
     if not rows:
         return None
@@ -107,7 +107,7 @@ def write_normal():
         fp = os.path.join(WEB, name)
         d = json.load(open(fp, encoding="utf-8"))
         st = d["answer"].get("stretch")
-        if d.get("group") == "CTL" or not st:
+        if d.get("group") not in cohort.STRETCH_GROUPS or not st:
             continue
         k = st["k"]
         st["normal"] = {"lo": out["k_lo"], "hi": out["k_hi"], "mean": out["k_mean"], "sd": out["k_sd"]}
@@ -129,11 +129,12 @@ def write_index():
             continue
         a = d["answer"]
         items.append({"gid": d["gid"], "mouse": d["mouse"], "group": d["group"], "side": d["side"],
+                      "project": d.get("project"),
                       "ko": d.get("ko"), "pspikes": d.get("pspikes"), "line": a["line"],
                       "entry": a["entry"], "words": a["words"], "tilt_ml": a["tilt_ml"],
                       "tilt_ap": a["tilt_ap"]})
-    order = {"CTL": 0, "PTEN": 1}
-    items.sort(key=lambda x: (order.get(x["group"], 2), int(x["mouse"][1:])))
+    order = {"CTL": 0, "PTEN": 1, "DKO": 2, "WT": 3, "Het": 4, "Hom": 5}
+    items.sort(key=lambda x: (order.get(x["group"], 9), int(x["mouse"][1:]) if x["mouse"][1:].isdigit() else 0))
     with open(os.path.join(WEB, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": 1, "made": time.strftime("%Y-%m-%d %H:%M"), "recordings": items}, f, indent=1)
 
@@ -145,12 +146,15 @@ def main(argv):
         jobs = int(argv[argv.index("--jobs") + 1])
     mice = [a for a in argv if a.startswith("m") and a[1:].isdigit()]
     if "--ctl" in argv or "--all" in argv:
-        mice += [m for m, g, _ in cohort.COHORT if g == "CTL"]
+        mice += [m for m, g, _ in cohort.entries() if g in cohort.CONTROL_GROUPS]
     if "--pten" in argv or "--all" in argv:
-        mice += [m for m, g, _ in cohort.COHORT if g == "PTEN"]
+        mice += [m for m, g, _ in cohort.entries() if g in cohort.STRETCH_GROUPS]
+    if "--all" in argv:
+        mice += [m for m, g, _ in cohort.entries()
+                 if g not in cohort.CONTROL_GROUPS and g not in cohort.STRETCH_GROUPS]
     normal = "--normal" in argv
     if normal and not mice:
-        mice = [m for m, g, _ in cohort.COHORT if g == "CTL"]
+        mice = [m for m, g, _ in cohort.entries() if g in cohort.CONTROL_GROUPS]
     if jobs <= 1:
         for m in mice:
             try:

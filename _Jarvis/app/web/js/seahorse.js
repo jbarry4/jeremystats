@@ -3424,6 +3424,7 @@ BARRY.views.seahorse = (function () {
     return sextIdx;
   }
   const sideWord = (s) => (s === 'L' ? 'left' : s === 'R' ? 'right' : 'side unknown');
+  const sextGroup = (g) => ({ CTL: 'control', PTEN: 'PTEN', DKO: 'PTEN DKO', WT: 'KCNT1 WT', Het: 'KCNT1 Het', Hom: 'KCNT1 Hom' }[g] || g);
   async function sextMenu(anchor) {
     // the cached index opens the menu at once (fetched when the launcher was
     // drawn); a fresh copy is fetched behind it for next time
@@ -3431,13 +3432,16 @@ BARRY.views.seahorse = (function () {
     if (sextIdx) sextIndex(true);
     const rows = idx.recordings || [];
     if (!rows.length) { toast('No placements yet. Make them with: python tools/sextant/run.py --all', 'err', 8000); return; }
-    const item = (r) => ({ label: r.mouse + ' · ' + (r.group === 'CTL' ? 'control' : 'PTEN') + ' · ' + sideWord(r.side),
+    const item = (r) => ({ label: r.mouse + ' · ' + sextGroup(r.group) + ' · ' + sideWord(r.side),
       sub: SX().ap(r.entry.ap) + ', ' + SX().ml(Math.abs(r.entry.ml), r.side) + ' mm from bregma',
       icon: 'sextant', on: () => startSextant(r.gid) });
-    UI.menu(anchor, [
-      { title: 'Controls', items: rows.filter((r) => r.group === 'CTL').map(item) },
-      { title: 'PTEN', items: rows.filter((r) => r.group !== 'CTL').map(item) },
-    ].filter((g) => g.items.length), { where: 'above-center', width: 400 });
+    // the PTEN pilot's groups, then KCNT1's (2026-11-28: KCNT1 H3 mice placed too)
+    const GROUPS = [['CTL', 'Controls'], ['PTEN', 'PTEN'], ['DKO', 'PTEN DKO'],
+      ['WT', 'KCNT1 WT'], ['Het', 'KCNT1 Het'], ['Hom', 'KCNT1 Hom']];
+    const known = new Set(GROUPS.map((g) => g[0]));
+    UI.menu(anchor, GROUPS.map(([g, title]) => ({ title, items: rows.filter((r) => r.group === g).map(item) }))
+      .concat([{ title: 'Other', items: rows.filter((r) => !known.has(r.group)).map(item) }])
+      .filter((g) => g.items.length), { where: 'above-center', width: 400 });
   }
   const lineMid = (l) => l[0].map((x, i) => (x + l[1][i]) / 2);
   function lineAt(l, x, st) {
@@ -4046,7 +4050,7 @@ BARRY.views.seahorse = (function () {
     const P = S.play, st = P.stop, D = P.D;
     if (!st) return;
     const n = P.stops.length;
-    box.appendChild(trHead('Sextant', D.mouse + ' · ' + (D.group === 'CTL' ? 'control' : 'PTEN') + ' · ' + sideWord(D.side) + ' hemisphere',
+    box.appendChild(trHead('Sextant', D.mouse + ' · ' + sextGroup(D.group) + ' · ' + sideWord(D.side) + ' hemisphere',
       [ofN('Step', P.i + 1, n), P.accepted ? el('span', { class: 'sh-sext-acc', text: 'Accepted' }) : null]));
     const w = P.review ? { e: P.review.say || 'Grab the probe’s tip on the section and move it. When you let go, Sextant refits around where you put it.', so: '', out: '' } : sextWords(P, st);
     box.appendChild(el('div', { class: 'sh-sext-steps' }, [

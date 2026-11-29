@@ -1,0 +1,20 @@
+{
+ "i": 47,
+ "mouse": "m525",
+ "gid": "s0548df7886e1",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2025-11-12_15-08-56_wheel_test.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m525 WT   R  entry AP -2.10 ML 1.16  tilts -2.5/5.0  size 0.95  depth c1 1653 c64 2913  [guess/guess/guess/guess]  63 s",
+ "ok": true
+}

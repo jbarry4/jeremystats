@@ -51,6 +51,37 @@ PSPIKES = {"m7": False, "m8": False, "m1": False, "m33": False,
 
 PROBE = {"name": "H3", "n": 64, "pitch_um": 20.0}
 
+# A wider cohort (2026-11-28: every PTEN mouse and every KCNT1 non-urethane
+# mouse with an H3 recording) is a JSON file named by SEXTANT_COHORT:
+#   {"recordings": [{"mouse", "group", "gid", "project", "section",
+#                    "hemisphere"?, "paths"?, "bad"?, "label"?, ...}, ...]}
+# Fields given there win over the session record (the KCNT1 sides come from
+# the lab's KCNT1 sheet, not the record). Without it, COHORT above is used.
+_EXTRA = None
+
+
+def _extra():
+    global _EXTRA
+    if _EXTRA is None:
+        p = os.environ.get("SEXTANT_COHORT")
+        _EXTRA = []
+        if p and os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                _EXTRA = json.load(f).get("recordings") or []
+    return _EXTRA
+
+
+def entries():
+    """(mouse, group, gid) for every recording Sextant places."""
+    ex = _extra()
+    return [(r["mouse"], r["group"], r["gid"]) for r in ex] if ex else list(COHORT)
+
+
+# groups placed with one size factor, whose fits say what a normal dentate is
+CONTROL_GROUPS = ("CTL",)
+# groups whose dentate is free to stretch below the fissure
+STRETCH_GROUPS = ("PTEN", "DKO")
+
 
 def _session_records(logs_dir, gid):
     out = []
@@ -86,7 +117,8 @@ def recordings(logs_dir, only=None):
     there is one), hemisphere ('L' / 'R' / None), bad channels, the channel
     order, and the knockout / P-spike facts for PTEN mice."""
     out = []
-    for mouse, group, gid in COHORT:
+    over = {r["gid"]: r for r in _extra()}
+    for mouse, group, gid in entries():
         if only and mouse not in only and gid not in only:
             continue
         recs = _session_records(logs_dir, gid)
@@ -103,7 +135,7 @@ def recordings(logs_dir, only=None):
         local = [p for p in paths
                  if len(p) > 2 and p[1] == ":" and p[0].upper() != "Y"
                  and os.path.isdir(p)]
-        out.append({
+        r = {
             "mouse": mouse, "group": group, "gid": gid,
             "path": local[0] if local else (paths[0] if paths else None),
             "paths": paths, "hemisphere": hem, "bad": sorted(bad),
@@ -111,5 +143,10 @@ def recordings(logs_dir, only=None):
             "label": label,
             "ko": KO.get(mouse, 0.0 if group == "CTL" else None),
             "pspikes": PSPIKES.get(mouse, False),
-        })
+        }
+        for k, v in (over.get(gid) or {}).items():
+            if k in ("mouse", "group", "gid") or v is None:
+                continue
+            r[k] = sorted({int(b) for b in v} | bad) if k == "bad" else v
+        out.append(r)
     return out

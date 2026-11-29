@@ -140,6 +140,7 @@ const SLICE_FS = `
   uniform int mask;                                     // 0 everything, 1 hippocampal formation only
   uniform vec3 paper; uniform vec3 ink;
   uniform float lineK; uniform float alpha;
+  uniform float seamUm;                                 // the smooth section's blend across the 10 um box's faces (um)
   #include <clipping_planes_pars_fragment>
 
   bool inside(vec3 p, vec3 org, float um, vec3 dim) {
@@ -197,6 +198,69 @@ const SLICE_FS = `
     vec3 q = (p - org) / um / dim;
     return texture(t, vec3(q.z, q.y, q.x)).r;
   }
+#ifdef SMOOTH_LAB
+  // The smooth section (setSmoothSection: the film's, not the app's: it costs 64 fetches a volume a pixel).
+  // The cubic B-spline's weights for the voxels at -1, 0, +1, +2 from the one below p (they add to 1).
+  vec4 bsw(float f) {
+    float f2 = f * f, f3 = f2 * f, g = 1.0 - f;
+    return vec4(g * g * g, 3.0 * f3 - 6.0 * f2 + 4.0, -3.0 * f3 + 3.0 * f2 + 3.0 * f + 1.0, f3) / 6.0;
+  }
+  // soft label, smoother: the 4 x 4 x 4 voxels round p vote with B-spline weights for the labels of the
+  // eight nearest (those hold 58% of the weight or more, so no other label could win). A boundary comes
+  // out as a smooth curve through the voxels rather than a staircase along their faces.
+  // best: the winner, margin: its lead over the runner-up, va: its share of the vote.
+  void softB(vec3 p, usampler3D t, vec3 org, float um, vec3 dim, out uint best, out float margin, out float va) {
+    vec3 q = (p - org) / um - 0.5;
+    vec3 b = floor(q); vec3 f = q - b;
+    ivec3 v = ivec3(b);
+    uint l0 = fetchL(t, v, dim), l1 = fetchL(t, v + ivec3(1, 0, 0), dim);
+    uint l2 = fetchL(t, v + ivec3(0, 1, 0), dim), l3 = fetchL(t, v + ivec3(1, 1, 0), dim);
+    uint l4 = fetchL(t, v + ivec3(0, 0, 1), dim), l5 = fetchL(t, v + ivec3(1, 0, 1), dim);
+    uint l6 = fetchL(t, v + ivec3(0, 1, 1), dim), l7 = fetchL(t, v + ivec3(1, 1, 1), dim);
+    vec4 wx = bsw(f.x), wy = bsw(f.y), wz = bsw(f.z);
+    float a0 = 0.0, a1 = 0.0, a2 = 0.0, a3 = 0.0, a4 = 0.0, a5 = 0.0, a6 = 0.0, a7 = 0.0;
+    for (int k = 0; k < 4; k++) {
+      for (int j = 0; j < 4; j++) {
+        float wjk = wy[j] * wz[k];
+        for (int i = 0; i < 4; i++) {
+          float w = wx[i] * wjk;
+          uint L = fetchL(t, v + ivec3(i - 1, j - 1, k - 1), dim);
+          a0 += L == l0 ? w : 0.0; a1 += L == l1 ? w : 0.0; a2 += L == l2 ? w : 0.0; a3 += L == l3 ? w : 0.0;
+          a4 += L == l4 ? w : 0.0; a5 += L == l5 ? w : 0.0; a6 += L == l6 ? w : 0.0; a7 += L == l7 ? w : 0.0;
+        }
+      }
+    }
+    uint bl = l0; float ba = a0;
+    if (a1 > ba) { ba = a1; bl = l1; }
+    if (a2 > ba) { ba = a2; bl = l2; }
+    if (a3 > ba) { ba = a3; bl = l3; }
+    if (a4 > ba) { ba = a4; bl = l4; }
+    if (a5 > ba) { ba = a5; bl = l5; }
+    if (a6 > ba) { ba = a6; bl = l6; }
+    if (a7 > ba) { ba = a7; bl = l7; }
+    float second = 0.0;
+    if (l0 != bl) second = max(second, a0);
+    if (l1 != bl) second = max(second, a1);
+    if (l2 != bl) second = max(second, a2);
+    if (l3 != bl) second = max(second, a3);
+    if (l4 != bl) second = max(second, a4);
+    if (l5 != bl) second = max(second, a5);
+    if (l6 != bl) second = max(second, a6);
+    if (l7 != bl) second = max(second, a7);
+    best = bl; margin = ba - second; va = ba;
+  }
+  // one label's B-spline share of the vote at p
+  float voteFor(vec3 p, usampler3D t, vec3 org, float um, vec3 dim, uint lab) {
+    vec3 q = (p - org) / um - 0.5;
+    vec3 b = floor(q); vec3 f = q - b;
+    ivec3 v = ivec3(b);
+    vec4 wx = bsw(f.x), wy = bsw(f.y), wz = bsw(f.z);
+    float a = 0.0;
+    for (int k = 0; k < 4; k++) for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++)
+      a += fetchL(t, v + ivec3(i - 1, j - 1, k - 1), dim) == lab ? wx[i] * wy[j] * wz[k] : 0.0;
+    return a;
+  }
+#endif
   vec4 lut(sampler2D t, uint i, float n) { return texture(t, vec2((float(i) + 0.5) / n, 0.5)); }
 
   void main() {
@@ -207,10 +271,40 @@ const SLICE_FS = `
     bool left = pm.z < 5700.0;
     if (left) pm.z = 11400.0 - pm.z;
     uint lam = 0u; float lm = 1.0; bool inHip = false; float um = 50.0; float n = -1.0;
+#ifdef SMOOTH_LAB
+    // smooth labels everywhere; and where the 10 um box gives way to the 20 um volume (its ventral and
+    // lateral faces cross the hippocampus), the two volumes' votes are mixed over seamUm, so a boundary
+    // the two draw differently bends from one to the other instead of breaking along the box's edge
+    bool inF = hasF > 0.5 && inside(pm, orgF, 10.0, dimF), inH = hasH > 0.5 && inside(pm, orgH, 20.0, dimH);
+    float sF = 0.0, va;
+    if (inF) {
+      vec3 qf = (pm - orgF) / 10.0, lo = qf - 1.0, hi = dimF - 1.0 - qf;
+      float d = min(min(min(lo.x, hi.x), min(lo.y, hi.y)), hi.z) * 10.0;   // not the medial face: that is the midline
+      sF = inH ? smoothstep(0.0, seamUm, d) : 1.0;
+    }
+    if (inF && sF > 0.999) { softB(pm, labF, orgF, 10.0, dimF, lam, lm, va); inHip = true; um = 10.0; if (!left) n = nis(pm, nisF, orgF, 10.0, dimF); }
+    else if (inF) {
+      uint bF, bH; float mF, mH, vF, vH;
+      softB(pm, labF, orgF, 10.0, dimF, bF, mF, vF);
+      softB(pm, labH, orgH, 20.0, dimH, bH, mH, vH);
+      if (bF == bH) { lam = bF; lm = mix(mH, mF, sF); }
+      else {
+        float cF = sF * vF + (1.0 - sF) * voteFor(pm, labH, orgH, 20.0, dimH, bF);
+        float cH = sF * voteFor(pm, labF, orgF, 10.0, dimF, bH) + (1.0 - sF) * vH;
+        lam = cF >= cH ? bF : bH; lm = abs(cF - cH);
+      }
+      inHip = true; um = mix(20.0, 10.0, sF);
+      if (!left) n = mix(nis(pm, nisH, orgH, 20.0, dimH), nis(pm, nisF, orgF, 10.0, dimF), sF);
+    }
+    else if (inH) { softB(pm, labH, orgH, 20.0, dimH, lam, lm, va); inHip = true; um = 20.0; if (!left) n = nis(pm, nisH, orgH, 20.0, dimH); }
+    uint al; float am;
+    softB(vCcf, labB, vec3(0.0), 50.0, dimB, al, am, va);
+#else
     if (hasF > 0.5 && inside(pm, orgF, 10.0, dimF)) { soft(pm, labF, orgF, 10.0, dimF, lam, lm); inHip = true; um = 10.0; if (!left) n = nis(pm, nisF, orgF, 10.0, dimF); }
     else if (hasH > 0.5 && inside(pm, orgH, 20.0, dimH)) { soft(pm, labH, orgH, 20.0, dimH, lam, lm); inHip = true; um = 20.0; if (!left) n = nis(pm, nisH, orgH, 20.0, dimH); }
     uint al; float am;
     soft(vCcf, labB, vec3(0.0), 50.0, dimB, al, am);
+#endif
     if (n < 0.0) n = nis(vCcf, nisB, vec3(0.0), 50.0, dimB);
     // derivatives first: after a discard they are not to be trusted
     float pxum = length(fwidth(vCcf));
@@ -230,8 +324,11 @@ const SLICE_FS = `
     vec4 h = lam > 0u ? lut(hiLut, lam, 256.0) : lut(alHi, al, 1024.0);
     vec4 p = lut(pulseLut, lam, 256.0);
     if (left && pulseSide > 0.5) p.a = 0.0;            // a recording paints the side its probe was in
-    // when something is highlighted, the rest steps back so it reads at a glance
-    if (dimRest > 0.0 && h.a < 0.05 && p.a < 0.05) col = mix(col, paper, 0.55 * dimRest);
+    // when something is highlighted, the rest steps back so it reads at a glance; a layer comes
+    // forward with its highlight's strength (fully from 0.25), so a highlight easing in or out, or a
+    // recorded zone's paint near its threshold, never flips its layer between dim and bright
+    float litK = smoothstep(0.0, 0.25, max(h.a, p.a));
+    if (dimRest > 0.0) col = mix(col, paper, 0.55 * dimRest * (1.0 - litK));
     col = mix(col, h.rgb, h.a);
     col = mix(col, p.rgb, p.a * pulse);
     // outlines: where the two strongest labels are close to a tie
@@ -715,7 +812,7 @@ export function create(host, opts) {
       lamLut: { value: lut(256) }, alLut: { value: lut(1024) }, hiLut: { value: lut(256) }, alHi: { value: lut(1024) }, pulseLut: { value: lut(256) },
       pulse: { value: 0 }, pulseSide: { value: 0 }, dimRest: { value: 0 }, mode: { value: 0 }, mask: { value: 0 },
       paper: { value: new THREE.Color('#fbfaf6') }, ink: { value: new THREE.Color('#1d2421') },
-      lineK: { value: 1.2 }, alpha: { value: 1 },
+      lineK: { value: 1.2 }, alpha: { value: 1 }, seamUm: { value: 120 },
     };
   }
   function tex3(data, dims, integer, bytes) {
@@ -873,6 +970,15 @@ export function create(host, opts) {
   /* the pulsing paint on one side only (1: the right hemisphere, where a probe was) or both (0) */
   function setPulseSide(v) { U.pulseSide.value = v ? 1 : 0; dirty = true; }
   function setSliceMode(m) { U.mode.value = { lamina: 0, allen: 1, nissl: 2 }[m] || 0; dirty = true; }
+  /* The smooth section, for a film rendered offline: layer boundaries as smooth curves (a B-spline vote over
+     4 x 4 x 4 voxels, not the eight nearest) and no seam where the 10 um box ends. Off by default: it costs
+     the app's interactive frame rate on a laptop. Recompiles the section's program. */
+  function setSmoothSection(on) {
+    if (!!capMat.defines.SMOOTH_LAB === !!on) return;
+    capMat.defines = on ? { SMOOTH_LAB: 1 } : {};
+    capMat.needsUpdate = true;
+    dirty = true;
+  }
 
   /* ---------- theme ---------- */
   function theme(colors) {
@@ -2599,7 +2705,7 @@ export function create(host, opts) {
   }
 
   return {
-    addBrain, addHpf, addLamina, addCells, setVolumes, setLuts, setHighlights, setSliceMode,
+    addBrain, addHpf, addLamina, addCells, setVolumes, setLuts, setHighlights, setSliceMode, setSmoothSection,
     setLevel, setCut, setView, setSlice, sliceToCcf, ccfToSlicePx,
     focus, glowCells, markArbor, hoverGlow, highlight, setPulse, setPath, pulsePath, screenToSection, setVisible, setStory, setCrowd, showCrowd, explode, setProbe,
     setCloud, setShape, shapeOpacity,

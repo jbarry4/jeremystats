@@ -18,7 +18,8 @@ picture changes angle, the music's moods); soundtrack.py writes the music and
 the effects from them, and the two are put together at the end. The picture
 alone is kept beside the film (NAME.picture.mp4) with the cues (NAME.cues.json),
 so the sound can be redone in a minute. The 3:13 first cut took 23 to 33 minutes
-on the lab laptop (2026-11-26); the 4:42 second cut 25 (2026-11-27). --script
+on the lab laptop (2026-11-26); the 4:42 second cut 25 (2026-11-27); the 4:51 third
+cut 40-50 (2026-11-28: the smooth section's shader, and the laptop charging from 7%). --script
 writes every word on screen with its time (the cards too), for proofreading.
 
 The words are in film.js (scene(...) cap: [from, to, main, sub]). The images

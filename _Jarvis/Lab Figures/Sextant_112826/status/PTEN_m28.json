@@ -1,0 +1,20 @@
+{
+ "i": 14,
+ "mouse": "m28",
+ "gid": "s4a67210fc7ac",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2024-01-26_17-58-25_H3Acute_video.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m28  PTEN R  entry AP -2.51 ML 0.94  tilts -2.5/-15.0  size 1.00  depth c1 1720 c64 3224  [guess/guess/guess/guess]  223 s",
+ "ok": true
+}

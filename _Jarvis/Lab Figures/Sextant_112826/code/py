@@ -1,0 +1,5 @@
+#!/bin/bash
+export PYTHONPATH=/gpfs2/scratch/sakhava1/kcnt1_prelim/pylib
+export MPLBACKEND=Agg
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4}
+exec /users/s/a/sakhava1/jarvis/env/bin/python "$@"

@@ -1,0 +1,20 @@
+{
+ "i": 8,
+ "mouse": "m13",
+ "gid": "s38b9e61c5684",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahSystemConfiguration.cfg",
+  "HeadFixed_Pilot.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.3.2 \"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m13  PTEN L  entry AP -2.40 ML -1.55  tilts 0.0/0.0  size 1.00  depth c1 1310 c64 2905  [guess/guess/guess/guess]  143 s",
+ "ok": true
+}

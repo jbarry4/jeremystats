@@ -1,0 +1,20 @@
+{
+ "i": 4,
+ "mouse": "m7",
+ "gid": "s500a5aec223e",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahSystemConfiguration.cfg",
+  "HeadFixed_Pilot.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.3.2 \"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m7   PTEN L  entry AP -2.56 ML -1.31  tilts 12.5/10.0  size 0.90  depth c1 1756 c64 2970  [guess/guess/guess/guess]  101 s",
+ "ok": true
+}

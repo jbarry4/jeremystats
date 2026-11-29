@@ -131,13 +131,14 @@ def build(atl, rec, ev, lms, notes, out, bad):
     return {
         "schema": 1, "gid": rec["gid"], "mouse": rec["mouse"], "group": rec["group"],
         "side": side, "ko": rec.get("ko"), "pspikes": rec.get("pspikes"),
-        "label": rec.get("label"),
+        "label": rec.get("label"), "project": rec.get("project"), "section": rec.get("section"),
+        "session": rec.get("session"),
         "probe": {"name": "H3", "n": 64, "pitch_um": 20.0},
         "bad": [int(k) + 1 for k in np.flatnonzero(bad)],
         "evidence": {"curves": curves(ev, bad),
                      "counts": {k: int(ev.get("n_" + k, 0)) for k in ("ripples", "troughs", "ds", "ps", "bt")},
                      "walk_s": round(float(ev.get("walk_s", 0))), "still_s": round(float(ev.get("still_s", 0))),
-                     "states": ev.get("states_how")},
+                     "states": ev.get("states_how"), "events_source": ev.get("events_source")},
         "landmarks": [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in l.items()
                        if k in ("key", "x", "sigma", "why", "source", "side", "fit")} for l in lms],
         "notes": notes,

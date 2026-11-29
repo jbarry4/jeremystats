@@ -1,0 +1,18 @@
+{
+ "i": 13,
+ "mouse": "m26",
+ "gid": "s016e132432c8",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m26  CTL  L  entry AP -2.61 ML -1.30  tilts 0.0/-5.0  size 1.15  depth c1 1026 c64 2286  [guess/guess/guess/guess]  70 s",
+ "normal": "m26  normal-range fit: dentate stretch k 1.35 [0.95, 1.60]",
+ "ok": true
+}

@@ -1,0 +1,9 @@
+label_set,version,shuffled,het_hom_pairs_in_band_order,dose_abs_rho_with_band_start,het_vs_hom_at_the_bar,het_vs_hom_models,dose_at_the_bar,dose_models,labels
+"Halo · all events, with the raw event",as recorded,False,1.0,0.8573949209204405,45,54,2,54,"m1603 Hom, m1604 Hom, m1606 Het, m1609 Het, m1619 WT, m306 Hom, m526 WT, m530 Het, m576 Het"
+"Halo · all events, labels shuffled 1 (yardstick)",as recorded,True,0.5,0.03175536744149779,0,54,0,54,"m1603 Hom, m1604 Het, m1606 Het, m1609 Het, m1619 Het, m306 WT, m526 WT, m530 Hom, m576 Hom"
+"Halo · all events, labels shuffled 2 (yardstick)",as recorded,True,0.5833333333333334,0.04234048992199705,0,54,0,54,"m1603 Het, m1604 Hom, m1606 Het, m1609 WT, m1619 Hom, m306 WT, m526 Hom, m530 Het, m576 Het"
+"Halo · all events, labels shuffled 3 (yardstick)",as recorded,True,0.5833333333333333,0.19053220464898676,0,54,1,54,"m1603 Hom, m1604 Het, m1606 Hom, m1609 Het, m1619 Het, m306 Het, m526 Hom, m530 WT, m576 WT"
+"Contact 43 · all events, with the raw event",contact 43 treated as bad,False,0.5416666666666666,0.004570070809225682,4,54,0,54,"m1603 Hom, m1604 Hom, m1606 Het, m1609 Het, m1619 WT, m306 Hom, m526 WT, m530 Het, m576 Het"
+"Contact 43 · all events, labels shuffled 1 (yardstick)",contact 43 treated as bad,True,0.6666666666666666,0.100541557802965,2,54,0,54,"m1603 Het, m1604 Het, m1606 Hom, m1609 WT, m1619 Het, m306 Het, m526 Hom, m530 WT, m576 Hom"
+"Contact 43 · all events, labels shuffled 2 (yardstick)",contact 43 treated as bad,True,1.0,0.9597148699373931,50,54,38,54,"m1603 Het, m1604 Het, m1606 Hom, m1609 WT, m1619 Hom, m306 Het, m526 WT, m530 Hom, m576 Het"
+"Contact 43 · all events, labels shuffled 3 (yardstick)",contact 43 treated as bad,True,0.6666666666666666,0.100541557802965,2,54,1,54,"m1603 Het, m1604 Hom, m1606 Hom, m1609 Hom, m1619 Het, m306 Het, m526 WT, m530 WT, m576 Het"

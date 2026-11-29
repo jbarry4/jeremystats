@@ -46,9 +46,11 @@ from .nets import SetNet
 
 warnings.filterwarnings("ignore")
 TARGETS = ("pten_vs_ctl", "ko_pct", "low_vs_high", "ied3", "iedpos_vs_iedneg")
-# KCNT1's targets (2026-11-27). Not in TARGETS, which is what a run asks by
-# default: a KCNT1 run names them (`targets` in /api/er2/run).
-KCNT1_TARGETS = ("dose", "wt_vs_hom", "wt_vs_mut", "geno3")
+# KCNT1's targets (2026-11-27; WT against Het and Het against Hom added
+# 2026-11-28, asked: "what differentiates KCNT1 WT, from Het, and from Hom").
+# Not in TARGETS, which is what a run asks by default: a KCNT1 run names them
+# (`targets` in /api/er2/run).
+KCNT1_TARGETS = ("dose", "wt_vs_hom", "wt_vs_het", "het_vs_hom", "wt_vs_mut", "geno3")
 VIEWS = ("core", "context", "filters", "before_after", "events_all", "mouse", "everything", "nuisance")
 POOLED = ("linear", "lasso", "forest", "boosting", "mlp")
 SETNETS = ("deepsets", "attention")
@@ -215,6 +217,12 @@ def _target(data, name):
     if name == "wt_vs_hom":
         m = allm[(g == "WT") | (g == "Hom")]
         return m, (g[m] == "Hom").astype(float), "binary", "pairs", ["WT", "Hom"]
+    if name == "wt_vs_het":
+        m = allm[(g == "WT") | (g == "Het")]
+        return m, (g[m] == "Het").astype(float), "binary", "pairs", ["WT", "Het"]
+    if name == "het_vs_hom":
+        m = allm[(g == "Het") | (g == "Hom")]
+        return m, (g[m] == "Hom").astype(float), "binary", "pairs", ["Het", "Hom"]
     if name == "wt_vs_mut":
         m = allm[np.isin(g, ["WT", "Het", "Hom"])]
         return m, (g[m] != "WT").astype(float), "binary", "pairs", ["WT", "Het or Hom"]

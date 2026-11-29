@@ -46,9 +46,62 @@ RC_KIND = {"ds": "ds", "halo_ds": "ds", "both": "bt", "halo_amb": "bt",
 SCHEMA = 1
 
 
+# Where a recording's dentate events come from, first that has it:
+#   the PTEN pilot's Halo run, the KCNT1 10-mouse Halo run (dc508a37b24a v3,
+#   the same classes), else the recording's committed Lock set (curated DS
+#   stamps, all read as DS -- no classes), else none.
+RC_RUNS = (RC_RUN, ("dc508a37b24a", 3))
+
+
 def rc_events(logs_dir, gid):
-    """{kind: sorted times (s)} for one recording from the Halo run."""
-    wf, v = RC_RUN
+    """{kind: sorted times (s)} for one recording, and where they came from
+    in "source" (a string)."""
+    for wf, v in RC_RUNS:
+        got = _rc_run(logs_dir, gid, wf, v)
+        if got:
+            got["source"] = "Root Canal Halo run %s v%d" % (wf, v)
+            return got
+    got = lock_events(logs_dir, gid)
+    if got:
+        return got
+    return {}
+
+
+def lock_events(logs_dir, gid):
+    """The newest committed Lock (Braces) set of the recording: its settled
+    stamps, less the ones marked not an event, all read as dentate spikes."""
+    import glob
+    from .. import bracesset
+    best = None
+    for d in (os.path.join(logs_dir, "braces"), os.path.join(logs_dir, ".cache", "cloudshards", "braces")):
+        for p in glob.glob(os.path.join(d, gid + "_*.json")):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    rec = json.load(f)
+            except (OSError, ValueError):
+                continue
+            c = rec.get("committed") or {}
+            if not c or not rec.get("rows"):
+                continue
+            key = (str(c.get("at") or ""), int(c.get("version") or 0))
+            if best is None or key > best[0]:
+                best = (key, rec)
+    if not best:
+        return {}
+    rec = best[1]
+    t = []
+    for _n, _row, _call, kind, tt in bracesset.settled(rec):
+        if kind == "garbage" or tt is None:
+            continue
+        t.append(float(tt))
+    if not t:
+        return {}
+    return {"ds": np.sort(np.asarray(t, float)), "bt": np.zeros(0), "ps": np.zeros(0),
+            "source": "Lock set %s (%s, v%s; no classes)" % (rec.get("set_id"), (rec.get("committed") or {}).get("by"),
+                                                             (rec.get("committed") or {}).get("version"))}
+
+
+def _rc_run(logs_dir, gid, wf, v):
     folder = os.path.join(logs_dir, "artifacts", "snap", wf)
     path = None
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
@@ -57,8 +110,8 @@ def rc_events(logs_dir, gid):
     if not path:
         return {}
     with open(path, encoding="utf-8") as f:
-        c = json.load(f)["run"]["cols"]
-    gids = c["gids"]
+        c = (json.load(f).get("run") or {}).get("cols") or {}
+    gids = c.get("gids") or []
     if gid not in gids:
         return {}
     gi = gids.index(gid)
@@ -252,6 +305,7 @@ def gather(logs_dir, rec, log=print):
 
     # dentate events from Root Canal
     ev = rc_events(logs_dir, gid)
+    out["events_source"] = str(ev.get("source") or "none")
     for kind in ("ds", "ps", "bt"):
         t = ev.get(kind, np.zeros(0))
         out["n_" + kind] = int(t.size)

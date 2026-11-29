@@ -1,0 +1,20 @@
+{
+ "i": 59,
+ "mouse": "m818",
+ "gid": "s05c00e743675",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahLastConfiguration.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m818 WT   L  entry AP -2.00 ML -1.95  tilts 0.0/0.0  size 1.15  depth c1 1087 c64 2347  [guess/guess/guess/guess]  61 s",
+ "ok": true
+}

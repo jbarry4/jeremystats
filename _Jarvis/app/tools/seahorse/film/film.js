@@ -1231,6 +1231,16 @@ scene({ name: 'preictal', dur: 19.5, chap: 6, tag: 'rec', mood: 'tense',
     const head = -12 + 12 * clamp((t - s0) / (s1 - s0), 0, 1);
     const veil = [[0, OV.t1, vPost], [OV.t0, -0.4, vPre], [6.1, OV.t1, fade(t, o0, 99, 0.9) * 0.72]];
     drawWall(c, OV.t1, 1, { veil, glow: t >= s0 ? head : null, glowFrom: -12, sharp: fade(t, z1, 99, 0.35), onsetLabel: t < o0 });
+    // the whole seizure's bracket and its clock, as the scene before left them, leaving (not switched off)
+    const kOld = 1 - smooth(t / 0.45);
+    if (kOld > 0.001) {
+      const yb = OV.y0 - 6, xa = ovX(0), xe = ovX(SZ_END);
+      c.save(); c.globalAlpha = kOld;
+      c.strokeStyle = C.ember; c.lineWidth = 2; c.beginPath(); c.moveTo(xa, yb); c.lineTo(xe, yb); c.lineTo(xe, yb + 5); c.stroke();
+      text(c, 'about 40 seconds', (xa + xe) / 2, yb - 14, { size: 15, w: 700, align: 'center', color: C.ember, halo: false });
+      c.restore();
+      ovClock(c, OV.t1, kOld, '');
+    }
     c.save();
     // the run-up, bracketed
     bracket(c, ovX(-12), ovX(0), OV.y0 - 8, 'Before: the run-up', C.ember, fade(t, 0.3, o0 + 0.2, 0.6, 0.5));
@@ -1275,7 +1285,7 @@ scene({ name: 'preictal', dur: 19.5, chap: 6, tag: 'rec', mood: 'tense',
       c.globalAlpha = 1;
     }
     c.restore();
-    ovClock(c, t < s0 ? -12 : head, fade(t, 0, s1 + 0.7, 0.4, 0.5), '');
+    ovClock(c, t < s0 ? -12 : head, fade(t, 0.35, s1 + 0.7, 0.4, 0.5), '');
   },
 });
 /* the spread, slowed */
@@ -1644,7 +1654,8 @@ const gKeys = () => {
 let GKEYS = null;
 /* the jerks: 16, two a second, from 1.2 s into the motor cortex's step (a thud each, and the motor cortex lit) */
 const JERKS = { t0: GSTEP.mo + 1.2, n: 16, hz: 2 };
-const jerkKick = (t) => { const u = (t - JERKS.t0) * JERKS.hz; return u < 0 || u >= JERKS.n ? 0 : Math.exp(-(u % 1) * 4.5); };
+/* each jerk: a rise over two frames (60 ms), then a fall; two a second, under the three a second that can trouble photosensitive viewers */
+const jerkKick = (t) => { const u = (t - JERKS.t0) * JERKS.hz; if (u < 0 || u >= JERKS.n) return 0; const p = (u % 1) / JERKS.hz; return p < 0.06 ? p / 0.06 : Math.exp(-(p - 0.06) * JERKS.hz * 4.5); };
 scene({ name: 'global', dur: 53.4, chap: 9, tag: 'book', mood: 'spread', cap: GCAP,
   sfx: (add) => {
     [GSTEP.neo, GSTEP.other, GSTEP.th, GSTEP.mo, GSTEP.bs].forEach((s, i) => { add(s - 1.0, 'whoosh', { gain: 0.75, dur: 2.0 }); add(s + 0.2, 'bloom', { gain: 0.5, pitch: [3, 10, 8, 5, 7][i], low: true }); });
@@ -1726,13 +1737,16 @@ scene({ name: 'nextpull', dur: 3.6, chap: 10, tag: 'next', mood: 'hope', sfx: [[
   },
   exit() { S.stage.glowBrain(null); S.stage.setHeat(null); },
 });
+const HIL_DOT_ML = 150;
 scene({ name: 'next', dur: 8.6, chap: 10, tag: 'next', xin: 0.45, quiet: true, mood: 'hope',
   cap: [[0.5, 8.4, 'Our next question: if we pace these brake cells with light, can we keep a stumble from becoming a seizure?']],
   enter() { go(FS.opto); },
   update() { setSlice(frSec()); },
   post(c, t) {
     drawShank(c, { alpha: 1, size: 15.5, lit: new Set(['hil']) });
-    const g = P().geo, h = g.zones.hil, q = toPx(g.ap, (h.dv0 + h.dv1) / 2 + 10, g.ml + 430);
+    // the dot in the hilus itself: the middle of its run a little lateral of the probe (left of it on the section, which is
+    // seen from the front), where the hilus is wide
+    const g = P().geo, h = g.zones.hil, ml = g.ml + HIL_DOT_ML, dv = layerMid('hil', g.ap, ml, (h.dv0 + h.dv1) / 2), q = toPx(g.ap, dv == null ? (h.dv0 + h.dv1) / 2 : dv, ml);
     pin(c, q[0], q[1], 'Light on the hilus', { alpha: fade(t, 1.0, 99, 0.6), color: C.next, dx: -130, dy: 92, sub: 'paced at a steady rhythm' });
   },
 });
@@ -1825,6 +1839,8 @@ F.init = async (assets) => {
   hideCells();
   // no drawn pathways (the perforant and temporoammonic bundles): the film draws its own arcs. In memory only, not saved.
   S.paths = false;
+  // the section with smooth layer boundaries and no seam where the 10 um box ends (too slow for the app on a laptop)
+  if (S.stage.setSmoothSection) S.stage.setSmoothSection(true);
   // the story paints a recorded zone once its level passes 0.03, and at a tenth already: in the slowed spread a zone
   // hovering at that line blinked on and off from one frame to the next. Here it fades in from nothing over 0.03-0.09.
   // In memory only, like S.paths.

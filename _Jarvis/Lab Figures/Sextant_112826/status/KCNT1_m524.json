@@ -1,0 +1,20 @@
+{
+ "i": 46,
+ "mouse": "m524",
+ "gid": "s5b3cdad4a831",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2025-11-12_15-08-56_wheel_test.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m524 Het  L  entry AP -2.00 ML -2.00  tilts 0.0/0.0  size 1.15  depth c1 1026 c64 2286  [guess/guess/guess/guess]  63 s",
+ "ok": true
+}

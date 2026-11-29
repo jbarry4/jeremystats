@@ -1,0 +1,20 @@
+{
+ "i": 40,
+ "mouse": "m461",
+ "gid": "s724cd016f9dc",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2024-07-03_11-46-54 (H3 Acute Video New).cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m461 WT   L  entry AP -2.40 ML -1.05  tilts 0.0/0.0  size 1.05  depth c1 1333 c64 2593  [guess/guess/guess/guess]  43 s",
+ "ok": true
+}
