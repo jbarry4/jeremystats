@@ -17,7 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get("IED_REVIEW_PORT", "8765"))
 # Two kinds of saved choices: your IED calls (decisions.json) and, since 2026-11-28, your band for each recording
 # (bands.json, from bands.html). Each save leaves the previous file as <name>.prev.json.
-STORES = {"/api/decisions": os.path.join(HERE, "decisions.json"), "/api/bands": os.path.join(HERE, "bands.json")}
+STORES = {"/api/decisions": os.path.join(HERE, "decisions.json"), "/api/bands": os.path.join(HERE, "bands.json"),
+          "/api/sep2": os.path.join(HERE, "sep2.json"), "/api/stories": os.path.join(HERE, "stories_pick.json"),
+          "/api/sep": os.path.join(HERE, "sep.json")}   # DS1/DS2 separation check with contact 43 filled (sep.html)
 
 
 def store_of(path):

@@ -448,7 +448,7 @@ def run_task(spec, log=print):
     from . import explain as EX
     from . import typed as TY
     t0 = time.time()
-    if spec["target"] == "ds1_vs_ds2":
+    if spec["target"] in ("ds1_vs_ds2", "ds3_vs_ds12"):
         return TY.run_type12(spec, Data, log=log)
     data = Data(spec.get("amber_version"), spec.get("amber_root"))
     tgt, full_view, model = spec["target"], spec["view"], spec["model"]

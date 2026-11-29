@@ -10,14 +10,14 @@
 #   sbatch -J <step> iedv_job.sbatch <step> [mouse]
 set -e
 W=/gpfs2/scratch/sakhava1/kcnt1_n10
-V=$W/iedv
+V=${IEDV:-$W/iedv}      # variant B (2026-11-29) runs in its own workspace: IEDV=$W/iedvB
 export Jarvis_MACHINE=home-14fe PYTHONIOENCODING=utf-8 KROOM=dentate_spike_kcnt1
 # 2026-11-28 evening: this run's own k/ (its vaccpatch.py makes contact 43 again from its neighbours when KFILL43=1)
 PYW="$V/k/py"
 PY="$V/k/py $V/k/krun.py"
 say() { echo "== $* $(date +%T)"; }
 ids() { $PYW -c "import json; print(json.load(open('$V/ids.json'))['$1'])"; }
-main_env() { export JAPP=$V/app KBAT=$V/battery KSCR=$V/deep KDEEP=$V/deep KMENU=$V/menus KFILL43=1; }
+main_env() { export JAPP=$V/app KBAT=$V/battery KSCR=$V/deep KDEEP=$V/deep KMENU=$V/menus KFILL43=1 KDROP87=$V/code/ied87.json; }   # (KMIN_N=2, the 2-event floor, is set for the classification pages only: the user, 2026-11-28)
 c43_env() { export JAPP=$V/app43 KBAT=$V/battery43 KSCR=$V/deep43 KDEEP=$V/deep43 KMENU=$V/menus43 KBAD_CONTACTS=43; }
 STEP=$1
 case "$STEP" in
@@ -31,6 +31,17 @@ setup)
   cp $W/menus/*.py $W/menus/aa_per_mouse.csv $V/menus/
   cp $W/prelude/*.py $V/prelude/
   say "SETUP DONE" ;;
+overlay)
+  # variant B: this workspace's code made the round 3 code (the setup step copies the 11-28 run's), and the extraction cache the
+  # 11-28 app copy carries moved aside (a cached room result would be reused for the same events and band)
+  S0=$W/iedv
+  cp $S0/battery/*.py $V/battery/; cp $S0/battery/extract/*.py $V/battery/extract/
+  cp $S0/menus/*.py $V/menus/; cp $S0/prelude/*.py $S0/prelude/k1_ids.json $V/prelude/
+  cp $S0/deep/*.py $V/deep/
+  mkdir -p $V/code; cp $S0/code/*.py $S0/code/*.json $S0/code/*.sbatch $S0/code/*.sh $V/code/ 2>/dev/null || true
+  mkdir -p $V/xcache_side
+  for f in $V/app/GUI_logs/.cache/extraction/direct__* $V/app/GUI_logs/.cache/extraction/theta__*; do [ -e "$f" ] && mv "$f" $V/xcache_side/; done
+  say "OVERLAY DONE" ;;
 ksetup)
   mkdir -p $V/k
   cp $W/k/krun.py $W/k/kmice.json $W/k/kmice.py $V/k/ 2>/dev/null || cp $W/k/krun.py $W/k/kmice.json $V/k/
@@ -42,6 +53,14 @@ ksetup)
 s1)
   main_env; cd $V/k
   $PYW $V/code/iedv_s1.py $V/code/ied87.json $V/ids.json ;;
+s1c)
+  # variant B: the KCNT1 IED border from the hand-sorted IEDs the sweep chose by the WT rule (iedv_sweepB.py)
+  main_env; cd $V/k
+  $PYW $V/code/iedv_s1c.py $W/iedv/variantB/sweep.json $V/ids.json ;;
+s1b)
+  # round 3 (2026-11-29): PTEN's borders again, the user's 87 hand-sorted IEDs left out of the pool (KDROP87)
+  main_env; cd $V/k
+  $PYW $V/code/iedv_s1b.py $V/ids.json ;;
 xr_halo|xr_strict)
   main_env; cd $V/k
   $PYW $V/code/iedv_xray.py $V/ids.json ${STEP#xr_} ;;
@@ -60,9 +79,16 @@ freeze)
     cd $V/battery; say "build_dataset v$VV"; $PYW build_dataset.py $VV
   done
   # Strict first: with room versions 5 and 6, ds_v6.pkl IS the Strict set's own file until the Halo copy lands on it
-  cd $V/battery/data; cp -f ds_v$VS.pkl ds_v8.pkl; cp -f ds_v$VH.pkl ds_v6.pkl
+  # (room versions 7 and 8: the Strict file already IS ds_v8.pkl, so only copy when the names differ)
+  cd $V/battery/data; [ "$VS" != 8 ] && cp -f ds_v$VS.pkl ds_v8.pkl; [ "$VH" != 6 ] && cp -f ds_v$VH.pkl ds_v6.pkl
   cd $V/battery; say "meta"; $PYW make_meta.py
   say "FREEZE DONE" ;;
+freezetail)
+  main_env; VH=$(ids room_v_halo); VS=$(ids room_v_strict)
+  cd $V/battery/data; if [ "$VS" != 8 ]; then cp -f ds_v$VS.pkl ds_v8.pkl; fi; if [ "$VH" != 6 ]; then cp -f ds_v$VH.pkl ds_v6.pkl; fi
+  $PYW -c "import pickle; a=pickle.load(open('ds_v6.pkl','rb')); b=pickle.load(open('ds_v8.pkl','rb')); print('Halo', {d['lab']: d['n'] for d in a}); print('Strict', {d['lab']: d['n'] for d in b})"
+  cd $V/battery; say "meta"; $PYW make_meta.py
+  say "FREEZETAIL DONE" ;;
 fixds)
   # the first freeze (chain 2) copied the Halo set over ds_v6.pkl before the Strict set's ds_v6.pkl reached ds_v8: build
   # the Strict set's dataset again, then put each where it belongs
@@ -100,9 +126,7 @@ battery)
   say "analyze"; $PYW analyze.py
   say "analyze (filters)"; BATTERY_OUT=results_filters BATTERY_MERGED=merged_filters $PYW analyze.py
   say "analyze (before/after)"; BATTERY_OUT=results_around BATTERY_MERGED=merged_around $PYW analyze.py
-  say "CSC 43 check: measures"; KFIX_CONTACTS=43 BATTERY_OUT=results_fix43 $PYW measures.py waveform laminar structure
-  say "CSC 43 check: analyze"; BATTERY_OUT=results_fix43 BATTERY_MERGED=merged_fix43 $PYW analyze.py
-  say "CSC 43 gains"; KFIX_CONTACTS=43 $PYW -c "import json, dsdata; dsdata.load('v6'); json.dump(dsdata.GAINS, open('data/gains_43.json', 'w'), indent=1, default=float); print(dsdata.GAINS)"
+  # (the contact 43 gain-only side check is dropped, 2026-11-28: contacts 42 and 43 are made again in every read)
   say "BATTERY DONE" ;;
 menu)
   main_env; export KV=$(ids room_v_halo)
@@ -110,16 +134,23 @@ menu)
   say "m3_profiles"; $PYW m3_profiles.py
   say "m7_uprof"; $PYW m7_uprof.py
   say "tight_layers"; $PYW tight_layers.py
-  say "j1 (old rule)"; $PYW j1_battery.py
+  # the tight layer rule only (the user, 2026-11-28); kcompute2 takes the layer-free measures from the tight run
   say "j1 (tight)"; JM_LAYERS=tight $PYW j1_battery.py
-  say "j2 (old rule)"; $PYW j2_freq.py
   say "j2 (tight)"; JM_LAYERS=tight $PYW j2_freq.py
   say "kcompute2"; KAA=$V/menus/aa_per_mouse.csv $PY kcompute2.py
   cd $V/prelude
-  say "kprelude_data"; $PY kprelude_data.py
-  say "kqc Halo"; KV=$(ids room_v_halo) KSET=v6 KQC_OUT=$V/prelude/qc2 $PY kqc.py
-  say "kqc Strict"; KV=$(ids room_v_strict) KSET=v8 KQC_OUT=$V/prelude/qc2 $PY kqc.py
+  say "kprelude_data"; KMIN_N=2 $PY kprelude_data.py
+  say "kqc Halo"; KMIN_N=2 KV=$(ids room_v_halo) KSET=v6 KQC_OUT=$V/prelude/qc2 $PY kqc.py
+  say "kqc Strict"; KMIN_N=2 KV=$(ids room_v_strict) KSET=v8 KQC_OUT=$V/prelude/qc2 $PY kqc.py
   say "MENU DONE" ;;
+qc)
+  # 2026-11-28 review round 2: only the classification pages again (contacts 42 and 43 filled, KMIN_N=2), nothing after
+  main_env; export KV=$(ids room_v_halo) KMIN_N=2
+  cd $V/prelude
+  say "kprelude_data"; $PY kprelude_data.py
+  say "kqc Halo"; KV=$(ids room_v_halo) KSET=v6 KQC_OUT=$V/prelude/qc3 $PY kqc.py
+  say "kqc Strict"; KV=$(ids room_v_strict) KSET=v8 KQC_OUT=$V/prelude/qc3 $PY kqc.py
+  say "QC DONE" ;;
 amber)
   export LOCALAPPDATA=$V/er2home; rm -rf $LOCALAPPDATA; mkdir -p $LOCALAPPDATA
   cd $V/app

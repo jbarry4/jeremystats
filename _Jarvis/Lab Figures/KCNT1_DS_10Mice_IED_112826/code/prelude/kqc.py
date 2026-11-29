@@ -125,7 +125,7 @@ def ds3_info(d, key, ty, si0):
     t3 = np.where(mask, 3, ty)
     n1, n2 = int((t3 == 1).sum()), int((t3 == 2).sum())
     return {"ok": True, "mask": mask, "t3": t3, "unsc": int((~np.isfinite(sc)).sum()), "gap": src["gap_um"],
-            "n1": n1, "n2": n2, "final": si_sub(d, t3) if min(n1, n2) >= 5 else None}
+            "n1": n1, "n2": n2, "final": si_sub(d, t3) if min(n1, n2) >= dsdata.MIN_N else None}
 
 
 def blade_si(d, ty):
@@ -452,9 +452,14 @@ def page(d):
         D3s[3] = ds3_info(d, "opt_curve", named(d["lab"], "opt_curve", oc_["types"], ty)[0], oc_["si"])
     before = {1: e["si"], 2: e2_["si"] if eligible(e2_, d["n"]) else None, 3: oc_.get("si")}
     fin = {k: v["final"] for k, v in D3s.items()}
+    # the usual floor first (5 events per type without DS3); only when no row passes it, the lower floor (KMIN_N)
+    full_ = {k: v for k, v in fin.items() if v is not None and min(D3s[k]["n1"], D3s[k]["n2"]) >= 5}
+    if full_:
+        fin = {k: (v if k in full_ else None) for k, v in fin.items()}
+    under_floor = bool(fin) and not full_ and any(v is not None for v in fin.values())
     live = [v for v in fin.values() if v is not None]
     win = [k for k, v in fin.items() if v is not None and v >= max(live) - 0.005] if live else []
-    badge = lambda k: None if k not in win else ("FINAL OPTIMIZED SEPARATION" if len(win) == 1 else "FINAL OPTIMIZED SEPARATION (TIE: ROWS %s)" % (", ".join(str(x) for x in win[:-1]) + " AND %d" % win[-1]))
+    badge = lambda k: None if k not in win else (("UNDER THE 5-EVENT FLOOR: " if under_floor else "") + "FINAL OPTIMIZED SEPARATION" if len(win) == 1 else "FINAL OPTIMIZED SEPARATION (TIE: ROWS %s)" % (", ".join(str(x) for x in win[:-1]) + " AND %d" % win[-1]))
     f2 = lambda v: "none" if v is None else "%.2f" % v
     bits = ["row %d: %s to %s" % (k, f2(before[k]), f2(fin.get(k))) for k in (1, 2, 3)]
     fig.text(61 / W, 1 - 12.6 / H, "Separation index, as classified, then without DS3:   " + "   ".join(bits).replace(" to ", ", then "), fontsize=FS_S, ha="left", va="center", color=INK)

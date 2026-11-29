@@ -68,14 +68,42 @@ if FILL43:
     _orig_range = nlx.read_ncs_range
 
     def read_ncs_range(path, t0, t1, invert=True, report=None):
-        if os.path.basename(path) != "CSC43.ncs":
+        # 2026-11-28 (user review: a faint sink stays at 42/43 in m530, m1606, m1609): contact 42 also reads off, so 42 and 43
+        # are both made again, by the cubic through contacts 40, 41, 44 and 45 (weights at 42: -0.3, 1, 0.5, -0.2; at 43 mirrored).
+        W = {"CSC42.ncs": (-0.3, 1.0, 0.5, -0.2), "CSC43.ncs": (-0.2, 0.5, 1.0, -0.3)}
+        w = W.get(os.path.basename(path))
+        if w is None:
             return _orig_range(path, t0, t1, invert=invert, report=report)
         d = os.path.dirname(path)
-        parts = [_orig_range(os.path.join(d, "CSC%d.ncs" % n), t0, t1, invert=invert, report=report if n == 42 else None)
-                 for n in (41, 42, 44, 45)]
+        parts = [_orig_range(os.path.join(d, "CSC%d.ncs" % n), t0, t1, invert=invert, report=report if n == 41 else None)
+                 for n in (40, 41, 44, 45)]
         n = min(len(p[0]) for p in parts)
-        a, b, c, e = (np.asarray(p[0][:n], np.float64) for p in parts)
-        return ((-a + 4.0 * b + 4.0 * c - e) / 6.0).astype(np.float32), parts[1][1], parts[1][2]
+        y = sum(wi * np.asarray(p[0][:n], np.float64) for wi, p in zip(w, parts))
+        return y.astype(np.float32), parts[1][1], parts[1][2]
 
     nlx.read_ncs_range = read_ncs_range
-    print("vaccpatch: contact 43 made again from contacts 41, 42, 44 and 45 in every read of this process", flush=True)
+    print("vaccpatch: contacts 42 and 43 made again from contacts 40, 41, 44 and 45 in every read of this process", flush=True)
+
+# ROUND 3 (2026-11-29, the user: "remove all the IEDs I hand sorted to make the distribution comparable to PTEN"). With
+# KDROP87=<ied87.json>, every Root Canal pool read in this process leaves out the user's 87 hand-sorted KCNT1 Hom IEDs (matched
+# by recording and time, within 1 ms), so a workflow run on the pool, its bank, its X-ray folder and every count made from it
+# are without them. The classes themselves come from PTEN's borders (the user's DS border and PTEN's IED border), as PTEN's
+# were; the KCNT1 IED border is not used.
+DROP87 = os.environ.get("KDROP87")
+if DROP87:
+    from backend import rcworkflow as _RW
+    _DROP = {}
+    for _e in json.load(open(DROP87)):
+        _DROP.setdefault(_e["gid"], []).append(float(_e["t"]))
+    _orig_pool_events = _RW.pool_events
+
+    def pool_events(pay):
+        out = _orig_pool_events(pay)
+        keep = [e for e in out if not (e.get("gid") in _DROP and e.get("t") is not None
+                                       and min(abs(float(e["t"]) - t0) for t0 in _DROP[e["gid"]]) < 1e-3)]
+        return keep
+
+    _RW.pool_events = pool_events
+    A.rcworkflow.pool_events = pool_events
+    print("vaccpatch: the user's %d hand-sorted IEDs are left out of every Root Canal pool read" % sum(len(v) for v in _DROP.values()),
+          flush=True)

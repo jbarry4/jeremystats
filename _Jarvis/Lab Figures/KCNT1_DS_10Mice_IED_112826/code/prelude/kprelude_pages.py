@@ -38,10 +38,17 @@ KWORD = {"DS": "DS", "BT": "BT (borderline transient)", "IED": "IED class", "out
 CSD_CMAP = LinearSegmentedColormap.from_list("csd", ["#0B3C7A", "#2F79B9", "#A9CCE6", "#FAFAFA", "#F0B49A", "#CC4B37", "#7A0F1C"])
 LABS, GENO, SEX = D["labs"], D["geno"], D["sex"]
 H, S = D["halo"], D["strict"]
-D43 = pickle.load(open(os.path.join(HERE, "prelude_c43.pkl"), "rb"))      # the Halo set read again with contact 43 treated as bad
+# Round 2 (2026-11-28 night): the KCNT1 IED border (87 curated Hom IEDs), the user's hand-drawn bands, and contacts 42 and 43
+# made again from 40, 41, 44 and 45 in every read. Beside it: round 1 (the same, but contact 43 alone made again; the user's
+# review found a faint false sink left at 42 / 43) and the 11-28 run as recorded (for each contact's gain before any rebuild).
+# ROUND 3 (2026-11-29): PTEN's borders as PTEN (WT BTs about 1%), the user's 87 hand-sorted Hom IEDs left out of the pool, the
+# user's bands, contacts 42 and 43 made again. Page 7 sets it beside round 2 (the KCNT1 IED border).
+D43 = pickle.load(open(os.path.join(HERE, "prelude_round2.pkl"), "rb"))
 H43 = D43["halo"]
-QC = {"halo": os.path.join(HERE, "qc", "DS1_DS2_classification_Halo.pdf"), "strict": os.path.join(HERE, "qc", "DS1_DS2_classification_Strict.pdf"),
-      "c43": os.path.join(HERE, "qc_c43", "DS1_DS2_classification_Halo.pdf")}
+_RAW = os.path.join(HERE, "..", "..", "..", "KCNT1_DS_10Mice_112826", "code", "prelude", "prelude.pkl")
+HRAW = pickle.load(open(_RAW, "rb"))["halo"]
+FLOOR = [l for l in LABS if (H.get(l) or {}).get("types") and min(H[l]["types"]["ds1"], H[l]["types"]["ds2"]) < 5]
+QC = {"halo": os.path.join(HERE, "qc", "DS1_DS2_classification_Halo.pdf"), "strict": os.path.join(HERE, "qc", "DS1_DS2_classification_Strict.pdf")}
 from pypdf import PdfReader, PdfWriter  # noqa: E402
 QCN = {k: len(PdfReader(v).pages) for k, v in QC.items()}
 KIND = {"ds": "DS", "halo_ds": "DS", "both": "BT", "halo_amb": "BT", "pspike": "IED", "halo_pspike": "IED", "neither": "outside"}
@@ -136,10 +143,13 @@ ids = D.get("ids") or {}
 y += put(fig, 0.5, y, "Every KCNT1 mouse whose Lock is done (2026-11-27) except m310 s2, which you asked to leave out: 3 WT, 4 Het and 3 Hom "
          "(Y796H). One baseline recording a mouse: its pooled (Incisor + Doppler) Event Bank entry at its newest version, which is "
          "Lock's in all ten. All ten recordings use one channel map, the Cambridge H3's (a single line of 64 contacts, 20 µm apart; "
-         "checked on every CSC header). The steps and their settings are PTEN's (Beyond Lock Steps/PIPELINE_PTEN.md), "
-         "unchanged: Root Canal measures every event with PTEN's Optimized parameters; the DS border is drawn around the WT "
-         "events (Snap, 5% and 10% grace); the IED border is PTEN's (39 hand-sorted PTEN IEDs), reused as you decided on "
-         "2026-11-27.", 7.5, size=7.2) + 0.12
+         "checked on every CSC header). The steps and their settings are PTEN's (Beyond Lock Steps/PIPELINE_PTEN.md), its borders "
+         "included (the DS border drawn around the WT events, PTEN's IED border), so the classes compare with PTEN's; with three "
+         "changes you made on 2026-11-28 and 29: the 87 Hom IEDs you kept in round 3 of the hand sort are left out of the pool "
+         "(they are IEDs, not DS); each recording's depth band was set by hand (bands.html), ignoring the middle sink in six "
+         "WT and Het mice; and contacts 42 and 43, which read low on the H3, are made again in every read from contacts 40, 41, "
+         "44 and 45 (a cubic through them). Root Canal measures every event with PTEN's Optimized parameters; the DS border is "
+         "drawn around the WT events (Snap, 5% and 10% grace).", 7.5, size=7.2) + 0.12
 rows = []
 for l in LABS:
     ch, cs = counts("halo", l), counts("strict", l)
@@ -148,7 +158,7 @@ for l in LABS:
     rows.append([l, GENO[l], SEX[l], D["session"][l], D["date"][l], "%d" % sum(ch.values()), "%d" % ch["DS"], "%d" % ch["BT"], "%d" % ch["IED"],
                  "%d" % ch["outside"], "%d" % cs["DS"], "%d" % hh.get("n", 0),
                  clf_name(hh.get("winner_of")) if hh.get("winner") else "none (under 20 events)" if hh.get("n", 0) < 20 else "none",
-                 "%.2f" % hh["winner_si"] if hh.get("winner_si") is not None else "",
+                 ("%.2f" % hh["winner_si"] + (" *" if l in FLOOR else "")) if hh.get("winner_si") is not None else "",
                  "%d / %d / %d" % (ty.get("ds1", 0), ty.get("ds2", 0), ty.get("ds3", 0)) if ty else ""])
 cols = ["Mouse", "Geno-\ntype", "Sex", "Ses-\nsion", "Recorded", "Lock\nevents", "Halo\nDS", "BT", "IED\nclass", "Out-\nside",
         "Strict\nDS", "Room\nevents", "Winning DS1/DS2 classifier", "Index\n(no DS3)", "DS1 / DS2 / DS3"]
@@ -165,7 +175,7 @@ for r in rows:
 y += 0.15
 y += put(fig, 0.5, y, "Halo and Strict.  The Halo set (the main one) keeps every event inside the 5%% DS border plus those its halo gives to "
          "the DS side (reach 2, margin 1.5); the Strict set (the check) keeps only those inside the 10%% border. BT: inside both "
-         "borders, or in a halo with no clear side ('Twilight Zone' in the app). IED class: inside the PTEN IED border only, or given "
+         "borders, or in a halo with no clear side ('Twilight Zone' in the app). IED class: inside PTEN's IED border only, or given "
          "to it by its halo ('P-spike' in the app). Room events: the Halo set's events in the Extraction Room (KCNT1 room version "
          "%s). Winning classifier: the one dsdata picks by PTEN's rule (the best eligible room classifier, the best one on the PCA "
          "plane and the index-optimized curve; the one whose DS1 and DS2 separate best once DS3 is taken out). The separation "
@@ -179,16 +189,16 @@ y += put(fig, 0.5, y, "What is in Jarvis.  Root Canal pools %s (WT) and %s (all 
              ids.get("pool_wt"), ids.get("pool_all"), ids.get("ds5"), ids.get("ds10"), ids.get("halo"), ids.get("halo_run_v"), ids.get("strict"),
              ids.get("strict_run_v"), ids.get("halo_bank"), ids.get("strict_bank"), ids.get("xm_halo"), ids.get("xm_strict"), ids.get("room"),
              ids.get("room_v_halo"), ids.get("room_v_strict")), 7.5, size=6.4, color=SOFT) + 0.12
-y += put(fig, 0.5, y, "m531 has 10 Lock events. It is in every count here and in the Root Canal, X-ray and room steps, but the battery, the "
-         "classifiers and every test need 20 events (PTEN's m51 rule), so it has no classifier and sits the statistics out.", 7.5, size=6.4,
-         color=SOFT) + 0.12
+y += put(fig, 0.5, y, "m531 has 9 room events. It is in every count here and in the Root Canal, X-ray and room steps, but the battery, the "
+         "classifiers and every test need 20 events (PTEN's m51 rule), so it has no classifier and sits the statistics out. %s: no "
+         "classifier leaves 5 DS1 and 5 DS2 events once DS3 is taken out, so, as you asked, their pages show the split made with a "
+         "floor of 2 events (* in the table; 'under the 5-event floor' on their pages); the battery and the ML treat them as not split." % " and ".join(FLOOR),
+         7.5, size=6.4, color=SOFT) + 0.12
 _dH = 8                                    # the first page of each set of recording pages (its how-to-read page)
 _dS = _dH + QCN["halo"] + 1
-_dC = _dS + QCN["strict"] + 1
-put(fig, 0.5, y, "Contents.  Pages 2 and 3, Root Canal; 4, X-ray; 5 and 6, the Extraction Room's winners and types; 7, the winners picked "
-    "again with contact 43 treated as bad; %d to %d, every recording's page, Halo set; %d to %d, the Strict set; %d to %d, the Halo set "
-    "with contact 43 treated as bad (each set opens with a page on how to read it)." % (
-        _dH, _dS - 1, _dS, _dC - 1, _dC, _dC + QCN["c43"]), 7.5, size=6.4, color=SOFT)
+put(fig, 0.5, y, "Contents.  Pages 2 and 3, Root Canal; 4, X-ray and contacts 42 and 43; 5 and 6, the Extraction Room's winners and "
+    "types; 7, round 3 beside round 2 (the KCNT1 IED border); %d to %d, every recording's page, Halo set; %d to %d, the "
+    "Strict set (each set opens with a page on how to read it)." % (_dH, _dS - 1, _dS, _dS + QCN["strict"]), 7.5, size=6.4, color=SOFT)
 save(fig, "p01_cover")
 
 # ============================================================================ 2 Root Canal: the cloud and the classes
@@ -197,7 +207,7 @@ _nied = int((_hk.kind == "IED").sum())
 _ied_wt = int(((_hk.kind == "IED") & _hk.lab.map(GENO).eq("WT")).sum())
 _bt = _hk[_hk.kind == "BT"].lab.value_counts()
 _top3 = _bt.head(3)
-fig, y = new_page("ROOT CANAL", "The PTEN IED border catches %d of %s KCNT1 events (%s from a WT mouse); %d of the %d BTs come from three "
+fig, y = new_page("ROOT CANAL", "PTEN's IED border catches %d of %s KCNT1 events (%s from a WT mouse); %d of the %d BTs come from three "
                   "mutant mice (%s)" % (_nied, "{:,}".format(len(_hk)), "none" if _ied_wt == 0 else str(_ied_wt), int(_top3.sum()), int(_bt.sum()),
                                         ", ".join("%s %d" % (k, v) for k, v in _top3.items())))
 h_ = rc[rc.wf == "halo"]
@@ -255,10 +265,13 @@ ax.set_ylabel("Events per minute (Halo workflow)")
 head(fig, 5.45, y + 0.2, "c", "BT and IED-class rates by genotype", w=2.6)
 y += 3.35
 y += put(fig, 0.5, y, "How Root Canal measures an event: the largest amplitude in a 33 ms window after a 10-150 Hz filter (order 3, 60 Hz "
-         "out), fast power at 240-420 Hz (75 ms window) and the half-width; PTEN's Optimized parameters, copied exactly, because "
-         "the reused IED border only means something if KCNT1 events are measured the way its events were. The DS border is the "
-         "convex hull of the WT mice's events (5% of them left outside, peeled from the most outlying in); the IED border is the "
-         "hull of 39 hand-sorted PTEN IEDs. An event's class depends on both borders and the halo (reach 2, margin 1.5).", 7.5, size=6.3,
+         "out), fast power at 240-420 Hz (75 ms window) and the half-width; PTEN's Optimized parameters, copied exactly, so the two "
+         "studies are measured alike. The DS border is the convex hull of the WT mice's events (5% of them left outside, peeled from "
+         "the most outlying in); the IED border is PTEN's, the hull of 39 hand-sorted PTEN IEDs; your 87 hand-sorted KCNT1 Hom IEDs "
+         "are left out of the pool. An event's class "
+         "depends on both borders and the halo (reach 2, margin 1.5)." + (" The new border also takes in 11 WT events: one saturation "
+         "artifact (m526, listed twice in Lock) and 9 very large DS (the review site's WT check)." if _ied_wt == 11 else
+         " The new border takes in %d WT events here." % _ied_wt), 7.5, size=6.3,
          color=SOFT)
 save(fig, "p02_root_canal")
 
@@ -288,10 +301,13 @@ fig.text(0.7 / 8.5, 1 - (y + 0.15) / 11, "Blue DS, purple BT, red IED class, gra
 save(fig, "p03_root_canal_mice")
 
 # ============================================================================ 4 X-ray: the mean DS of every mouse, and the contacts' gains
-_g43 = {l: float(np.asarray(H[l]["gain"])[42]) for l in LABS if l in H and "gain" in H[l]}
+# each contact's gain as recorded (the 11-28 reads, nothing made again), for contacts 42 and 43
+_g43 = {l: float(np.asarray(HRAW[l]["gain"])[42]) for l in LABS if l in HRAW and "gain" in HRAW[l]}
+_g42 = {l: float(np.asarray(HRAW[l]["gain"])[41]) for l in LABS if l in HRAW and "gain" in HRAW[l]}
 _low = [l for l, g in _g43.items() if np.isfinite(g) and g < 0.97]
-fig, y = new_page("X-RAY", "Every mouse's average dentate spike down the whole shank, with the depth landmarks the battery uses; "
-                  "contact 43 reads %.0f to %.0f%% low in %d of the 10" % (100 * (1 - max(_g43[l] for l in _low)), 100 * (1 - min(_g43[l] for l in _low)), len(_low)))
+fig, y = new_page("X-RAY", "Every mouse's average dentate spike down the whole shank, with your bands and the depth landmarks the battery "
+                  "uses; contacts 42 and 43 are made again from their neighbours (as recorded, 43 reads %.0f to %.0f%% low in %d of the 10)" % (
+                      100 * (1 - max(_g43[l] for l in _low)), 100 * (1 - min(_g43[l] for l in _low)), len(_low)))
 for i, l in enumerate(LABS):
     r_, c_ = divmod(i, 5)
     d = H.get(l)
@@ -315,8 +331,9 @@ for i, l in enumerate(LABS):
             ax.plot([40], [(k[key] - lo) * 20], marker=mk, color=col, ms=3.2, clip_on=False)
     for e in (a, b):
         ax.axhline((e - lo) * 20, color=INK, lw=0.5, ls=(0, (3, 2)))
-    if 42 >= lo and 42 <= hi:
-        ax.axhline((42 - lo) * 20, color="#e08a1e", lw=0.6, alpha=0.9)
+    for rr_ in (41, 42):                     # contacts 42 and 43, made again from their neighbours
+        if lo <= rr_ <= hi:
+            ax.axhline((rr_ - lo) * 20, color="#e08a1e", lw=0.5, alpha=0.8)
     ax.set_xlim(-40, 40)
     ax.set_title("%s %s (%d)" % (l, GENO[l], d["n"]), fontsize=6.2, color=GCOL[GENO[l]], loc="left", pad=2)
     ax.set_yticks([0, 200, 400, 600] if (hi - lo) * 20 > 600 else [0, 200, 400])
@@ -327,19 +344,26 @@ for i, l in enumerate(LABS):
 y += 6.25
 ax = ax_in(fig, 0.75, y + 0.35, 7.0, 1.55)
 for l in LABS:
-    d = H.get(l) or {}
-    g = np.asarray(d.get("gain", []), float)
+    g = np.asarray((HRAW.get(l) or {}).get("gain", []), float)
     if g.size:
         ax.plot(np.arange(1, g.size + 1), g, "-", color=GCOL[GENO[l]], lw=0.7, alpha=0.85)
 ax.axhline(1, color=FAINT, lw=0.5)
-ax.axvline(43, color="#e08a1e", lw=0.6, ls=(0, (2, 2)))
+for c_ in (42, 43):
+    ax.axvline(c_, color="#e08a1e", lw=0.6, ls=(0, (2, 2)))
 ax.set_xlim(1, 64)
 ax.set_ylim(0.7, 1.3)
 ax.set_xlabel("Contact (CSC number, top of the shank = 1)")
-ax.set_ylabel("Gain against its\nneighbours (1 = in line)")
-g43 = [float(np.asarray(H[l]["gain"])[42]) for l in LABS if l in H and "gain" in H[l] and np.isfinite(np.asarray(H[l]["gain"])[42])]
-head(fig, 0.5, y + 0.2, "b", "Each contact's gain against the line of its neighbours: contact 43 (dashed) reads low in %d of the 10; its "
-     "neighbours 41 and 44 read high partly because the test uses contact 43 to predict them" % len(_low))
+ax.set_ylabel("Gain against its" + chr(10) + "neighbours (1 = in line)")
+_42low = [l for l in LABS if l in _g42 and _g42[l] < 0.985]
+head(fig, 0.5, y + 0.2, "b", "Each contact's gain against the line of its neighbours, as recorded (before anything was made again): contact 43 "
+     "reads low in %d of the 10 and contact 42 in %d; their neighbours 41 and 44 read high partly because the test uses 42 and 43 to "
+     "predict them" % (len(_low), len(_42low)))
+put(fig, 0.5, y + 2.25, "Why both are made again.  A contact that reads low turns into a narrow sink and source pair in the CSD. Round 1 "
+    "made contact 43 again from 41, 42, 44 and 45; your review of its pages found a faint false sink left at 42 and 43 in m530, m1606 "
+    "and m1609 (and fainter in m1619 and m526). Contact 42 reads low too (its gain is pulled up by the faulty 43 it is tested against, so "
+    "it is lower than shown), and round 1's rebuild of 43 leaned on it. Round 2 makes both again from 40, 41, 44 and 45 (weights at 42: "
+    "-0.3, 1, 0.5, -0.2; at 43 the mirror). In every raw read, on a private copy of Jarvis on the VACC; the recordings and the shared "
+    "records are not touched. Cost: 40 µm of the shank are estimated, not measured.", 7.5, size=6.3, color=SOFT)
 save(fig, "p04_xray")
 
 # ============================================================================ 5 Extraction Room: every classifier's index, the winner
@@ -421,9 +445,9 @@ y += put(fig, 0.5, y, "The rule (PTEN, 2026-11-18): one classifier per recording
          "room classifier (Bite line, PCA, PCA + gap, Delta, Delta middle, each on both sinks, the upper sink alone and the lower sink "
          "alone); row 2 the best conventional classifier on the PCA plane (k-means cut, two-Gaussian mixture with a straight or a curved "
          "boundary); row 3 the curve on the PCA plane chosen to maximize the separation index. The winner is the row whose DS1 and DS2 "
-         "separate best once DS3 is taken out (Tarcsay et al. 2025 relative sink within ±0.5), each type keeping 5 events. In PTEN "
-         "row 3 won in 11 of 17 recordings and row 1 in 4. Page 7 picks the winners again with contact 43 treated as bad; every "
-         "recording's own page follows it, in the PTEN quality-check layout.", 7.5,
+         "separate best once DS3 is taken out (Tarcsay et al. 2025 relative sink within ±0.5), each type keeping 5 events (%s: no row "
+         "passes, so their pages use a floor of 2 events, at your request). In PTEN row 3 won in 11 of 17 recordings and row 1 in 4. "
+         "Page 7 sets round 3 beside round 2; every recording's own page follows, in the PTEN quality-check layout." % " and ".join(FLOOR), 7.5,
          size=6.3, color=SOFT)
 save(fig, "p05_extraction_room")
 
@@ -472,19 +496,34 @@ put(fig, 0.5, y, "DS1 is the type whose sink sits farther from the cell layer (c
     "PTEN; it is reported but never drives a claim.", 7.5, size=6.3, color=SOFT)
 save(fig, "p06_types")
 
-# ============================================================================ 7 the winners picked again with contact 43 treated as bad
-_wl = [l for l in LABS if (H.get(l) or {}).get("winner_of")]
-_keep = [l for l in _wl if (H43.get(l) or {}).get("winner_of") == H[l]["winner_of"]]
-_lost = [l for l in _wl if not (H43.get(l) or {}).get("winner_of")]
-_chg = [l for l in _wl if l not in _keep and l not in _lost]
-_si43 = [H43[l]["winner_si"] for l in _wl if (H43.get(l) or {}).get("winner_si") is not None]
-fig, y = new_page("EXTRACTION ROOM · CONTACT 43 TREATED AS BAD",
-                  "With contact 43 treated as bad, %d of %d recordings keep their winning classifier, %d change it and %d are left with "
-                  "none; the winners' indices run from %.2f to %.2f" % (len(_keep), len(_wl), len(_chg), len(_lost), min(_si43), max(_si43)))
-clf_heat(fig, H43, y, h=4.3)
-head(fig, 0.5, y + 0.25, "a", "The separation index of every classifier in every recording: the Halo set read again with contact 43 treated as "
-     "bad. Bold: eligible; faint: not eligible; orange box: the winner")
-y += 5.05
+# ============================================================================ 7 round 3 beside round 2
+def _cls_share(Dx, l, classes):
+    q = pd.DataFrame(Dx["rc"])
+    q = q[(q.wf == "halo") & (q.lab == l)]
+    return 100.0 * q.cls.isin(classes).mean() if len(q) else np.nan
+
+
+BTC, IEDC = ["both", "halo_amb"], ["pspike", "halo_pspike"]
+_wl = [l for l in LABS if (H.get(l) or {}).get("winner_of") or (H43.get(l) or {}).get("winner_of")]
+_keep = [l for l in _wl if (H43.get(l) or {}).get("winner_of") and (H43.get(l) or {}).get("winner_of") == (H.get(l) or {}).get("winner_of")]
+_wt2 = np.mean([_cls_share(D43, l, BTC) for l in LABS if GENO[l] == "WT" and l != "m531"])
+_wt3 = np.mean([_cls_share(D, l, BTC) for l in LABS if GENO[l] == "WT" and l != "m531"])
+fig, y = new_page("ROOT CANAL AND THE ROOM · ROUND 2 AND ROUND 3",
+                  "On PTEN's borders the WT mice's BTs fall from %.0f%% to %.1f%% of their events, as in PTEN; %d of %d recordings keep "
+                  "their winning classifier" % (_wt2, _wt3, len(_keep), len([l for l in _wl if (H43.get(l) or {}).get("winner_of")])))
+for k_, (classes, ttl) in enumerate(((BTC, "BTs (inside both borders or in the extended Twilight Zone)"), (IEDC, "IED class"))):
+    ax = ax_in(fig, 0.75 + k_ * 3.85, y + 0.45, 3.2, 2.2)
+    xs_ = np.arange(len(LABS))
+    ax.bar(xs_ - 0.19, [_cls_share(D43, l, classes) for l in LABS], 0.36, color="#9aa1ad", lw=0, label="round 2 (KCNT1 IED border)")
+    ax.bar(xs_ + 0.19, [_cls_share(D, l, classes) for l in LABS], 0.36, color="#2f6db5", lw=0, label="round 3 (PTEN's borders)")
+    ax.set_xticks(xs_)
+    ax.set_xticklabels(LABS, fontsize=5.6, rotation=30, ha="right")
+    for t_, l in zip(ax.get_xticklabels(), LABS):
+        t_.set_color(GCOL[GENO[l]])
+    ax.set_ylabel("% of the mouse's Lock events")
+    ax.legend(frameon=False, fontsize=5.4, loc="upper left")
+    head(fig, 0.5 + k_ * 3.85, y + 0.25, "ab"[k_], ttl, w=3.6)
+y += 2.95
 
 
 def _u(Hx, l):
@@ -497,60 +536,37 @@ def _win(Hx, l):
     if not h.get("winner_of"):
         return ("none (%d events)" % h.get("n", 0)) if h.get("n", 0) < 20 else "none: no row met the rule", "", ""
     ty = h.get("types") or {}
-    return ("%s (%d)" % (clf_name(h["winner_of"]), h["winner_row"]), "%.2f" % h["winner_si"],
+    fl = " *" if ty and min(ty.get("ds1", 0), ty.get("ds2", 0)) < 5 else ""
+    return ("%s (%d)%s" % (clf_name(h["winner_of"]), h["winner_row"], fl), "%.2f" % h["winner_si"],
             "%d / %d / %d" % (ty.get("ds1", 0), ty.get("ds2", 0), ty.get("ds3", 0)))
 
 
-head(fig, 0.5, y + 0.2, "b", "Each recording's winner and upper sink, as recorded and with contact 43 treated as bad")
-cols = ["Mouse", "Geno-\ntype", "Upper sink\n(contact)", "As recorded:\nwinner (row)", "Index\n(no DS3)", "DS1 / DS2 / DS3",
-        "Contact 43 bad:\nwinner (row)", "Index\n(no DS3)", "DS1 / DS2 / DS3"]
+head(fig, 0.5, y + 0.2, "c", "Each recording's winner and upper sink, round 2 against round 3")
+cols = ["Mouse", "Geno-\ntype", "Upper sink\n(contact)", "Round 2:\nwinner (row)", "Index\n(no DS3)", "DS1 / DS2 / DS3",
+        "Round 3:\nwinner (row)", "Index\n(no DS3)", "DS1 / DS2 / DS3"]
 xs = [0.5, 1.02, 1.45, 2.2, 3.66, 4.24, 5.05, 6.51, 7.09]
 y += 0.32
 for x, c in zip(xs, cols):
     fig.text(x / 8.5, 1 - (y + 0.22) / 11, c, fontsize=6.0, weight="bold", color=SOFT, va="bottom", ha="left", linespacing=1.1)
 y += 0.3
 for l in LABS:
-    a, b = _u(H, l), _u(H43, l)
-    r = [l, GENO[l], "" if a is None else ("%.0f" % a if b is None or abs(a - b) < 0.5 else "%.0f → %.0f" % (a, b))]
-    r += list(_win(H, l)) + list(_win(H43, l))
+    a, b = _u(H43, l), _u(H, l)
+    r = [l, GENO[l], "" if a is None and b is None else ("%.0f" % (b if b is not None else a) if a is None or b is None or abs(a - b) < 0.5
+                                                         else "%.0f → %.0f" % (a, b))]
+    r += list(_win(H43, l)) + list(_win(H, l))
     fig.add_artist(Rectangle((0.5 / 8.5, 1 - (y + 0.16) / 11), 7.5 / 8.5, 0.005 / 11, color=GRID, transform=fig.transFigure))
     for j, (x, v) in enumerate(zip(xs, r)):
         fig.text(x / 8.5, 1 - (y + 0.12) / 11, v, fontsize=6.0, color=GCOL[r[1]] if j == 1 else (SOFT if v.startswith("none") else INK),
                  va="bottom", ha="left", weight="bold" if j == 0 else "normal")
     y += 0.2
 y += 0.2
-_on43 = [l for l in LABS if _u(H, l) is not None and H[l].get("n", 0) >= 20 and abs(_u(H, l) - 43) <= 0.5]
-_moved = [l for l in LABS if _u(H, l) is not None and _u(H43, l) is not None and abs(_u(H43, l) - _u(H, l)) > 2]
-_at42 = [l for l in _on43 if l not in _moved and abs(_u(H43, l) - 42) <= 0.5]
-_nan = len([l for l in LABS if H[l].get("n", 0) >= 20])
-_sw = [l for l in _wl if (H43.get(l) or {}).get("types") and H[l].get("types") and H43[l]["types"]["ds1"] == H[l]["types"]["ds2"]
-       and H43[l]["types"]["ds2"] == H[l]["types"]["ds1"] and H[l]["types"]["ds1"] != H[l]["types"]["ds2"]]
-def andlist(xs):
-    xs = list(xs)
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-
-
-_txt = ("Why the winners move.  Contact 43 reads %.0f to %.0f%% low in %d of the 10 recordings (page 4), and the CSD turns a contact that "
-        "reads low into a narrow sink and source pair. As recorded, the upper sink sits on contact 43 in %d of the %d analyzed recordings "
-        "(%s)%s. Read again with contact 43 treated as bad (its signal replaced by the interpolation of contacts 42 and 44, as Jarvis does "
-        "for any bad contact), the upper sink moves %s in %s, and the room's default band with it; in %s it lands on contact 42 and the band "
-        "stays. The classifiers then see different sinks, so the winners and their indices change." % (
-            100 * (1 - max(_g43[l] for l in _low)), 100 * (1 - min(_g43[l] for l in _low)), len(_low), len(_on43), _nan, ", ".join(_on43),
-            ", every one of them WT or Het" if _on43 and all(GENO[l] != "Hom" for l in _on43) else "",
-            "up the shank by %.0f to %.0f contacts" % (min(_u(H, l) - _u(H43, l) for l in _moved), max(_u(H, l) - _u(H43, l) for l in _moved)) if _moved else "",
-            andlist(_moved) if _moved else "no recording", andlist(_at42) if _at42 else "none"))
-for l in _sw:
-    _txt += (" In %s the two types keep their sizes but trade names: as recorded DS1 %d and DS2 %d events, with contact 43 treated as bad "
-             "DS1 %d and DS2 %d (DS1 is the type whose sink sits farther from the cell layer)." % (
-                 l, H[l]["types"]["ds1"], H[l]["types"]["ds2"], H43[l]["types"]["ds1"], H43[l]["types"]["ds2"]))
-if _lost:
-    _txt += (" %s %s no winner: no row met the rule (5 DS1 and 5 DS2 events once DS3 is taken out), and every classifier's index "
-             "there is %.2f or less." % (" and ".join(_lost), "has" if len(_lost) == 1 else "have",
-                                max(c["si"] for l in _lost for c in H43[l]["classifiers"].values() if c.get("si") is not None)))
-_txt += (" This reading is a check made outside the shared records (a private copy of Jarvis on the VACC); what Jarvis holds is the "
-         "reading as recorded.")
-put(fig, 0.5, y, _txt, 7.5, size=6.3, color=SOFT)
-save(fig, "p07_contact43")
+put(fig, 0.5, y, "What changed.  Round 2's IED border, drawn around your 87 hand-sorted Hom IEDs, overlapped the large DS of every "
+    "mouse, so about a third of each mouse's events, WT included, sat inside both borders (BTs). Round 3 goes back to PTEN's IED "
+    "border, drawn from PTEN's own hand-sorted IEDs, so the classes compare with PTEN's, and leaves your 87 IEDs out of the pool "
+    "(they are IEDs, so they belong in no DS set). Most of round 2's BTs are DS again; the X-ray reads, the room and the battery "
+    "were all made again on the new sets. * a split found only under the 2-event floor (no row passes the usual 5).", 7.5,
+    size=6.3, color=SOFT)
+save(fig, "p07_rounds")
 
 
 # ============================================================================ dividers: one before each set of recording pages
@@ -567,20 +583,18 @@ _HOW = ("How to read a page.  The header gives the mouse, its genotype, its even
         "plane; 3, the curve on the PCA plane chosen to maximize the index); each shows the PCA plane, every event's CSD at the DS peak, "
         "the mean CSD of DS1, DS2 and DS3, and their mean sinks. The green label and bar, FINAL OPTIMIZED SEPARATION, mark the winner: the "
         "row whose DS1 and DS2 separate best once DS3 is taken out. Row 4 sets the recording's DS1 and DS2, depth normalized, against the "
-        "other mice of its genotype. m531 (10 events) has panel a only. The notes at the foot of each page say how every panel is drawn.")
+        "other mice of its genotype. m531 (9 events) has panel a only. A green label reading UNDER THE 5-EVENT FLOOR marks a winner found "
+        "with a floor of 2 events (no row passed the usual 5). The notes at the foot of each page say how every panel is drawn.")
 divider("p08_halo_pages", "EVERY RECORDING · HALO SET", "One page for each recording, in the PTEN quality-check layout: the Halo set as "
-        "recorded (Extraction Room version %s)" % D["ids"].get("room_v_halo", "?"), _HOW, _dH)
+        "read in round 3 (Extraction Room version %s)" % D["ids"].get("room_v_halo", "?"), _HOW, _dH)
 divider("p09_strict_pages", "EVERY RECORDING · STRICT SET", "The same pages for the Strict set (Extraction Room version %s): only the "
         "events inside the 10%% DS border" % D["ids"].get("room_v_strict", "?"), _HOW, _dS)
-divider("p10_contact43_pages", "EVERY RECORDING · CONTACT 43 TREATED AS BAD", "The same pages for the Halo set read again with contact 43 "
-        "treated as bad", _HOW + "  This reading was made in a private copy of Jarvis on the VACC that never syncs; Jarvis's shared "
-        "records hold the reading as recorded.", _dC)
 
 # ============================================================================ the merged prelude
 W_ = PdfWriter()
-for nm in ("p01_cover", "p02_root_canal", "p03_root_canal_mice", "p04_xray", "p05_extraction_room", "p06_types", "p07_contact43"):
+for nm in ("p01_cover", "p02_root_canal", "p03_root_canal_mice", "p04_xray", "p05_extraction_room", "p06_types", "p07_rounds"):
     W_.append(os.path.join(PAGES, nm + ".pdf"))
-for nm, k in (("p08_halo_pages", "halo"), ("p09_strict_pages", "strict"), ("p10_contact43_pages", "c43")):
+for nm, k in (("p08_halo_pages", "halo"), ("p09_strict_pages", "strict")):
     W_.append(os.path.join(PAGES, nm + ".pdf"))
     W_.append(QC[k])
 MERGED = os.environ.get("KPRELUDE_PDF", os.path.join(HERE, "..", "..", "KCNT1_DS_Prelude_112826.pdf"))

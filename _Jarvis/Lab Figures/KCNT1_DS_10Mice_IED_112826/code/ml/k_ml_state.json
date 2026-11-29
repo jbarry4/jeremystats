@@ -2,84 +2,138 @@
  "runs": [
   {
    "name": "Halo \u00b7 all events, with the raw event",
-   "rid": "r014",
+   "rid": "r023",
    "n": 354,
-   "amber": 10,
+   "amber": 15,
    "resubmitted": false,
-   "done": false,
-   "last": "r014 Halo \u00b7 all events, with the raw event: 349/354 answered {'done': 349, 'running': 5, 'queued': 0, 'failed': 0, 'unknown': 0}"
+   "done": true,
+   "last": "r023 Halo \u00b7 all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
   },
   {
    "name": "Strict \u00b7 all events, with the raw event",
-   "rid": "r015",
+   "rid": "r024",
    "n": 354,
-   "amber": 11,
+   "amber": 16,
    "resubmitted": false,
-   "done": false,
-   "last": "r015 Strict \u00b7 all events, with the raw event: 350/354 answered {'done': 350, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}"
+   "done": true,
+   "last": "r024 Strict \u00b7 all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 all events, labels shuffled 1 (yardstick)",
-   "rid": "r016",
+   "rid": "r025",
    "n": 354,
-   "amber": 12,
+   "amber": 17,
    "resubmitted": false,
    "done": true,
-   "last": "r016 Halo \u00b7 all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+   "last": "r025 Halo \u00b7 all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 all events, labels shuffled 2 (yardstick)",
-   "rid": "r017",
+   "rid": "r026",
    "n": 354,
-   "amber": 13,
+   "amber": 18,
    "resubmitted": false,
    "done": true,
-   "last": "r017 Halo \u00b7 all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+   "last": "r026 Halo \u00b7 all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 all events, labels shuffled 3 (yardstick)",
-   "rid": "r018",
+   "rid": "r027",
    "n": 354,
-   "amber": 14,
+   "amber": 19,
    "resubmitted": false,
    "done": true,
-   "last": "r018 Halo \u00b7 all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+   "last": "r027 Halo \u00b7 all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 DS1 vs DS2",
-   "rid": "r019",
+   "rid": "r028",
    "n": 35,
-   "amber": 10,
+   "amber": 15,
    "resubmitted": false,
    "done": true,
-   "last": "r019 Halo \u00b7 DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+   "last": "r028 Halo \u00b7 DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 DS3 vs DS1 and DS2",
+   "rid": "r029",
+   "n": 35,
+   "amber": 15,
+   "resubmitted": false,
+   "done": true,
+   "last": "r029 Halo \u00b7 DS3 vs DS1 and DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 DS1 minus DS2 per mouse",
-   "rid": "r020",
+   "rid": "r030",
    "n": 180,
-   "amber": 10,
+   "amber": 15,
    "resubmitted": true,
    "done": true,
-   "last": "r020 Halo \u00b7 DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}"
+   "last": "r030 Halo \u00b7 DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 one DS type at a time",
-   "rid": "r021",
+   "rid": "r031",
    "n": 882,
-   "amber": 10,
+   "amber": 15,
    "resubmitted": true,
    "done": true,
-   "last": "r021 Halo \u00b7 one DS type at a time: 525/882 answered {'done': 525, 'running': 0, 'queued': 0, 'failed': 357, 'unknown': 0}"
+   "last": "r031 Halo \u00b7 one DS type at a time: 525/882 answered {'done': 525, 'running': 0, 'queued': 0, 'failed': 357, 'unknown': 0}"
   },
   {
    "name": "Halo \u00b7 random twins (yardstick)",
-   "rid": "r022",
+   "rid": "r032",
    "n": 882,
-   "amber": 10,
+   "amber": 15,
    "resubmitted": true,
    "done": true,
-   "last": "r022 Halo \u00b7 random twins (yardstick): 672/882 answered {'done': 672, 'running': 0, 'queued': 0, 'failed': 210, 'unknown': 0}"
+   "last": "r032 Halo \u00b7 random twins (yardstick): 672/882 answered {'done': 672, 'running': 0, 'queued': 0, 'failed': 210, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 DS1 vs DS2",
+   "rid": "r033",
+   "n": 35,
+   "amber": 16,
+   "resubmitted": false,
+   "done": true,
+   "last": "r033 Strict \u00b7 DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 DS3 vs DS1 and DS2",
+   "rid": "r034",
+   "n": 35,
+   "amber": 16,
+   "resubmitted": false,
+   "done": true,
+   "last": "r034 Strict \u00b7 DS3 vs DS1 and DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 DS1 minus DS2 per mouse",
+   "rid": "r035",
+   "n": 180,
+   "amber": 16,
+   "resubmitted": true,
+   "done": true,
+   "last": "r035 Strict \u00b7 DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 one DS type at a time",
+   "rid": "r036",
+   "n": 882,
+   "amber": 16,
+   "resubmitted": true,
+   "done": true,
+   "last": "r036 Strict \u00b7 one DS type at a time: 525/882 answered {'done': 525, 'running': 0, 'queued': 0, 'failed': 357, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 random twins (yardstick)",
+   "rid": "r037",
+   "n": 882,
+   "amber": 16,
+   "resubmitted": true,
+   "done": true,
+   "last": "r037 Strict \u00b7 random twins (yardstick): 672/882 answered {'done': 672, 'running': 0, 'queued': 0, 'failed': 210, 'unknown': 0}"
   }
  ]
 }

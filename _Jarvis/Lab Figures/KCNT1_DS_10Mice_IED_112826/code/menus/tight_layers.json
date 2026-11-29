@@ -1,0 +1,1017 @@
+{
+ "made": "2026-11-25",
+ "um_per_contact": 20.0,
+ "half_width_contacts": 2.0,
+ "median_gap_contacts": {
+  "upper": 2.582657641579779,
+  "lower": 3.10595086945532
+ },
+ "rule": "Layer check (2026-11-25): tight MML / OML contacts per recording, from each DS type's own sink.\n\nRules (the user's answers, 2026-11-25):\n  anchors     per blade, MML is centered on the DS2 sink and OML on the DS1 sink (the battery's winner split; its\n              names are positional: DS1 is the type whose sink sits farther from the cell layer, checked and swapped by\n              the battery), each sink found on that type's own mean CSD at the DS peak (+-3 ms), on the molecular-layer\n              side of the blade's cell-layer source, as the centroid of the sink lobe above half its depth\n  fallback    a mouse whose types do not separate (question 2's rule: separation index >= 0.45 and each type >= 5% and\n              >= 5 events), or a blade where DS1's sink is not farther out than DS2's, uses the all-DS sink as the MML\n              and puts the OML the median DS1-to-DS2 distance (from the separating blades) farther out\n  width       +-2 contacts (+-40 um at 20 um per contact); where the two anchors are under 4 contacts apart, every\n              contact goes to the nearer anchor only (split at the midpoint), so no contact is in both layers\n  contacts    good contacts only, never the probe's first or last (no CSD there), and only on the molecular-layer side\n              of that blade's cell-layer source\nThe old rule is kept beside it for the figures: v = 0 at the cell-layer source, 1 at the all-DS sink, MML v 0.7-1.3,\nOML v 1.3-2.0. Writes tight_layers.json.\n",
+ "mice": {
+  "m1619": {
+   "lab": "m1619",
+   "n": 167,
+   "n1": 0,
+   "n2": 0,
+   "si": null,
+   "separable": false,
+   "landmarks": {
+    "U": 30.838389200039167,
+    "L": 52.609267458727366,
+    "GU": 38.0,
+    "GL": 45.707950926649815
+   },
+   "blades": {
+    "upper": {
+     "source_row": 38.0,
+     "all_sink_row": 30.838389200039167,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 30.838389200039167,
+     "oml_row": 28.255731558459388,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 143.23221599921666,
+     "oml_um_from_source": 194.88536883081224
+    },
+    "lower": {
+     "source_row": 45.707950926649815,
+     "all_sink_row": 52.609267458727366,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 52.609267458727366,
+     "oml_row": 55.71521832818269,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 138.02633064155103,
+     "oml_um_from_source": 200.14534803065743
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      30,
+      31,
+      32
+     ],
+     "OML": [
+      27,
+      28,
+      29
+     ]
+    },
+    "lower": {
+     "MML": [
+      51,
+      52,
+      53,
+      54
+     ],
+     "OML": [
+      55,
+      56,
+      57
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      29,
+      30,
+      31,
+      32
+     ],
+     "OML": [
+      24,
+      25,
+      26,
+      27,
+      28
+     ]
+    },
+    "lower": {
+     "MML": [
+      51,
+      52,
+      53,
+      54
+     ],
+     "OML": [
+      55,
+      56,
+      57,
+      59
+     ]
+    }
+   }
+  },
+  "m526": {
+   "lab": "m526",
+   "n": 786,
+   "n1": 40,
+   "n2": 746,
+   "si": 0.5493163342288276,
+   "separable": true,
+   "landmarks": {
+    "U": 31.76838931151641,
+    "L": 56.41213197139384,
+    "GU": 39.573356887669725,
+    "GL": 50.023236233045125
+   },
+   "blades": {
+    "upper": {
+     "source_row": 39.573356887669725,
+     "all_sink_row": 31.76838931151641,
+     "ds1_sink_row": 29.351923539509233,
+     "ds1_sink_depth": 0.16222545504570007,
+     "ds2_sink_row": 31.798580128117237,
+     "ds2_sink_depth": 0.5082871913909912,
+     "method": "own types",
+     "out": -1.0,
+     "mml_row": 31.798580128117237,
+     "oml_row": 29.351923539509233,
+     "anchor_gap_um": 48.93313177216008,
+     "mml_um_from_source": 155.49553519104975,
+     "oml_um_from_source": 204.42866696320982
+    },
+    "lower": {
+     "source_row": 50.023236233045125,
+     "all_sink_row": 56.41213197139384,
+     "ds1_sink_row": 59.4903646960449,
+     "ds1_sink_depth": 0.12178663909435272,
+     "ds2_sink_row": 56.38441382658958,
+     "ds2_sink_depth": 0.4136802554130554,
+     "method": "own types",
+     "out": 1.0,
+     "mml_row": 56.38441382658958,
+     "oml_row": 59.4903646960449,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 127.22355187088908,
+     "oml_um_from_source": 189.34256925999549
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      31,
+      32,
+      33
+     ],
+     "OML": [
+      28,
+      29,
+      30
+     ]
+    },
+    "lower": {
+     "MML": [
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      30,
+      31,
+      32,
+      33,
+      34
+     ],
+     "OML": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ]
+    },
+    "lower": {
+     "MML": [
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61,
+      62
+     ]
+    }
+   }
+  },
+  "m531": {
+   "lab": "m531",
+   "n": 10,
+   "n1": 0,
+   "n2": 0,
+   "si": null,
+   "separable": false,
+   "landmarks": {
+    "U": 33.49777083480746,
+    "L": 44.541571820732436,
+    "GU": 38.985904537052456,
+    "GL": 38.985904537052456
+   },
+   "blades": {
+    "upper": {
+     "source_row": 38.985904537052456,
+     "all_sink_row": 33.49777083480746,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 33.49777083480746,
+     "oml_row": 30.915113193227683,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 109.76267404489988,
+     "oml_um_from_source": 161.41582687649546
+    },
+    "lower": {
+     "source_row": 38.985904537052456,
+     "all_sink_row": 44.541571820732436,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 44.541571820732436,
+     "oml_row": 47.647522690187756,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 111.11334567359961,
+     "oml_um_from_source": 173.232363062706
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      33,
+      34,
+      35
+     ],
+     "OML": [
+      29,
+      30,
+      31,
+      32
+     ]
+    },
+    "lower": {
+     "MML": [
+      43,
+      44,
+      45,
+      46
+     ],
+     "OML": [
+      47,
+      48,
+      49
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      32,
+      33,
+      34,
+      35
+     ],
+     "OML": [
+      29,
+      30,
+      31
+     ]
+    },
+    "lower": {
+     "MML": [
+      43,
+      44,
+      45,
+      46
+     ],
+     "OML": [
+      47,
+      48,
+      49,
+      50
+     ]
+    }
+   }
+  },
+  "m1609": {
+   "lab": "m1609",
+   "n": 756,
+   "n1": 52,
+   "n2": 704,
+   "si": 0.29648137086271076,
+   "separable": false,
+   "landmarks": {
+    "U": 32.23035469695833,
+    "L": 53.90387091607315,
+    "GU": 40.47296924370422,
+    "GL": 48.513188925372724
+   },
+   "blades": {
+    "upper": {
+     "source_row": 40.47296924370422,
+     "all_sink_row": 32.23035469695833,
+     "ds1_sink_row": 31.427605698477294,
+     "ds1_sink_depth": 0.4444059729576111,
+     "ds2_sink_row": 32.27612579582646,
+     "ds2_sink_depth": 0.5556689500808716,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 32.23035469695833,
+     "oml_row": 29.64769705537855,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 164.85229093491782,
+     "oml_um_from_source": 216.5054437665134
+    },
+    "lower": {
+     "source_row": 48.513188925372724,
+     "all_sink_row": 53.90387091607315,
+     "ds1_sink_row": 55.94888330800618,
+     "ds1_sink_depth": 0.364005446434021,
+     "ds2_sink_row": 53.83192728548286,
+     "ds2_sink_depth": 0.6445176601409912,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 53.90387091607315,
+     "oml_row": 57.00982178552847,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 107.81363981400858,
+     "oml_um_from_source": 169.93265720311499
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "OML": [
+      28,
+      29,
+      30
+     ]
+    },
+    "lower": {
+     "MML": [
+      52,
+      53,
+      54,
+      55
+     ],
+     "OML": [
+      56,
+      57,
+      59
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      30,
+      31,
+      32,
+      33,
+      34
+     ],
+     "OML": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ]
+    },
+    "lower": {
+     "MML": [
+      53,
+      54,
+      55
+     ],
+     "OML": [
+      56,
+      57,
+      59
+     ]
+    }
+   }
+  },
+  "m576": {
+   "lab": "m576",
+   "n": 533,
+   "n1": 27,
+   "n2": 506,
+   "si": 0.854746448883337,
+   "separable": true,
+   "landmarks": {
+    "U": 34.82013282751003,
+    "L": 55.94078811192565,
+    "GU": 41.31964223481074,
+    "GL": 49.63416788434159
+   },
+   "blades": {
+    "upper": {
+     "source_row": 41.31964223481074,
+     "all_sink_row": 34.82013282751003,
+     "ds1_sink_row": 29.710946765076145,
+     "ds1_sink_depth": 0.2204902321100235,
+     "ds2_sink_row": 34.80390625413891,
+     "ds2_sink_depth": 0.391563355922699,
+     "method": "own types",
+     "out": -1.0,
+     "mml_row": 34.80390625413891,
+     "oml_row": 29.710946765076145,
+     "anchor_gap_um": 101.85918978125528,
+     "mml_um_from_source": 130.3147196134367,
+     "oml_um_from_source": 232.17390939469198
+    },
+    "lower": {
+     "source_row": 49.63416788434159,
+     "all_sink_row": 55.94078811192565,
+     "ds1_sink_row": 60.72485951995218,
+     "ds1_sink_depth": 0.24372853338718414,
+     "ds2_sink_row": 55.94347387579919,
+     "ds2_sink_depth": 0.38630688190460205,
+     "method": "own types",
+     "out": 1.0,
+     "mml_row": 55.94347387579919,
+     "oml_row": 60.72485951995218,
+     "anchor_gap_um": 95.62771288305981,
+     "mml_um_from_source": 126.18611982915198,
+     "oml_um_from_source": 221.8138327122118
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      33,
+      34,
+      35,
+      36
+     ],
+     "OML": [
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    "lower": {
+     "MML": [
+      54,
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61,
+      62
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      33,
+      34,
+      35,
+      36
+     ],
+     "OML": [
+      29,
+      30,
+      31,
+      32
+     ]
+    },
+    "lower": {
+     "MML": [
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61,
+      62
+     ]
+    }
+   }
+  },
+  "m1606": {
+   "lab": "m1606",
+   "n": 144,
+   "n1": 0,
+   "n2": 0,
+   "si": null,
+   "separable": false,
+   "landmarks": {
+    "U": 29.258098426599595,
+    "L": 54.0867251133071,
+    "GU": 36.8128899546843,
+    "GL": 47.764810802904705
+   },
+   "blades": {
+    "upper": {
+     "source_row": 36.8128899546843,
+     "all_sink_row": 29.258098426599595,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 29.258098426599595,
+     "oml_row": 26.675440785019816,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 151.09583056169413,
+     "oml_um_from_source": 202.7489833932897
+    },
+    "lower": {
+     "source_row": 47.764810802904705,
+     "all_sink_row": 54.0867251133071,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 54.0867251133071,
+     "oml_row": 57.19267598276242,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 126.43828620804783,
+     "oml_um_from_source": 188.55730359715423
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      28,
+      29,
+      30,
+      31
+     ],
+     "OML": [
+      25,
+      26,
+      27
+     ]
+    },
+    "lower": {
+     "MML": [
+      53,
+      54,
+      55
+     ],
+     "OML": [
+      56,
+      57,
+      59
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      27,
+      28,
+      29,
+      30,
+      31
+     ],
+     "OML": [
+      22,
+      23,
+      24,
+      25,
+      26
+     ]
+    },
+    "lower": {
+     "MML": [
+      53,
+      54,
+      55
+     ],
+     "OML": [
+      56,
+      57,
+      59,
+      60
+     ]
+    }
+   }
+  },
+  "m530": {
+   "lab": "m530",
+   "n": 651,
+   "n1": 33,
+   "n2": 618,
+   "si": 0.3383358534946538,
+   "separable": false,
+   "landmarks": {
+    "U": 28.58762655201451,
+    "L": 51.87369402776129,
+    "GU": 34.76187723053031,
+    "GL": 46.422007026157786
+   },
+   "blades": {
+    "upper": {
+     "source_row": 34.76187723053031,
+     "all_sink_row": 28.58762655201451,
+     "ds1_sink_row": 27.54072280453455,
+     "ds1_sink_depth": 0.38815075159072876,
+     "ds2_sink_row": 28.626392797987087,
+     "ds2_sink_depth": 0.5065702795982361,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 28.58762655201451,
+     "oml_row": 26.00496891043473,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 123.48501357031601,
+     "oml_um_from_source": 175.13816640191158
+    },
+    "lower": {
+     "source_row": 46.422007026157786,
+     "all_sink_row": 51.87369402776129,
+     "ds1_sink_row": 54.26770309692332,
+     "ds1_sink_depth": 0.21923325955867767,
+     "ds2_sink_row": 51.84393795380825,
+     "ds2_sink_depth": 0.3682481050491333,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 51.87369402776129,
+     "oml_row": 54.97964489721661,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 109.03374003207006,
+     "oml_um_from_source": 171.15275742117646
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      28,
+      29,
+      30
+     ],
+     "OML": [
+      25,
+      26,
+      27
+     ]
+    },
+    "lower": {
+     "MML": [
+      50,
+      51,
+      52,
+      53
+     ],
+     "OML": [
+      54,
+      55,
+      56
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      27,
+      28,
+      29,
+      30
+     ],
+     "OML": [
+      23,
+      24,
+      25,
+      26
+     ]
+    },
+    "lower": {
+     "MML": [
+      51,
+      52,
+      53
+     ],
+     "OML": [
+      54,
+      55,
+      56,
+      57
+     ]
+    }
+   }
+  },
+  "m1603": {
+   "lab": "m1603",
+   "n": 134,
+   "n1": 65,
+   "n2": 69,
+   "si": 0.02516344614684396,
+   "separable": false,
+   "landmarks": {
+    "U": 38.08533745628815,
+    "L": 56.19337055247761,
+    "GU": 44.85081905261589,
+    "GL": 50.04075292744294
+   },
+   "blades": {
+    "upper": {
+     "source_row": 44.85081905261589,
+     "all_sink_row": 38.08533745628815,
+     "ds1_sink_row": 38.43933379102313,
+     "ds1_sink_depth": 0.8278632760047913,
+     "ds2_sink_row": 37.91243095695381,
+     "ds2_sink_depth": 0.7669996023178101,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 38.08533745628815,
+     "oml_row": 35.50267981470837,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 135.30963192655477,
+     "oml_um_from_source": 186.96278475815035
+    },
+    "lower": {
+     "source_row": 50.04075292744294,
+     "all_sink_row": 56.19337055247761,
+     "ds1_sink_row": 55.82393339569105,
+     "ds1_sink_depth": 0.9530357718467712,
+     "ds2_sink_row": 56.46552880973707,
+     "ds2_sink_depth": 0.8646538853645325,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 56.19337055247761,
+     "oml_row": 59.29932142193293,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 123.05235250069344,
+     "oml_um_from_source": 185.17136988979985
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      37,
+      38,
+      39,
+      40
+     ],
+     "OML": [
+      34,
+      35,
+      36
+     ]
+    },
+    "lower": {
+     "MML": [
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      37,
+      38,
+      39,
+      40
+     ],
+     "OML": [
+      32,
+      33,
+      34,
+      35,
+      36
+     ]
+    },
+    "lower": {
+     "MML": [
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61,
+      62
+     ]
+    }
+   }
+  },
+  "m306": {
+   "lab": "m306",
+   "n": 481,
+   "n1": 25,
+   "n2": 456,
+   "si": 0.22578921398946783,
+   "separable": false,
+   "landmarks": {
+    "U": 40.97939443072104,
+    "L": 55.25332829432719,
+    "GU": 48.975398497536176,
+    "GL": 48.975398497536176
+   },
+   "blades": {
+    "upper": {
+     "source_row": 48.975398497536176,
+     "all_sink_row": 40.97939443072104,
+     "ds1_sink_row": 38.70794483154215,
+     "ds1_sink_depth": 0.28173184394836426,
+     "ds2_sink_row": 41.07691733817717,
+     "ds2_sink_depth": 0.3018134534358978,
+     "method": "median gap",
+     "out": -1.0,
+     "mml_row": 40.97939443072104,
+     "oml_row": 38.39673678914126,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 159.9200813363028,
+     "oml_um_from_source": 211.57323416789836
+    },
+    "lower": {
+     "source_row": 48.975398497536176,
+     "all_sink_row": 55.25332829432719,
+     "ds1_sink_row": 57.72014400877368,
+     "ds1_sink_depth": 0.13571585714817047,
+     "ds2_sink_row": 55.23082072840074,
+     "ds2_sink_depth": 0.38580194115638733,
+     "method": "median gap",
+     "out": 1.0,
+     "mml_row": 55.25332829432719,
+     "oml_row": 58.35927916378251,
+     "anchor_gap_um": 62.1190173891064,
+     "mml_um_from_source": 125.55859593582028,
+     "oml_um_from_source": 187.67761332492668
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      40,
+      41,
+      42
+     ],
+     "OML": [
+      37,
+      38,
+      39
+     ]
+    },
+    "lower": {
+     "MML": [
+      54,
+      55,
+      56
+     ],
+     "OML": [
+      57,
+      59,
+      60
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      39,
+      40,
+      41,
+      42,
+      43
+     ],
+     "OML": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+     ]
+    },
+    "lower": {
+     "MML": [
+      54,
+      55,
+      56,
+      57
+     ],
+     "OML": [
+      59,
+      60,
+      61
+     ]
+    }
+   }
+  },
+  "m1604": {
+   "lab": "m1604",
+   "n": 805,
+   "n1": 41,
+   "n2": 764,
+   "si": 0.46441719555021566,
+   "separable": true,
+   "landmarks": {
+    "U": 34.95031229090172,
+    "L": 60.05724712759627,
+    "GU": 40.65050283783877,
+    "GL": 56.57782154708809
+   },
+   "blades": {
+    "upper": {
+     "source_row": 40.65050283783877,
+     "all_sink_row": 34.95031229090172,
+     "ds1_sink_row": 32.457296675120624,
+     "ds1_sink_depth": 0.466008722782135,
+     "ds2_sink_row": 35.0399543167004,
+     "ds2_sink_depth": 0.5180392265319824,
+     "method": "own types",
+     "out": -1.0,
+     "mml_row": 35.0399543167004,
+     "oml_row": 32.457296675120624,
+     "anchor_gap_um": 51.65315283159558,
+     "mml_um_from_source": 112.21097042276739,
+     "oml_um_from_source": 163.86412325436297
+    },
+    "lower": {
+     "source_row": 56.57782154708809,
+     "all_sink_row": 60.05724712759627,
+     "ds1_sink_row": 62.49864915242907,
+     "ds1_sink_depth": 0.12717124819755554,
+     "ds2_sink_row": 60.054999896011815,
+     "ds2_sink_depth": 0.4118443727493286,
+     "method": "own types",
+     "out": 1.0,
+     "mml_row": 60.054999896011815,
+     "oml_row": 62.49864915242907,
+     "anchor_gap_um": 48.87298512834505,
+     "mml_um_from_source": 69.54356697847444,
+     "oml_um_from_source": 118.4165521068195
+    }
+   },
+   "rows": {
+    "upper": {
+     "MML": [
+      34,
+      35,
+      36,
+      37
+     ],
+     "OML": [
+      31,
+      32,
+      33
+     ]
+    },
+    "lower": {
+     "MML": [
+      59,
+      60,
+      61
+     ],
+     "OML": [
+      62
+     ]
+    }
+   },
+   "rows_old": {
+    "upper": {
+     "MML": [
+      34,
+      35,
+      36
+     ],
+     "OML": [
+      30,
+      31,
+      32,
+      33
+     ]
+    },
+    "lower": {
+     "MML": [
+      60,
+      61
+     ],
+     "OML": [
+      62
+     ]
+    }
+   }
+  }
+ }
+}

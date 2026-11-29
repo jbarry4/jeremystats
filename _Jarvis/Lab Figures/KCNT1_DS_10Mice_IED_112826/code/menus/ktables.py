@@ -2,8 +2,7 @@
 made again on the nine mice with 20 Lock events or more (kload: m531 drawn, never tested) and DS2's share missing, not 0,
 for a mouse with no DS types.
 
-  per_mouse_values_and_tests.csv   every measure, every mouse, every test; one row per measure and version (as recorded,
-                                   contact 43 treated as bad)
+  per_mouse_values_and_tests.csv   every measure, every mouse, every test; one row per measure (round 2)
   battery_top60_<filter set>_<version>.csv   the frozen battery's strongest 60 measures per contrast (copied as made)
   root_canal_classes_per_mouse.csv  Root Canal's classes per mouse (Halo and Strict workflows)
   ml_runs.csv                      every ML run: models at the bar per target, the best held-out score, the placement-only model
@@ -35,7 +34,7 @@ def bt_words(s):
 
 
 rows = []
-for version, name in (("as recorded", "kres2.pkl"), ("contact 43 treated as bad", "kres2_c43.pkl")):
+for version, name in (("round 3", "kres2.pkl"),):          # round 3: PTEN borders, the 87 hand-sorted IEDs out, contacts 42 and 43 made again
     S = kload.load(name)
     labs = S["labs"]
     for k, m in S["m"].items():
@@ -56,7 +55,7 @@ pm.to_csv(os.path.join(OUT, "per_mouse_values_and_tests.csv"), index=False)
 print("per_mouse_values_and_tests.csv", len(pm), "rows (m531 out of every test)")
 
 # the frozen battery's own tables, as made (the battery's 20-event floor already leaves m531 out); never the abandoned gain fix
-for src, tag in (("tables", "as_recorded"), ("tables_c43", "contact43_bad")):
+for src, tag in (("tables", "round3"),):
     for f in sorted(os.listdir(os.path.join(HERE, src))):
         if f.startswith("battery_top60_per_contrast_") and "fix43" not in f:
             shutil.copy2(os.path.join(HERE, src, f), os.path.join(OUT, f.replace(".csv", "_%s.csv" % tag)))
@@ -74,7 +73,7 @@ for nm in ML["order"]:
                    "best_model": b.get("model"), "placement_only_best": s.get("nuisance_best")})
 pd.DataFrame(mr).to_csv(os.path.join(OUT, "ml_runs.csv"), index=False)
 T = json.load(open(os.path.join(HERE, "ktext.json"), encoding="utf-8"))
-fl = [{"label_set": f["name"], "version": "contact 43 treated as bad" if f["version"] == "c43" else "as recorded", "shuffled": f["shuffled"],
+fl = [{"label_set": f["name"], "version": "round 2 (ML not rerun)", "shuffled": f["shuffled"],
        "het_hom_pairs_in_band_order": f["hvh_follow"], "dose_abs_rho_with_band_start": f["dose_follow"],
        "het_vs_hom_at_the_bar": f["hvh_pass"], "het_vs_hom_models": f["hvh_n"], "dose_at_the_bar": f["dose_pass"], "dose_models": f["dose_n"],
        "labels": ", ".join("%s %s" % (l, g) for l, g in sorted(f["labels"].items()))} for f in T.get("A3_follow") or []]

@@ -20,7 +20,7 @@ from backend import vacc  # noqa: E402
 AMBER = os.path.join(os.environ["LOCALAPPDATA"], "Jarvis", "er2", "amber")
 cfg = vacc.load_config(os.path.join(APP, "GUI_logs"))
 V = "/gpfs2/scratch/sakhava1/kcnt1_n10/iedv"
-PLAN = [(V + "/er2home/Jarvis/er2/amber", "v6", 10), (V + "/er2home/Jarvis/er2/amber", "v8", 11)]   # no contact 43 bundle: 43 is fixed in every read
+PLAN = [(V + "/er2home/Jarvis/er2/amber", "v6", 15), (V + "/er2home/Jarvis/er2/amber", "v8", 16)]   # round 2   # no contact 43 bundle: 43 is fixed in every read
 for root, es, want in PLAN:
     dst = os.path.join(AMBER, "v%d" % want)
     if os.path.isdir(dst):

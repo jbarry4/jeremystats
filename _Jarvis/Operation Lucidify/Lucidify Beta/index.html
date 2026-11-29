@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucidify Beta</title>
+<style>
+  :root {
+    --bg: #0f1216; --panel: #161b21; --line: #262d36; --text: #d9dee5; --dim: #8a94a1; --accent: #5fb3ff;
+    --ok: #52c483; --warn: #e6b34d; --bad: #e0605a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.35 system-ui, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  h1 { font-size: 15px; margin: 0; letter-spacing: .04em; font-weight: 600; }
+  h1 span { color: var(--dim); font-weight: 400; }
+  .group { display: flex; align-items: center; gap: 6px; }
+  label { color: var(--dim); }
+  select, input, button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; font: inherit; }
+  input[type=range] { padding: 0; width: 80px; }
+  button { cursor: pointer; }
+  button.primary { background: #1d4f7c; border-color: #2a6aa3; }
+  button.stop { background: #5a2323; border-color: #7a2f2f; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .pill { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: #2b5c41; }
+  .pill.warn { color: var(--warn); border-color: #6b5626; }
+  .pill.bad { color: var(--bad); border-color: #6b2d2a; }
+  #stats { color: var(--dim); font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: 1fr 290px; gap: 0; height: calc(100vh - 92px); min-height: 520px; }
+  #panels { display: grid; grid-template-columns: 34px 1fr 1fr 1fr 48px; grid-template-rows: 22px 1fr 34px; padding: 8px 10px 0 6px; min-width: 0; }
+  .ptitle { font-size: 12px; color: var(--dim); text-align: center; align-self: end; padding-bottom: 3px; }
+  .ptitle b { color: var(--text); font-weight: 600; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .cell { position: relative; border: 1px solid var(--line); background: #0b0e11; margin: 0 3px; min-width: 0; }
+  #chlab, #depth { position: relative; }
+  #chlab div, #depth div { position: absolute; font-size: 9px; color: var(--dim); cursor: pointer; user-select: none; transform: translateY(-50%); }
+  #chlab div { right: 2px; }
+  #chlab div.bad { color: var(--bad); text-decoration: line-through; }
+  #depth div { left: 4px; cursor: default; }
+  .cbar { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--dim); margin: 6px 3px 0; }
+  .cbar canvas { height: 8px; flex: 1; border-radius: 2px; }
+  aside { border-left: 1px solid var(--line); padding: 10px 12px; overflow: auto; }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 14px 0 6px; font-weight: 600; }
+  aside h2:first-child { margin-top: 0; }
+  .row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .row input[type=text] { flex: 1; min-width: 0; }
+  ul { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+  li { padding: 3px 0; border-bottom: 1px solid var(--line); color: var(--dim); word-break: break-word; }
+  li b { color: var(--text); font-weight: 500; }
+  .note { color: var(--dim); font-size: 11px; }
+  #err { color: var(--warn); font-size: 12px; }
+  #empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); text-align: center; pointer-events: none; padding: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } #panels { height: 70vh; } aside { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>LUCIDIFY <span>beta receiver</span></h1>
+  <div class="group">
+    <select id="mode"><option value="rig">Rig (live)</option><option value="replay">Replay (recorded)</option></select>
+    <input id="host" type="text" size="18" title="rig address:port">
+    <button id="go" class="primary">Activate</button>
+  </div>
+  <span id="state" class="pill">idle</span>
+  <span id="stats"></span>
+  <span id="err"></span>
+</header>
+<header style="padding-top:6px;padding-bottom:6px">
+  <div class="group"><label>Window</label>
+    <select id="win"><option>2</option><option selected>4</option><option>8</option><option>15</option><option>30</option></select><label>s</label></div>
+  <div class="group"><label>Trace gain</label><input id="gain" type="range" min="0.2" max="6" step="0.1" value="0.9"></div>
+  <div class="group"><label>CSD smooth</label><input id="smooth" type="range" min="0" max="3" step="0.25" value="1"><span id="smoothv" class="note">1</span></div>
+  <div class="group"><label>Theta smooth</label><input id="tsmooth" type="range" min="0" max="3" step="0.25" value="1"><span id="tsmoothv" class="note">1</span></div>
+  <button id="notch" class="on" title="60/120/180 Hz notch on the LFP copy">60 Hz notch</button>
+  <button id="hold" title="freeze the colour ranges">Hold scale</button>
+  <button id="pause">Pause</button>
+</header>
+<main>
+  <section id="panels">
+    <div></div>
+    <div class="ptitle"><b>Voltage traces</b> · 1250 Hz LFP</div>
+    <div class="ptitle"><b>CSD raster</b> · sinks blue</div>
+    <div class="ptitle"><b>Theta CSD raster</b> · 4–12 Hz</div>
+    <div class="ptitle">µm</div>
+
+    <div id="chlab"></div>
+    <div class="cell"><canvas id="cTr"></canvas><div id="empty">Pick a source and press <b>&nbsp;Activate</b>.</div></div>
+    <div class="cell"><canvas id="cCsd"></canvas></div>
+    <div class="cell"><canvas id="cTh"></canvas></div>
+    <div id="depth"></div>
+
+    <div></div>
+    <div class="cbar"><span id="trScale">—</span></div>
+    <div class="cbar"><span id="csdLo">−</span><canvas id="bar1" width="200" height="8"></canvas><span id="csdHi">+</span></div>
+    <div class="cbar"><span id="thLo">−</span><canvas id="bar2" width="200" height="8"></canvas><span id="thHi">+</span></div>
+    <div></div>
+  </section>
+  <aside>
+    <h2>Depth checkpoint</h2>
+    <div class="row"><input id="depthv" type="text" placeholder="depth on the readout, µm" inputmode="decimal"><button id="mark" class="primary">Mark</button></div>
+    <div class="row"><input id="notev" type="text" placeholder="note (optional)"></div>
+    <div class="note">Sent to Cheetah as an event (saved in Events.nev while recording) and always logged here in checkpoints.csv.</div>
+    <ul id="cps"></ul>
+    <h2>Cheetah events</h2>
+    <ul id="evs"><li>none yet</li></ul>
+    <h2>Contacts</h2>
+    <div class="note">Click a channel number to mark it bad (it is interpolated from its neighbours for the CSDs). Channel 1 is drawn at the top, 20 µm per contact.</div>
+    <div class="row" style="margin-top:6px"><span class="note">Bad:</span><span id="badl" class="note"></span></div>
+    <h2>Keep</h2>
+    <div class="row"><button id="save">Save last 60 s</button></div>
+    <div id="saved" class="note"></div>
+    <h2>Source</h2>
+    <div id="meta" class="note"></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let ST = null, paused = false, hold = false, held = null, ema = {tr: 0, csd: 0, th: 0};
+
+function jet(v) {           // v in [0,1] -> [r,g,b]
+  const r = Math.min(1, Math.max(0, 1.5 - Math.abs(4 * v - 3)));
+  const g = Math.min(1, Math.max(0, 1.5 - Math.abs(4 * v - 2)));
+  const b = Math.min(1, Math.max(0, 1.5 - Math.abs(4 * v - 1)));
+  return [r * 255 | 0, g * 255 | 0, b * 255 | 0];
+}
+const LUT = Array.from({length: 256}, (_, i) => jet(i / 255));
+for (const id of ['bar1', 'bar2']) {
+  const c = $(id), x = c.getContext('2d'), im = x.createImageData(200, 8);
+  for (let i = 0; i < 200; i++) { const [r, g, b] = LUT[Math.round(i / 199 * 255)];
+    for (let j = 0; j < 8; j++) { const k = (j * 200 + i) * 4; im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b; im.data[k + 3] = 255; } }
+  x.putImageData(im, 0, 0);
+}
+
+function fit(c) {
+  const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  const w = Math.max(10, Math.round(r.width * d)), h = Math.max(10, Math.round(r.height * d));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  return [w, h];
+}
+
+async function post(path, body) {
+  const r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+  return r.json();
+}
+
+function labels(n, bad) {
+  const L = $('chlab'), D = $('depth'), h = L.getBoundingClientRect().height;
+  if (L.dataset.n != n || L.dataset.h != Math.round(h) || L.dataset.bad != bad.join(',')) {
+    L.innerHTML = ''; D.innerHTML = '';
+    const step = h / n, every = step < 9 ? 4 : step < 12 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const y = (i + 0.5) * step;
+      if (i % every === 0 || bad.includes(i + 1)) {
+        const e = document.createElement('div'); e.textContent = i + 1; e.style.top = y + 'px';
+        if (bad.includes(i + 1)) e.className = 'bad';
+        e.title = 'CSC' + (i + 1) + ' — click to mark bad / good';
+        e.onclick = () => post('/api/bad', {ch: i + 1}).then(s => { ST = s; });
+        L.appendChild(e);
+      }
+      if (i % 8 === 0) { const d = document.createElement('div'); d.textContent = i * (ST ? ST.pitch_um : 20); d.style.top = y + 'px'; D.appendChild(d); }
+    }
+    L.dataset.n = n; L.dataset.h = Math.round(h); L.dataset.bad = bad.join(',');
+  }
+}
+
+function scaleOf(key, v) {
+  if (hold && held) return held[key];
+  ema[key] = ema[key] ? 0.85 * ema[key] + 0.15 * v : v;
+  return ema[key];
+}
+
+function drawRaster(cid, data, rows, cols, nCh, vmax) {
+  const c = $(cid), [W, H] = fit(c), x = c.getContext('2d');
+  x.fillStyle = '#0b0e11'; x.fillRect(0, 0, W, H);
+  const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+  const ox = off.getContext('2d'), im = ox.createImageData(cols, rows);
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+    let v = data[r * cols + k] / (2 * vmax) + 0.5; v = v < 0 ? 0 : v > 1 ? 1 : v;
+    const [R, G, B] = LUT[v * 255 | 0], p = (r * cols + k) * 4;
+    im.data[p] = R; im.data[p + 1] = G; im.data[p + 2] = B; im.data[p + 3] = 255;
+  }
+  ox.putImageData(im, 0, 0);
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  const step = H / nCh;            // CSD row i belongs to channel i+2: one contact in from each end
+  x.drawImage(off, 0, step, W, H - 2 * step);
+}
+
+function drawTraces(tr, nCh, cols, vscale, bad) {
+  const c = $('cTr'), [W, H] = fit(c), x = c.getContext('2d');
+  x.fillStyle = '#0b0e11'; x.fillRect(0, 0, W, H);
+  const step = H / nCh, g = parseFloat($('gain').value), k = vscale > 0 ? (step * g) / (2 * vscale) : 0;
+  const dx = W / cols;
+  for (let ch = 0; ch < nCh; ch++) {
+    const y0 = (ch + 0.5) * step, isBad = bad.includes(ch + 1);
+    x.strokeStyle = isBad ? 'rgba(224,96,90,.45)' : (ch % 2 ? '#9fc6ea' : '#c9dcef');
+    x.lineWidth = Math.max(1, dx * 0.9);
+    x.beginPath();
+    for (let i = 0; i < cols; i++) {
+      const p = (ch * cols + i) * 2, X = i * dx + dx / 2;
+      x.moveTo(X, y0 - tr[p + 1] * k); x.lineTo(X, y0 - tr[p] * k + 0.5);
+    }
+    x.stroke();
+  }
+}
+
+function fmt(v) { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : v.toFixed(a < 10 ? 1 : 0); }
+
+async function frame() {
+  if (!paused && ST && ST.active) {
+    try {
+      const cols = Math.max(100, Math.min(1200, Math.round($('cCsd').getBoundingClientRect().width)));
+      const q = `/api/view?s=${$('win').value}&cols=${cols}&smooth=${$('smooth').value}&tsmooth=${$('tsmooth').value}`;
+      const r = await fetch(q);
+      if (r.status === 200) {
+        const buf = await r.arrayBuffer(), hl = new DataView(buf).getUint32(0, true);
+        const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
+        const body = buf.slice(4 + hl), f = new Float32Array(body);
+        const n = head.n_ch, C = head.cols, R = head.csd_rows;
+        const tr = f.subarray(0, n * C * 2), c1 = f.subarray(n * C * 2, n * C * 2 + R * C), c2 = f.subarray(n * C * 2 + R * C);
+        const s = {tr: scaleOf('tr', head.scale_traces), csd: scaleOf('csd', head.scale_csd), th: scaleOf('th', head.scale_theta)};
+        if (hold && !held) held = s;
+        labels(n, head.bad);
+        drawTraces(tr, n, C, s.tr, head.bad);
+        drawRaster('cCsd', c1, R, C, n, s.csd || 1);
+        drawRaster('cTh', c2, R, C, n, s.th || 1);
+        $('trScale').textContent = `${head.seconds.toFixed(1)} s · row ≈ ±${fmt(s.tr / parseFloat($('gain').value))} µV`;
+        $('csdLo').textContent = '−' + fmt(s.csd); $('csdHi').textContent = '+' + fmt(s.csd);
+        $('thLo').textContent = '−' + fmt(s.th); $('thHi').textContent = '+' + fmt(s.th);
+        $('empty').style.display = 'none';
+      }
+    } catch (e) { /* server busy or gone: try again next tick */ }
+  }
+  setTimeout(frame, 250);
+}
+
+function li(html) { const e = document.createElement('li'); e.innerHTML = html; return e; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+
+function showStatus(s) {
+  ST = s;
+  const pill = $('state');
+  if (!s.active) { pill.textContent = 'idle'; pill.className = 'pill'; }
+  else if (s.connected) { pill.textContent = s.mode === 'rig' ? 'live from rig' : 'replaying'; pill.className = 'pill ok'; }
+  else { pill.textContent = 'connecting…'; pill.className = 'pill warn'; }
+  $('go').textContent = s.active ? 'Stop' : 'Activate';
+  $('go').className = s.active ? 'stop' : 'primary';
+  $('stats').textContent = s.active ? `${s.MB_per_s} MB/s · ${s.seconds_buffered} s buffered · gaps ${s.gaps}` +
+      (s.mode === 'rig' && s.lag_ms_median != null ? ` · lag ≈ ${s.lag_ms_median} ms` : '') : '';
+  $('err').textContent = s.error || '';
+  $('notch').className = s.notch ? 'on' : '';
+  $('badl').textContent = s.bad.join(', ') || 'none';
+  const cps = $('cps'); cps.innerHTML = '';
+  for (const c of s.checkpoints.slice().reverse())
+    cps.appendChild(li(`<b>${esc(c.depth_um)} µm</b> ${esc(c.note || '')} <span class="note">${c.local_time.slice(11, 19)}${c.cheetah_ts_us ? ' · in Cheetah' : c.sent_to_cheetah ? ' · sent' : ' · local only'}</span>`));
+  const evs = $('evs'); evs.innerHTML = '';
+  for (const e of s.events) evs.appendChild(li(`<b>${esc(e.text)}</b> <span class="note">${e.local}</span>`));
+  if (!s.events.length) evs.appendChild(li('none yet'));
+  const m = s.meta || {};
+  $('meta').innerHTML = s.active ? Object.entries(m).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${esc(k)}: ${esc((typeof v === 'object' ? JSON.stringify(v) : String(v)).slice(0, 140))}`).join('<br>') +
+      (s.session_dir ? `<br>log folder: ${esc(s.session_dir)}` : '') : 'not running';
+  if (s.active && s.mode) { $('mode').value = s.mode; $('mode').disabled = true; $('host').disabled = true; }
+  else { $('mode').disabled = false; $('host').disabled = false; }
+  if (!$('host').dataset.touched && !s.active) $('host').value = $('mode').value === 'rig' ? s.rig : s.replay_folder;
+}
+
+async function poll() {
+  try { showStatus(await (await fetch('/api/status')).json()); } catch (e) { $('state').textContent = 'receiver not running'; $('state').className = 'pill bad'; }
+  setTimeout(poll, 1000);
+}
+
+$('host').oninput = () => { $('host').dataset.touched = 1; };
+$('mode').onchange = () => { delete $('host').dataset.touched; if (ST) showStatus(ST); };
+$('go').onclick = async () => {
+  if (ST && ST.active) { showStatus(await post('/api/deactivate')); return; }
+  const mode = $('mode').value, v = $('host').value.trim(), body = {mode};
+  if (mode === 'rig') { const [h, p] = v.split(':'); body.host = h; if (p) body.port = +p; } else body.folder = v;
+  ema = {tr: 0, csd: 0, th: 0}; held = null;
+  showStatus(await post('/api/activate', body));
+};
+$('notch').onclick = async () => showStatus(await post('/api/notch', {on: !(ST && ST.notch)}));
+$('hold').onclick = () => { hold = !hold; held = null; $('hold').className = hold ? 'on' : ''; };
+$('pause').onclick = () => { paused = !paused; $('pause').className = paused ? 'on' : ''; $('pause').textContent = paused ? 'Paused' : 'Pause'; };
+$('smooth').oninput = () => $('smoothv').textContent = $('smooth').value;
+$('tsmooth').oninput = () => $('tsmoothv').textContent = $('tsmooth').value;
+$('mark').onclick = async () => {
+  const d = $('depthv').value.trim(); if (!d) { $('depthv').focus(); return; }
+  await post('/api/checkpoint', {depth: d, note: $('notev').value});
+  $('notev').value = '';
+};
+$('depthv').onkeydown = e => { if (e.key === 'Enter') $('mark').click(); };
+$('save').onclick = async () => { const r = await post('/api/save', {seconds: 60}); $('saved').textContent = r.saved || r.error; };
+poll(); frame();
+</script>
+</body>
+</html>

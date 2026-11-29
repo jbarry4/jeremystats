@@ -83,6 +83,9 @@ def source_measures(d, F):
 def best_si(d):
     ok = [(m, e) for m, e in d["splits"].items() if "err" not in e and e.get("si") is not None
           and min(e["n1"], e["n2"]) >= max(5, 0.05 * d["n"])]
+    if not ok and int(os.environ.get("KMIN_N", "5")) < 5:      # nothing passes the usual floor: the lower one (2026-11-28)
+        ok = [(m, e) for m, e in d["splits"].items() if "err" not in e and e.get("si") is not None
+              and min(e["n1"], e["n2"]) >= int(os.environ.get("KMIN_N", "5"))]
     if not ok:
         return None, None
     return max(ok, key=lambda p: p[1]["si"])
