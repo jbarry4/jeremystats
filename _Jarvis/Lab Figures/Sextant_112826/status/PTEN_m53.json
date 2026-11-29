@@ -1,0 +1,20 @@
+{
+ "i": 25,
+ "mouse": "m53",
+ "gid": "s844b9d764f72",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2024-07-03_11-46-54 (H3 Acute Video New).cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m53  DKO  R  entry AP -2.00 ML 1.03  tilts 2.5/7.5  size 0.90  depth c1 1644 c64 2868  [guess/guess/guess/guess]  146 s",
+ "ok": true
+}

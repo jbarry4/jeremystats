@@ -1,0 +1,20 @@
+{
+ "i": 52,
+ "mouse": "m536",
+ "gid": "s743281f71488",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2026-06-01_wheel_H3.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m536 WT   L  entry AP -2.15 ML -1.30  tilts -5.0/5.0  size 1.05  depth c1 1467 c64 2727  [guess/guess/guess/guess]  62 s",
+ "ok": true
+}

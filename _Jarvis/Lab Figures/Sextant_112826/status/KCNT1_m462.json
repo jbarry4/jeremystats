@@ -1,0 +1,20 @@
+{
+ "i": 41,
+ "mouse": "m462",
+ "gid": "s4beb142b2cdd",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2024-07-03_11-46-54 (H3 Acute Video New).cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m462 Het  L  entry AP -2.20 ML -1.85  tilts 0.0/0.0  size 0.95  depth c1 884 c64 2144  [guess/guess/guess/guess]  62 s",
+ "ok": true
+}

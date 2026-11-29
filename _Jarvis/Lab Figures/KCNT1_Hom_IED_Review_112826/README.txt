@@ -46,6 +46,17 @@ My call (shown on every card with its reason; the "What I would do" section of t
 Code: _Jarvis/Lab Figures/KCNT1_DS_10Mice_112826/code/ied/ (make_hom_json.py, ied_cands2.py and its sbatch on the VACC,
 render.py, shape numbers, build.py, my_overrides.json, my_notes.json).
 
+THE BANDS (2026-11-28, evening): bands.html ("Pick the bands" on the review page) shows each of the ten recordings' average
+CSD over every event and the whole shank, with the band the KCNT1 room's DS1 / DS2 algorithms work in (room 953d3a5a81a7 v3 /
+v4; data in bands_data.json, made by code/ied/make_bands_data.py). Drag, click or nudge a band; tick "This one is set" per
+recording. Your bands save to bands.json (the server's /api/bands; the last save is kept as bands.prev.json). They will be
+used for both sets in the VACC rerun (the KCNT1 IED border, then the battery and the ML battery).
+
+BORDERS AND THE WT CHECK (2026-11-28): borders.html compares the Halo 5% grace set under the old (PTEN) and the new (KCNT1,
+from the user's 87 round-3 passes) IED border (code: borders.py). wt_check.html looks at the 11 WT events the new border puts
+in the IED class: one whole-shank saturation artifact, listed twice in the Lock set, and 9 real, very large DS (code:
+make_wt_json.py, wt_check.py and its sbatch on the VACC, hom_clip.py, shape_extra.py, wt_analyze.py, wt_render.py, wt_page.py).
+
 ROUND 3 (what the page shows now): 90 single spikes with a thin CSD sink (the deepest sink lasts 10 ms or less at half
 depth): m1603 6, m306 36, m1604 48, from round 2's IEDs and the user's round-2 passes, minus anything failed. Every card starts
 as Pass; the user fails anything odd. Round 2 (with the double / triple spikes and wide sinks) is kept in round2/.

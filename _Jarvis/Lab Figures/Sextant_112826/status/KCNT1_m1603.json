@@ -1,0 +1,20 @@
+{
+ "i": 62,
+ "mouse": "m1603",
+ "gid": "s655a06b22296",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2026-06-01_wheel_H3.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m1603 Hom  L  entry AP -1.85 ML -1.26  tilts -2.5/5.0  size 1.05  depth c1 1133 c64 2393  [guess/guess/guess/guess]  91 s",
+ "ok": true
+}

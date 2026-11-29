@@ -1,0 +1,20 @@
+{
+ "i": 56,
+ "mouse": "m591",
+ "gid": "s8fbd2b35b56b",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2025-11-12_15-08-56_wheel_test.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m591 WT   L  entry AP -2.10 ML -1.20  tilts -5.0/5.0  size 0.95  depth c1 1737 c64 2997  [guess/guess/guess/guess]  47 s",
+ "ok": true
+}

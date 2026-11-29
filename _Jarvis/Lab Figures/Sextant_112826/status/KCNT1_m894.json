@@ -1,0 +1,20 @@
+{
+ "i": 61,
+ "mouse": "m894",
+ "gid": "s11e3dde737a6",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahLastConfiguration.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m894 WT   L  entry AP -2.40 ML -1.50  tilts 0.0/0.0  size 0.95  depth c1 1137 c64 2397  [guess/guess/guess/guess]  63 s",
+ "ok": true
+}

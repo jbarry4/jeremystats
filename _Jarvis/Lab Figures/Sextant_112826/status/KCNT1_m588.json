@@ -1,0 +1,20 @@
+{
+ "i": 55,
+ "mouse": "m588",
+ "gid": "sd8526842fb00",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2026-06-01_wheel_H3.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m588 Hom  L  entry AP -2.05 ML -1.85  tilts 0.0/0.0  size 1.15  depth c1 1000 c64 2260  [guess/guess/guess/guess]  62 s",
+ "ok": true
+}
