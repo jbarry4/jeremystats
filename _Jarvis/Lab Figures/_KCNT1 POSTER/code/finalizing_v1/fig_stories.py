@@ -1,0 +1,441 @@
+"""B, C, D (poster Finalizing v1): the three dentate spike stories of the Tight-border story menu (2026-11-29,
+KCNT1_DS_10Mice_IED_112826/story/KCNT1_DS_Story_Menu_Tight_bars_fixed_112926.pdf), redrawn at print size in the poster's look.
+The user (JeremyDraft comment on the old "Where discharges start" card): "Replace this part with the 3 new stories ... use the
+figures that best fit here."
+
+Every number comes from the menu's own code (kstory_tight.py: the same events, the same fits), so the poster and the menu
+agree to the digit:
+  events   every DS of the Tight KCNT1 IED border (contacts 42 and 43 rebuilt; no IED taken out of the pool), 9 mice
+           (2 WT, 4 Het, 3 Hom); a tenth (WT, 10 DS) is below the 20-DS floor and in no test or figure
+  spike level, the main test   every DS, the mouse as a random effect: a linear mixed model (REML, the best converged fit of
+           four optimizers), or a binomial one for a yes/no per DS (adaptive Gauss-Hermite); genotype pairs and gene dose by
+           t with mice minus fixed effects degrees of freedom
+  bars     comparison intervals from that same fit (Goldstein-Healy, solved exactly for the three pairs): two bars do not
+           overlap exactly when that pair's P < 0.05, so the bars and the brackets always agree
+  mice     Spearman with gene dose over the nine mice, exact P over all 1,260 relabelings
+  B  Story 1, place: the DS's current sink reaches the outer molecular layer more often with gene dose
+  C  Story 2, power: the rise of fast activity after each DS is gone in Hom mice
+  D  Story 3, shape: the DS gets briefer with gene dose; its size and fast power do not change
+Writes B_story1.png, C_story2.png, D_story3.png and stories_numbers.json (the numbers the captions quote) to the assets.
+
+  python fig_stories.py"""
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUTDIR = os.environ.get("FV1_ASSETS", os.path.normpath(os.path.join(HERE, "..", "..", "Finalizing_v1_assets")))
+KROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "KCNT1_DS_10Mice_IED_112826"))
+sys.path.insert(0, os.path.join(KROOT, "code", "story"))
+os.environ["KSTORY_OUT"] = os.path.join(OUTDIR, "_menu_scratch")          # the menu module never writes here: only imported
+import kstory_tight as KT  # noqa: E402
+import b4data as BD  # noqa: E402
+
+sys.path.insert(0, HERE)
+import style as S  # noqa: E402
+import matplotlib.ticker as mticker  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
+
+GORD = ("WT", "Het", "Hom")
+TESTED, GENO = KT.TESTED, KT.GENO
+NMICE = {g: sum(GENO[l] == g for l in TESTED) for g in GORD}
+GC = S.GENO
+OML_C, MML_C, IML_C = "#F7D2BD", "#F6C9CE", "#FBE4E6"     # the dentate's thirds, as in the circuit figure (fig_dg.py)
+NUM = {}
+W = 15.0                    # every story figure spans the card (in)
+AY, AH = 0.78, 1.55         # the axes' top and height (in): title, then a line of numbers, then the panel
+H = 2.98
+
+
+def pstr(p):
+    return KT.pq(p)
+
+
+def peq(p):
+    """'P = 0.015' or 'P < 0.0001'."""
+    s = pstr(p)
+    return "P " + s if s.startswith("<") else "P = " + s
+
+
+# ================================================================================================ the panels
+def letter(fig, x, k, title, sub=None):
+    """a panel's letter and title, and under them a line of its numbers (soft)."""
+    S.text_at(fig, x, 0.0, k, fontsize=S.TITLE + 2, fontweight="bold")
+    S.title(fig, x + 0.3, 0.02, title)
+    if sub:
+        S.text_at(fig, x + 0.3, 0.35, KT.um(sub), fontsize=S.SMALL + 0.5, color=S.SOFT, linespacing=1.1)
+
+
+def brackets(ax, items, lo, hi, fs=S.SMALL + 0.5, pad_lo=0.08):
+    """pair brackets above the data for every pair with P < 0.05, 'stars P = ...' over each, laid out in physical units (rows
+    never touch whatever the data range), shortest span lowest; sets the y limits to make their room. Returns the top of the
+    data (where tick labels may go)."""
+    sig = sorted([(min(a, b), max(a, b), p) for a, b, p in items if p is not None and np.isfinite(p) and p < 0.05],
+                 key=lambda s: s[1] - s[0])
+    rows, assign = [], []
+    for x0, x1, _p in sig:
+        r = 0
+        while r < len(rows) and not all(x1 + 0.1 < a0 or x0 - 0.1 > a1 for a0, a1 in rows[r]):
+            r += 1
+        if r == len(rows):
+            rows.append([])
+        rows[r].append((x0, x1))
+        assign.append(r)
+    Hin = ax.get_position().height * ax.figure.get_size_inches()[1]
+    row = (fs * 1.2 + 7.0) / 72.0
+    gap, head = 0.1, 0.03
+    span = (hi - lo) or abs(hi) or 1.0
+    ymin = lo - pad_lo * span
+    need = (len(rows) * row + gap + head) if rows else 0.06
+    D = (hi - ymin) / max(0.3, 1.0 - need / Hin)
+    per_in = D / Hin
+    tick = 3.5 / 72.0 * per_in
+    y1 = hi + (gap + 3.5 / 72.0) * per_in
+    for (x0, x1, p), r in zip(sig, assign):
+        ins = 0.06 * (len(rows) - 1 - r)
+        x0, x1 = x0 + ins, x1 - ins
+        yb = y1 + r * row * per_in
+        ax.plot([x0, x0, x1, x1], [yb - tick, yb, yb, yb - tick], color=S.INK, lw=1.0, clip_on=False, solid_capstyle="butt")
+        ax.text((x0 + x1) / 2, yb + 1.5 / 72.0 * per_in, "%s %s" % (KT.stars(p), peq(p)), ha="center", va="bottom", fontsize=fs,
+                color=S.INK)
+    ax.set_ylim(ymin, ymin + D)
+    return hi + 0.04 * span
+
+
+DOT = 8.0         # a mouse's dot (pt)
+
+
+def dots_and_bars(ax, xg, ys, est, color):
+    """the mice as dots left of the genotype's tick (a small one-sided swarm, in points), its mean and comparison interval right."""
+    W_in = ax.get_position().width * ax.figure.get_size_inches()[0]
+    H_in = ax.get_position().height * ax.figure.get_size_inches()[1]
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    px, py = (x1 - x0) / (W_in * 72), (y1 - y0) / (H_in * 72)
+    placed = []
+    for v in sorted(ys):                                  # three places side by side, all inside the genotype's own column
+        best, best_d = None, -1.0
+        for xo in (-9.5, -9.5 + 0.7 * DOT, -9.5 - 0.7 * DOT):
+            d_ = min([np.hypot(xo - a, (v - b) / py) for a, b in placed] or [1e9])
+            if d_ >= 0.75 * DOT:
+                best = xo
+                break
+            if d_ > best_d:
+                best, best_d = xo, d_
+        placed.append((best, v))
+    ax.scatter([xg + a * px for a, _b in placed], [b for _a, b in placed], s=DOT ** 2, color=color, edgecolor="white", lw=0.7,
+               zorder=4)
+    e, lo, hi = est
+    ax.errorbar([xg + 7.5 * px], [e], yerr=[[e - lo], [hi - e]], fmt="o", ms=9, mfc=color, mec=S.INK, mew=1.1, ecolor=S.INK,
+                elinewidth=1.7, capsize=4.5, capthick=1.5, zorder=6)
+
+
+def geno_x(ax, unit="mice", n=None):
+    ax.set_xticks(range(3))
+    n = n or NMICE
+    ax.set_xticklabels(["%s\n%s" % (g, ("{:,} %s" % unit).format(n[g]) if g == "WT" or unit == "DS" else "{:,}".format(n[g]))
+                        for g in GORD])
+    for tl, g in zip(ax.get_xticklabels(), GORD):
+        tl.set_color(GC[g])
+    ax.tick_params(axis="x", length=0, pad=5)
+
+
+def geno_panel(fig, x, w, per_event, ylabel, how="median", log=False, scale=1.0, ref=None, yfmt=None):
+    """one panel, one framework (the menu's geno_panel at print size): dots = each mouse (its median DS, or its % of DS);
+    circle and bar = the genotype's mean and comparison interval from the spike-level model; brackets = that model's pair
+    tests. Returns the numbers for the panel's line (gene dose, the mice's Spearman)."""
+    ax = S.ax_at(fig, x, AY, w, AH)
+    per = {l: np.asarray(per_event[l], float) for l in TESTED if l in per_event}
+    per = {l: v[np.isfinite(v)] for l, v in per.items()}
+    vals = {l: (float(np.median(v)) if how == "median" else 100.0 * float(np.mean(v))) for l, v in per.items() if v.size}
+    if how == "share":
+        est, mi = KT.glmm_binom(per)
+    else:
+        mi = KT.mixed(per, log=log)
+        est = KT.cell_bars(mi, back=np.exp if log else None, scale=scale)
+    ax.set_xlim(-0.55, 2.55)
+    ys = list(vals.values()) + [v for g in GORD for v in est[g][1:]]
+    lo, hi = min(ys), max(ys)
+    top = brackets(ax, [(GORD.index(a), GORD.index(b), mi.get(a + "_" + b)) for a, b in (("WT", "Het"), ("WT", "Hom"), ("Het", "Hom"))],
+                   lo, hi)
+    for k, g in enumerate(GORD):
+        dots_and_bars(ax, k, [vals[l] for l in TESTED if GENO[l] == g and l in vals], est[g], GC[g])
+    if ref is not None:
+        ax.axhline(ref, color=S.FAINT, lw=1.0, zorder=0)
+    y0 = ax.get_ylim()[0]
+    top_t = min(max(top, hi + 0.12 * (hi - lo)), 100.0) if how == "share" else top
+    tk = mticker.MaxNLocator(nbins=4, steps=[1, 2, 2.5, 5, 10]).tick_values(y0, top_t)
+    ax.set_yticks([t_ for t_ in tk if y0 <= t_ <= top_t + 1e-9])
+    if yfmt:
+        ax.yaxis.set_major_formatter(mticker.FuncFormatter(yfmt))
+    geno_x(ax)
+    ax.set_ylabel(ylabel)
+    r_, p_ = KT.exact_rho(vals)
+    words = "gene dose %s · mice ρ %+.2f, %s" % (peq(mi.get("dose")), r_, peq(p_))
+    return ax, mi, vals, (r_, p_), est, words
+
+
+def violins(ax, per_mouse, ylabel, clip=None, logmodel=False):
+    """every DS of each genotype as a violin (its IQR bar and median), brackets from the spike-level model's pair tests."""
+    mi = KT.mixed(per_mouse, log=logmodel)
+    df = KT.ES.frame(per_mouse)
+    data = [df.value[df.geno == g].values for g in GORD]
+    if clip:
+        data = [np.clip(d, clip[0], clip[1]) for d in data]
+    vp = ax.violinplot(data, positions=range(3), widths=0.8, showextrema=False)
+    for b, g in zip(vp["bodies"], GORD):
+        b.set_facecolor(GC[g]); b.set_edgecolor("none"); b.set_alpha(0.45)
+    for i, d in enumerate(data):
+        q1, q2, q3 = np.percentile(d, [25, 50, 75])
+        ax.plot([i, i], [q1, q3], color=S.INK, lw=3.2, solid_capstyle="butt", zorder=4)
+        ax.scatter([i], [q2], s=46, color="white", edgecolor=S.INK, lw=1.1, zorder=5)
+    lo, hi = min(np.min(d) for d in data), max(np.max(d) for d in data)
+    ax.set_xlim(-0.6, 2.6)
+    brackets(ax, [(GORD.index(a), GORD.index(b), mi.get(a + "_" + b)) for a, b in (("WT", "Het"), ("WT", "Hom"), ("Het", "Hom"))],
+             lo, hi, pad_lo=0.03)
+    geno_x(ax, "DS", {g: int((df.geno == g).sum()) for g in GORD})
+    ax.set_ylabel(ylabel)
+    return mi
+
+
+def ecdf(ax, per_mouse, grid, xlabel, ylabel):
+    """each mouse's cumulative distribution (thin) and each genotype's mean of its mice (thick, 95% band from redrawing the mice)."""
+    rng = np.random.RandomState(2)
+    for g in GORD:
+        C = []
+        for l in TESTED:
+            if GENO[l] != g:
+                continue
+            x = np.asarray(per_mouse.get(l, []), float)
+            x = x[np.isfinite(x)]
+            if x.size < 10:
+                continue
+            C.append(np.searchsorted(np.sort(x), grid, side="right") / x.size)
+            ax.plot(grid, C[-1], color=GC[g], lw=0.9, alpha=0.6, zorder=2)
+        C = np.array(C)
+        if len(C) > 1:
+            boots = np.array([C[rng.randint(0, len(C), len(C))].mean(axis=0) for _ in range(1000)])
+            ax.fill_between(grid, np.percentile(boots, 2.5, axis=0), np.percentile(boots, 97.5, axis=0), color=GC[g], alpha=0.16, lw=0,
+                            zorder=1)
+        ax.plot(grid, C.mean(axis=0), color=GC[g], lw=3.0, zorder=3)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_ylim(0, 1.01)
+    ax.set_xlim(grid[0], grid[-1])
+    ax.set_yticks([0, 0.5, 1.0])
+    ax.set_yticklabels(["0", "0.5", "1"])
+
+
+def geno_legend(ax, loc, lw=3.0):
+    """WT / Het / Hom (with their mice) as a small line legend."""
+    hs = [Line2D([0], [0], color=GC[g], lw=lw) for g in GORD]
+    ax.legend(hs, ["%s (%d)" % (g, NMICE[g]) for g in GORD], loc=loc, fontsize=S.SMALL + 0.5, handlelength=1.3, handletextpad=0.5,
+              labelspacing=0.25, borderaxespad=0.3, frameon=False)
+
+
+def save(fig, name):
+    S.save(fig, os.path.join(OUTDIR, name))
+    print("wrote", name)
+
+
+# ================================================================================================ B: Story 1, place
+def story1():
+    T, V = BD.spill(KT.MAIN)
+    fig = S.figure(W, H)
+    # a: the genotypes' mean CSD profiles by depth
+    letter(fig, 0.0, "a", "The average DS, by depth", "mean ± SE of the mice · ◄ where the sink ends")
+    a = S.ax_at(fig, 1.05, AY, 1.75, AH)
+    a.axhspan(1.3, 2.2, color=OML_C, zorder=0, lw=0)
+    a.axhspan(0.7, 1.3, color=MML_C, zorder=0, lw=0)
+    a.axhspan(0.0, 0.7, color=IML_C, zorder=0, lw=0)
+    a.axvline(0, color=S.FAINT, lw=1.0, zorder=1)
+    ends = {}
+    for g in GORD:
+        P_ = np.array([T[l]["mean_profile"] for l in TESTED if GENO[l] == g])
+        m = np.nanmean(P_, axis=0)
+        se = np.nanstd(P_, axis=0) / np.sqrt(len(P_))
+        ends[g] = KT.zero_cross(m, V)
+        a.fill_betweenx(V, m - se, m + se, color=GC[g], alpha=0.2, lw=0, zorder=2)
+        a.plot(m, V, color=GC[g], lw=2.6, zorder=3 + GORD.index(g))
+        a.plot([0.0], [ends[g]], marker="<", ms=10, color=GC[g], mec="white", mew=0.6, zorder=8, clip_on=False)
+    a.set_ylim(-0.45, 2.2); a.set_xlim(-1.12, 0.9)
+    a.set_yticks([0, 1, 2]); a.set_xticks([-1, 0, 0.5]); a.set_xticklabels(["−1", "0", "0.5"])
+    a.set_xlabel("CSD at the DS peak")
+    a.set_ylabel("Depth from the\ngranule layer")
+    a.text(0.02, 1.02, "← sink", transform=a.transAxes, fontsize=S.SMALL + 0.5, color="#2171B5", fontweight="bold", va="bottom")
+    a.text(0.98, 1.02, "source →", transform=a.transAxes, fontsize=S.SMALL + 0.5, color="#CB181D", fontweight="bold", va="bottom",
+           ha="right")
+    for v_, t_, bold in ((1.75, "outer\nmolecular\nlayer", True), (1.0, "middle", False), (0.35, "inner", False)):
+        a.text(1.04, v_, t_, transform=a.get_yaxis_transform(), fontsize=S.SMALL + 0.5, color=S.INK if bold else S.SOFT, va="center",
+               ha="left", fontweight="bold" if bold else "normal", linespacing=1.0)
+    # b: the share of DS reaching the outer layer (every DS a yes / no: still a sink at depth 1.4)
+    reach = {l: (T[l]["at14"][np.isfinite(T[l]["at14"])] < 0).astype(float) for l in TESTED}
+    bx, mib, vb, rpb, estb, wb = geno_panel(fig, 4.95, 1.75, reach, "DS whose sink reaches\nthe outer layer (%)", how="share")
+    letter(fig, 4.0, "b", "Reaching the outer layer", wb)
+    # c: whole distributions, each mouse
+    letter(fig, 7.75, "c", "Where each DS's sink ends", "thin: each mouse · thick: genotype mean")
+    c = S.ax_at(fig, 8.65, AY, 2.45, AH)
+    c.axvspan(1.3, 2.0, color=OML_C, zorder=0, lw=0)
+    ecdf(c, {l: T[l]["reach_all"] for l in TESTED}, np.linspace(1.0, 2.0, 201), "Depth where the sink ends", "Share of the\nmouse's DS")
+    c.set_xticks([1.0, 1.25, 1.5, 1.75, 2.0]); c.set_xticklabels(["1", "1.25", "1.5", "1.75", "2"])
+    c.text(1.65, 1.02, "outer molecular layer", transform=c.get_xaxis_transform(), fontsize=S.SMALL + 0.5, color=S.INK,
+           fontweight="bold", va="bottom", ha="center")
+    geno_legend(c, "upper left")
+    # d: spike level, every DS
+    d = S.ax_at(fig, 12.4, AY, 2.55, AH)
+    per_reach = {l: T[l]["reach_all"] for l in TESTED}
+    mid = violins(d, per_reach, "Depth where\nthe sink ends", clip=(1.0, 2.0))
+    d.axhspan(1.3, 2.0, color=OML_C, zorder=0, lw=0)
+    d.set_yticks([1.0, 1.5, 2.0]); d.set_yticklabels(["1", "1.5", "2"])
+    letter(fig, 11.45, "d", "Every DS", "gene dose %s (every DS)" % peq(mid.get("dose")))
+    save(fig, "B_story1.png")
+    upu = BD.um_per_unit()
+    NUM["s1"] = {"share": {g: [estb[g][0], estb[g][1], estb[g][2]] for g in GORD}, "share_mice": vb,
+                 "share_p": {k: mib.get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")}, "share_rho": rpb,
+                 "ends": ends, "ends_p": {k: mid.get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")},
+                 "um_per_unit": upu, "n_ds": {g: int(sum(T[l]["n"] for l in TESTED if GENO[l] == g)) for g in GORD}}
+
+
+# ================================================================================================ C: Story 2, power
+def story2():
+    z = BD.tf()
+    FR, TB = z["freqs"], z["tb"]
+    E = BD.evar(KT.MAIN)
+    BANDS7 = KT.BANDS7
+    per = {b: {l: E["%s|%s_near" % (l, b)] for l in TESTED} for b, _w in BANDS7}
+    mix_all = {b: KT.mixed(per[b]) for b, _w in BANDS7}
+    est_all = {b: KT.cell_bars(mix_all[b]) for b, _w in BANDS7}
+    fig = S.figure(W, H)
+    MAY = AY + 0.25                                         # the maps sit lower: their windows and names above them
+    MAH = AH - 0.25
+    # a: time-frequency maps, each genotype (each mouse against its own 150-50 ms before the DS, then the genotypes' median)
+    keep = FR >= 20
+    B_ = (TB >= -150) & (TB <= -50)
+    A_ = (TB >= 50) & (TB <= 150)
+    gm = (FR >= 30) & (FR <= 60)
+    maps, after = {}, {}
+    for g in GORD:
+        Ms = []
+        for l in TESTED:
+            if GENO[l] == g and l + "|map" in z.files:
+                m = z[l + "|map"]
+                Ms.append(m - m[:, B_].mean(axis=1, keepdims=True))
+        Ms = np.array(Ms)
+        maps[g] = np.median(Ms, axis=0) if len(Ms) > 2 else Ms.mean(axis=0)
+        after[g] = float(maps[g][np.ix_(gm, A_)].mean())
+    letter(fig, 0.0, "a", "Power around the DS", "black bars: the windows compared, before and after · striped: the DS itself")
+    f0 = FR[keep][0]
+    MW, MG = 1.55, 0.14
+    for k, g in enumerate(GORD):
+        ax = S.ax_at(fig, 0.95 + k * (MW + MG), MAY, MW, MAH)
+        im = ax.pcolormesh(TB, FR[keep], maps[g][keep], cmap="RdBu_r", vmin=-0.6, vmax=0.6, shading="nearest", rasterized=True)
+        ax.add_patch(Rectangle((-60, f0 * 0.9), 120, 400, facecolor="#dcdfe5", alpha=0.75, lw=0, zorder=3))
+        ax.add_patch(Rectangle((-60, f0 * 0.9), 120, 400, facecolor="none", edgecolor="#8f96a3", hatch="////", lw=0, alpha=0.6, zorder=3))
+        ax.axvline(0, color=S.INK, lw=1.0, ls=(0, (3, 2)), zorder=4)
+        ax.set_yscale("log"); ax.set_ylim(f0 * 0.97, 255)
+        ax.set_yticks([25, 50, 100, 200]); ax.set_yticklabels(["25", "50", "100", "200"] if k == 0 else [])
+        ax.minorticks_off()
+        ax.set_xticks([-200, 0, 200])
+        if k == 1:
+            ax.set_xlabel("Time from the DS (ms)")
+        if k == 0:
+            ax.set_ylabel("Frequency (Hz)")
+        tr = ax.get_xaxis_transform()
+        for x0, x1, lab, col in ((-150, -50, "before", S.INK), (-50, 50, "DS", S.SOFT), (50, 150, "after", S.INK)):
+            ax.plot([x0 + 8, x1 - 8], [1.05, 1.05], transform=tr, color=col, lw=3.0 if lab != "DS" else 1.4, solid_capstyle="butt",
+                    clip_on=False)
+        for s_ in ax.spines.values():
+            s_.set_visible(True); s_.set_linewidth(0.8); s_.set_color("#8E99A6")
+        S.text_at(fig, 0.95 + k * (MW + MG), MAY - 0.36, "%s (%d)" % (g, NMICE[g]), fontsize=S.NOTE + 0.5, color=GC[g],
+                  fontweight="bold")
+    cax = S.ax_at(fig, 0.95 + 3 * MW + 2 * MG + 0.1, MAY + 0.08, 0.1, MAH - 0.16)
+    cb = fig.colorbar(im, cax=cax, ticks=[-0.5, 0, 0.5])
+    cb.ax.set_yticklabels(["−0.5", "0", "+0.5"], fontsize=S.SMALL)
+    cb.outline.set_linewidth(0.6)
+    S.text_at(fig, 0.95 + 3 * MW + 2 * MG + 0.02, MAY - 0.36, "log2", fontsize=S.SMALL, color=S.SOFT)
+    # b: band by band, the genotypes' means and comparison intervals from the spike-level model; stars: gene dose
+    XB = 7.6
+    letter(fig, XB - 0.95, "b", "Band by band", "stars: falls with gene dose (every DS)")
+    bx = S.ax_at(fig, XB, AY, 3.55, AH)
+    bx.axhline(0, color=S.FAINT, lw=1.0)
+    offs = {"WT": -0.24, "Het": 0.0, "Hom": 0.24}
+    for g in GORD:
+        xs = np.arange(7) + offs[g]
+        es = np.array([est_all[b][g] for b, _w in BANDS7])
+        bx.plot(xs, es[:, 0], color=GC[g], lw=1.6, zorder=2, alpha=0.85)
+        bx.errorbar(xs, es[:, 0], yerr=[es[:, 0] - es[:, 1], es[:, 2] - es[:, 0]], fmt="o", ms=6.5, color=GC[g], mec="white", mew=0.6,
+                    ecolor=GC[g], elinewidth=1.5, capsize=3, capthick=1.3, zorder=4)
+    for i, (b, _w) in enumerate(BANDS7):
+        p_ = mix_all[b].get("dose")
+        if p_ is not None and p_ < 0.05:
+            bx.text(i, 1.0, KT.stars(p_), transform=bx.get_xaxis_transform(), ha="center", va="bottom", fontsize=S.NOTE, color=S.INK,
+                    clip_on=False)
+        if i:
+            bx.axvline(i - 0.5, color=S.GRID, lw=0.8, zorder=0)
+    bx.set_xticks(range(7))
+    bx.set_xticklabels(["1–4", "4–12", "15–\n30", "30–\n60", "60–\n100", "100–\n250", "MUA"])
+    bx.tick_params(axis="x", length=0, pad=4)
+    bx.set_xlabel("Frequency band (Hz)")
+    bx.set_ylabel("Power after ÷ before\nthe DS (log2)")
+    bx.set_xlim(-0.5, 6.5)
+    # c: 30-60 Hz, each mouse
+    cpan = geno_panel(fig, 13.2, 1.75, per["g30"], "30–60 Hz, after ÷\nbefore (log2)", ref=0.0)
+    letter(fig, 12.25, "c", "30–60 Hz, each mouse", cpan[5].replace(" · mice", "\nmice"))
+    save(fig, "C_story2.png")
+    med = {b: {l: float(np.nanmedian(per[b][l])) for l in TESTED} for b, _w in BANDS7}
+    NUM["s2"] = {"after": after, "g30_est": {g: list(est_all["g30"][g]) for g in GORD},
+                 "g30_p": {k: mix_all["g30"].get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")}, "g30_rho": cpan[3],
+                 "dose_p": {w: mix_all[b].get("dose") for b, w in BANDS7}, "g30_mice": med["g30"]}
+
+
+# ================================================================================================ D: Story 3, shape
+def story3():
+    d = BD.rc(KT.MAIN)
+    per = {f: {l: d[f][(d["lab"] == l) & (d["kind"] == "DS")] for l in TESTED} for f in ("hw", "hf", "amp")}
+    fig = S.figure(W, H)
+    pa = geno_panel(fig, 0.95, 1.75, per["hw"], "DS half-width (ms)", log=True)
+    letter(fig, 0.0, "a", "Half-width", pa[5].replace(" · mice", "\nmice"))
+    letter(fig, 3.6, "b", "Every DS, each mouse", "thin: each mouse · thick: genotype mean")
+    b = S.ax_at(fig, 4.55, AY, 2.6, AH)
+    ecdf(b, per["hw"], np.linspace(3, 18, 241), "DS half-width (ms)", "Share of the mouse's\nDS briefer than this")
+    geno_legend(b, "lower right")
+    pc = geno_panel(fig, 8.75, 1.75, per["amp"], "DS amplitude (µV)", yfmt=lambda v, _p: "{:,.0f}".format(v))
+    letter(fig, 7.8, "c", "Amplitude", pc[5].replace(" · mice", "\nmice"))
+    pdd = geno_panel(fig, 12.25, 1.75, per["hf"], "Power at the DS,\n240–420 Hz (dB)")
+    letter(fig, 11.3, "d", "Fast power", pdd[5].replace(" · mice", "\nmice"))
+    save(fig, "D_story3.png")
+    med = {f: {l: float(np.nanmedian(v)) for l, v in per[f].items()} for f in per}
+    NUM["s3"] = {"hw_est": {g: list(pa[4][g]) for g in GORD}, "hw_p": {k: pa[1].get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")},
+                 "hw_rho": pa[3], "amp_p": pc[1].get("dose"), "hf_p": pdd[1].get("dose"), "hw_mice": med["hw"],
+                 "amp_est": {g: list(pc[4][g]) for g in GORD}, "hf_est": {g: list(pdd[4][g]) for g in GORD},
+                 "amp_rho": pc[3], "hf_rho": pdd[3]}
+
+
+def clean(o):
+    if isinstance(o, dict):
+        return {str(k): clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return None if not np.isfinite(o) else float(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    return o
+
+
+if __name__ == "__main__":
+    which = sys.argv[1:] or ["1", "2", "3"]
+    old = os.path.join(OUTDIR, "stories_numbers.json")
+    if os.path.exists(old):
+        NUM.update(json.load(open(old, encoding="utf-8")))
+    if "1" in which:
+        story1()
+    if "2" in which:
+        story2()
+    if "3" in which:
+        story3()
+    json.dump(clean(NUM), open(old, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print("numbers ->", old)
