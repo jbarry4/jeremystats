@@ -1,0 +1,631 @@
+﻿Operation Lucidify survey  11/28/2026 20:39:51  on DESKTOP-TBDKE24
+
+==== Computer ====
+
+
+Caption        : Microsoft Windows 11 Pro for Workstations
+Version        : 10.0.26200
+OSArchitecture : 64-bit
+LastBootUpTime : 11/28/2026 8:19:54 PM
+RAM_GB         : 7.7
+FreeRAM_GB     : 2.8
+
+
+
+
+
+Name                                  NumberOfCores NumberOfLogicalProcessors MaxClockSpeed
+----                                  ------------- ------------------------- -------------
+Intel(R) Xeon(R) W-2104 CPU @ 3.20GHz             4                         4          3192
+
+
+
+
+DeviceID VolumeName     SizeGB FreeGB
+-------- ----------     ------ ------
+C:       Windows           930    377
+D:       DATA             3726   1162
+F:       Transfer_Drive    931    901
+
+
+
+
+Manufacturer Model                Domain   
+------------ -----                ------   
+HP           HP Z4 G4 Workstation WORKGROUP
+
+
+
+
+==== Load now (CPU %, top processes) ====
+13.4072737368676
+11.0603529631348
+14.9623095480281
+
+
+Name                       Id       CPU WS_MB
+----                       --       --- -----
+claude                  11180  108.6875   443
+explorer                 5608 58.328125   419
+claude                   8212 50.671875   264
+claude                  10640   40.9375   108
+claude                  12756     16.75   238
+StartMenuExperienceHost  7492 10.390625   168
+msedgewebview2          11628  9.109375   170
+java                    11376    8.6875    56
+svchost                  2084   7.90625    41
+sihost                   7164   7.53125    51
+WinTVTray               13912   6.96875    37
+RadeonSettings           5532  5.796875    21
+
+
+
+
+==== Network adapters ====
+
+
+Name                 : Ethernet 4
+InterfaceDescription : Intel(R) Ethernet Server Adapter I350-F2
+Status               : Disconnected
+LinkSpeed            : 0 bps
+MacAddress           : 00-1B-21-DE-60-D7
+
+Name                 : Ethernet
+InterfaceDescription : Intel(R) I210 Gigabit Network Connection
+Status               : Up
+LinkSpeed            : 1 Gbps
+MacAddress           : 3C-52-82-74-4A-39
+
+Name                 : DLSX
+InterfaceDescription : Intel(R) Ethernet Server Adapter I350-F2 #2
+Status               : Up
+LinkSpeed            : 1 Gbps
+MacAddress           : 00-1B-21-DE-60-D6
+
+Name                 : Ethernet 2
+InterfaceDescription : Intel(R) Ethernet Connection (2) I219-LM
+Status               : Disconnected
+LinkSpeed            : 0 bps
+MacAddress           : 3C-52-82-74-4A-38
+
+Name                 : Ethernet 3
+InterfaceDescription : Intel(R) Ethernet I210-T1 GbE NIC
+Status               : Disconnected
+LinkSpeed            : 0 bps
+MacAddress           : 68-05-CA-88-29-8D
+
+
+
+
+
+InterfaceAlias              IPAddress      PrefixLength
+--------------              ---------      ------------
+DLSX                        192.168.3.100            24
+Ethernet 4                  169.254.54.223           16
+Ethernet 3                  169.254.74.89            16
+Ethernet 2                  169.254.84.25            16
+Ethernet                    132.198.72.150           24
+Loopback Pseudo-Interface 1 127.0.0.1                 8
+
+
+
+
+InterfaceAlias NextHop     
+-------------- -------     
+Ethernet       132.198.72.1
+
+
+
+
+InterfaceAlias NetworkCategory IPv4Connectivity
+-------------- --------------- ----------------
+Ethernet                Public         Internet
+DLSX                    Public        NoTraffic
+
+
+
+
+==== Firewall ====
+
+Name    Enabled DefaultInboundAction
+----    ------- --------------------
+Domain     True        NotConfigured
+Private    True        NotConfigured
+Public     True        NotConfigured
+
+
+
+
+DisplayName                                             Action Profile
+-----------                                             ------ -------
+File and Printer Sharing (Spooler Service - RPC)         Allow  Public
+File and Printer Sharing (Spooler Service Worker - RPC)  Allow  Public
+File and Printer Sharing (NB-Name-In)                    Allow  Public
+File and Printer Sharing (Spooler Service - RPC-EPMAP)   Allow  Public
+File and Printer Sharing (NB-Session-In)                 Allow  Public
+File and Printer Sharing (Echo Request - ICMPv4-In)      Allow  Public
+File and Printer Sharing (SMB-In)                        Allow  Public
+File and Printer Sharing (Echo Request - ICMPv6-In)      Allow  Public
+File and Printer Sharing (NB-Datagram-In)                Allow  Public
+File and Printer Sharing (LLMNR-UDP-In)                  Allow  Public
+Cheetah 6.4.2 UDP NeuralynxFirmwareUpdater               Allow     Any
+Cheetah 6.4.2 TCP NeuralynxFirmwareUpdater               Allow     Any
+Cheetah 6.4.2 UDP                                        Allow     Any
+Cheetah 6.4.2 TCP                                        Allow     Any
+Cheetah 6.3.2 TCP                                        Allow     Any
+Cheetah 6.3.2 UDP                                        Allow     Any
+
+
+
+
+==== Listening TCP ports (with process) ====
+
+LocalAddress   LocalPort Process              
+------------   --------- -------              
+::                   135 svchost              
+0.0.0.0              135 svchost              
+192.168.3.100        139 System               
+132.198.72.150       139 System               
+::                   445 System               
+0.0.0.0              623 LMS                  
+::                   623 LMS                  
+0.0.0.0             5040 svchost              
+::                  7680 svchost              
+0.0.0.0            16992 LMS                  
+::                 16992 LMS                  
+::1                42050 OneDrive.Sync.Service
+0.0.0.0            49664 lsass                
+::                 49664 lsass                
+::                 49665 wininit              
+0.0.0.0            49665 wininit              
+0.0.0.0            49666 svchost              
+::                 49666 svchost              
+::                 49667 svchost              
+0.0.0.0            49667 svchost              
+::                 49669 spoolsv              
+0.0.0.0            49669 spoolsv              
+::1                49670 jhi_service          
+::                 49693 services             
+0.0.0.0            49693 services             
+::                 58334 java                 
+
+
+
+
+==== UDP endpoints (with process) ====
+
+LocalAddress                 LocalPort Process
+------------                 --------- -------
+192.168.3.100                      137 System 
+132.198.72.150                     137 System 
+132.198.72.150                     138 System 
+192.168.3.100                      138 System 
+::1                               1900 svchost
+192.168.3.100                     1900 svchost
+132.198.72.150                    1900 svchost
+fe80::fe2f:b663:a130:ec28%13      1900 svchost
+127.0.0.1                         1900 svchost
+0.0.0.0                           5050 svchost
+0.0.0.0                           5353 svchost
+::                                5353 svchost
+0.0.0.0                           5355 svchost
+::                                5355 svchost
+::                               50580 svchost
+127.0.0.1                        53465 svchost
+0.0.0.0                          55144 claude 
+fe80::fe2f:b663:a130:ec28%13     56670 svchost
+::1                              56671 svchost
+132.198.72.150                   56672 svchost
+192.168.3.100                    56673 svchost
+127.0.0.1                        56674 svchost
+::                               58512 svchost
+127.0.0.1                        60372 svchost
+::                               63786 svchost
+
+
+
+
+==== Neuralynx / Cheetah software (registry) ====
+
+DisplayName        DisplayVersion InstallLocation                Publisher     
+-----------        -------------- ---------------                ---------     
+MATLAB R2022a      9.12           C:\Program Files\MATLAB\R2022a MathWorks     
+Cheetah  6.4.2     6.4.2                                         Neuralynx, Inc
+SpikeSort3D  2.5.4 2.5.4                                         Neuralynx, Inc
+
+
+
+
+==== Neuralynx folders (shallow) ====
+--- C:\Program Files\Neuralynx
+
+FullName                                                                                         Length   LastWriteTime        
+--------                                                                                         ------   -------------        
+C:\Program Files\Neuralynx\Cheetah                                                                        10/25/2023 5:05:21 PM
+C:\Program Files\Neuralynx\Neuraview                                                                      5/19/2021 9:50:07 AM 
+C:\Program Files\Neuralynx\Cheetah\Documentation                                                          10/25/2023 5:03:33 PM
+C:\Program Files\Neuralynx\Cheetah\Resources                                                              10/25/2023 5:03:37 PM
+C:\Program Files\Neuralynx\Cheetah\WirelessRawDataFileConverter                                           10/25/2023 5:03:32 PM
+C:\Program Files\Neuralynx\Cheetah\avcodec-56.dll                                                48406650 8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\avcodec-57.dll                                                12649472 8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\avdevice-57.dll                                               140288   8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\avfilter-6.dll                                                1933824  8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\avformat-56.dll                                               14499753 8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\avformat-57.dll                                               2178048  8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\avresample-2.dll                                              451276   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\avutil-54.dll                                                 853134   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\avutil-55.dll                                                 538112   8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\cbw64.dll                                                     8106616  8/16/2019 1:23:22 AM 
+C:\Program Files\Neuralynx\Cheetah\Cheetah.exe                                                   10629992 10/6/2021 6:55:50 PM 
+C:\Program Files\Neuralynx\Cheetah\Configuration.lnk                                             1346     10/25/2023 5:03:32 PM
+C:\Program Files\Neuralynx\Cheetah\DTHRes64.dll                                                  98400    12/23/2020 6:53:26 PM
+C:\Program Files\Neuralynx\Cheetah\FirmwareUpdate_MD_VC141_v3_1_Basler_pylon.dll                 536576   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\GCBase_MD_VC141_v3_1_Basler_pylon.dll                         111104   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\GenApi_MD_VC141_v3_1_Basler_pylon.dll                         1034240  8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\gxapi_v11.dll                                                 716464   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\libbz2-1.dll                                                  73888    8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\libiconv-2.dll                                                1050543  8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\libmp4v2.dll                                                  817152   8/16/2019 1:23:20 AM 
+C:\Program Files\Neuralynx\Cheetah\libogg-0.dll                                                  51417    8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\libopus-0.dll                                                 378546   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\libvo-aacenc-0.dll                                            156574   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\libvorbis-0.dll                                               223946   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\libvorbisenc-2.dll                                            1665673  8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\libwinpthread-1.dll                                           56978    8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\log4cpp_MD_VC141_v3_1_Basler_pylon.dll                        254976   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\Log_MD_VC141_v3_1_Basler_pylon.dll                            54784    8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\MathParser_MD_VC141_v3_1_Basler_pylon.dll                     44544    8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\Neuralynx Website.url                                         50       10/25/2023 5:05:21 PM
+C:\Program Files\Neuralynx\Cheetah\NlxFileIO3_x64.dll                                            2843496  10/6/2021 6:56:02 PM 
+C:\Program Files\Neuralynx\Cheetah\NodeMapData_MD_VC141_v3_1_Basler_pylon.dll                    121344   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\PylonBase_v5_2.dll                                            2508976  8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\PylonCamEmu_v5_2_TL.dll                                       366256   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\PylonC_v5_2.dll                                               454832   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\PylonGigE_v5_2_TL.dll                                         1030320  8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\PylonGUI_v5_2.dll                                             188080   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\PylonUtility_v5_2.dll                                         1447088  8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\swresample-2.dll                                              126976   8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\swscale-4.dll                                                 532992   8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\SysInfo.dll                                                   18792    10/6/2021 6:55:54 PM 
+C:\Program Files\Neuralynx\Cheetah\UninstallCheetah.exe                                          284232   10/6/2021 6:56:16 PM 
+C:\Program Files\Neuralynx\Cheetah\uxapi_v11.dll                                                 994480   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\uxtopapi_v5_2.dll                                             2150576  8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\VideoCaptureDevices.json                                      1396     9/26/2019 3:20:30 AM 
+C:\Program Files\Neuralynx\Cheetah\XmlParser_MD_VC141_v3_1_Basler_pylon.dll                      739840   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\zlib1.dll                                                     137857   8/16/2019 1:22:44 AM 
+C:\Program Files\Neuralynx\Cheetah\Documentation\Cheetah GigE Camera Quickstart.pdf              1284974  5/11/2020 4:59:50 PM 
+C:\Program Files\Neuralynx\Cheetah\Documentation\Cheetah Host Computer Hardware Quickstart.pdf   769671   6/23/2020 12:03:30 PM
+C:\Program Files\Neuralynx\Cheetah\Documentation\Cheetah Quickstart.pdf                          877291   7/30/2021 3:00:36 AM 
+C:\Program Files\Neuralynx\Cheetah\Documentation\CheetahReferenceGuide.chm                       3347243  10/6/2021 6:55:48 PM 
+C:\Program Files\Neuralynx\Cheetah\Documentation\CheetahTimeSynchronizationQuickStart.pdf        2189092  8/20/2020 1:00:10 PM 
+C:\Program Files\Neuralynx\Cheetah\Documentation\ReleaseNotes.txt                                34527    9/9/2021 1:40:30 PM  
+C:\Program Files\Neuralynx\Cheetah\Resources\DirectX_Redist                                               10/25/2023 5:03:37 PM
+C:\Program Files\Neuralynx\Cheetah\Resources\NetworkDeviceMarshal                                         10/25/2023 5:03:37 PM
+C:\Program Files\Neuralynx\Cheetah\Resources\NeuralynxFirmwareUpdater                                     10/25/2023 5:03:41 PM
+C:\Program Files\Neuralynx\Cheetah\Resources\FFmpeg-release-3.3.zip                              15571737 8/16/2019 1:23:38 AM 
+C:\Program Files\Neuralynx\Cheetah\Resources\pixel.pso                                           1528     8/16/2019 3:20:38 AM 
+C:\Program Files\Neuralynx\Cheetah\Resources\vcredist_x64.exe                                    7194312  5/1/2014 9:58:30 AM  
+C:\Program Files\Neuralynx\Cheetah\Resources\vc_redist.x64.exe                                   15183048 9/1/2018 5:18:34 PM  
+C:\Program Files\Neuralynx\Cheetah\WirelessRawDataFileConverter\NlxFileIO3_x64.dll               2843496  10/6/2021 6:56:00 PM 
+C:\Program Files\Neuralynx\Cheetah\WirelessRawDataFileConverter\WirelessRawDataFileConverter.exe 621928   10/6/2021 6:56:06 PM 
+C:\Program Files\Neuralynx\Neuraview\Documentation                                                        5/19/2021 9:48:41 AM 
+C:\Program Files\Neuralynx\Neuraview\Resources                                                            5/19/2021 9:48:41 AM 
+C:\Program Files\Neuralynx\Neuraview\Neuraview.exe                                               579112   8/31/2016 4:35:00 PM 
+C:\Program Files\Neuralynx\Neuraview\NeuraviewCore.dll                                           891392   8/31/2016 2:02:02 PM 
+C:\Program Files\Neuralynx\Neuraview\NlxFileIO3_x64.dll                                          1275392  8/31/2016 11:56:40 AM
+C:\Program Files\Neuralynx\Neuraview\NlxWPFControls.dll                                          79360    8/31/2016 2:01:36 PM 
+C:\Program Files\Neuralynx\Neuraview\UninstallNeuraview.exe                                      132264   8/31/2016 5:27:56 PM 
+C:\Program Files\Neuralynx\Neuraview\WPFFolderBrowser.dll                                        75264    1/25/2016 6:45:34 PM 
+C:\Program Files\Neuralynx\Neuraview\Documentation\Neuraview Quickstart.pdf                      430365   8/31/2016 4:28:32 PM 
+C:\Program Files\Neuralynx\Neuraview\Resources\directx_Jun2010_redist                                     5/19/2021 9:48:41 AM 
+C:\Program Files\Neuralynx\Neuraview\Resources\dotNetFx40_Full_x86_x64.exe                       50449456 4/9/2013 6:54:30 PM  
+C:\Program Files\Neuralynx\Neuraview\Resources\vcredist_x64(2012Update1).exe                     7194488  4/9/2013 6:50:54 PM  
+C:\Program Files\Neuralynx\Neuraview\Resources\vcredist_x86(2012Update1).exe                     6560088  9/16/2014 1:05:06 PM 
+
+
+
+--- C:\Program Files (x86)\Neuralynx
+
+FullName                                                                                                        Length   LastWriteTime        
+--------                                                                                                        ------   -------------        
+C:\Program Files (x86)\Neuralynx\Pulse                                                                                   9/17/2019 2:24:37 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx                                                                             7/23/2018 1:46:44 PM 
+C:\Program Files (x86)\Neuralynx\SpikeSort3D                                                                             6/24/2020 4:04:05 PM 
+C:\Program Files (x86)\Neuralynx\Support                                                                                 10/25/2023 5:03:42 PM
+C:\Program Files (x86)\Neuralynx\Pulse\Documentation                                                                     7/23/2018 1:39:57 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\Resources                                                                         7/23/2018 1:39:59 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\Pulse.exe                                                                734328   5/16/2017 6:35:16 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\PulseSetup.cfg                                                           182      9/17/2019 2:24:19 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\UninstallPulse.exe                                                       270784   5/17/2017 2:45:44 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\Documentation\FLED Users Manual.pdf                                      2508969  5/17/2017 2:37:20 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\Documentation\PulseExample3Color.cfg                                     6664     4/12/2017 3:23:38 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\Resources\Driver                                                                  7/23/2018 1:39:59 PM 
+C:\Program Files (x86)\Neuralynx\Pulse\Resources\vcredist_x86.exe                                               14220960 3/20/2017 8:05:02 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Documentation                                                               7/23/2018 1:46:37 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Pulse                                                                       7/23/2018 1:46:36 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Resources                                                                   7/23/2018 1:46:37 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\UninstallSpectraLynxPulse.exe                                      131522   7/23/2018 1:46:44 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Documentation\PulseExample2Color.cfg                               3583     6/28/2012 4:38:50 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Documentation\PulseExample4Color.cfg                               5620     8/8/2012 4:24:26 PM  
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Documentation\SpectraLynx Quickstart Guide for Digital Lynx SX.pdf 615348   8/3/2012 4:46:54 PM  
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Documentation\SpectraLynx User Manual.pdf                          969461   8/8/2012 4:24:14 PM  
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Pulse\Configuration                                                         7/23/2018 1:46:36 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Pulse\Pulse.exe                                                    440320   8/3/2012 3:02:20 PM  
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Pulse\PulseSetup.cfg                                               109      6/28/2012 4:38:36 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Resources\Driver                                                            7/23/2018 1:46:37 PM 
+C:\Program Files (x86)\Neuralynx\SpectraLynx\Resources\vcredist_x86(2010).exe                                   5073240  6/28/2012 4:39:20 PM 
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\Documentation                                                               6/24/2020 4:03:59 PM 
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\KlustaKwik README.txt                                              6822     3/9/2018 1:21:08 PM  
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\KlustaKwik.exe                                                     634768   3/9/2018 1:21:08 PM  
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\Neuralynx Website.url                                              50       6/24/2020 4:04:05 PM 
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\spikesort.cfg                                                      715      3/9/2018 1:21:08 PM  
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\SpikeSort3D.exe                                                    3317328  3/9/2018 1:24:06 PM  
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\UninstallSpikeSort3D.exe                                           278560   3/9/2018 1:24:10 PM  
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\Documentation\SpikeSort Quick Reference.pdf                        274840   3/9/2018 1:23:34 PM  
+C:\Program Files (x86)\Neuralynx\SpikeSort3D\Documentation\SpikeSort User Documentation.pdf                     1052966  3/9/2018 1:23:36 PM  
+C:\Program Files (x86)\Neuralynx\Support\NeuralynxRemoteSupport-idcq4pkbqk.exe                                  5500472  1/16/2018 5:20:08 PM 
+C:\Program Files (x86)\Neuralynx\Support\Neuralynx_Remote_Support.exe                                           20051376 9/1/2021 5:21:00 PM  
+
+
+
+--- C:\CheetahData
+
+FullName                                                                         Length LastWriteTime         
+--------                                                                         ------ -------------         
+C:\CheetahData\2026-06-02_14-06-50                                                      6/2/2026 2:07:18 PM   
+C:\CheetahData\2026-09-14_13-56-14                                                      9/14/2026 1:56:51 PM  
+C:\CheetahData\AcuteRat7                                                                5/15/2025 12:43:45 PM 
+C:\CheetahData\Jeremy                                                                   9/3/2026 3:45:28 PM   
+C:\CheetahData\2026-06-02_14-06-50\ConfigurationLog                                     6/2/2026 2:07:18 PM   
+C:\CheetahData\2026-06-02_14-06-50\CheetahLogFile.txt                            40443  6/2/2026 2:07:20 PM   
+C:\CheetahData\2026-06-02_14-06-50\DataProcessingErrors.nde                      16384  6/2/2026 2:07:18 PM   
+C:\CheetahData\2026-06-02_14-06-50\Events.nev                                    16384  6/2/2026 2:07:18 PM   
+C:\CheetahData\2026-06-02_14-06-50\VT1.nvt                                       16384  6/2/2026 2:07:20 PM   
+C:\CheetahData\2026-06-02_14-06-50\ConfigurationLog\CheetahLastConfiguration.cfg 5303   6/2/2026 2:07:18 PM   
+C:\CheetahData\2026-06-02_14-06-50\ConfigurationLog\DigitalLynxSX.log            490    10/25/2023 6:17:14 PM 
+C:\CheetahData\2026-06-02_14-06-50\ConfigurationLog\VideoTracker.log             341    8/16/2019 3:20:36 AM  
+C:\CheetahData\2026-09-14_13-56-14\ConfigurationLog                                     9/14/2026 1:56:39 PM  
+C:\CheetahData\2026-09-14_13-56-14\CheetahLogFile.txt                            40823  9/14/2026 1:57:08 PM  
+C:\CheetahData\2026-09-14_13-56-14\DataProcessingErrors.nde                      16384  9/14/2026 1:57:06 PM  
+C:\CheetahData\2026-09-14_13-56-14\Events.nev                                    16384  9/14/2026 1:57:06 PM  
+C:\CheetahData\2026-09-14_13-56-14\VT1.nvt                                       16384  9/14/2026 1:57:10 PM  
+C:\CheetahData\2026-09-14_13-56-14\ConfigurationLog\CheetahLastConfiguration.cfg 5794   9/14/2026 1:57:05 PM  
+C:\CheetahData\2026-09-14_13-56-14\ConfigurationLog\DigitalLynxSX.log            490    10/25/2023 6:17:14 PM 
+C:\CheetahData\2026-09-14_13-56-14\ConfigurationLog\VideoTracker.log             341    8/16/2019 3:20:36 AM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419                                             5/15/2025 2:42:41 PM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_12-43-45                         5/15/2025 12:44:14 PM 
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_13-21-15                         5/15/2025 1:21:40 PM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_14-18-08                         5/15/2025 2:18:33 PM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_14-42-41                         5/15/2025 2:43:06 PM  
+C:\CheetahData\Jeremy\CTLCTLmjc3ptenko                                                  2/23/2022 6:29:07 PM  
+C:\CheetahData\Jeremy\M12ptenko                                                         1/14/2022 4:58:38 PM  
+C:\CheetahData\Jeremy\M5ptenko                                                          1/13/2022 3:44:33 PM  
+C:\CheetahData\Jeremy\M6ptenko                                                          12/21/2021 6:00:08 PM 
+C:\CheetahData\Jeremy\M7ptenko                                                          1/5/2022 5:42:28 PM   
+C:\CheetahData\Jeremy\M8ptenko                                                          1/21/2022 6:12:36 PM  
+C:\CheetahData\Jeremy\Pilot12                                                           11/3/2021 4:53:12 PM  
+C:\CheetahData\Jeremy\Pilot13                                                           11/9/2021 5:16:03 PM  
+C:\CheetahData\Jeremy\Pilot14                                                           11/10/2021 4:30:50 PM 
+C:\CheetahData\Jeremy\Pilot15                                                           11/11/2021 3:16:58 PM 
+C:\CheetahData\Jeremy\Pilot6                                                            4/9/2021 2:09:57 PM   
+C:\CheetahData\Jeremy\Pilot8                                                            4/9/2021 2:09:02 PM   
+C:\CheetahData\Jeremy\Pilot9                                                            11/2/2021 5:08:02 PM  
+C:\CheetahData\Jeremy\PupPilot1                                                         11/24/2021 12:52:33 PM
+C:\CheetahData\Jeremy\PupPilot2                                                         1/12/2022 1:22:45 PM  
+C:\CheetahData\Jeremy\PupPilot3                                                         12/15/2021 5:40:10 PM 
+C:\CheetahData\Jeremy\PupPilot4                                                         12/16/2021 10:55:14 AM
+C:\CheetahData\Jeremy\PupPilot5                                                         12/16/2021 1:46:15 PM 
+C:\CheetahData\Jeremy\PupPilot6                                                         4/4/2022 10:17:44 AM  
+C:\CheetahData\Jeremy\AcuteProbe_Dynamic_SE.cfg                                  398308 2/24/2023 4:39:34 PM  
+C:\CheetahData\Jeremy\ASSY-77 H1-D 64 channel acute.cfg                          84108  6/30/2026 9:55:42 AM  
+C:\CheetahData\Jeremy\Cheetah2020-08-04_17-16-21.cfg                             110519 8/4/2020 5:16:31 PM   
+C:\CheetahData\Jeremy\Cheetah2020-08-12_15-32-43_LFP.cfg                         110524 8/12/2020 3:32:54 PM  
+C:\CheetahData\Jeremy\Cheetah2021-12-15_17-01-05_Conor_December.cfg              110747 12/15/2021 5:02:25 PM 
+C:\CheetahData\Jeremy\Cheetah2022-01-05_11-15-23.cfg                             110873 1/5/2022 11:15:29 AM  
+C:\CheetahData\Jeremy\Cheetah2022-08-15_16-58-59.cfg                             110922 8/15/2022 4:59:11 PM  
+C:\CheetahData\Jeremy\Cheetah2022-08-17_12-56-44.cfg                             110984 8/17/2022 12:56:52 PM 
+C:\CheetahData\Jeremy\Cheetah2022-10-19_16-09-11.cfg                             110986 10/19/2022 4:09:16 PM 
+C:\CheetahData\Jeremy\Cheetah2023-07-24_17-23-12_HF2.cfg                         56593  7/24/2023 5:23:21 PM  
+C:\CheetahData\Jeremy\Cheetah2023-07-27_15-16-33.cfg                             198983 7/27/2023 3:16:39 PM  
+C:\CheetahData\Jeremy\Cheetah2023-08-02_12-48-24.cfg                             56598  8/2/2023 12:48:27 PM  
+C:\CheetahData\Jeremy\Cheetah2023-08-02_15-23-20.cfg                             199014 8/2/2023 3:23:24 PM   
+C:\CheetahData\Jeremy\Cheetah2023-08-02_17-19-16.cfg                             198879 8/2/2023 5:19:19 PM   
+C:\CheetahData\Jeremy\Cheetah2023-08-03_15-44-03.cfg                             198991 8/3/2023 3:44:05 PM   
+C:\CheetahData\Jeremy\Cheetah2023-08-25_13-45-17.cfg                             56596  8/25/2023 1:45:23 PM  
+C:\CheetahData\Jeremy\Cheetah2023-09-21_14-20-56.cfg                             56662  9/21/2023 2:21:01 PM  
+C:\CheetahData\Jeremy\Cheetah2023-09-21_15-44-07.cfg                             198996 9/21/2023 3:44:09 PM  
+C:\CheetahData\Jeremy\Cheetah2023-10-23_10-25-50.cfg                             111448 10/23/2023 10:25:56 AM
+C:\CheetahData\Jeremy\Cheetah2023-10-23_15-04-21.cfg                             111448 10/23/2023 3:04:24 PM 
+C:\CheetahData\Jeremy\Cheetah2023-10-24_18-11-30.cfg                             108967 10/24/2023 6:11:36 PM 
+C:\CheetahData\Jeremy\Cheetah2023-10-27_14-28-44_chronicH10.cfg                  108689 10/27/2023 2:29:13 PM 
+C:\CheetahData\Jeremy\Cheetah2023-11-01_17-41-09.cfg                             56620  11/1/2023 5:41:13 PM  
+C:\CheetahData\Jeremy\Cheetah2023-11-16_13-23-22_H3_Headfixed.cfg                56435  11/16/2023 1:24:20 PM 
+C:\CheetahData\Jeremy\Cheetah2024-01-16_13-38-12_H10Chronic_jan16.cfg            108982 1/16/2024 1:38:33 PM  
+C:\CheetahData\Jeremy\Cheetah2024-01-24_15-33-16_HeafFix_AcuteH10_Video.cfg      200823 1/24/2024 3:33:41 PM  
+C:\CheetahData\Jeremy\Cheetah2024-01-26_17-58-25_H3Acute_video.cfg               58256  2/9/2024 3:33:32 PM   
+C:\CheetahData\Jeremy\Cheetah2024-02-28_17-22-41.cfg                             108950 2/28/2024 5:22:46 PM  
+C:\CheetahData\Jeremy\Cheetah2024-03-01_15-49-01.cfg                             108661 3/1/2024 3:49:04 PM   
+C:\CheetahData\Jeremy\Cheetah2024-07-03_11-03-04_H3Acute_Video_Noah.cfg          58044  7/3/2024 11:03:43 AM  
+C:\CheetahData\Jeremy\Cheetah2024-07-03_11-46-54 (H3 Acute Video New).cfg        58046  7/3/2024 11:47:25 AM  
+C:\CheetahData\Jeremy\Cheetah2025-04-17_10-59-12(H3AcuteVideoSaved).cfg          58080  4/17/2025 10:59:44 AM 
+C:\CheetahData\Jeremy\Cheetah2025-05-15_12-42-15_JBH3_051525.cfg                 58308  5/15/2025 12:42:51 PM 
+C:\CheetahData\Jeremy\Cheetah2025-07-11_14-30-22.cfg                             58246  7/11/2025 2:30:30 PM  
+C:\CheetahData\Jeremy\Cheetah2025-07-21_13-49-57_H3Probe_NewWheel.cfg            58241  7/21/2025 1:50:11 PM  
+C:\CheetahData\Jeremy\Cheetah2025-08-08_10-46-47_JB_wheeletc.cfg                 64373  11/12/2025 3:02:00 PM 
+C:\CheetahData\Jeremy\Cheetah2025-11-12_15-08-56_wheel_test.cfg                  81667  3/6/2026 11:00:01 AM  
+C:\CheetahData\Jeremy\Cheetah2026-04-10_14-49-23.cfg                             84182  4/10/2026 2:49:29 PM  
+C:\CheetahData\Jeremy\Cheetah2026-04-20_14-14-12_H10_Corners_Display.cfg         84796  5/13/2026 11:36:30 AM 
+C:\CheetahData\Jeremy\Cheetah2026-06-01_wheel_H3.cfg                             81619  6/1/2026 10:55:53 AM  
+C:\CheetahData\Jeremy\Chronic_CSC128_start64.cfg                                 108867 10/24/2023 1:57:32 PM 
+C:\CheetahData\Jeremy\H10 Acute 64 Channel modify March 4.cfg                    84108  3/4/2026 4:48:32 PM   
+C:\CheetahData\Jeremy\H10 Chronic new map_wheel_06-12-26.cfg                     121881 6/12/2026 1:27:18 PM  
+C:\CheetahData\Jeremy\H10_D_filtered_Cheetah2026-07-21_16-59-28.cfg              84937  7/21/2026 5:02:08 PM  
+C:\CheetahData\Jeremy\H10_D_open2_Cheetah2026-09-03_15-45-10.cfg                 84792  9/3/2026 3:45:28 PM   
+C:\CheetahData\Jeremy\H10_D_open_Cheetah2026-07-21_16-59-03.cfg                  84743  7/22/2026 2:13:07 PM  
+C:\CheetahData\Jeremy\HeadFixed_Pilot.cfg                                        56663  7/18/2023 5:42:45 PM  
+C:\CheetahData\Jeremy\HeadFixed_Pilot.txt                                        110986 7/18/2023 5:34:28 PM  
+C:\CheetahData\Jeremy\HeadFixed_Pilot_video.cfg                                  56731  11/29/2023 11:06:29 AM
+C:\CheetahData\Jeremy\HeadFixed_Pilot_video.txt                                  56731  11/29/2023 11:05:28 AM
+C:\CheetahData\Jeremy\HeadFixx_AcuteProbe_Dynamic_SE.cfg                         198992 1/24/2024 3:19:28 PM  
+C:\CheetahData\Jeremy\CTLCTLmjc3ptenko\ctlctlS1022322                                   2/23/2022 5:02:49 PM  
+C:\CheetahData\Jeremy\CTLCTLmjc3ptenko\ctlctls2022322                                   2/23/2022 5:47:34 PM  
+C:\CheetahData\Jeremy\CTLCTLmjc3ptenko\ctlctls3022322                                   2/23/2022 6:21:35 PM  
+C:\CheetahData\Jeremy\CTLCTLmjc3ptenko\ctlctls4022223                                   2/23/2022 6:29:10 PM  
+C:\CheetahData\Jeremy\M12ptenko\m12ptens1jan14                                          1/14/2022 4:01:51 PM  
+C:\CheetahData\Jeremy\M12ptenko\m12ptens2jan14                                          1/14/2022 4:18:41 PM  
+C:\CheetahData\Jeremy\M12ptenko\m12ptens3jan14                                          1/14/2022 4:40:31 PM  
+C:\CheetahData\Jeremy\M12ptenko\m12ptens4jan14                                          1/14/2022 4:58:42 PM  
+C:\CheetahData\Jeremy\M5ptenko\m5ptens1jan13                                            1/13/2022 2:59:31 PM  
+C:\CheetahData\Jeremy\M5ptenko\m5ptens2jan13                                            1/13/2022 3:16:30 PM  
+C:\CheetahData\Jeremy\M5ptenko\m5ptens3jan13                                            1/13/2022 3:44:36 PM  
+C:\CheetahData\Jeremy\M6ptenko\m1s1dec21                                                12/21/2021 3:40:33 PM 
+C:\CheetahData\Jeremy\M6ptenko\m1s3dec21                                                12/21/2021 4:34:00 PM 
+C:\CheetahData\Jeremy\M6ptenko\m2s2dec21                                                12/21/2021 3:52:40 PM 
+C:\CheetahData\Jeremy\M6ptenko\Cheetah2021-12-21_18-00-02.cfg                    110868 12/21/2021 6:00:08 PM 
+C:\CheetahData\Jeremy\M7ptenko\m7s1jan5                                                 2/23/2022 5:00:23 PM  
+C:\CheetahData\Jeremy\M7ptenko\m7s2jan5                                                 1/5/2022 4:01:54 PM   
+C:\CheetahData\Jeremy\M7ptenko\M7s3jan5                                                 1/5/2022 4:34:47 PM   
+C:\CheetahData\Jeremy\M7ptenko\m7s4jan5                                                 1/5/2022 4:57:02 PM   
+C:\CheetahData\Jeremy\M7ptenko\m7s5jan5                                                 1/5/2022 5:22:40 PM   
+C:\CheetahData\Jeremy\M7ptenko\m7s6jan5                                                 1/5/2022 5:42:32 PM   
+C:\CheetahData\Jeremy\M8ptenko\M8ptenkos1jan21                                          1/21/2022 4:08:29 PM  
+C:\CheetahData\Jeremy\M8ptenko\M8ptenkos2jan21                                          1/21/2022 4:34:48 PM  
+C:\CheetahData\Jeremy\M8ptenko\M8ptenkos3jan21                                          1/21/2022 5:20:59 PM  
+C:\CheetahData\Jeremy\M8ptenko\M8ptenkos4jan21                                          1/21/2022 6:01:11 PM  
+C:\CheetahData\Jeremy\M8ptenko\M8ptenkos5jan21                                          1/21/2022 6:12:38 PM  
+C:\CheetahData\Jeremy\Pilot12\Pilot12s1nov3                                             11/3/2021 3:41:46 PM  
+C:\CheetahData\Jeremy\Pilot12\Pilot12s2nov3                                             11/3/2021 3:58:59 PM  
+C:\CheetahData\Jeremy\Pilot12\Pilot12s3_move                                            11/3/2021 4:03:54 PM  
+C:\CheetahData\Jeremy\Pilot12\Pilot12s4nov3                                             11/3/2021 4:35:01 PM  
+C:\CheetahData\Jeremy\Pilot12\Pilot12s5nov3                                             11/3/2021 4:44:46 PM  
+C:\CheetahData\Jeremy\Pilot12\Pilot12s6                                                 11/3/2021 4:53:21 PM  
+C:\CheetahData\Jeremy\Pilot13\pilot13s2bnov9                                            11/9/2021 5:03:02 PM  
+C:\CheetahData\Jeremy\Pilot13\pilot13s2nov9                                             11/9/2021 4:33:42 PM  
+C:\CheetahData\Jeremy\Pilot13\pilot13s3nov9                                             11/9/2021 5:16:08 PM  
+C:\CheetahData\Jeremy\Pilot14\pilot14s1nov10                                            11/10/2021 4:30:53 PM 
+C:\CheetahData\Jeremy\Pilot15\pilot14s1nov11                                            11/11/2021 3:17:02 PM 
+C:\CheetahData\Jeremy\Pilot6\Pilot6_s3jul22                                             8/21/2023 2:10:34 PM  
+C:\CheetahData\Jeremy\Pilot8\pilot8s9aug4                                               3/1/2024 4:21:30 PM   
+C:\CheetahData\Jeremy\PupPilot1\PupPilot1_S1_11_24_21                                   11/24/2021 12:52:35 PM
+C:\CheetahData\Jeremy\PupPilot2\New folder                                              1/12/2022 1:22:45 PM  
+C:\CheetahData\Jeremy\PupPilot2\PupPilot2S2Dec15                                        10/20/2023 4:33:06 PM 
+C:\CheetahData\Jeremy\PupPilot2\PupPilot2_S1Dec15                                       12/15/2021 12:59:36 PM
+C:\CheetahData\Jeremy\PupPilot3\Puppilot3s1dec15                                        12/15/2021 5:18:10 PM 
+C:\CheetahData\Jeremy\PupPilot3\PupPilotS2Dec15                                         12/16/2021 10:08:20 AM
+C:\CheetahData\Jeremy\PupPilot4\PupPilot4S1Dec16                                        12/16/2021 10:34:15 AM
+C:\CheetahData\Jeremy\PupPilot4\PupPilotS2Dec16                                         12/16/2021 10:55:27 AM
+C:\CheetahData\Jeremy\PupPilot5\PupPilot5S1Dec16                                        12/16/2021 1:26:33 PM 
+C:\CheetahData\Jeremy\PupPilot5\PupPilot5S2Dec16                                        12/16/2021 1:46:19 PM 
+C:\CheetahData\Jeremy\PupPilot6\PupPilot6S1April4                                       4/4/2022 10:17:48 AM  
+
+
+
+
+==== Cheetah configuration files (*.cfg, shallow, newest first) ====
+
+FullName                                                                                                      LastWriteTime         
+--------                                                                                                      -------------         
+C:\CheetahData\2026-09-14_13-56-14\ConfigurationLog\CheetahLastConfiguration.cfg                              9/14/2026 1:57:05 PM  
+C:\CheetahData\Jeremy\H10_D_open2_Cheetah2026-09-03_15-45-10.cfg                                              9/3/2026 3:45:28 PM   
+C:\CheetahData\Jeremy\H10_D_open_Cheetah2026-07-21_16-59-03.cfg                                               7/22/2026 2:13:07 PM  
+C:\CheetahData\Jeremy\H10_D_filtered_Cheetah2026-07-21_16-59-28.cfg                                           7/21/2026 5:02:08 PM  
+C:\CheetahData\Jeremy\ASSY-77 H1-D 64 channel acute.cfg                                                       6/30/2026 9:55:42 AM  
+C:\CheetahData\Jeremy\H10 Chronic new map_wheel_06-12-26.cfg                                                  6/12/2026 1:27:18 PM  
+C:\CheetahData\2026-06-02_14-06-50\ConfigurationLog\CheetahLastConfiguration.cfg                              6/2/2026 2:07:18 PM   
+C:\CheetahData\Jeremy\Cheetah2026-06-01_wheel_H3.cfg                                                          6/1/2026 10:55:53 AM  
+C:\CheetahData\Jeremy\Cheetah2026-04-20_14-14-12_H10_Corners_Display.cfg                                      5/13/2026 11:36:30 AM 
+C:\CheetahData\Jeremy\Cheetah2026-04-10_14-49-23.cfg                                                          4/10/2026 2:49:29 PM  
+C:\CheetahData\Jeremy\Cheetah2025-11-12_15-08-56_wheel_test.cfg                                               3/6/2026 11:00:01 AM  
+C:\CheetahData\Jeremy\H10 Acute 64 Channel modify March 4.cfg                                                 3/4/2026 4:48:32 PM   
+C:\CheetahData\Jeremy\Cheetah2025-08-08_10-46-47_JB_wheeletc.cfg                                              11/12/2025 3:02:00 PM 
+C:\CheetahData\Jeremy\Cheetah2025-07-21_13-49-57_H3Probe_NewWheel.cfg                                         7/21/2025 1:50:11 PM  
+C:\CheetahData\Jeremy\Cheetah2025-07-11_14-30-22.cfg                                                          7/11/2025 2:30:30 PM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_14-42-41\ConfigurationLog\CheetahLastConfiguration.cfg 6/2/2025 1:33:47 PM   
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_14-18-08\ConfigurationLog\CheetahLastConfiguration.cfg 5/15/2025 2:23:08 PM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_13-21-15\ConfigurationLog\CheetahLastConfiguration.cfg 5/15/2025 1:56:44 PM  
+C:\CheetahData\AcuteRat7\AcuteRat7s4_030419\2025-05-15_12-43-45\ConfigurationLog\CheetahLastConfiguration.cfg 5/15/2025 12:44:22 PM 
+C:\CheetahData\Jeremy\Cheetah2025-05-15_12-42-15_JBH3_051525.cfg                                              5/15/2025 12:42:51 PM 
+C:\CheetahData\Jeremy\Cheetah2025-04-17_10-59-12(H3AcuteVideoSaved).cfg                                       4/17/2025 10:59:44 AM 
+C:\CheetahData\Jeremy\Cheetah2024-07-03_11-46-54 (H3 Acute Video New).cfg                                     7/3/2024 11:47:25 AM  
+C:\CheetahData\Jeremy\Cheetah2024-07-03_11-03-04_H3Acute_Video_Noah.cfg                                       7/3/2024 11:03:43 AM  
+C:\CheetahData\Jeremy\Cheetah2024-03-01_15-49-01.cfg                                                          3/1/2024 3:49:04 PM   
+C:\CheetahData\Jeremy\Cheetah2024-02-28_17-22-41.cfg                                                          2/28/2024 5:22:46 PM  
+C:\CheetahData\Jeremy\Cheetah2024-01-26_17-58-25_H3Acute_video.cfg                                            2/9/2024 3:33:32 PM   
+C:\CheetahData\Jeremy\Cheetah2024-01-24_15-33-16_HeafFix_AcuteH10_Video.cfg                                   1/24/2024 3:33:41 PM  
+C:\CheetahData\Jeremy\HeadFixx_AcuteProbe_Dynamic_SE.cfg                                                      1/24/2024 3:19:28 PM  
+C:\CheetahData\Jeremy\Cheetah2024-01-16_13-38-12_H10Chronic_jan16.cfg                                         1/16/2024 1:38:33 PM  
+C:\CheetahData\Jeremy\HeadFixed_Pilot_video.cfg                                                               11/29/2023 11:06:29 AM
+C:\CheetahData\Jeremy\Cheetah2023-11-16_13-23-22_H3_Headfixed.cfg                                             11/16/2023 1:24:20 PM 
+C:\CheetahData\Jeremy\Cheetah2023-11-01_17-41-09.cfg                                                          11/1/2023 5:41:13 PM  
+C:\CheetahData\Jeremy\Cheetah2023-10-27_14-28-44_chronicH10.cfg                                               10/27/2023 2:29:13 PM 
+C:\CheetahData\Jeremy\Cheetah2023-10-24_18-11-30.cfg                                                          10/24/2023 6:11:36 PM 
+C:\CheetahData\Jeremy\Chronic_CSC128_start64.cfg                                                              10/24/2023 1:57:32 PM 
+C:\CheetahData\Jeremy\Cheetah2023-10-23_15-04-21.cfg                                                          10/23/2023 3:04:24 PM 
+C:\CheetahData\Jeremy\Cheetah2023-10-23_10-25-50.cfg                                                          10/23/2023 10:25:56 AM
+C:\CheetahData\Jeremy\Cheetah2023-09-21_15-44-07.cfg                                                          9/21/2023 3:44:09 PM  
+C:\CheetahData\Jeremy\Cheetah2023-09-21_14-20-56.cfg                                                          9/21/2023 2:21:01 PM  
+C:\CheetahData\Jeremy\Cheetah2023-08-25_13-45-17.cfg                                                          8/25/2023 1:45:23 PM  
+
+
+
+
+==== NetCom pieces on disk (shallow) ====
+
+FullName                                                                                
+--------                                                                                
+C:\Program Files\Neuralynx\Cheetah\Resources\NeuralynxFirmwareUpdater\MNetComClient3.dll
+C:\Program Files\Neuralynx\Cheetah\Resources\NeuralynxFirmwareUpdater\NetComClient3.dll 
+
+
+
+
+==== Running Neuralynx processes ====
+
+
+==== Python / MATLAB on PATH ====
+python -> C:\Users\Stafford B038\AppData\Local\Microsoft\WindowsApps\python.exe
+
+python3 -> C:\Users\Stafford B038\AppData\Local\Microsoft\WindowsApps\python3.exe
+
+matlab -> C:\Program Files\MATLAB\R2022a\bin\matlab.exe
+
+
+==== Newest session folders (CheetahLogFile.txt, shallow on each data drive) ====
+
+FullName                                                              LastWriteTime       
+--------                                                              -------------       
+C:\Users\Stafford B038\Desktop\2026-11-02_16-48-10\CheetahLogFile.txt 11/2/2026 4:48:17 PM
+C:\Users\Stafford B038\Desktop\2026-11-02_16-30-10\CheetahLogFile.txt 11/2/2026 4:30:16 PM
+C:\Users\Stafford B038\Desktop\2026-11-02_16-22-42\CheetahLogFile.txt 11/2/2026 4:22:49 PM
+C:\Users\Stafford B038\Desktop\2026-11-02_15-15-19\CheetahLogFile.txt 11/2/2026 3:15:45 PM
+C:\Users\Stafford B038\Desktop\2026-10-08_15-55-21\CheetahLogFile.txt 10/8/2026 3:55:30 PM
+
+
+
+
+FullName                                                                     LastWriteTime       
+--------                                                                     -------------       
+D:\Jeremy3\Kcnt1\Summer'26\2026-11-02_16-48-17\CheetahLogFile.txt            11/2/2026 4:49:23 PM
+D:\Jeremy3\Kcnt1\Summer'26\2026-11-02_16-44-04\CheetahLogFile.txt            11/2/2026 4:47:37 PM
+D:\Jeremy3\Kcnt1\Spring'26\2026-10-07_14-45-45\CheetahLogFile.txt            10/7/2026 2:47:22 PM
+D:\Jeremy3\Chronic_SAPilot\m5s23jan16\2026-10-07_14-44-16\CheetahLogFile.txt 10/7/2026 2:44:55 PM
+D:\Jeremy3\Kcnt1\Spring'26\2026-09-04_13-12-19\CheetahLogFile.txt            9/4/2026 1:34:14 PM 
+
+
+
+
+
+==== SMB shares ====
+
+Name   Path       Description  
+----   ----       -----------  
+ADMIN$ C:\WINDOWS Remote Admin 
+C$     C:\        Default share
+D$     D:\        Default share
+F$     F:\        Default share
+IPC$              Remote IPC   
+
+
+
+
+Done 11/28/2026 20:58:22. Read the file, then look further by hand.
