@@ -41,6 +41,137 @@ does not show up in it.
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
 
+## Pass 33: 2026-11-28 (morning, scheduled), 11-27 08:50 to 11-28 08:50
+
+Covered: HEAD is now `3ea03a06` (maliajaff, 11-27 16:13). Its merges brought
+Rainberry's 11-24 and 11-26 reports. `git fetch` moved `origin/master` to
+`a14c5d75` (TheShanri and SkylerDY, 11-27 to 21:47). It brings the first
+reports by git from **Homebarry** (`home-14fe`, Shahriar at home), 11-24 to
+11-27, plus Seahorse film tools, `backend/er2/engine.py` and
+`backend/extraction.py`. Two error shards came by sync and are on disk:
+`2026-11-25@Isabellas-MacBook-Air.local.jsonl` and
+`2026-11-27@Rainberry.jsonl`. The cloud, read only, from `2026-11-24T13:50Z`
+(passes 30 to 32 skipped it): 6 `errors` rows, the same six faults below
+and no others. 3,100 `activity` rows: Isabella's Mac 1,438, Rainberry 880,
+Blackbarry 408, Homebarry 290, Bluebarry 69, DESKTOP-NR2H5O7 15. 225 of them
+are `client.error` ("stuck") rows. Floss was not read. One fix
+(`2026.11.28.1`) and one open item.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-24 | Rainberry (Rain) | 0 | 782 actions. Build `2026.11.24.1 c14179ef` |
+| 11-24 to 11-26 | Homebarry (`home-14fe`) | 0 | 0, 1 and 95 actions. Build `2026.11.24.1 058efc16` |
+| 11-24, 11-25 | Blackbarry (Isabella) | 0 `errors` rows | 257 and 151 actions in the cloud. No report by git since 11-23 |
+| 11-25 | Isabella's Mac | 4, 1 distinct | `braces/profile` "None of those channels could be read here.", set `bre1fa5fb2eb`, 22:15:55Z to 22:24:03Z. No report by git; shard and cloud. **Open** (2) |
+| 11-25 | DESKTOP-NR2H5O7 (Avery) | 0 `errors` rows | 15 actions in the cloud |
+| 11-26 | Rainberry | 0 | 0 actions. Build `2026.11.24.1 c472756a` |
+| 11-27 | Homebarry | 1 | `dayreport.write` "[WinError 2] ... `stamps@home-14fe.json.tmp` -> ..." at 18:00:12. Build `2026.11.27.1 63701799`. **Fixed** (1) |
+| 11-27 | Rainberry | 1 | The same `braces/profile` line, 19:00:10Z, same set. No report by git yet. **Open** (2) |
+| 11-27 | Bluebarry (Shahriar) | 0 | 7 actions, 15:18 to 16:16; no shard. No report yet: the server stopped before 18:00, so its first tick today writes it |
+| 11-24 to 11-28 | all | 0 | 225 "stuck" rows. Slow, not faults (3) |
+
+1. **Two writers of the day report raced on one scratch file.**
+   `_dayreport_write` (`backend/app.py`) wrote the report and
+   `stamps@<shard>.json` through a fixed `<file>.tmp`. When two writers run
+   at once, the first renames the scratch file, and the second's rename
+   finds it gone. That is the exact message. Nothing serialized writers. A
+   second Jarvis on the same computer (start.py takes the next port), the
+   Errors view's "write it now", and **any process that imports
+   `backend.app`** each start their own `barry-dayreport` loop, 90 s after
+   import. On Homebarry, three Seahorse pages started at 17:59:30, :32 and
+   :34 local. Each page shows its own "Indexing the analysis scripts" run,
+   with different start times and lengths (23.5, 24.3 and 25.7 s), so three
+   servers indexed separately. Origin's new film tools
+   (`tools/seahorse/film/render_film.py`, through `tools/ui_shots.py`
+   `serve`) start a private server in their own process, without
+   `BARRY_HARNESS_SERVER`. Three started together at about 17:58:40 would
+   all tick at about 18:00:10, the first tick to find 11-27 due. That is
+   the likely trio. Fix (`2026.11.28.1`, needs a restart):
+   `_dayreport_put` writes through a scratch name of each writer's own
+   (pid and a random tag, like `shards._write_json`). It also retries the
+   rename that Windows refuses while another process has the target open.
+   Both writers write the same day, so the last rename wins and nothing is
+   lost. New `tools/check_dayreport_race.py`:
+   - Part 1 runs a second writer to completion between the first one
+     writing its stamps and renaming them.
+   - Part 2 makes Windows refuse one rename.
+   - On the old code, 5 checks FAIL, one with the exact Homebarry message.
+     With the fix, all 10 pass. `tools/test_dayreport.py` still passes.
+
+   **The user's call:** should tools that run a private server set
+   `BARRY_HARNESS_SERVER`, or something narrower? These are
+   `tools/ui_shots.py`, the film tools that use it, and the lab scripts
+   that `from backend.app import app` (Beyond Lock Steps,
+   KCNT1_DS_Prelim). Today they run the report loop and the other
+   background loops. Their pages' activity and stalls are also logged as
+   the machine's real activity. Homebarry's cloud rows are almost all
+   headless pages: 107 `link.scope` with nothing else done, and 140 of its
+   142 "stuck" rows in the Seahorse view, 11-26 to 11-28.
+2. **Braces cannot draw, or search, the first half-second of a
+   recording.** All five `braces/profile` faults came seconds after set
+   `bre1fa5fb2eb` (KCNT1 m1604 s2, a VACC session) was opened. Braces
+   opens on row 0, which is stamped at 0.261 s. The viewer's curve asks for
+   `was ± window` (0.061 to 0.461 s). `profile_window` reads from
+   `max(0, t0 - PAD_S)` = 0. Then `span_csd` (`backend/braces.py:866`) sets
+   the wanted part to that clamped start `+ PAD_S`, which is 0.5 s. That
+   leaves 0.5 to 0.461 s, which is nothing. So `span_csd` returns None, and
+   the cluster's copy says "None of those channels could be read here." The
+   channels were read; the window is in the first half-second. Row 1
+   (0.290 s) fails the same way. The bench card's wider window still draws,
+   but starts at 0.5 s. **The aligning pass has the same trim**
+   (`find_peaks` keeps only `lo:hi`, `braces.py:1103`, and `event_template`
+   at :954). So candidates before 0.5 s are never considered. In this set,
+   rows 0 and 1 are the set's only two `no_peak` rows. Row `i`=3 moved
+   0.450 → 0.523 s (+73 ms, not flagged) into the first allowed stretch.
+   Across the 190 sets on disk, 17 stamps lie within 0.5 s plus reach of
+   a start. Seven were pushed just past 0.5 s: PTEN m5 s2 0.429 → 0.518
+   (three sets) and → 0.569 (one), m56 s8 0.338 → 0.533, m59 s11
+   0.352 → 0.549, and the m1604 row above. All but the m1604 row are
+   flagged ("near the edge" or "unlike the others"). This has been so since
+   `6bb57fc1` (11-03).
+   Left alone, because each fix changes what Braces measures near a start,
+   which is the user's decision. Options:
+   - (a) Use the caller's own start when the padding was clamped. The
+     first 0.5 s is then filtered with no margin, and the Butterworth's edge
+     ringing could become a "peak".
+   - (b) Keep the first half-second out, but say so: "Braces needs half a
+     second of recording before a window to filter it". Do not file that
+     as a fault (pass 25's question on handled refusals).
+   - (c) As (b), and flag those stamps "near the edge" instead of moving
+     them to the first sample after 0.5 s.
+
+   For VACC sessions the cluster runs its own copy of `braces.py`, so any
+   fix there arrives when that copy is updated.
+3. **"Stuck" rows.**
+   - Homebarry: 140 in the Seahorse view, all headless film or screenshot
+     pages (item 1). Not a person waiting.
+   - Rainberry: 18 in Xplorefinder on 11-27. One was "waiting 33 s ...
+     Working in Braces" at 19:01:53Z, just before the 274-call commit of
+     `bre1fa5fb2eb`. Also 10 in the ToolKit on 11-24.
+   - Blackbarry 16, Bluebarry 14, DESKTOP-NR2H5O7 10, Isabella's Mac 8.
+
+   Not measured; pass 24's lead stands.
+
+Builds: Bluebarry has HEAD `3ea03a06`. On disk it also has the other
+session's uncommitted Sextant and Seahorse work (`tools/sextant/run.py`,
+`web/js/seahorse*.js`, `web/seahorse.css`, `web/seahorse/sextant/*`), which
+this pass did not touch. It also has this pass's `2026.11.28.1`
+(`backend/app.py`: `_dayreport_put` and the two calls to it in
+`_dayreport_write`; `CHANGELOG.md`; `tools/check_dayreport_race.py`). Rain
+runs `2026.11.24.1 c472756a`, Homebarry `2026.11.27.1 63701799`. Isabella's
+Mac on 11-25 is unknown, since no report came. The braces fault is in code
+from 11-03, so every build has it.
+
+Next pass: Bluebarry's 11-27 and 11-28 reports. Then Rain's 11-27,
+Homebarry's 11-28, and Isabella's (Mac and Blackbarry) 11-24 and later.
+Then Samara's and Strawbarry's when git brings them. Then `git fetch`, then
+the cloud from `2026-11-28T13:50Z`. A `dayreport.write` "[WinError 2]" on a
+build at or after `2026.11.28.1` would mean the fix failed. Before that build
+it is the old code. `braces/profile` "None of those channels could be read
+here." will recur whenever a set whose first stamp is before about 0.3 s is
+opened, until item 2 is decided. Open: items 1 (tool servers) and 2
+(Braces' first half-second) above; pass 29's list, unchanged.
+
 ## Pass 32: 2026-11-27 (morning, scheduled), 11-26 08:50 to 11-27 08:50
 
 Covered: Bluebarry's 11-26 report (0 faults, 0 actions, build `2026.11.24.1 b4fe3377`; no 11-26 shard). `git fetch` left `origin/master` at `058efc16`, so no other machine's report or shard arrived; HEAD is still `21774364`. The cloud was not read. No code changed.
