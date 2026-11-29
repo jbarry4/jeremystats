@@ -778,6 +778,13 @@ def main(which):
     which = [f for f in which if f != "filter"]
     for es in SETS:
         recs = [r for r in dsdata.load(es) if r.ok]
+        # KCNT1 IED-border run (2026-11-28): a recording whose mean CSD shows no two sinks with a source between them in
+        # this set (Jarvis's landmarks: None; seen under the 10-40 Hz filter with the user's wider bands) cannot be
+        # measured here, so it is left out of this set, and said, instead of stopping the battery.
+        gone = [r.lab for r in recs if r.landmarks is None]
+        if gone:
+            print(es, "left out (no landmarks in this set):", gone, flush=True)
+        recs = [r for r in recs if r.landmarks is not None]
         feats = {r.lab: event_features(r) for r in recs}
         masks = {r.lab: masks_of(r) for r in recs}
         for fam in which:

@@ -1,0 +1,85 @@
+{
+ "runs": [
+  {
+   "name": "Halo \u00b7 all events, with the raw event",
+   "rid": "r014",
+   "n": 354,
+   "amber": 10,
+   "resubmitted": false,
+   "done": false,
+   "last": "r014 Halo \u00b7 all events, with the raw event: 349/354 answered {'done': 349, 'running': 5, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Strict \u00b7 all events, with the raw event",
+   "rid": "r015",
+   "n": 354,
+   "amber": 11,
+   "resubmitted": false,
+   "done": false,
+   "last": "r015 Strict \u00b7 all events, with the raw event: 350/354 answered {'done': 350, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 all events, labels shuffled 1 (yardstick)",
+   "rid": "r016",
+   "n": 354,
+   "amber": 12,
+   "resubmitted": false,
+   "done": true,
+   "last": "r016 Halo \u00b7 all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 all events, labels shuffled 2 (yardstick)",
+   "rid": "r017",
+   "n": 354,
+   "amber": 13,
+   "resubmitted": false,
+   "done": true,
+   "last": "r017 Halo \u00b7 all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 all events, labels shuffled 3 (yardstick)",
+   "rid": "r018",
+   "n": 354,
+   "amber": 14,
+   "resubmitted": false,
+   "done": true,
+   "last": "r018 Halo \u00b7 all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 DS1 vs DS2",
+   "rid": "r019",
+   "n": 35,
+   "amber": 10,
+   "resubmitted": false,
+   "done": true,
+   "last": "r019 Halo \u00b7 DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 DS1 minus DS2 per mouse",
+   "rid": "r020",
+   "n": 180,
+   "amber": 10,
+   "resubmitted": true,
+   "done": true,
+   "last": "r020 Halo \u00b7 DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 one DS type at a time",
+   "rid": "r021",
+   "n": 882,
+   "amber": 10,
+   "resubmitted": true,
+   "done": true,
+   "last": "r021 Halo \u00b7 one DS type at a time: 525/882 answered {'done': 525, 'running': 0, 'queued': 0, 'failed': 357, 'unknown': 0}"
+  },
+  {
+   "name": "Halo \u00b7 random twins (yardstick)",
+   "rid": "r022",
+   "n": 882,
+   "amber": 10,
+   "resubmitted": true,
+   "done": true,
+   "last": "r022 Halo \u00b7 random twins (yardstick): 672/882 answered {'done': 672, 'running': 0, 'queued': 0, 'failed': 210, 'unknown': 0}"
+  }
+ ]
+}

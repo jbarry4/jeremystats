@@ -181,6 +181,19 @@ def plan():
     for i, v in enumerate(sv.get(str(HALO), [])):
         out.append({"name": "Halo · all events, labels shuffled %d (yardstick)" % (i + 1), "amber": v, "tasks": E.grid(KT, allv, E.MODELS),
                     "explain": False, "drop": False, "part": "short", "time": "03:00:00"})
+    # KCNT1 IED-border run (2026-11-28 evening): contact 43 is made again from its neighbours in every read, so the Halo
+    # bundle is the clean one and the DS-type runs (on the contact 43 bundle in the morning's run) are made on it.
+    out += [
+        {"name": "Halo · DS1 vs DS2", "amber": HALO, "tasks": TY.grid_type12(), "explain": True, "drop": True, "part": "general",
+         "time": "12:00:00"},
+        {"name": "Halo · DS1 minus DS2 per mouse", "amber": HALO, "tasks": TY.grid_contrast(KT, E.MODELS), "explain": True, "drop": True,
+         "part": "general", "time": "12:00:00"},
+        {"name": "Halo · one DS type at a time", "amber": HALO, "tasks": TY.grid_types(KT, E.MODELS), "explain": True, "drop": False,
+         "part": "general", "time": "12:00:00"},
+        {"name": "Halo · random twins (yardstick)", "amber": HALO, "tasks": TY.grid_types(KT, E.MODELS, subsets=TY.TWINS),
+         "explain": False, "drop": False, "part": "short", "time": "03:00:00"},
+    ]
+    return out
     cv = c43()
     if cv:
         out.append({"name": "Contact 43 · all events, with the raw event", "amber": cv, "tasks": E.grid(KT, allv, E.MODELS), "explain": True,
@@ -268,7 +281,7 @@ if __name__ == "__main__":
                     say("DONE WITH GAPS", x["rid"], x["name"], "missing", len(miss))
             json.dump(st, open(STATE, "w"), indent=1)
         P = plan()
-        if c43() and len(st["runs"]) == len(P) and all(x["done"] for x in st["runs"]):
+        if len(st["runs"]) == len(P) and all(x["done"] for x in st["runs"]):
             say("ALL RUNS DONE")
             break
         time.sleep(240)

@@ -12,11 +12,12 @@ set -e
 W=/gpfs2/scratch/sakhava1/kcnt1_n10
 V=$W/iedv
 export Jarvis_MACHINE=home-14fe PYTHONIOENCODING=utf-8 KROOM=dentate_spike_kcnt1
-PYW="$W/k/py"
-PY="$W/k/py $W/k/krun.py"
+# 2026-11-28 evening: this run's own k/ (its vaccpatch.py makes contact 43 again from its neighbours when KFILL43=1)
+PYW="$V/k/py"
+PY="$V/k/py $V/k/krun.py"
 say() { echo "== $* $(date +%T)"; }
 ids() { $PYW -c "import json; print(json.load(open('$V/ids.json'))['$1'])"; }
-main_env() { export JAPP=$V/app KBAT=$V/battery KSCR=$V/deep KDEEP=$V/deep KMENU=$V/menus; }
+main_env() { export JAPP=$V/app KBAT=$V/battery KSCR=$V/deep KDEEP=$V/deep KMENU=$V/menus KFILL43=1; }
 c43_env() { export JAPP=$V/app43 KBAT=$V/battery43 KSCR=$V/deep43 KDEEP=$V/deep43 KMENU=$V/menus43 KBAD_CONTACTS=43; }
 STEP=$1
 case "$STEP" in
@@ -30,15 +31,23 @@ setup)
   cp $W/menus/*.py $W/menus/aa_per_mouse.csv $V/menus/
   cp $W/prelude/*.py $V/prelude/
   say "SETUP DONE" ;;
+ksetup)
+  mkdir -p $V/k
+  cp $W/k/krun.py $W/k/kmice.json $W/k/kmice.py $V/k/ 2>/dev/null || cp $W/k/krun.py $W/k/kmice.json $V/k/
+  cp $V/code/vaccpatch.py $V/k/vaccpatch.py
+  sed "s#/gpfs2/scratch/sakhava1/kcnt1_n10/k\$#$V/k#; s#:/gpfs2/scratch/sakhava1/kcnt1_n10/k\b#:$V/k#" $W/k/py > $V/k/py
+  chmod +x $V/k/py; cat $V/k/py
+  KFILL43=1 JAPP=$V/app $V/k/py -c "import vaccpatch as V; from backend import nlx; print('patched:', nlx.read_ncs_range.__module__, V.FILL43)"
+  say "KSETUP DONE" ;;
 s1)
-  main_env; cd $W/k
+  main_env; cd $V/k
   $PYW $V/code/iedv_s1.py $V/code/ied87.json $V/ids.json ;;
 xr_halo|xr_strict)
-  main_env; cd $W/k
-  ./py k2_xray_read.py $(ids xm_${STEP#xr_}) ;;
+  main_env; cd $V/k
+  $PYW $V/code/iedv_xray.py $V/ids.json ${STEP#xr_} ;;
 extract)
-  main_env; cd $W/k
-  $PYW $V/code/iedv_extract.py $V/ids.json $V/prelude/k1_ids.json ;;
+  main_env; cd $V/k
+  $PYW $V/code/iedv_extract.py $V/ids.json $V/prelude/k1_ids.json $V/code/bands.json ;;
 freeze)
   main_env; VH=$(ids room_v_halo); VS=$(ids room_v_strict)
   for VV in $VH $VS; do
@@ -50,9 +59,19 @@ freeze)
     done
     cd $V/battery; say "build_dataset v$VV"; $PYW build_dataset.py $VV
   done
-  cd $V/battery/data; cp -f ds_v$VH.pkl ds_v6.pkl; cp -f ds_v$VS.pkl ds_v8.pkl
+  # Strict first: with room versions 5 and 6, ds_v6.pkl IS the Strict set's own file until the Halo copy lands on it
+  cd $V/battery/data; cp -f ds_v$VS.pkl ds_v8.pkl; cp -f ds_v$VH.pkl ds_v6.pkl
   cd $V/battery; say "meta"; $PYW make_meta.py
   say "FREEZE DONE" ;;
+fixds)
+  # the first freeze (chain 2) copied the Halo set over ds_v6.pkl before the Strict set's ds_v6.pkl reached ds_v8: build
+  # the Strict set's dataset again, then put each where it belongs
+  main_env; VH=$(ids room_v_halo); VS=$(ids room_v_strict)
+  cd $V/battery; export KV=$VS; say "build_dataset v$VS (Strict)"; $PYW build_dataset.py $VS
+  cd $V/battery/data; cp -f ds_v$VS.pkl ds_v8.pkl; cp -f ds_v$VH.pkl ds_v6.pkl
+  $PYW -c "import pickle; a=pickle.load(open('ds_v6.pkl','rb')); b=pickle.load(open('ds_v8.pkl','rb')); print('Halo', {d['lab']: d['n'] for d in a}); print('Strict', {d['lab']: d['n'] for d in b})"
+  cd $V/battery; say "meta"; $PYW make_meta.py
+  say "FIXDS DONE" ;;
 m0)
   main_env; export KV=$(ids room_v_halo)
   cd $V/menus && K_HALO_WF=$(ids halo) K_HALO_V=$(ids halo_run_v) K_STRICT_WF=$(ids strict) K_STRICT_V=$(ids strict_run_v) $PY m0_data.py
@@ -102,7 +121,7 @@ menu)
   say "kqc Strict"; KV=$(ids room_v_strict) KSET=v8 KQC_OUT=$V/prelude/qc2 $PY kqc.py
   say "MENU DONE" ;;
 amber)
-  export LOCALAPPDATA=$V/er2home; mkdir -p $LOCALAPPDATA
+  export LOCALAPPDATA=$V/er2home; rm -rf $LOCALAPPDATA; mkdir -p $LOCALAPPDATA
   cd $V/app
   for ES in v6 v8; do
     say "amber $ES"
