@@ -169,19 +169,29 @@ wt = ttl.get_window_extent(fig.canvas.get_renderer()).width / fig.dpi
 S.text_at(fig, PRE0 + wt + 0.2, Y_U - 0.475, "%.0f spikes/s in the 3 s before onset (%.1f× baseline) and %.0f at 1.3–2.3 s; then silent: %s "
           "spikes from 2.6 to 3.7 s, %.1f/s after the seizure" % (pre3, pre3 / base_hz, burst, "no" if none == 0 else str(none), post),
           fontsize=S.NOTE + 0.5, color=S.SOFT)
-# its spike, averaged over the baseline, in the right-hand column (v8: no white box over the plot)
-wa = S.ax_at(fig, RC + 0.02, Y_U + 0.3, 0.78, 0.56)
-wm, wsd = D["wf_mean"], D["wf_sd"]
-tw = (np.arange(len(wm)) - 18) / 30.0
-wa.fill_between(tw, wm - wsd, wm + wsd, color=X.tint(S.SST_FILL, 0.35), lw=0)
-wa.plot(tw, wm, c=S.SST, lw=1.5)
-S.bare(wa)
-yb0 = wm.min() - 30
-wa.plot([0.55, 1.05], [yb0, yb0], c=S.INK, lw=1.5, solid_capstyle="butt")
-wa.plot([1.05, 1.05], [yb0, yb0 + 100], c=S.INK, lw=1.5, solid_capstyle="butt")
-wa.set_xlim(tw[0], 1.12)
-S.text_at(fig, RC + 0.41, Y_U + 0.22, "its spike", fontsize=S.NOTE, color=S.SST, ha="center", va="bottom", fontweight="bold")
-S.text_at(fig, RC + 0.41, Y_U + 0.9, "0.5 ms\n100 µV", fontsize=S.SMALL, color=S.INK, ha="center", linespacing=0.95)
+# (Finalizing v6: the unit's average spike is gone from the right-hand column; the user: "what the hell is its spike? Get rid
+# of that")
+
+# Finalizing v6 (the user: "Somewhere on this figure add a cool stylistically matching QR code ... to invite people to watch
+# the whole seizure and the circuitry behind it"): the film (Video/, "Watching a seizure spread") in the 1 s between stages 3
+# and 4, on a soft card of its own
+import qrbadge as QB  # noqa: E402
+FILM = "https://www.youtube.com/watch?v=USgqN9j2TKs"
+QX0, QX1 = xs[2] + PW + 0.16, xs[3] - 0.16
+QS = QX1 - QX0 - 0.12
+CQ0, CQH = Y_CSD + 0.12, H_CSD - 0.3                    # the card
+T0 = CQ0 + (CQH - (0.86 + QS + 0.36)) / 2              # the stack (title, words, code, "scan to play") centred on it
+QY = T0 + 0.86
+cardq = S.ax_at(fig, QX0, CQ0, QX1 - QX0, CQH, zorder=-5)
+cardq.set_xlim(0, QX1 - QX0); cardq.set_ylim(CQH, 0); cardq.set_aspect("equal"); cardq.axis("off")
+from matplotlib.patches import FancyBboxPatch as _FB  # noqa: E402
+cardq.add_patch(_FB((0, 0), QX1 - QX0, CQH, boxstyle="round,pad=0,rounding_size=0.12", fc="#EEF3F0", ec="none"))
+S.text_at(fig, (QX0 + QX1) / 2, T0, "Watch it spread", fontsize=S.LABEL, fontweight="bold", color=S.GREEN, ha="center")
+S.text_at(fig, (QX0 + QX1) / 2, T0 + 0.33, "the whole seizure\nand its circuit, 5 min", fontsize=S.NOTE, color=S.SOFT, ha="center",
+          linespacing=1.05)
+QB.draw(fig, QX0 + 0.06, QY, QS, FILM)
+S.text_at(fig, (QX0 + QX1) / 2, QY + QS + 0.1, "scan to play", fontsize=S.NOTE, color=S.GREEN, ha="center", fontweight="bold")
+QR_BOX_IN = (QX0 + 0.06, QY, QX0 + 0.06 + QS, QY + QS)
 
 zt, zn, Z = D["zt"], list(D["zone_names"]), D["zone"]
 # v9 (the user: "highlight like oh hilus activity goes up... and it gives up... and the supra blade kicks in... and then the
@@ -272,6 +282,11 @@ for ax_ in (aus, azs):
 S.letter(fig, 0.0, 0.0, "A")
 S.letter(fig, 0.0, Y_U - 0.6, "B")
 S.letter(fig, 0.0, Y_Z - 0.34, "C")
-S.save(fig, os.environ.get("FV2_SEIZURE_OUT", os.path.join(HERE, "out", "E_seizure.png")))
+OUT_ = os.environ.get("FV2_SEIZURE_OUT", os.path.join(HERE, "out", "E_seizure.png"))
+fig.savefig(OUT_ + ".qrcheck.png", dpi=300)                  # untrimmed, so the code's box is where it was drawn
+S.save(fig, OUT_)
 print("E: base %.1f Hz, -3..0 s %.1f Hz (%.1fx); unit %s; stage panels at x = %s in" %
       (base_hz, pre3, pre3 / base_hz, unit, ", ".join("%.2f" % x for x in xs)))
+_b = [int(round(v * 300)) for v in QR_BOX_IN]
+print("QR scans (scale, ok):", QB.check(OUT_ + ".qrcheck.png", (_b[0] - 10, _b[1] - 10, _b[2] + 10, _b[3] + 10), FILM))
+os.remove(OUT_ + ".qrcheck.png")

@@ -52,7 +52,7 @@ BAND, BAND_S = 0.78, 0.62         # section bands: main cards, the small ones (f
 PAD_TOP, PAD_BOTTOM = 0.22, 0.24
 G_HEAD = 0.12                     # a major heading to its figure
 G_CAP = 0.1                       # a figure to its legend
-G_SECTION = 0.34                  # a legend to the next major heading, inside a card
+G_SECTION = 0.29                  # a legend to the next major heading, inside a card (fv5: 0.34; the room went to Figure 7)
 G_CARD = 0.34                     # card to card
 G_TEXT = 0.2                      # a block of text to the figure under it
 L1, R1 = 0.9, 14.7
@@ -65,16 +65,63 @@ LEG_PT = 15                       # every figure legend
 NB = " "
 
 
+# fv5 (the user, on v4: "Use color icons in text; similar to the PTEN poster", "Color code in text again that is usually very
+# nice"): a group named in a legend carries its color and a dot, as PTEN's Figure 5 legend ("WT or control ●"). A run's flags
+# may hold a color, "#RRGGBB" (rich() writes it).
+GENO_HEX = {"WT": "8C8C8C", "Het": "E08A2C", "Hom": "7B2D8E"}
+CLASS_HEX = {"DS": "2F6DB5", "BT": "C39BD3", "IED": "D62728"}       # the PTEN poster's event classes (Figure 7, Figure 2D)
+WORD_HEX = {"BT": "9C6CC0"}                                          # the light lilac's word a shade darker, to read on white
+DOT = "●"
+
+
+def key(name, hexv=None):
+    """a group's name in its color with its dot: a list of runs (two when the word is a darker shade than the dot)."""
+    hexv = hexv or GENO_HEX.get(name) or CLASS_HEX[name]
+    w = WORD_HEX.get(name, hexv)
+    # fv6 (the user: "the dots are a bit too large. Reduce them a bit ... and also bold the related ones"): the name bold, the
+    # dot its own run, shrunk and raised at the end of the build (shrink_dots)
+    return [(name + NB, "b#" + w), (DOT, "#" + hexv)]
+
+
+def runs_of(body):
+    """a legend part's body: a string, or a list of runs and keys (key() gives a list)."""
+    if isinstance(body, str):
+        return [(body, "")]
+    out = []
+    for r in body:
+        out += r if isinstance(r, list) else [r]
+    return out
+
+
 def fig_leg(n, *parts):
-    """a classic legend: 'Figure n.' in bold, then the parts; a part is plain text, or ('A', text) for a panel letter."""
+    """a classic legend: 'Figure n.' in bold, then the parts; a part is plain text (or runs), or ('A', text or runs) for a
+    panel letter."""
     runs = [("Figure %d. " % n, "b")]
     for p in parts:
         if isinstance(p, tuple):
-            runs += [(p[0] + " ", "b"), (p[1] + " ", "")]
+            runs.append((p[0] + " ", "b"))
+            body = runs_of(p[1])
         else:
-            runs.append((p + " ", ""))
+            body = runs_of(p)
+        body[-1] = (body[-1][0] + " ", body[-1][1])
+        runs += body
     runs[-1] = (runs[-1][0].rstrip(), runs[-1][1])
     return [runs]
+
+
+# fv5 (the user, on Figure 6C-D: "Why at the filter? Did we check the others? If not, check em ... need a rationale"): the
+# amplitude and fast power measured again at every other filter and band (VACC, ampband.py; tested in ampband_stats.py), and
+# what that check found, in one sentence (the legend) and in full (the presenter's notes). Numbers: data/ampband_stats.json.
+AMPBAND_WORDS = (" Measured again at 16 other filters and 16 other bands (50–2,000" + NB + "Hz), neither changes with genotype at "
+                 "any (every P" + NB + ">" + NB + "0.05).")
+AMPBAND_NOTE = (" For this poster both were measured again on the same Root Canal reads with Root Canal's own code (VACC, "
+                "ampband.py; the 10–150 Hz and 240–420 Hz settings gave the pool's numbers exactly): 16 other amplitude filters "
+                "(none, and every pair of corners 1, 5, 10 or 20 Hz with 50, 100, 150 or 300 Hz) and 16 other fast-power bands, "
+                "from 50–100 Hz to 1,500–2,000 Hz. With Figure 6's own mixed model, amplitude never changes with genotype (gene "
+                "dose P 0.47 to 1.0; no pair below P 0.35), and neither does fast power (gene dose P 0.16 to 0.99; no pair below "
+                "P 0.08). So the settings stay. The half-width result (A) holds at 12 of the 17 filters, no filter at all "
+                "included (gene dose P 0.002); it is lost at 1–50 and 5–50 Hz, which smooth the DS's shape, and at 20–150 and "
+                "20–300 Hz (P 0.09 and 0.19), and is borderline at 1–100 Hz (P 0.050). Code: code/finalizing_v2/ampband_stats.py.")
 
 
 TEXT = {
@@ -86,86 +133,93 @@ TEXT = {
           "Het, less in Hom (Figure 1A) [3, 4].", "")],
          [("How this plays out in the hippocampus is unknown. We recorded the dentate gyrus, where hilar SST interneurons gate "
            "entorhinal input (Figure 1B) [6].", "")]],
-    14: fig_leg(1, ("A", "SST- and PV-type interneurons under KCNT1 gain of function, each against its own WT (gray; mean ± SEM, as "
-                         "published). Het: SST and PV interneurons (Shore et al., eLife 2024, Fig. 4C, CC BY 4.0). Hom: "
-                         "non-fast-spiking and fast-spiking cells (Shore et al., Cell Rep 2020, Fig. 4). Redrawn; traces at each "
-                         "row's scale."),
-                ("B", "The dentate gyrus (Allen CCF, AP −1.9" + NB + "mm) with the lab's cells in their layers: granule cells in "
-                      "both blades, a PV basket cell at each granule layer, and a hilar SST (HIPP) cell whose axon inhibits the "
-                      "outer molecular layer, where lateral entorhinal input (LEC) lands; medial input (MEC) reaches the middle "
-                      "layer [6].")),
+    14: fig_leg(1, ("A", [("SST- and PV-type interneurons under KCNT1 gain of function, each against its own ", ""), key("WT"),
+                          (" (mean ± SEM, as published). ", ""), key("Het"), (": SST and PV interneurons (Shore et al., eLife 2024, "
+                          "Fig. 4C, CC BY 4.0). ", ""), key("Hom"), (": non-fast-spiking and fast-spiking cells (Shore et al., Cell "
+                          "Rep 2020, Fig. 4). Redrawn; traces at each row's scale.", "")]),
+                ("B", "The hippocampus (Allen CCF, AP −1.9" + NB + "mm), its cells drawn in their layers: granule cells in both "
+                      "dentate blades, a PV basket cell at each granule layer, a hilar SST (HIPP) cell whose axon inhibits the outer "
+                      "molecular layer, and pyramidal cells. Entorhinal layer II reaches the dentate gyrus (LEC II the outer, MEC II "
+                      "the middle molecular layer) and layer III (EC III) CA1; mossy fibers reach CA3, and Schaffer collaterals CA1 "
+                      "[6].")),
     18: [[("Hypothesis. ", "b"), ("KCNT1 gain of function weakens hilar SST interneurons, the gate on entorhinal input. If so, "
           "with gene dose, dentate spikes will reach further into the outer molecular layer, seizures will start in the hilus, "
-          "and spatial learning will decline.", "")]],
+          "and spatial learning will" + NB + "decline.", "")]],
     # ------------------------------------------------------------------ methods: the prose, then Figure 2's legend
     24: [[("Recording. ", "b"), ("Awake, head-fixed ", ""), ("Kcnt1", "i"), (" Y777H WT, Het and Hom mice on a treadmill, a "
           "64-contact silicon probe through CA1 and both dentate blades (Figure 2A–C). Current source density (CSD) shows where "
           "current enters cells (sinks, blue) and leaves them (sources, red).", "")],
-         [("Dentate spikes and IEDs. ", "b"), ("Candidate events were detected automatically and sorted by amplitude, fast power "
-           "(240–420" + NB + "Hz) and half-width: dentate spikes (DS) fall within a border around every WT event, IEDs within a "
-           "border around 30 hand-sorted Hom IEDs, and borderline events (BT) between the two (Figure 2D).", "")],
+         runs_of([("Dentate spikes and IEDs. ", "b"), ("Candidate events were detected automatically and sorted by amplitude, "
+                  "fast power (240–420" + NB + "Hz) and half-width: dentate spikes (", ""), key("DS"), (") fall within a border "
+                  "around every WT event and interictal discharges (", ""), key("IED"), (") within a border around 30 hand-sorted "
+                  "Hom IEDs (Figure 2D). Events between the two are borderline transients (", ""), key("BT"), ("): outside the range "
+                  "of WT dentate spikes yet short of an IED, a candidate intermediate between physiological and epileptiform "
+                  "activity.", "")]),
          [("Optogenetics. ", "b"), ("SST-Cre × ", ""), ("Kcnt1", "i"), (" Y777H mice received Cre-dependent ChR2 (AAV-PHP.eB "
            "CAG-DIO-ChR2); an optical fiber beside the probe delivered light at 5, 7, 10 and 12" + NB + "Hz (Figure 2E).", "")],
          [("Active place avoidance. ", "b"), ("Mice learn to avoid a shock zone fixed in the room while the floor turns (Figure "
            "2F): eight 10-min sessions a day for 2 days; 56 mice, young (7–16 weeks) and old (19–46 weeks).", "")]],
     26: fig_leg(2, ("A", "A head-fixed mouse on the treadmill; the micromanipulator holds the probe and, for optogenetics, an "
                          "optical fiber."),
-                ("B", "The probe's track in the dorsal hippocampus (mouse 459; Allen CCF, AP −1.9" + NB + "mm): its 64 contacts, "
+                ("B", "The probe's track in the dorsal hippocampus (Allen CCF, AP −1.9" + NB + "mm): its 64 contacts, "
                       "20" + NB + "µm apart, span CA1 and both dentate blades."),
-                ("C", "A control recording on those contacts, each trace in its layer's color, the lab's cells beside the layers."),
-                ("D", "A DS and an IED from one Het recording (m1609) on one depth axis: the CSD with the voltage over it, and "
+                ("C", "A control recording on those contacts, each trace in its layer's color, with drawings of the cells in each "
+                      "layer."),
+                ("D", "A DS and an IED from a representative recording on one depth axis: the CSD with the voltage over it, and "
                       "spectrograms of six contacts. The DS puts brief sinks in both blades with a source between them [5]; the "
                       "IED is sharp (12" + NB + "ms at half height), more than twice as large, fills both blades and the hilus at "
                       "once, and carries a burst of power from 100 to 600" + NB + "Hz."),
                 ("E", "SST (green) and NeuN (red) in the dentate, 20×; arrows, two SST cells."),
-                ("F", "The rotating arena: the shock zone stays fixed in the room while the floor turns.")),
+                ("F", "The rotating arena: the shock zone stays fixed in the room while the floor turns; below, the tracking "
+                      "camera's view.")),
     # ------------------------------------------------------------------ behavior
     62: [[("Old Hom mice fail to improve overnight in active place avoidance", "b")]],
-    64: fig_leg(3, "All 56 mice; WT gray, Het orange, Hom purple.",
-                ("A", "A typical mouse per group, its best session of each day (×, a shock; red wedge, the shock zone), with its "
-                      "shocks per turn on day 1 and day 2."),
+    64: fig_leg(3, [("All 56 mice: ", ""), key("WT"), ("  ", ""), key("Het"), ("  ", ""), key("Hom"), (".", "")],
+                ("A", "A representative mouse per group, its best session of each day (×, a shock; red wedge, the shock zone), "
+                      "with its shocks per turn on day 1 and day 2."),
                 ("B", "Shocks per turn, each group against its own day 1 (mean ± SEM; day 2 shaded)."),
-                ("C", "Change from day 1 to day 2, each mouse (bars, 20% trimmed mean ± 95% CI): old Hom improved less than old "
-                      "WT (Yuen's test P" + NB + "=" + NB + "0.002), an effect of age in Hom (Hom × age, GEE, P" + NB + "=" + NB +
-                      "0.013)."),
+                ("C", "Change from day 1 to day 2, each mouse (bars, mean ± SEM): old Hom improved less than old WT (P" + NB + "=" +
+                      NB + "0.036), and age mattered in Hom (Hom × age, P" + NB + "=" + NB + "0.013), both from the GEE in D."),
                 ("D", "Day-2/day-1 shock ratio against WT (Poisson GEE): old Hom 2.10 (95% CI 1.05–4.19, P" + NB + "=" + NB +
-                      "0.036); no other group differs. Shocks counted per floor turn (floor speed varied between cohorts); 4 "
-                      "sessions with shock faults excluded. Exploratory; P" + NB + "values uncorrected.")),
+                      "0.036); no other group differs. Shocks counted per floor turn.")),
     # ------------------------------------------------------------------ the dentate spike stories (Figures 4-7)
-    33: [[("DENTATE SPIKES BY GENE DOSE (PRELIMINARY)", "b")]],
+    33: [[("DENTATE SPIKES BY GENE DOSE", "b")]],
     34: [[("More dentate spike sinks reach the outer molecular layer with gene dose", "b")]],
-    36: fig_leg(4, "Every DS of one baseline recording from each of 9 mice (2 WT, 4 Het, 3 Hom; over 4,500 DS).",
-                ("A", "Average DS current by depth (0, each blade's granule layer; 1, the DS's main sink, about 130" + NB + "µm)."),
-                ("B", "Each mouse's share of DS still a sink at depth 1.4."),
+    36: fig_leg(4, [("Every DS of one baseline recording from each of 9 mice (2 ", ""), key("WT"), (", 4 ", ""), key("Het"),
+                    (", 3 ", ""), key("Hom"), ("; over 4,500 DS).", "")],
+                ("A", "Average DS current by depth (0, each blade's granule layer; 1, the DS's main sink, about 130" + NB + "µm); "
+                      "dots, where each genotype's sink ends."),
+                ("B", "Each mouse's share of DS whose sink reaches the outer molecular layer (still a sink at 1.4 times the main "
+                      "sink's depth, about 180" + NB + "µm from the granule layer)."),
                 ("C", "Where each DS's sink ends, by mouse."),
                 ("D", "Every DS."),
                 "Dots, mice; circles and bars, genotype means and comparison intervals from a mixed model of every DS (mouse as "
-                "a random effect): bars apart differ at P" + NB + "<" + NB + "0.05. P" + NB + "values uncorrected."),
+                "a random effect): bars apart differ at P" + NB + "<" + NB + "0.05."),
     37: [[("The fast activity that follows each dentate spike is lost in Hom mice", "b")]],
     39: fig_leg(5, "Power of the CSD 50–150" + NB + "ms after each DS against 150–50" + NB + "ms before it.",
-                ("A", "Each mouse against itself, then the genotype's median."),
-                ("B", "Every DS, all contacts, band by band: every band from 15 to 250" + NB + "Hz falls with gene dose; 1–12" +
-                      NB + "Hz do not."),
+                ("A", "Power around the DS against the power before it, the median of each genotype's mice."),
+                ("B", "Every DS, averaged over all contacts, band by band: every band from 15 to 250" + NB + "Hz falls with gene "
+                      "dose; 1–12" + NB + "Hz do not."),
                 ("C", "30–60" + NB + "Hz, each mouse.")),
     40: [[("Dentate spikes get briefer with gene dose, with no change in size or fast power", "b")]],
-    42: fig_leg(6, ("A", "Half-width (modeled on the log; the circle is the geometric mean)."),
+    42: fig_leg(6, ("A", "Half-width, averaged on a log scale (half-widths are skewed)."),
                 ("B", "Half-width of every DS, each mouse."),
-                ("C", "Amplitude (10–150" + NB + "Hz)."),
-                ("D", "Fast power (240–420" + NB + "Hz, against the same contact 150" + NB + "ms earlier)."),
-                "Half-width is also one of the measures that tell DS from IEDs, so this result and that sorting are not "
-                "independent."),
+                ("C", "Amplitude and"),
+                ("D", "fast power (against the same contact 150" + NB + "ms earlier), measured as on the PTEN poster: the "
+                      "amplitude filter (10–150" + NB + "Hz) and fast-power band (240–420" + NB + "Hz) are the settings that best "
+                      "separated dentate spikes from IEDs there." + AMPBAND_WORDS)),
     # (Figure 7's heading and legend are new boxes: ST4_HEAD, ST4_LEG below)
     # ------------------------------------------------------------------ seizure, optogenetics
-    46: [[("The seizure starts in the hilus, then recruits both blades and CA1, as a hilar interneuron falls silent", "b")]],
-    48: fig_leg(8, "A spontaneous seizure in awake Hom mouse 459 (one of the six old Hom in Figure 3), on one clock; the 3" + NB +
-                   "s before onset have their own, narrower clock.",
+    46: [[("The seizure starts in the hilus and spreads as a hilar interneuron falls silent", "b")]],     # fv6: one line
+    48: fig_leg(8, "A spontaneous seizure in an awake Hom mouse (one of the six old Hom in Figure 3); time from seizure onset, the "
+                   "3" + NB + "s before it compressed.",
                 ("A", "Each stage on the atlas section the probe went down (Allen CCF, AP −1.9" + NB + "mm), and the CSD (sinks "
                       "blue, sources red) with the LFP over it; the cells mark CA1, both blades (a PV basket cell at each granule "
                       "layer) and the hilus (an SST cell, its axon in both outer molecular layers)."),
-                ("B", "The hilar interneuron (CSC 41) fired at 58 spikes/s in the 3" + NB + "s before onset (4.7× its 12.4" + NB +
+                ("B", "One sorted hilar interneuron fired at 58 spikes/s in the 3" + NB + "s before onset (4.7× its 12.4" + NB +
                       "Hz baseline) and in bursts to 2.3" + NB + "s, then stopped: no spikes from 2.6 to 3.7" + NB + "s, and "
                       "0.4/s after the seizure."),
-                ("C", "Each zone's |CSD| over its own quiet baseline, which is how each stage is called; the bold stretches show "
+                ("C", "Each zone's |CSD| relative to its own quiet baseline, which defines each stage; the bold stretches show "
                       "where each zone takes over. In stage 1 the upper blade carries the largest currents (at rest its |CSD| is "
                       "2.5× the hilus's), but the hilus rises first and most: past 15× at 0.2" + NB + "s against 0.5" + NB + "s, "
                       "and 59× against 28× at 0.7" + NB + "s. One opportunistic seizure.")),
@@ -175,7 +229,7 @@ TEXT = {
     # ------------------------------------------------------------------ conclusions
     68: [[("1. Learning suffers with age. ", "b"), ("Old Hom mice fail to improve overnight; young Hom and Het learn like WT.", "")],
          [("2. Dentate spikes change with gene dose. ", "b"), ("Their sinks reach further into the outer molecular layer, the fast "
-           "activity after them is lost in Hom mice, they get briefer, and more events fall between dentate spikes and IEDs.", "")],
+           "activity after them is lost in Hom mice, they get briefer, and more events become borderline transients.", "")],
          [("3. Hilar inhibition gives way first. ", "b"), ("A hilar interneuron fired at nearly 5× its baseline in the 3" + NB + "s "
            "before onset, then fell silent as the seizure spread.", "")],
          [("4. SST interneurons follow light, best at 5" + NB + "Hz. ", "b"), ("Driven at 5–12" + NB + "Hz, their bursts entrain "
@@ -184,30 +238,76 @@ TEXT = {
 }
 # Figure 9's legend has an italic gene name in its first sentence, so it is spelt out run by run
 TEXT[57] = [[("Figure 9. ", "b"), ("One light-driven SST interneuron in a ", ""), ("Kcnt1", "i"),
-             (" Y777H mouse with ChR2 in SST cells (H3 probe; redrawn from the numbers in our 2024 poster). ", ""),
+             (" Y777H mouse with ChR2 in SST cells. ", ""),
              ("A ", "b"), ("One column per condition: the light (one blue tick per pulse), 9" + NB + "s of raw LFP, its spectrogram and "
                           "the unit's spikes, then the unit's spike autocorrelation, scaled to its peak (blue marks, one light "
                           "period apart). ", ""),
              ("B ", "b"), ("Firing rate and ", ""), ("C ", "b"), ("rhythm strength (the autocorrelation's power at the light "
                                                                "frequency) of every run (two runs at 5 and 10" + NB + "Hz). Light "
                                                                "order: rest, 10, rest, 10, 5, 7, 12, 5" + NB + "Hz.", "")]]
-ST4_HEAD = [[("Borderline events carry more fast power and rise with gene dose", "b")]]
-ST4_LEG = fig_leg(7, "Borderline events (BT) fall between the WT dentate spike border and the IED border.",
+# fv5: the acknowledgments (the template's words), and the lab members who helped without being authors (the user, 11-30: Daphne
+# Lyons ran active place avoidance and curated events, Hunter Holoubek ran active place avoidance, Eshal Anwer helped with
+# surgery and curation; the Lab Operations sheet and Jarvis)
+TEXT[72] = [[("Acknowledgments. ", "b"), ("We thank Dr. William Tobin for advice on head fixation and viral injections and for ", ""),
+             ("Kcnt1", "i"),
+             (" Y777H mice, Allyson Turner for help with head-fixation surgery, and Dr. Amy Shore and Dr. Wayne Frankel, in whose "
+              "laboratory the line was developed. We also thank Daphne Lyons, Hunter Holoubek and Eshal Anwer for help with "
+              "behavior, surgery and event curation.", "")]]
+# fv5: the references across the whole of column 2's foot, three to a line
+TEXT[78] = [[("[1] Barcia et al., Nat. Genet. (2012)    [2] Heron et al., Nat. Genet. (2012)    [3] Shore et al., Cell Rep. (2020)",
+              "")],
+            [("[4] Shore et al., eLife (2024)    [5] Bragin et al., J. Neurophysiol. (1995)    [6] Yuan et al., eLife (2017)", "")]]
+ST4_HEAD = [[("Borderline transients carry more fast power and rise with gene dose", "b")]]
+ST4_LEG = fig_leg(7, [key("DS"), ("   ", ""), key("BT"), ("   ", ""), key("IED"), (". Borderline transients (BT) fall between the "
+                                                                                   "WT dentate spike border and the IED border.", "")],
                   ("A", "Every event of the nine mice."),
-                  ("B", "Each mouse's BT against its own DS (fast power, mouse medians; IED where a mouse has 3 or more; "
-                        "Wilcoxon signed-rank); 2 Het mice had no BT."),
-                  ("C, D", "Share of all events called BT and IED, every event pooled by genotype (bars, 95% Wilson interval; "
-                           "brackets, Fisher's exact test; gene dose, logistic regression; numbers, events; circles, each "
-                           "mouse). Pooled tests treat events as independent; with the mouse as a random effect, gene dose "
-                           "P" + NB + "=" + NB + "0.044 (BT) and 0.004 (IED). The 30 hand-sorted IEDs the IED border "
-                           "is drawn from are included."))
+                  ("B", "Each mouse's BT against its own DS (fast power, mouse medians; IED where a mouse has 3 or more); 2 Het "
+                        "mice had no BT."),
+                  ("C, D", "Share of all events classified as BT and IED, every event pooled by genotype (bars, 95% Wilson "
+                           "interval; brackets, Fisher's exact test; gene dose, logistic regression; numbers, events; circles, "
+                           "each mouse). Pooled tests treat events as independent; with the mouse as a random effect, gene dose "
+                           "P" + NB + "=" + NB + "0.044 (BT) and 0.004 (IED)."))
+# ------------------------------------------------------------------ the presenter's notes (the slide's notes page)
+# fv5 (the user, on Figure 5: "Personal curiosity, you can add in the presenter note: how did we do all contacts?"): how the
+# figures were made, where a legend has no room for it. Each paragraph: a bold lead, then the text.
+NOTES = [
+    ("Figure 5B: how \"all contacts\" works. ",
+     "For every DS we read 500 ms either side of it on all 64 contacts, took the CSD (reference-free), band-passed it in six "
+     "bands (1–4, 4–12, 15–30, 30–60, 60–100 and 100–250 Hz; zero-phase Butterworth, order 3) and took each band's envelope "
+     "(the magnitude of its Hilbert transform) in 10 ms bins. For each DS and band the envelope was averaged over every good "
+     "contact on the shank, CA1 to the lower blade, and the mean 50–150 ms after the DS divided by the mean 150–50 ms before it "
+     "(log2). So each DS gives one number per band. Each band was then tested over every DS with a linear mixed model, the mouse "
+     "as a random intercept: the slope on gene dose (WT 0, Het 1, Hom 2), t with mice minus 2 degrees of freedom. The points in "
+     "B are that model's genotype estimates with comparison intervals; the stars are its gene-dose tests. Panel A is the same "
+     "after-over-before change as a time-frequency map, each mouse against its own 150–50 ms before the DS, then the median of "
+     "each genotype's mice."),
+    ("Figure 6C-D: why 10–150 Hz and 240–420 Hz. ",
+     "Jarvis's Root Canal Meta Workflow searched, on the PTEN pool, every amplitude filter (none, or any corners up to 400 Hz), "
+     "peak window, half-width search and fast-power band (any edges up to 2,000 Hz) for the setting that leaves the fewest "
+     "events ambiguous between the DS border and the IED border. The best was 10–150 Hz, peak ±33 ms, half-width search ±75 ms "
+     "and fast power at 240–420 Hz: it cut the ambiguous events from 1,334 to 42 (5% grace, 2026-11-12). The KCNT1 events were "
+     "measured with the same settings, so the two posters compare." + "{AMPBAND_NOTE}"),
+    ("Figure 3C-D: the statistics. ",
+     "One Poisson GEE of the shocks in every session (offset: the log of the floor turns; genotype × age × day; the mouse as "
+     "the cluster, exchangeable). D's ratios and C's brackets are contrasts of that one model: old Hom against old WT, a "
+     "day-2/day-1 ratio 2.10 times WT's (95% CI 1.05–4.19, P = 0.036), and Hom × age P = 0.013. The bars in C are plain means "
+     "± SEM, for display. (v4 used Yuen's test, a t-test on 20% trimmed means, for the bracket; it is gone.)"),
+    ("Figure 8: the film. ",
+     "The QR code in the gap between stages 3 and 4 opens the 5-minute film of this seizure and its circuit "
+     "(https://www.youtube.com/watch?v=USgqN9j2TKs). It was checked to scan from the poster's own render at 100 dpi."),
+    ("Figure 8B: one cell. ",
+     "The hilar interneuron is a single sorted unit (unit 4 on contact 41: 791 spikes, 0.85 ms wide, 12.4 spikes/s at "
+     "baseline). It is not identified as SST or PV; the drawing of an SST cell in A marks where SST cells sit."),
+]
 BADGE = {62: "3", 34: "4", 37: "5", 40: "6", 46: "8", 54: "9"}      # (Figure 7's heading is added below)
 NAMES = {13: "Figure 1A", 15: "Figure 1B", 14: "Figure 1 legend", 16: "(unused)", 22: "Figure 2A-C", 24: "Methods text",
          25: "Figure 2D", 26: "Figure 2 legend", 27: "Figure 2E", 29: "Figure 2F", 31: "Stories card", 32: "Stories heading band",
          33: "Stories heading", 34: "Figure 4 heading", 35: "Figure 4", 36: "Figure 4 legend", 37: "Figure 5 heading",
          38: "Figure 5", 39: "Figure 5 legend", 40: "Figure 6 heading", 41: "Figure 6", 42: "Figure 6 legend",
          46: "Figure 8 heading", 47: "Figure 8", 48: "Figure 8 legend", 54: "Figure 9 heading", 55: "Figure 9",
-         57: "Figure 9 legend", 62: "Figure 3 heading", 63: "Figure 3", 64: "Figure 3 legend"}
+         57: "Figure 9 legend", 62: "Figure 3 heading", 63: "Figure 3", 64: "Figure 3 legend",
+         72: "Acknowledgments (foot of the conclusions card)", 75: "References card", 76: "References band",
+         77: "References heading", 78: "References text"}
 
 
 # ================================================================== helpers
@@ -331,7 +431,8 @@ def rich(i, paras):
         p = etree.SubElement(body, "{%s}p" % A)
         if ppr is not None:
             p.append(copy.deepcopy(ppr))
-        for text, fl in para:
+        for text, flc in para:
+            fl = flc.split("#", 1)[0]                  # the style flags; a color, if any, after "#"
             r = etree.SubElement(p, "{%s}r" % A)
             rp_ = copy.deepcopy(rpr)
             for k in ("b", "i", "baseline"):
@@ -344,6 +445,17 @@ def rich(i, paras):
                 rp_.set("baseline", "-25000")
             if "^" in fl:
                 rp_.set("baseline", "30000")
+            if "#" in flc:                             # fv5: a color of its own (a group's key in a legend)
+                hexv = flc.split("#", 1)[1][:6]
+                old_f = rp_.find("a:solidFill", NS)
+                sf = etree.Element("{%s}solidFill" % A)
+                etree.SubElement(sf, "{%s}srgbClr" % A, val=hexv)
+                if old_f is not None:
+                    old_f.addprevious(sf)
+                    rp_.remove(old_f)
+                else:
+                    ln = rp_.find("a:ln", NS)
+                    (ln.addnext(sf) if ln is not None else rp_.insert(0, sf))
             r.append(rp_)
             etree.SubElement(r, "{%s}t" % A).text = text
         if end is not None:
@@ -517,10 +629,26 @@ place(4, 0.6 + w3 + 0.32, (HB - LH) / 2, w4, LH)
 UW = 6.0
 place(5, 48.0 - 0.6 - UW, (HB - UW * 1.54 / 7.9) / 2, UW, UW * 1.54 / 7.9)
 size(6, 60); size(7, 24); size(8, 15)
-# fv4: Rain Younger second, after Shahriar Tafti (the name run and its superscript move together)
-_ar = el(7).findall(".//a:p", NS)[0].findall("a:r", NS)
-_ri = [k for k, r_ in enumerate(_ar) if "Rain Younger" in (r_.find("a:t", NS).text or "")][0]
-_ar[1].addnext(_ar[_ri + 1]); _ar[1].addnext(_ar[_ri])
+# fv5: the authors, in the user's order (fv4: Rain Younger second; on v4 the user moved Dylan H. Marchand third), with the
+# lab members who curated events, ran active place avoidance and did surgery (Jarvis curation counts and the Lab Operations
+# sheet, 2026-11-30), full names from the lab's mail. Each name is a run in the first run's style, its affiliation a
+# superscript run in the second's. One line at 22 pt (24 pt runs past the banner's text block).
+AUTHORS = [("Shahriar Tafti", "1,2"), ("Rain Younger", "1,2"), ("Dylan H. Marchand", "1"), ("Angelina Woychosky", "1"),
+           ("Eli Rachimi", "1"), ("Isabella Piatek", "1"), ("Maddie Massad", "1"), ("Aggie Krempasky", "1"),
+           ("Avery Sullenberger", "1"), ("Samara Sahagian", "1"), ("Sylvia Clouse", "1"), ("Matthew C. Weston", "3"),
+           ("Jeremy M. Barry", "1")]
+_ap = el(7).findall(".//a:p", NS)[0]
+_ar = _ap.findall("a:r", NS)
+_rn, _rs = copy.deepcopy(_ar[0]), copy.deepcopy(_ar[1])
+for r_ in _ar:
+    _ap.remove(r_)
+_end = _ap.find("a:endParaRPr", NS)
+for k_, (nm_, aff_) in enumerate(AUTHORS):
+    for tmpl, txt in ((_rn, (", " if k_ else "") + nm_), (_rs, aff_)):
+        r_ = copy.deepcopy(tmpl)
+        r_.find("a:t", NS).text = txt
+        (_end.addprevious(r_) if _end is not None else _ap.append(r_))
+size(7, 22)
 aff = el(8)
 ps = aff.findall(".//a:p", NS)
 spacer = copy.deepcopy(ps[0].findall("a:r", NS)[1]); spacer.find("a:t", NS).text = "      "
@@ -562,7 +690,7 @@ XC = R1 - wc
 place(15, x=XC)
 describe(15, "The dentate gyrus at AP -1.9 mm with granule cells in both blades, PV basket cells at the granule layers, a hilar "
              "SST cell with its axon in the outer molecular layer, and the lateral and medial entorhinal inputs")
-size(18, 24)
+size(18, 22)                                           # fv6: 24 -> 22 pt, room for Figure 1B's CA1
 h18 = th(18, 2.4)
 HYP_PAD = 0.24
 row_end = max(YF + hf, YF + hc + 0.3 + h18 + 2 * HYP_PAD)
@@ -593,13 +721,20 @@ WR = 2.3
 s_r = WR / max(wh, wa)
 wh, hh, wa, ha = wh * s_r, hh * s_r, wa * s_r, ha * s_r
 place(27, w=wh, h=hh); place(29, w=wa, h=ha)
+# fv6 (the user, on 2F: "Move this picture up, and then add the old IRL picture below it"): the tracking camera's view of the
+# arena (the NBH'25 poster's Fig. 6A, draft1's arena.png) under the drawing, all three in the column beside 2D
+PHOTO = clone(29, "Figure 2F photo")
+wp, hp = picture(PHOTO, P("M_arena_photo.png"), L1, 0, trim=False)
+wp, hp = WR, hp * WR / wp
+place(PHOTO, w=wp, h=hp)
+describe(PHOTO, "The rotating arena seen by the tracking camera: the floor's rotation, the shock zone and a mouse's path")
 s_e = (R1 - L1 - 0.5 - WR) / we
 we, he = we * s_e, he * s_e
 place(25, w=we, h=he)
 w1, h1 = picture(22, P("M_record.png"), L1, 0)
 size(26, LEG_PT)
 h26 = th(26, 1.8)
-row2_h = max(he, hh + 0.22 + ha)
+row2_h = max(he, hh + 0.22 + ha + 0.18 + hp)
 # the card runs to the poster's bottom margin: what the column leaves over is shared out between the text and the first
 # row of figures, the two rows, and the second row and the legend (each at least the grid's own)
 G_T, G_R, G_L = G_TEXT + 0.04, 0.36, G_CAP + 0.06
@@ -615,15 +750,15 @@ y2 = y_r1 + G_R2
 place(25, L1, y2)
 XR2 = R1 - max(wh, wa)
 place(27, XR2, y2)
-place(29, XR2, y2 + row2_h - ha)
-# (2E above, 2F at the foot of 2D)
+place(29, XR2, y2 + hh + 0.22)
+place(PHOTO, XR2 + (max(wh, wa) - wp) / 2, y2 + row2_h - hp)        # (2E above, then 2F's drawing, its photo at 2D's foot)
 leg_y = y2 + row2_h + G_L
 place(26, L1, leg_y, R1 - L1, h26 + 0.02)
 METH_END = leg_y + h26 + PAD_BOTTOM
 card((19, 20, 21), TOPM, METH_END - TOPM)
 divider(L1, y_r1 + G_R2 / 2, R1, y_r1 + G_R2 / 2, 19, "Divider: 2A-C | 2D-F")
 divider((L1 + we + XR2) / 2, y2, (L1 + we + XR2) / 2, y2 + row2_h, 19, "Divider: 2D | 2E-F")
-log += [("M_record", (w1, h1)), ("M_events", (we, he)), ("2E + 2F stacked", (hh + 0.22 + ha, row2_h)), ("methods gap", G_R2),
+log += [("M_record", (w1, h1)), ("M_events", (we, he)), ("2E + 2F + photo stacked", (hh + 0.22 + ha + 0.18 + hp, row2_h)), ("methods gap", G_R2),
         ("methods card ends (<= 35.5)", METH_END)]
 
 # ================================================================== column 2: behavior (Figure 3)
@@ -664,24 +799,24 @@ card((31, 32, 33), TOPD, DIS_END - TOPD)
 for k_, yd in enumerate(ys_div):
     divider(L2, yd, R2, yd, 31, "Divider: Figure %d | Figure %d" % (k_ + 4, k_ + 5))
 
-# ================================================================== column 2: acknowledgments and references
+# ================================================================== column 2: the references, across the column
+# fv5: the acknowledgments grew (the lab members who helped) and column 2 had no room for them and for the stories' figures
+# to breathe; they moved to column 3, beside the funding they belong with, and the references take the column's foot alone
 TOPA = DIS_END + G_CARD
-size(72, 16.5); size(78, 15.5)
-h72, h78 = th(72, 1.1), th(78, 0.9)
-ACK_H = BOTTOM - TOPA
-for (cid, bid, hid, x0) in ((69, 70, 71, 15.5), (75, 76, 77, 23.6)):
-    place(cid, x0, TOPA, 7.7, ACK_H)
-    place(bid, x0, TOPA, 7.7, BAND_S)
-    place(hid, x0 + 0.4, TOPA, 6.9, BAND_S)
-yt = TOPA + BAND_S + (ACK_H - BAND_S - max(h72, h78)) / 2
-place(72, L2, yt, 7.0, h72 + 0.02)
-place(78, 24.0, yt, 7.0, h78 + 0.02)
+size(78, 15.5)
+h78 = th(78, 0.6)
+REF_H = BOTTOM - TOPA
+place(75, 15.5, TOPA, 15.8, REF_H)
+place(76, 15.5, TOPA, 15.8, BAND_S)
+place(77, 15.9, TOPA, 15.0, BAND_S)
+place(78, L2, TOPA + BAND_S + (REF_H - BAND_S - h78) / 2, R2 - L2, h78 + 0.02)
 delete(74); delete(73)
-log += [("stories card ends", DIS_END), ("ack/ref cards tall (text)", (ACK_H, max(h72, h78) + BAND_S))]
+delete(69); delete(70); delete(71)                   # the acknowledgments' own card in column 2
+log += [("stories card ends", DIS_END), ("references card: tall / needs", (REF_H, h78 + BAND_S + 0.2))]
 
 # ================================================================== column 3: seizure (Figure 8)
 y = TOP + BAND + PAD_TOP
-break_after(46, "and CA1,")
+# (fv6: the heading is one line, the user: "this can just be 1 line and save space for the diagram")
 hE = heading(46, L3, y, R3 - L3, 26, BADGE[46])
 y += hE + G_HEAD
 wE, hE_ = picture(47, P("E_seizure.png"), L3, y)
@@ -708,29 +843,68 @@ place(57, L3, y, R3 - L3, h57 + 0.02)
 OPTO_END = y + h57 + PAD_BOTTOM
 card((49, 50, 51), TOPO, OPTO_END - TOPO)
 # ================================================================== column 3: conclusions, then funding at the foot
-FUND_H = 0.72                                                # fv4: a slim strip (was 1.2)
-FY = BOTTOM - FUND_H
+# fv6 (the user, on v5's funding strip: "Too much wasted space here. Figure it out."; "Take out the PTEN RESEARCH Grant since
+# this is not PTEN. Replace it with Jarvis HOPE Endowment for Epilepsy Research and the logo"): no strip; the card runs to the
+# poster's foot and ends with the acknowledgments and one funding line (the NIH and HOPE logos beside their names)
 TOPC = OPTO_END + G_CARD
-CON_END = FY - G_CARD
+CON_END = BOTTOM
 card((65, 66, 67), TOPC, CON_END - TOPC, band=BAND)
-CSZ = float(os.environ.get("CONCL_PT", "22"))
+CSZ = float(os.environ.get("CONCL_PT", "22"))               # fv6: back to 22 (the strip's room)
 size(68, CSZ)
 space_after(68, 5)
 h68 = th(68, 2.8)
+size(72, LEG_PT)
+h72 = th(72, 0.8)
+FROW = 0.56                                                 # the funding line's height (its logos)
 avail = CON_END - (TOPC + BAND)
-place(68, L3, TOPC + BAND + (avail - h68) / 2, R3 - L3, h68 + 0.02)
-add_shape("Funding strip", 31.7, FY, 15.8, FUND_H, fill=DARK, geom="rect", z_after=68)
-add_shape("Funding heading", L3, FY, 2.6, FUND_H, paras=[[("FUNDING", 22, "FFFFFF", True, False, HEAD)]], algn="l", anchor="ctr")
-lw_p, lw_n = 2.1, 0.95
-with Image.open(P("logo_pten_white.png")) as im_:
-    lh_p = lw_p * im_.height / im_.width
-with Image.open(P("logo_nih_white.png")) as im_:
-    lh_n = lw_n * im_.height / im_.width
-add_picture("PTEN Research logo (white)", P("logo_pten_white.png"), 34.6, FY + (FUND_H - lh_p) / 2, lw_p)
-add_picture("NIH logo (white)", P("logo_nih_white.png"), 37.2, FY + (FUND_H - lh_n) / 2, lw_n)
-add_shape("Grant numbers", 38.6, FY, R3 - 38.6, FUND_H, paras=[[("NIH R21-NS133670-02  ·  NIH R01-MH134787-02", 15, "FFFFFF", False, False)]],
-          algn="l", anchor="ctr")
+spare_c = avail - h68 - h72 - 0.24 - 0.14 - FROW
+s3 = max(0.0, spare_c) / 3.0
+y68 = TOPC + BAND + s3
+place(68, L3, y68, R3 - L3, h68 + 0.02)
+ydv = y68 + h68 + s3 / 2.0 + 0.12
+divider(L3, ydv, R3, ydv, 65, "Divider: conclusions | acknowledgments")
+y72 = ydv + 0.12 + s3 / 2.0
+place(72, L3, y72, R3 - L3, h72 + 0.02)
+yf = y72 + h72 + 0.14                                       # the funding line
+add_shape("Funding label", L3, yf, 1.0, FROW, paras=[[("Funding.", LEG_PT, INK, True, False)]], algn="l", anchor="ctr", z_after=72)
+with Image.open(P("logo_nih_color.png")) as im_:
+    nih_w = 0.42 * im_.width / im_.height
+add_picture("NIH logo", P("logo_nih_color.png"), L3 + 0.98, yf + (FROW - 0.42) / 2, nih_w, z_after=72)
+add_shape("Grant numbers", L3 + 1.08 + nih_w, yf, 4.4, FROW, paras=[[("NIH R21-NS133670-02  ·  NIH R01-MH134787-02", LEG_PT, INK, False,
+                                                                      False)]], algn="l", anchor="ctr", z_after=72)
+xh = L3 + 1.08 + nih_w + 4.45
+with Image.open(P("logo_hope_green.png")) as im_:
+    hope_w = 0.5 * im_.width / im_.height
+add_picture("Jarvis HOPE Endowment logo", P("logo_hope_green.png"), xh, yf + (FROW - 0.5) / 2, hope_w, z_after=72)
+add_shape("Jarvis HOPE Endowment", xh + hope_w + 0.12, yf, R3 - (xh + hope_w + 0.12), FROW,
+          paras=[[("Jarvis HOPE Endowment for Epilepsy Research", LEG_PT, INK, False, False)]], algn="l", anchor="ctr", z_after=72)
+log.append(("conclusions + acknowledgments + funding: room / spare", (avail, spare_c)))
 log += [("seizure card ends", SEZ_END), ("opto card ends", OPTO_END), ("conclusions: room / text", (avail, h68))]
+
+# ================================================================== the colored dots in the text: smaller, centred (fv6)
+for r_ in t.iter("{%s}r" % A):
+    t_ = r_.find("a:t", NS)
+    rp_ = r_.find("a:rPr", NS)
+    if t_ is not None and t_.text == DOT and rp_ is not None and rp_.get("sz"):
+        rp_.set("sz", str(int(round(int(rp_.get("sz")) * 0.8))))     # (no baseline shift: PowerPoint shrinks a raised run again)
+
+# ================================================================== the presenter's notes (fv5)
+_np = os.path.join(W, "ppt", "notesSlides", "notesSlide1.xml")
+if os.path.exists(_np):
+    _nt = etree.parse(_np)
+    _body = [s_ for s_ in _nt.iter("{%s}sp" % Pn) if s_.find(".//p:ph[@type='body']", NS) is not None][0].find("p:txBody", NS)
+    for p_ in _body.findall("a:p", NS):
+        _body.remove(p_)
+    for lead, txt in NOTES:
+        txt = txt.replace("{AMPBAND_NOTE}", AMPBAND_NOTE)
+        p_ = etree.SubElement(_body, "{%s}p" % A)
+        for words, bold in ((lead, True), (txt, False)):
+            r_ = etree.SubElement(p_, "{%s}r" % A)
+            rp_ = etree.SubElement(r_, "{%s}rPr" % A, lang="en-US", dirty="0")
+            if bold:
+                rp_.set("b", "1")
+            etree.SubElement(r_, "{%s}t" % A).text = words
+    _nt.write(_np, xml_declaration=True, encoding="UTF-8", standalone=True)
 
 t.write(sp, xml_declaration=True, encoding="UTF-8", standalone=True)
 rels.write(rp, xml_declaration=True, encoding="UTF-8", standalone=True)

@@ -1,9 +1,10 @@
 KCNT1 POSTER
 ============
-Current version (2026-11-29): KCNT1_poster_Finalizing_v3.pptx (with its .pdf and _preview.png). Its figures are in
+Current version (2026-11-30): KCNT1_poster_Finalizing_v6.pptx (with its .pdf and _preview.png). Its figures are in
 Finalizing_v2_assets/; its scripts are in code/finalizing_v2/; notes are in v2_sanity_check/SOURCES.md, in the "Finalizing v2"
-section. Every earlier deck (draft1, v2 to v11, the JeremyDraft, Finalizing v1 and v2) is in Poster Version Archive/, with its figure
-folder, untouched. The file list below is from the first pass;
+to "Finalizing v6" sections. The deck's presenter notes say how Figures 3, 5, 6 and 8 were made. Every earlier deck (draft1, v2 to
+v11, the JeremyDraft, Finalizing v1 to v5; each with the comments the next answers) is in Poster Version Archive/, with its figure folder,
+untouched. The file list below is from the first pass;
 those files are in that archive now.
 
 KCNT1 POSTER — first pass

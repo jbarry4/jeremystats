@@ -29,6 +29,8 @@ LABEL = 16
 TITLE = 17          # a figure's own small titles (bold)
 NOTE = 13           # annotations, legends, scale bars
 SMALL = 11.5        # the smallest type allowed on the poster
+PSIZE = 10.0        # fv5 (the user: "reduce the size of the P statements ... this applies everywhere"): brackets' P values and
+                    # the soft lines of numbers beside the panel letters
 
 # --------------------------------------------------------------------------- color
 INK = "#1E1E1E"

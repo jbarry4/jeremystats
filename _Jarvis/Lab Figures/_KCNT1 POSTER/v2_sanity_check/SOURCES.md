@@ -630,3 +630,73 @@ v2 answers the user's notes on Finalizing v1, plus two comments left on the v1 d
 1. **Badges carry figure numbers.** The intro and methods figures (1, 2) have no major heading of their own, only their legends.
 2. **Figure 1B is the real dentate at AP −1.9 mm.** Its crest is thick in that atlas section and is left without cells.
 3. **The BT colour is amber.** It is the traffic light between the methods' teal DS and crimson IED. It is close to the SST amber, but the two never share a figure.
+
+
+# Finalizing v3 and v4 (2026-11-29)
+
+- **v3.** Figure 7C–D at spike level, as the user asked ("controlled for number of spikes"): every event pooled by genotype (95% Wilson bars, Fisher's exact brackets, logistic gene dose), each mouse's own share as a circle, the mixed-model P in the legend.
+- **v4** answered the comments on v3:
+  - Figure 7 keeps the 30 hand-sorted IEDs the IED border is drawn from ("Oh don't do that"). The stats hold: gene dose P 6e-5 (BT) and 2e-11 (IED) pooled; 0.044 and 0.004 with the mouse as a random effect.
+  - Figure 7 takes the PTEN poster's class colors: DS #2F6DB5, BT a light lilac #C39BD3 (apart from Hom's #7B2D8E), IED #D62728.
+  - Figure 9: no glow around the SST unit. Figure 3A: the arenas larger and closer.
+  - The hypothesis is a testable claim. Rain Younger is second author.
+  - The major-heading badges lost their numbers (a plain gold bar); "Figure N." stays in each legend.
+  - The funding strip is 0.72 in (was 1.2). Figure 2D is larger, 2E and 2F a narrow column beside it.
+
+
+# Finalizing v5 (2026-11-30): the comments on v4
+
+The user left 22 comments on the v4 deck (saved in it, now in `Poster Version Archive/`) and removed some text there; every removal is carried into `TEXT`. The deck's presenter notes say how Figures 3, 5, 6 and 8 were made.
+
+| The user asked | What v5 does |
+|---|---|
+| Authors (chat, 11-30): add the curators and helpers; full names from Outlook | Dylan H. Marchand third (the user moved him on v4), then Aggie Krempasky, Avery Sullenberger, Samara Sahagian and Sylvia Clouse after Maddie Massad (Jarvis curation counts; the Lab Operations sheet: Sylvia led day 1 of active place avoidance for m520 and m527, two headplates, three perfusions). One line at 22 pt. Daphne Lyons, Hunter Holoubek and Eshal Anwer are thanked in the acknowledgments. |
+| "Use color icons in text; similar to the PTEN poster" (Figure 3); "Color code in text again" (Figure 4) | A group named in a legend is in its color with a dot, as PTEN's Figure 5 legend: WT ●, Het ●, Hom ● in Figures 1, 3 and 4; DS ●, BT ●, IED ● in Figure 7 and the methods. `key()` and the `#RRGGBB` run flag in `build_fv2.py`. |
+| "representative"; "Lab's cells, used a few times is weird phrasing" | "A representative mouse"; Figure 1B "with its cells drawn in their layers", Figure 2C "with drawings of the cells in each layer". |
+| "Can GEE not put a number on this? The hell is a Yuen test? I thought we did GEE?" (Figure 3C) | C's bracket is the GEE's own old Hom against old WT contrast, P = 0.036 (the same Poisson GEE as D: shocks per session, offset log floor turns, genotype × age × day, the mouse as the cluster); Hom × age P = 0.013 from the same model. C's bars are means ± SEM. Yuen's test is gone. |
+| Figure 4A: "we don't need that triangle ... try something more subtle and no need to have a label for it" | A small dot where each genotype's curve crosses zero; no label. |
+| "1.4 not clear" (Figure 4B) | "still a sink at 1.4 times the main sink's depth, about 180 µm from the granule layer" (127 µm per unit, `stories_numbers.json`). |
+| "Unclear simplify" (Figure 5A); "how did we do all contacts?" (presenter note) | A: "Power around the DS against the power before it, the median of each genotype's mice." The note: each DS's CSD band envelope (\|Hilbert\|, 10 ms bins) averaged over every good contact, after ÷ before (log2), then a mixed model over every DS per band. |
+| "Geometric mean ... what the hell is that?" (Figure 6A) | "Half-width, averaged on a log scale (half-widths are skewed)." |
+| "Why at the filter? Did we check the others? If not, check em ... need a rationale to why 10-150"; the same for 240–420 Hz | **Rationale:** Root Canal's Meta Workflow (2026-11-12) chose 10–150 Hz, peak ±33 ms, half-width search ±75 ms and 240–420 Hz on the PTEN pool as the settings that leave the fewest events ambiguous between the DS and IED borders (1,334 → 42 at 5% grace); KCNT1 uses them unchanged. **Check:** `ampband.py` (VACC, job 6869686; code in `KCNT1_DS_10Mice_IED_112826/code/b4/`) measured every event again on the same reads with Root Canal's own code at 16 other filters and 16 other bands; the base settings gave the pool's numbers exactly. `ampband_stats.py` ran Figure 6's own mixed model on each: amplitude gene dose P 0.47–1.0, fast power 0.16–0.99, no pair below 0.08. Nothing changes, so the settings stay. Half-width (A) holds at 12 of 17 filters (unfiltered P 0.002); `data/ampband_stats.json`. |
+| "figure A is needlessly compressed ... reduce the size of the P statements, this applies everywhere ... C and D too"; Figure 7: "give the figure more room to breathe, those p values are crushing it" | P statements at 10 pt (`style.PSIZE`) in Figures 3–7, with tighter bracket rows; the story axes start higher and run taller (1.70 in, was 1.58). Figure 6A is wider (2.35 in, was 1.75). Figure 7 is 0.3 in taller, its C and D wider. |
+| "Classified lol"; "Called ... more descriptive word please" | Figure 7: "Events classified as BT/IED"; Figure 8C: "which defines each stage". |
+| "Weird clock language"; "Plural?" (Figure 8) | "time from seizure onset, the 3 s before it compressed"; B: "One sorted hilar interneuron" (one unit: unit 4 on contact 41, 791 spikes; the notes say so). |
+| "Use the same color scheme as the PTEN poster" (v3, carried on) | Figure 2D's DS and IED cards are PTEN's blue and red too, so every figure names the classes alike. |
+| Removed text | Figure 2D "(m1609)", Figure 3's last sentences, Figure 4's "P values uncorrected", Figure 6's last sentence, Figure 7's "Wilcoxon signed-rank" and drawn-IED note, Figure 8's "459", Figure 9's "(H3 probe ...)", "(PRELIMINARY)"; the PTEN logo at the user's size (1.84 in). |
+
+**Layout.** Column 2 had no room for the longer acknowledgments and for bigger story figures, so the acknowledgments moved to the foot of the conclusions card (above the funding strip, under a hairline) and the references take the foot of column 2 across the whole width. The gap between stories is 0.29 in (was 0.34); the conclusions are 21.5 pt (were 22).
+
+**Build.** `tools/build_converged.ps1 ... -Seed data/measure_fv5.json`. Figures: `fig_stories.py` (all four), `fig_behavior.py`, `fig_m_events.py` (then copy `out/M_events.png` to the assets).
+
+## Worth checking
+
+1. **Sylvia's name.** Outlook has "Sylvia Eve Clouse"; the poster says "Sylvia Clouse", as the other students carry no middle initial.
+2. **The acknowledgments sit in the conclusions card.** A separate card did not fit column 3.
+3. **10 pt P statements** are below the 11.5 pt the poster otherwise keeps as its smallest type.
+
+
+# Finalizing v6 (2026-11-30): the comments on v5
+
+The user left 9 comments on v5 (now in `Poster Version Archive/` with them) and put Figure 8's heading on one line there.
+
+| The user asked | What v6 does |
+|---|---|
+| Figure 1B: mossy fibers "more clearly associated with DG granule cells ... it looks like it came from PV"; "bring more of CA1 into view"; "Add pyramidal cells"; "Add CA3 projection to CA1 SR"; "Add EC layer 3 projection to CA1 SLM"; LEC/MEC "from EC layer 2 ... MECII and LECII and ECIII. Nice roman numerals" | `fig_gate.py` draws the whole hippocampus at AP −1.9 mm (crop ML 5.70–8.95, DV 1.35–2.96 mm): CA1's layers (oriens, pyramidal, radiatum, lacunosum-moleculare) with four groups of the lab's pyramidal cells bent along the pyramidal layer (`layer_line`, `warp_group(line=...)`), two smaller groups in CA3. Mossy fibers leave four granule cells of both blades, gather in the hilus and run along CA3's stratum lucidum with giant boutons. Schaffer collaterals (teal) run from CA3's cells to CA1's radiatum; EC III (navy) runs along lacunosum-moleculare; LEC II and MEC II keep the outer and middle molecular layer. The numerals are STIX serif (mathtext). The key is one compact block. |
+| Methods: "mention these are borderline transients (BT) and elaborate ... a lil pathological goldilocks. Elevate the register" | "Events between the two are borderline transients (BT ●): outside the range of WT dentate spikes yet short of an IED, a candidate intermediate between physiological and epileptiform activity." Figure 7's heading and legend and Conclusion 2 say "borderline transients". |
+| 2F: "Move this picture up, and then add the old IRL picture below it" | The arena drawing sits under 2E, and the tracking camera's picture (draft1's `arena.png`, the NBH'25 poster's Fig. 6A; `M_arena_photo.png`) is at the foot of the column, level with 2D. |
+| Figure 8: "what the hell is its spike? Get rid of that"; "add a cool stylistically matching QR code ... to watch the whole seizure and the circuitry behind it" (youtube.com/watch?v=USgqN9j2TKs) | The average spike is gone. `qrbadge.py` draws the code (OpenCV's encoder, error correction H) as green dots with gold-ringed eyes and a play button, on a soft card in the 1 s between stages 3 and 4: "Watch it spread / the whole seizure and its circuit, 5 min / scan to play". Rounder eyes stopped OpenCV finding them, so the eyes are only slightly rounded. The code decodes with OpenCV from the figure at full size down to a quarter, and from the poster's own 100 dpi render. |
+| Figure 8's heading: "can just be 1 line" | "The seizure starts in the hilus and spreads as a hilar interneuron falls silent". |
+| Figure 9: "I did still want something that indicates light stimulation ... maybe a laser beam hitting it?" | An optical fiber above the SST cell, its blue beam widening onto the soma, and a soft spot of light there. |
+| "the dots are a bit too large. Reduce them ... and also bold the related ones" | Every legend dot is 80% of the text size (a raised run would be shrunk again by PowerPoint, so it is not raised), its group's name bold. |
+| Funding: "Take out the PTEN RESEARCH Grant ... Replace it with Jarvis HOPE Endowment for Epilepsy Research and the logo"; the strip: "Too much wasted space here" | No strip. The conclusions card runs to the poster's foot and ends with the acknowledgments and one line: "Funding." with the NIH logo and both grants, and the HOPE tower (the PTEN template's own logo, `data/logos/hope_tree.png`, recolored to the poster's green) with "Jarvis HOPE Endowment for Epilepsy Research". The conclusions are back at 22 pt. |
+
+**Room.** Column 1 took the taller Figure 1B, the borderline-transient sentence and the arena photo: the hypothesis is 22 pt (was 24), Figure 1B's and 2's legends are shorter, and "mouse 459" left Figure 2B's legend. Column 3 gained the strip's room.
+
+**Build.** `tools/build_converged.ps1 ... -Seed data/measure_fv6.json`. Figures redrawn: `fig_gate.py`, `fig_seizure.py` (prints whether the code scans), `fig_opto.py`.
+
+## Worth checking
+
+1. **Scan the QR code with a phone** on the printed poster or the PDF. OpenCV reads it; phone scanners are usually more forgiving.
+2. **Figure 1B is smaller per millimetre** (1.85 in/mm, was 2.67) to fit CA1 and CA3 in the same width; the dentate's cells are smaller.
+3. **The HOPE logo is the PTEN template's** small raster (214 × 242 px), about 430 dpi at its size here; a vector original would print sharper.

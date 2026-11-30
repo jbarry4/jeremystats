@@ -48,8 +48,8 @@ CACHE = os.environ.get("KCNT1_EVENTS_CACHE", os.path.join(HERE, "data", "m_event
 OUT = os.environ.get("KCNT1_EVENTS_OUT", os.path.join(HERE, "out", "M_events.png"))
 EV = [("Dentate spike", "a normal dentate event", "5–100 Hz", os.path.join(VACC, "windows_m1609.npz"), 1716.611, True),
       ("IED", "an interictal discharge", ">1 Hz", os.path.join(VACC, "sharp_m1609_s1.npz"), IED_T, False)]
-DS_C, DS_T = "#2B7A87", "#EAF4F5"                  # the two events' own colours: a calm teal, an alarm crimson
-IED_C, IED_TINT = "#B2182B", "#FCEFF0"                # (v10: lighter, as backdrops behind the CSD)
+DS_C, DS_T = "#2F6DB5", "#EBF1F9"                  # fv5: the PTEN poster's DS blue and IED red, as in Figure 7 (the
+IED_C, IED_TINT = "#D62728", "#FDEEEE"                # user, on v3: "Use the same color scheme as the PTEN poster for DS, BT, IEDs")
 
 if not os.path.exists(CACHE):
     sys.path.insert(0, VACC)

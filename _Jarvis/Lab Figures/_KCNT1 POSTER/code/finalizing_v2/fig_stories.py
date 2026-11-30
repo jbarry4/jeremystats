@@ -46,8 +46,12 @@ GC = S.GENO
 OML_C, MML_C, IML_C = "#F7D2BD", "#F6C9CE", "#FBE4E6"     # the dentate's thirds, as in the circuit figure (fig_dg.py)
 NUM = {}
 W = 15.0                    # every story figure spans the card (in)
-AY, AH = 0.55, 1.58         # the axes' top and height (in): the letter and a line of numbers, then the panel
+# fv5 (the user, on v4: "figure A is needlessly compressed, give it more room, you can reduce the size of the P statements ...
+# this applies everywhere"; "give the figure more room to breathe, those p values are crushing it"): the P statements at
+# S.PSIZE, so the line of numbers is shorter and the axes start higher and run taller
+AY, AH = 0.45, 1.70         # the axes' top and height (in): the letter and a line of numbers, then the panel
 H = 2.78
+S4_EXTRA = float(os.environ.get("FV2_S4_EXTRA", "0.3"))     # fv5: Figure 7 this much taller (its C and D's brackets)
 DS_C, BT_C, IED_C = "#2F6DB5", "#C39BD3", "#D62728"   # fv4: the PTEN poster's classes; BT a light lilac, apart from Hom's dark purple
 
 
@@ -67,10 +71,10 @@ def letter(fig, x, k, title=None, sub=None):
     beside it a line of its numbers (soft); what the panel shows is said in the figure's legend on the poster, not here."""
     S.letter(fig, x, 0.0, k.upper())
     if sub:
-        S.text_at(fig, x + 0.36, 0.07, KT.um(sub), fontsize=S.SMALL + 0.5, color=S.SOFT, linespacing=1.1)
+        S.text_at(fig, x + 0.36, 0.07, KT.um(sub), fontsize=S.PSIZE, color=S.SOFT, linespacing=1.1)
 
 
-def brackets(ax, items, lo, hi, fs=S.SMALL + 0.5, pad_lo=0.08):
+def brackets(ax, items, lo, hi, fs=S.PSIZE, pad_lo=0.08):
     """pair brackets above the data for every pair with P < 0.05, 'stars P = ...' over each, laid out in physical units (rows
     never touch whatever the data range), shortest span lowest; sets the y limits to make their room. Returns the top of the
     data (where tick labels may go)."""
@@ -86,8 +90,8 @@ def brackets(ax, items, lo, hi, fs=S.SMALL + 0.5, pad_lo=0.08):
         rows[r].append((x0, x1))
         assign.append(r)
     Hin = ax.get_position().height * ax.figure.get_size_inches()[1]
-    row = (fs * 1.2 + 7.0) / 72.0
-    gap, head = 0.1, 0.03
+    row = (fs * 1.15 + 5.0) / 72.0                    # fv5: tighter rows for the smaller P statements
+    gap, head = 0.07, 0.02
     span = (hi - lo) or abs(hi) or 1.0
     ymin = lo - pad_lo * span
     need = (len(rows) * row + gap + head) if rows else 0.06
@@ -248,7 +252,7 @@ def story1():
     T, V = BD.spill(KT.MAIN)
     fig = S.figure(W, H)
     # a: the genotypes' mean CSD profiles by depth
-    letter(fig, 0.0, "a", "The average DS, by depth", "mean ± SE of the mice · ◄ where the sink ends")
+    letter(fig, 0.0, "a", "The average DS, by depth", "mean ± SE of the mice")
     a = S.ax_at(fig, 1.05, AY, 1.75, AH)
     # Finalizing v2: the molecular layer in two (outer, middle), as in Figures 1B and 2B (the user: "Remove IML from this. Just
     # split the difference between OML and MML")
@@ -263,7 +267,9 @@ def story1():
         ends[g] = KT.zero_cross(m, V)
         a.fill_betweenx(V, m - se, m + se, color=GC[g], alpha=0.2, lw=0, zorder=2)
         a.plot(m, V, color=GC[g], lw=2.6, zorder=3 + GORD.index(g))
-        a.plot([0.0], [ends[g]], marker="<", ms=10, color=GC[g], mec="white", mew=0.6, zorder=8, clip_on=False)
+        # fv5 (the user: "we don't need that triangle, it's at the 0 line, try something more subtle and no need to have a
+        # label for it"): a small dot where the genotype's curve crosses zero, i.e. where its sink ends
+        a.plot([0.0], [ends[g]], marker="o", ms=5.5, color=GC[g], mec="white", mew=0.8, zorder=9, clip_on=False)
     a.set_ylim(-0.45, 2.2); a.set_xlim(-1.12, 0.9)
     a.set_yticks([0, 1, 2]); a.set_xticks([-1, 0, 0.5]); a.set_xticklabels(["−1", "0", "0.5"])
     a.set_xlabel("CSD at the DS peak")
@@ -403,16 +409,17 @@ def story3():
     d = BD.rc(KT.MAIN)
     per = {f: {l: d[f][(d["lab"] == l) & (d["kind"] == "DS")] for l in TESTED} for f in ("hw", "hf", "amp")}
     fig = S.figure(W, H)
-    pa = geno_panel(fig, 0.95, 1.75, per["hw"], "DS half-width (ms)", log=True)
+    # fv5 (the user: "figure A is needlessly compressed, give it more room"): A wider, B, C and D a little narrower
+    pa = geno_panel(fig, 0.95, 2.35, per["hw"], "DS half-width (ms)", log=True)
     letter(fig, 0.0, "a", "Half-width", pa[5].replace(" · mice", "\nmice"))
-    letter(fig, 3.6, "b", "Every DS, each mouse", "thin: each mouse · thick: genotype mean")
-    b = S.ax_at(fig, 4.55, AY, 2.6, AH)
+    letter(fig, 3.95, "b", "Every DS, each mouse", "thin: each mouse · thick: genotype mean")
+    b = S.ax_at(fig, 4.9, AY, 2.3, AH)
     ecdf(b, per["hw"], np.linspace(3, 18, 241), "DS half-width (ms)", "Share of the mouse's\nDS briefer than this")
     geno_legend(b, "lower right")
-    pc = geno_panel(fig, 8.75, 1.75, per["amp"], "DS amplitude (µV)", yfmt=lambda v, _p: "{:,.0f}".format(v))
-    letter(fig, 7.8, "c", "Amplitude", pc[5].replace(" · mice", "\nmice"))
-    pdd = geno_panel(fig, 12.25, 1.75, per["hf"], "Power at the DS,\n240–420 Hz (dB)")
-    letter(fig, 11.3, "d", "Fast power", pdd[5].replace(" · mice", "\nmice"))
+    pc = geno_panel(fig, 8.9, 1.85, per["amp"], "DS amplitude (µV)", yfmt=lambda v, _p: "{:,.0f}".format(v))
+    letter(fig, 7.95, "c", "Amplitude", pc[5].replace(" · mice", "\nmice"))
+    pdd = geno_panel(fig, 12.45, 1.85, per["hf"], "Power at the DS,\n240–420 Hz (dB)")
+    letter(fig, 11.5, "d", "Fast power", pdd[5].replace(" · mice", "\nmice"))
     save(fig, "D_story3.png")
     med = {f: {l: float(np.nanmedian(v)) for l, v in per[f].items()} for f in per}
     NUM["s3"] = {"hw_est": {g: list(pa[4][g]) for g in GORD}, "hw_p": {k: pa[1].get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")},
@@ -427,14 +434,15 @@ def story4():
     the 30 hand-sorted Hom IEDs farthest from the WT DS). The menu's Story 3 d and e (kstory_tight.page_shape), with the event
     map added: A every event of the nine mice by amplitude and fast power; B each mouse's BT against its own DS (fast power,
     mouse medians; IED where a mouse has 3 or more), a paired test over the mice; C, D the share of each mouse's events the
-    border calls BT and IED (binomial mixed model). The 30 IEDs the border is drawn from are left out of B-D, as in the menu."""
+    border calls BT and IED. fv4 (the user: "Oh don't do that"): the 30 IEDs the border is drawn from are kept in B-D."""
     d = BD.rc(KT.MAIN)
-    drawn = np.zeros(d["lab"].size, bool)
-    drawn[np.array(BD.borders()["borders"][BD.KEYS[KT.MAIN]]["drawn_from"], int)] = True
     tested = np.isin(d["lab"], TESTED)
-    fig = S.figure(W, H)
+    # fv5 (the user: "give the figure more room to breathe, those p values are crushing it"): A and B a little narrower,
+    # C and D wider, the P statements smaller (S.PSIZE), and the whole figure taller by S4_EXTRA (the room column 2 freed)
+    ah = AH + S4_EXTRA
+    fig = S.figure(W, H + S4_EXTRA)
     # A: the event map
-    a = S.ax_at(fig, 0.95, AY, 2.75, AH)
+    a = S.ax_at(fig, 0.95, AY, 2.5, ah)
     order = (("DS", DS_C, 9, 0.28, 1), ("BT", BT_C, 26, 0.95, 3), ("IED", IED_C, 26, 0.95, 4))
     for k_, col, s_, al, z in order:
         m = tested & (d["kind"] == k_)
@@ -465,7 +473,7 @@ def story4():
     gaps = [ys[1] - ys[0] for _l, ys, _n in rows]
     w_p = float(KT.st.wilcoxon(gaps).pvalue)
     npos = sum(g_ > 0 for g_ in gaps)
-    bx = S.ax_at(fig, 4.75, AY, 2.45, AH)
+    bx = S.ax_at(fig, 4.85, AY, 2.15, ah)
     for l, ys, n_bt in rows:
         ok = [k_ for k_ in range(3) if np.isfinite(ys[k_])]
         bx.plot(ok, [ys[k_] for k_ in ok], color=GC[GENO[l]], lw=1.6, zorder=2, alpha=0.95)
@@ -477,7 +485,7 @@ def story4():
     bx.set_xlim(-0.3, 2.3)
     bx.tick_params(axis="x", length=0, pad=5)
     bx.set_ylabel("Fast power,\nmouse median (dB)")
-    letter(fig, 3.8, "b", sub="BT above DS in %d of %d mice, median %+.1f dB\npaired %s" % (npos, len(gaps), float(np.median(gaps)),
+    letter(fig, 3.9, "b", sub="BT above DS in %d of %d mice, median %+.1f dB\npaired %s" % (npos, len(gaps), float(np.median(gaps)),
                                                                                              peq(w_p)))
     # C, D: the share of each mouse's events called BT and IED
     bt_e = {l: (d["kind"][d["lab"] == l] == "BT").astype(float) for l in TESTED}
@@ -486,11 +494,12 @@ def story4():
     # spikes so we get more power"): every event pooled by genotype, each a yes/no, so each mouse counts by its number of events.
     # Bars: the genotype's share of all its events with a 95% Wilson interval; brackets: Fisher's exact test of each pair; the
     # gene-dose trend by logistic regression on every event. Dots: each mouse's own share, for reference. (These pooled tests
-    # treat every event as independent; the mixed model with the mouse as a random effect, v2's C and D, gives gene dose P 0.042
-    # for BT and 0.023 for IED.)
-    pc = pooled_panel(fig, 8.8, 1.75, bt_e, "Events called\nBT (%)")
-    letter(fig, 7.85, "c", sub="every event: gene dose %s" % peq(pc["dose"]))
-    pdd = pooled_panel(fig, 12.25, 1.75, ied_e, "Events called\nIED (%)")
+    # treat every event as independent; the mixed model with the mouse as a random effect gives gene dose P 0.044 for BT and
+    # 0.004 for IED with the 30 drawn IEDs kept, fv4.)
+    # fv5 (the user: "Classified lol"): events "classified as", not "called"
+    pc = pooled_panel(fig, 8.7, 2.05, bt_e, "Events classified\nas BT (%)", ah=ah)
+    letter(fig, 7.7, "c", sub="every event: gene dose %s" % peq(pc["dose"]))
+    pdd = pooled_panel(fig, 12.3, 2.05, ied_e, "Events classified\nas IED (%)", ah=ah)
     letter(fig, 11.3, "d", sub="every event: gene dose %s" % peq(pdd["dose"]))
     save(fig, "E_story4.png")
     NUM["s4"] = {"bt_gap_p": w_p, "bt_gap_n": [npos, len(gaps)], "bt_gap_med": float(np.median(gaps)), "none_bt": none_bt,
@@ -504,13 +513,13 @@ def wilson(k, n, z=1.96):
     return c - h, c + h
 
 
-def pooled_panel(fig, x, w, per_event, ylabel):
+def pooled_panel(fig, x, w, per_event, ylabel, ah=None):
     """every event of each genotype pooled: the share (%) with its 95% Wilson interval as a bar, Fisher's exact test for each
     pair as brackets, logistic regression of every event on gene dose; each mouse's own share as a small dot beside it."""
     import statsmodels.formula.api as smf
     import pandas as pd
     from scipy import stats as st_
-    ax = S.ax_at(fig, x, AY, w, AH)
+    ax = S.ax_at(fig, x, AY, w, ah or AH)
     rows = [(l, GENO[l], float(v)) for l in TESTED for v in np.asarray(per_event[l], float)]
     df = pd.DataFrame(rows, columns=["lab", "geno", "y"])
     df["dose"] = df.geno.map({"WT": 0, "Het": 1, "Hom": 2})
