@@ -150,6 +150,20 @@ import cells as Ce  # noqa: E402
 from matplotlib.patches import Circle as _Ci  # noqa: E402
 cy_, cx_ = Y_K + H_K / 2 + 0.06, 0.57
 # (Finalizing v4: no glow; the user: "the light around the SST unit still looks weird")
+# Finalizing v6 (the user: "I did still want something that indicates light stimulation. Like... maybe a laser beam hitting
+# it?"): an optical fiber above the cell, its blue beam widening onto the soma (layers of translucent blue, brightest at the
+# core), and a small soft spot of light where it lands
+from matplotlib.patches import Polygon as _Pg, FancyBboxPatch as _FBp  # noqa: E402
+FB_X, FB_TOP, FB_TIP = cx_ - 0.03, Y_K - 0.42, Y_K - 0.06           # the fiber: from above the spike row down toward the cell
+bg.add_patch(_FBp((FB_X - 0.032, FB_TOP), 0.064, FB_TIP - FB_TOP, boxstyle="round,pad=0,rounding_size=0.012", fc="#AEB6C1",
+                  ec="#7D8794", lw=0.6, zorder=4))
+bg.add_patch(_FBp((FB_X - 0.05, FB_TOP - 0.07), 0.10, 0.09, boxstyle="round,pad=0,rounding_size=0.015", fc="#D5DAE0",
+                  ec="#7D8794", lw=0.6, zorder=4.1))                              # its ferrule
+for k_, (w_, a_) in enumerate(((0.15, 0.10), (0.11, 0.13), (0.075, 0.17), (0.045, 0.24), (0.02, 0.45))):
+    bg.add_patch(_Pg([(FB_X - 0.026 * (1 - k_ / 6), FB_TIP), (FB_X + 0.026 * (1 - k_ / 6), FB_TIP), (cx_ + w_, cy_ - 0.01),
+                      (cx_ - w_, cy_ - 0.01)], closed=True, fc=LIGHT, ec="none", alpha=a_, zorder=2.5))
+for r_, a_ in ((0.17, 0.06), (0.12, 0.09), (0.08, 0.12)):
+    bg.add_patch(_Ci((cx_, cy_), r_, fc=LIGHT, ec="none", alpha=a_, zorder=2.4))
 u_ = 0.071
 Ce.sst(bg, Ce.frame((cx_, cy_), (0, -u_), (u_, 0)), z=3, spine_lw=0.4)
 Ce.axon(bg, [(cx_ + 0.03, cy_ + 0.05), (cx_ + 0.2, cy_ + 0.14), (cx_ + 0.42, cy_ + 0.15), (X0 - 0.13, cy_ + 0.08)], UNIT, lw=0.9, z=2)

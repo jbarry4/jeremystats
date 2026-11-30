@@ -674,3 +674,29 @@ The user left 22 comments on the v4 deck (saved in it, now in `Poster Version Ar
 1. **Sylvia's name.** Outlook has "Sylvia Eve Clouse"; the poster says "Sylvia Clouse", as the other students carry no middle initial.
 2. **The acknowledgments sit in the conclusions card.** A separate card did not fit column 3.
 3. **10 pt P statements** are below the 11.5 pt the poster otherwise keeps as its smallest type.
+
+
+# Finalizing v6 (2026-11-30): the comments on v5
+
+The user left 9 comments on v5 (now in `Poster Version Archive/` with them) and put Figure 8's heading on one line there.
+
+| The user asked | What v6 does |
+|---|---|
+| Figure 1B: mossy fibers "more clearly associated with DG granule cells ... it looks like it came from PV"; "bring more of CA1 into view"; "Add pyramidal cells"; "Add CA3 projection to CA1 SR"; "Add EC layer 3 projection to CA1 SLM"; LEC/MEC "from EC layer 2 ... MECII and LECII and ECIII. Nice roman numerals" | `fig_gate.py` draws the whole hippocampus at AP −1.9 mm (crop ML 5.70–8.95, DV 1.35–2.96 mm): CA1's layers (oriens, pyramidal, radiatum, lacunosum-moleculare) with four groups of the lab's pyramidal cells bent along the pyramidal layer (`layer_line`, `warp_group(line=...)`), two smaller groups in CA3. Mossy fibers leave four granule cells of both blades, gather in the hilus and run along CA3's stratum lucidum with giant boutons. Schaffer collaterals (teal) run from CA3's cells to CA1's radiatum; EC III (navy) runs along lacunosum-moleculare; LEC II and MEC II keep the outer and middle molecular layer. The numerals are STIX serif (mathtext). The key is one compact block. |
+| Methods: "mention these are borderline transients (BT) and elaborate ... a lil pathological goldilocks. Elevate the register" | "Events between the two are borderline transients (BT ●): outside the range of WT dentate spikes yet short of an IED, a candidate intermediate between physiological and epileptiform activity." Figure 7's heading and legend and Conclusion 2 say "borderline transients". |
+| 2F: "Move this picture up, and then add the old IRL picture below it" | The arena drawing sits under 2E, and the tracking camera's picture (draft1's `arena.png`, the NBH'25 poster's Fig. 6A; `M_arena_photo.png`) is at the foot of the column, level with 2D. |
+| Figure 8: "what the hell is its spike? Get rid of that"; "add a cool stylistically matching QR code ... to watch the whole seizure and the circuitry behind it" (youtube.com/watch?v=USgqN9j2TKs) | The average spike is gone. `qrbadge.py` draws the code (OpenCV's encoder, error correction H) as green dots with gold-ringed eyes and a play button, on a soft card in the 1 s between stages 3 and 4: "Watch it spread / the whole seizure and its circuit, 5 min / scan to play". Rounder eyes stopped OpenCV finding them, so the eyes are only slightly rounded. The code decodes with OpenCV from the figure at full size down to a quarter, and from the poster's own 100 dpi render. |
+| Figure 8's heading: "can just be 1 line" | "The seizure starts in the hilus and spreads as a hilar interneuron falls silent". |
+| Figure 9: "I did still want something that indicates light stimulation ... maybe a laser beam hitting it?" | An optical fiber above the SST cell, its blue beam widening onto the soma, and a soft spot of light there. |
+| "the dots are a bit too large. Reduce them ... and also bold the related ones" | Every legend dot is 80% of the text size (a raised run would be shrunk again by PowerPoint, so it is not raised), its group's name bold. |
+| Funding: "Take out the PTEN RESEARCH Grant ... Replace it with Jarvis HOPE Endowment for Epilepsy Research and the logo"; the strip: "Too much wasted space here" | No strip. The conclusions card runs to the poster's foot and ends with the acknowledgments and one line: "Funding." with the NIH logo and both grants, and the HOPE tower (the PTEN template's own logo, `data/logos/hope_tree.png`, recolored to the poster's green) with "Jarvis HOPE Endowment for Epilepsy Research". The conclusions are back at 22 pt. |
+
+**Room.** Column 1 took the taller Figure 1B, the borderline-transient sentence and the arena photo: the hypothesis is 22 pt (was 24), Figure 1B's and 2's legends are shorter, and "mouse 459" left Figure 2B's legend. Column 3 gained the strip's room.
+
+**Build.** `tools/build_converged.ps1 ... -Seed data/measure_fv6.json`. Figures redrawn: `fig_gate.py`, `fig_seizure.py` (prints whether the code scans), `fig_opto.py`.
+
+## Worth checking
+
+1. **Scan the QR code with a phone** on the printed poster or the PDF. OpenCV reads it; phone scanners are usually more forgiving.
+2. **Figure 1B is smaller per millimetre** (1.85 in/mm, was 2.67) to fit CA1 and CA3 in the same width; the dentate's cells are smaller.
+3. **The HOPE logo is the PTEN template's** small raster (214 × 242 px), about 430 dpi at its size here; a vector original would print sharper.

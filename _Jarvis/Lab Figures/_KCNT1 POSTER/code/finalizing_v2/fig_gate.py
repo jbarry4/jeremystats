@@ -32,7 +32,9 @@ _Z = np.load(os.path.join(HERE, "data", "atlas_section.npz"))
 LAB = _Z["labels"]
 UM, DV0, ML0 = int(_Z["um"]), int(_Z["origin_dv_um"]), int(_Z["origin_ml_um"])
 PROBE_ML = 7100
-CROP = (6000, 8250, 1900, 2930)                       # ML, DV (um): the dentate, the edge of CA1 above it, CA3 coming in
+# Finalizing v6 (the user, on v5: "bring more of CA1 into view ... add pyramidal cells ... CA3 projection to CA1 SR ... EC layer
+# 3 projection to CA1 SLM"): the whole of CA1 above the dentate (oriens to lacunosum-moleculare) and CA3 to the right
+CROP = (5700, 8950, 1350, 2960)                       # ML, DV (um)
 UP = 4
 PX = UM / UP / 1000.0                                 # mm per (upsampled) pixel
 
@@ -41,6 +43,9 @@ GCL_C = "#F2B7BB"                                     # the granule layer under 
 HIL_C = "#F8DE9C"
 CA3_C, CA3SP_C = "#E8EBEF", "#BCC4CF"
 CA1_C = "#E6F1DA"
+CA1SP_C, CA1SLM_C, SLU_C = "#C9E2B0", "#DCEBCB", "#F2E0E3"  # CA1's pyramidal layer and lacunosum-moleculare; CA3's lucidum
+SCH_C = "#2E7D6B"                                     # Schaffer collaterals (CA3 to CA1 radiatum)
+EC2L_C, EC2M_C, EC3_C = S.INK, "#5D6672", "#3D5A80"   # entorhinal layer II (lateral, medial) and layer III
 
 
 def _crop(codes, sig=1.6):
@@ -51,7 +56,8 @@ def _crop(codes, sig=1.6):
 
 
 F = {k: _crop(v) for k, v in dict(gcl=[4, 6], hil=[5], ml=[1, 2, 3, 7, 8, 9],
-                                     ca3=[14, 16, 17, 18, 20, 21, 22], ca3sp=[15, 19], ca1=[10, 11, 12, 13]).items()}
+                                     ca3=[14, 16, 17, 18, 20, 21, 22], ca3sp=[15, 19], ca1=[10, 11, 12, 13],
+                                     so=[10], sp=[11], sr=[12], slm=[13], c3so=[18], slu=[20], c3sr=[21, 16]).items()}
 M = {k: v > 0.5 for k, v in F.items()}
 NY, NX = M["gcl"].shape
 XS = (CROP[0] + (np.arange(NX) + 0.5) * UM / UP - PROBE_ML) / 1000.0
@@ -127,20 +133,49 @@ THICK = np.array([reach(GL[i], N[i], ML_ANY) for i in range(len(GL))])
 INNER = np.array([reach(GL[i], -N[i], M["gcl"]) for i in range(len(GL))])     # medial line to the granule layer's hilar edge
 
 
-def warp_group(ax, kind, s0, s1, depth, z=5, alpha=0.95, flipx=False, color=None):
-    """the lab's granule-cell group bent along the medial line from arc length s0 to s1: somata on the line, dendrites
-    `depth` mm out along the local normals. Returns the somata (x, y, r, normal)."""
+def layer_line(band, side_a, side_b, toward_b=True):
+    """a layer's own medial line (where it is as far from side_a as from side_b), smoothed, with its arc length and its
+    normals pointing toward side_b (or side_a)."""
+    fld = np.where(band, edt(~side_a) * PX - edt(~side_b) * PX, np.nan)
+    L = smooth_resample(longest_contour(fld))
+    T_ = np.gradient(L, axis=0)
+    T_ /= np.linalg.norm(T_, axis=1, keepdims=True)
+    N_ = np.column_stack([-T_[:, 1], T_[:, 0]])
+    tgt = side_b if toward_b else side_a
+    for i in range(len(L)):
+        if not at(tgt, L[i] + N_[i] * 0.05) and at(tgt, L[i] - N_[i] * 0.05):
+            N_[i] = -N_[i]
+    N_ = np.column_stack([gaussian_filter1d(N_[:, i], 10, mode="nearest") for i in (0, 1)])
+    N_ /= np.linalg.norm(N_, axis=1, keepdims=True)
+    A_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
+    return L, A_, N_
+
+
+# CA1: the pyramidal layer's medial line (normals toward radiatum), and radiatum's and lacunosum-moleculare's own lines, the
+# paths of the Schaffer collaterals and of the layer III input; CA3's pyramidal layer (normals toward lucidum / radiatum)
+SPL = layer_line(M["sp"], M["so"], M["sr"])
+SRL = layer_line(M["sr"], M["sp"], M["slm"])
+SLML = layer_line(M["slm"], M["sr"], M["ml"] | M["gcl"])
+C3L = layer_line(M["ca3sp"] & ~M["sp"], M["c3so"], M["slu"] | M["c3sr"])
+
+
+def warp_group(ax, kind, s0, s1, depth, z=5, alpha=0.95, flipx=False, color=None, line=None):
+    """the lab's group of cells bent along a medial line (default the granule layer's) from arc length s0 to s1: somata on
+    the line, dendrites `depth` mm out along the local normals. Returns the somata (x, y, r, normal) of granule groups."""
+    GLl, ARCl, Nl = line if line is not None else (GL, ARC, N)
     v, c, bb, soma, end = Ce._src(kind)
     u = (v[:, 0] - bb[0]) / (bb[2] - bb[0])
     if flipx:
         u = 1 - u
     s = s0 + u * (s1 - s0)
     f = (v[:, 1] - soma) / (end - soma)                    # 0 on the soma line, 1 at the tips
-    P0 = np.column_stack([np.interp(s, ARC, GL[:, 0]), np.interp(s, ARC, GL[:, 1])])
-    Nn = np.column_stack([np.interp(s, ARC, N[:, 0]), np.interp(s, ARC, N[:, 1])])
+    P0 = np.column_stack([np.interp(s, ARCl, GLl[:, 0]), np.interp(s, ARCl, GLl[:, 1])])
+    Nn = np.column_stack([np.interp(s, ARCl, Nl[:, 0]), np.interp(s, ARCl, Nl[:, 1])])
     Pw = P0 + Nn * (f * depth)[:, None]
-    ax.add_patch(PathPatch(Path(Pw, c), fc=color or Ce.PINK, ec="none", lw=0, zorder=z, alpha=alpha))
+    ax.add_patch(PathPatch(Path(Pw, c), fc=color or Ce.COL.get(kind, Ce.PINK), ec="none", lw=0, zorder=z, alpha=alpha))
     out = []
+    if kind == "pyr":
+        return out
     for bx, by, br in Ce.bulbs(kind):
         uu = (bx - bb[0]) / (bb[2] - bb[0])
         uu = 1 - uu if flipx else uu
@@ -178,6 +213,12 @@ def band_line(mask, sig=8):
     return P
 
 
+def plt_circle(c, r, color):
+    """a bouton: a small filled circle with a thin white rim."""
+    from matplotlib.patches import Circle
+    return Circle(tuple(c), r, fc=color, ec="white", lw=0.4, zorder=5.6)
+
+
 def tbar(ax, p, d, color, size=0.012, lw=1.2, z=7):
     """an inhibitory terminal at p, its stem along -d and its bar across d (mm)."""
     d = np.asarray(d, float) / np.linalg.norm(d)
@@ -193,14 +234,14 @@ if __name__ == "__main__":
     sc = W / (XS[-1] - XS[0])                          # inches per mm
     SEC_H = sc * (YS[-1] - YS[0])
     TOPS = 0.3                                         # the strip for the letter
-    H = TOPS + SEC_H + 1.42
+    H = TOPS + SEC_H + 1.22
     fig = S.figure(W, H)
     S.letter(fig, 0.0, 0.0, "B")
     ax = S.ax_at(fig, 0, TOPS, W, SEC_H)
     # the layers: every region a light tint, so the cells drawn on them stand out
     # (the whole molecular layer in the MML colour first, then its outer half over it in the OML colour)
-    for key, col in (("ca1", CA1_C), ("ca3", CA3_C), ("ca3sp", CA3SP_C), ("hil", HIL_C), ("ml", MML_C), ("oml", OML_C),
-                     ("gcl", GCL_C)):
+    for key, col in (("ca1", CA1_C), ("slm", CA1SLM_C), ("sp", CA1SP_C), ("ca3", CA3_C), ("slu", SLU_C), ("ca3sp", CA3SP_C),
+                     ("hil", HIL_C), ("ml", MML_C), ("oml", OML_C), ("gcl", GCL_C)):
         ax.contourf(XS, YS, F[key], levels=[0.5, 10], colors=[col], antialiased=True, zorder=1)
     ax.contour(XS, YS, gaussian_filter((DG | M["ca3"] | M["ca3sp"] | M["ca1"]).astype(float), 1.5), levels=[0.5], colors="#A9B2BD",
                linewidths=0.7, zorder=1.5)
@@ -287,70 +328,150 @@ if __name__ == "__main__":
             k_ = int(f * (len(seg) - 1))
             tbar(ax, seg[k_] - nn[k_] * 0.03, -nn[k_], PLEX, size=0.011, lw=1.1)
 
-    # -------------------------------------------------------------------- the entorhinal inputs: LEC in the outer, MEC in the
-    # middle third of both blades, coming in at the crest
-    def fiber(C, color, lw, label, y_lab, s_in):
-        """an input's fibers along one third of both blades, from where they come in (arc length s_in, near the crest)."""
+    # -------------------------------------------------------------------- CA1's pyramidal cells (fv6): the lab's group bent along
+    # the pyramidal layer, basal dendrites up into oriens, apical dendrites down through radiatum to their tufts in
+    # lacunosum-moleculare
+    GLp, ARCp, Np = SPL
+    mid_p = int(len(GLp) // 2)
+    DEPTH_P = 0.88 * np.median([reach(GLp[i], Np[i], M["sp"] | M["sr"] | M["slm"]) for i in range(len(GLp) // 4, 3 * len(GLp) // 4)])
+    vP, cP, bbP, somaP, endP = Ce._src("pyr")
+    GWP = DEPTH_P * (bbP[2] - bbP[0]) / abs(endP - somaP)
+    for j, fr in enumerate((0.27, 0.47, 0.67, 0.85)):
+        s0 = fr * ARCp[-1] - GWP / 2
+        warp_group(ax, "pyr", s0, s0 + GWP, DEPTH_P, z=4, alpha=0.9, flipx=j % 2 == 1, line=SPL)
+    # CA3's pyramidal cells, smaller, along its own pyramidal layer, dendrites toward lucidum and radiatum
+    GL3, ARC3, N3 = C3L
+    DEPTH_3 = 0.2
+    GW3 = DEPTH_3 * (bbP[2] - bbP[0]) / abs(endP - somaP)
+    C3S = []
+    for j, fr in enumerate((0.3, 0.72)):
+        s0 = fr * ARC3[-1] - GW3 / 2
+        warp_group(ax, "pyr", s0, s0 + GW3, DEPTH_3, z=4, alpha=0.9, flipx=j % 2 == 1, line=C3L)
+        C3S.append(np.array([np.interp(fr * ARC3[-1], ARC3, GL3[:, 0]), np.interp(fr * ARC3[-1], ARC3, GL3[:, 1])]))
+
+    def spline(pts, n=300):
+        pts = np.asarray(pts, float)
+        d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+        tt = np.linspace(0, d[-1], n)
+        return np.column_stack([CubicSpline(d, pts[:, 0])(tt), CubicSpline(d, pts[:, 1])(tt)])
+
+    def arrow_line(P, color, lw, z, head=9, alpha=1.0):
+        ax.plot(P[:-6, 0], P[:-6, 1], c=color, lw=lw, zorder=z, solid_capstyle="round", alpha=alpha)
+        ax.add_patch(FancyArrowPatch(tuple(P[-8]), tuple(P[-1]), arrowstyle="-|>", mutation_scale=head, lw=lw, color=color, zorder=z,
+                                     shrinkA=0, shrinkB=0, alpha=alpha))
+
+    def along(line, x_from, x_to):
+        """the part of a layer line between two x positions, in the order from x_from to x_to."""
+        L = line[0]
+        k = np.flatnonzero((L[:, 0] - min(x_from, x_to)) * (L[:, 0] - max(x_from, x_to)) <= 0)
+        P = L[k.min():k.max() + 1]
+        return P if (P[0, 0] - x_from) ** 2 < (P[-1, 0] - x_from) ** 2 else P[::-1]
+
+    # -------------------------------------------------------------------- the entorhinal inputs (fv6: by layer of origin):
+    # layer II, lateral (LEC II) to the outer and medial (MEC II) to the middle molecular layer of both blades; layer III
+    # (EC III) to CA1's lacunosum-moleculare
+    def label(x, y, words, color):
+        ax.text(x, y, words, ha="left", va="center", fontsize=S.NOTE, fontweight="bold", color=color, zorder=9,
+                bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=color, lw=1.0))
+
+    def fiber(C, color, lw, words, y_lab, s_in):
+        """an input's fibers along one half of both blades' molecular layer, from where they come in (arc length s_in)."""
         ok = np.isfinite(C[:, 0])
         idx = np.flatnonzero(ok)
         up_ = C[idx[(ARC[idx] > 0.12) & (ARC[idx] < s_cr)]]
         lo_ = C[idx[(ARC[idx] > s_cr) & (ARC[idx] < ARC[-1] - 0.05)]]
         entry = C[idx[np.argmin(np.abs(ARC[idx] - s_in))]]
         for part in (up_[::-1], lo_):                      # from the crest outward along each blade
-            ax.plot(part[:-6, 0], part[:-6, 1], c=color, lw=lw, zorder=5.5, solid_capstyle="round")
-            ax.add_patch(FancyArrowPatch(tuple(part[-8]), tuple(part[-1]), arrowstyle="-|>", mutation_scale=9, lw=lw, color=color,
-                                         zorder=5.5, shrinkA=0, shrinkB=0))
+            arrow_line(part, color, lw, 5.5)
         src = np.array([XS[0] + 0.03, y_lab])
-        ax.plot([src[0] + 0.15, entry[0]], [src[1], entry[1]], c=color, lw=lw, zorder=5.5, solid_capstyle="round")
-        ax.text(src[0], src[1], label, ha="left", va="center", fontsize=S.NOTE, fontweight="bold", color=color, zorder=9,
-                bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=color, lw=1.0))
+        ax.plot([src[0] + 0.2, entry[0]], [src[1], entry[1]], c=color, lw=lw, zorder=5.5, solid_capstyle="round")
+        label(src[0], src[1], words, color)
 
-    fiber(OMLC, S.INK, 1.35, "LEC", 2.40, s_cr - 0.1)          # the outer third, coming in above the crest
-    fiber(MMLC, "#5D6672", 1.35, "MEC", 2.76, s_cr + 0.1)      # the middle third, below it: the two never cross
+    import matplotlib as _mpl
+    _mpl.rcParams["mathtext.fontset"] = "stix"           # the layers' numbers as serif roman numerals (the user: "nice roman
+    RN = lambda w, n: r"%s $\mathbf{%s}$" % (w, n)       # noqa: E731   numerals to make it clear that they are numbers")
+    G3, A3_, N3_ = SLML
+    y3 = G3[np.argmin(G3[:, 0]), 1] + 0.05               # the three labels stacked at the left, under CA1's curl
+    fiber(OMLC, EC2L_C, 1.35, RN("LEC", "II"), y3 + 0.17, s_cr - 0.1)
+    fiber(MMLC, EC2M_C, 1.35, RN("MEC", "II"), y3 + 0.34, s_cr + 0.1)
+    x3_in = G3[np.argmin(G3[:, 0]), 0] + 0.04
+    P3 = along(SLML, x3_in, G3[:, 0].max() - 0.12)
+    arrow_line(P3, EC3_C, 1.35, 5.5)
+    ax.plot([XS[0] + 0.23, P3[0, 0]], [y3, P3[0, 1]], c=EC3_C, lw=1.35, zorder=5.5, solid_capstyle="round")
+    label(XS[0] + 0.03, y3, RN("EC", "III"), EC3_C)
 
-    # -------------------------------------------------------------------- the granule cells' mossy fibers to CA3
-    s_mf = 0.42
-    p, n = point(s_mf)
-    i = int(np.searchsorted(ARC, s_mf))
-    mf = np.array([p - n * INNER[i], p - n * (INNER[i] + 0.05) + np.array([0.08, 0.0]), (0.42, 2.44), (0.7, 2.52), (1.02, 2.63)])
-    tq = np.linspace(0, 1, len(mf)); tt_ = np.linspace(0, 1, 300)
-    MF = np.column_stack([CubicSpline(tq, mf[:, 0])(tt_), CubicSpline(tq, mf[:, 1])(tt_)])
-    ax.plot(MF[:-20, 0], MF[:-20, 1], c=S.GC, lw=1.4, ls=(0, (3, 2)), zorder=5.2)
-    ax.add_patch(FancyArrowPatch(tuple(MF[-21]), tuple(MF[-1]), arrowstyle="-|>", mutation_scale=10, lw=1.4, color=S.GC, zorder=5.2,
-                                 shrinkA=0, shrinkB=0))
+    # -------------------------------------------------------------------- the granule cells' mossy fibers to CA3 (fv6: the
+    # user, "Adjust mossy fibers to be more clearly associated with DG granule cells"): an axon from each of a few granule cells
+    # of both blades, down through the hilus, gathering in CA3's stratum lucidum, with their large boutons on CA3's cells
+    lu = to_xy(np.argwhere(M["slu"]))
+    lu = lu[lu[:, 0] > 0.2]
+    xb = np.arange(lu[:, 0].min() + 0.02, lu[:, 0].max() - 0.06, 0.05)
+    LU = np.array([(x, np.median(lu[np.abs(lu[:, 0] - x) < 0.03, 1])) for x in xb if (np.abs(lu[:, 0] - x) < 0.03).sum() > 3])
+    LU[:, 1] = gaussian_filter1d(LU[:, 1], 1.5, mode="nearest")
+    hil_xy = to_xy(np.argwhere(M["hil"]))
+    gate_pt = np.array([np.percentile(hil_xy[:, 0], 88), np.median(hil_xy[hil_xy[:, 0] > np.percentile(hil_xy[:, 0], 80), 1])])
+    picks = [somata["upper"][k] for k in (len(somata["upper"]) // 2, 3 * len(somata["upper"]) // 4)] + \
+            [somata["lower"][k] for k in (len(somata["lower"]) // 3, 2 * len(somata["lower"]) // 3)]
+    def bez(p0, p1, p2, p3, n=80):
+        t = np.linspace(0, 1, n)[:, None]
+        return (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3
+
+    for k, (c0, r0, m0) in enumerate(picks):
+        off = np.array([0.0, (k - 1.5) * 0.009])
+        d0 = LU[1] - LU[0]
+        d0 /= np.linalg.norm(d0)
+        lead = float(np.clip((LU[0][0] - c0[0]) * 0.55, 0.06, 0.3))   # a cell near the exit turns in sooner (no loops)
+        head = bez(np.asarray(c0), np.asarray(c0) - m0 * 0.13, LU[0] + off - d0 * lead, LU[0] + off)  # into the hilus, then
+        P = np.vstack([head, LU[1:] + off])                                                          # out along lucidum
+        ax.plot(P[:, 0], P[:, 1], c=S.GC, lw=0.9, alpha=0.9, zorder=5.3, solid_capstyle="round", solid_joinstyle="round")
+    for f in (0.45, 0.62, 0.78, 0.92):                     # the giant boutons along CA3's lucidum
+        q = LU[int(f * (len(LU) - 1))]
+        ax.add_patch(plt_circle(q, 0.016, S.GC))
+    ax.text(LU[len(LU) // 3, 0], LU[len(LU) // 3, 1] + 0.065, "mossy fibers", fontsize=S.SMALL, color=S.GC, style="italic",
+            fontweight="bold", ha="center", va="top", zorder=9)
+
+    # -------------------------------------------------------------------- CA3's Schaffer collaterals to CA1's radiatum (fv6)
+    Gs = SRL[0]
+    x_r = Gs[:, 0].max() - 0.02
+    PS = along(SRL, x_r, x_r - 1.55)
+    for k, c0 in enumerate(C3S):
+        lead = spline([c0, c0 + np.array([-0.03, -0.12]), PS[0] + np.array([0.05, 0.06 + 0.02 * k]), PS[0] + np.array([0, 0.012 * k])])
+        ax.plot(lead[:, 0], lead[:, 1], c=SCH_C, lw=1.2, zorder=5.4, solid_capstyle="round")
+    arrow_line(PS, SCH_C, 1.35, 5.4)
 
     # -------------------------------------------------------------------- names
-    ax.text(-1.03, 1.98, "CA1", fontsize=S.NOTE + 0.5, fontweight="bold", color=S.PYR, va="center")
-    ax.text(0.98, 2.86, "CA3", fontsize=S.NOTE + 0.5, fontweight="bold", color="#5B6778", va="center", ha="center")
+    ax.text(GLp[mid_p, 0], GLp[mid_p, 1] - 0.13, "CA1", fontsize=S.NOTE + 0.5, fontweight="bold", color=S.PYR, va="center",
+            ha="center", zorder=9)
+    ax.text(XS[-1] - 0.12, YS[-1] - 0.08, "CA3", fontsize=S.NOTE + 0.5, fontweight="bold", color="#5B6778", va="center", ha="center")
     hl = to_xy(np.argwhere(M["hil"]))                      # the hilus's own left part, clear of the cells
     hl = hl[(hl[:, 0] > -0.36) & (hl[:, 0] < -0.2)]
-    ax.text(-0.28, float(np.median(hl[:, 1])), "Hilus", fontsize=S.NOTE, fontweight="bold", color=S.REGION["Hilus"], va="center",
+    ax.text(-0.4, float(np.median(hl[:, 1])), "Hilus", fontsize=S.NOTE, fontweight="bold", color=S.REGION["Hilus"], va="center",
             ha="center", zorder=9)
     print("granule somata:", len(somata["upper"]), len(somata["lower"]))
 
     # -------------------------------------------------------------------- the key: who is who, and what KCNT1 does to each
-    ky = TOPS + SEC_H + 0.2
+    ky = TOPS + SEC_H + 0.16
     kx = S.ax_at(fig, 0, ky, W, H - ky)
     KW, KH = W, H - ky
     kx.set_xlim(0, KW); kx.set_ylim(KH, 0); kx.set_aspect("equal"); kx.axis("off")
-    Ce.pv(kx, Ce.frame((0.2, 0.5), (0, -0.042), (0.042, 0)), z=6, slim=0.8)
-    kx.text(0.45, 0.02, "PV basket cell", fontsize=S.NOTE + 0.5, fontweight="bold", color=S.PV, va="top")
-    kx.text(0.45, 0.27, "fires more in Het, less in Hom", fontsize=S.NOTE - 0.5, color=S.PV, va="top")
-    Ce.sst(kx, Ce.frame((0.2, 0.98), (0, -0.03), (0.03, 0)), spine_lw=0.4, z=6)
-    kx.text(0.45, 0.72, "SST (HIPP) cell", fontsize=S.NOTE + 0.5, fontweight="bold", color=S.SST, va="top")
-    kx.text(0.45, 0.97, "fires less in Het and Hom", fontsize=S.NOTE - 0.5, color=S.SST, va="top")
-    X2 = 3.45
-    rows = [("mossy fibers, to CA3", "mf"), ("entorhinal input", "ec"), ("SST terminal", "tb")]
-    for k, (txt, kind) in enumerate(rows):
-        yy = 0.12 + k * 0.36
+    Ce.pv(kx, Ce.frame((0.16, 0.42), (0, -0.036), (0.036, 0)), z=6, slim=0.8)
+    kx.text(0.38, 0.02, "PV basket cell", fontsize=S.NOTE, fontweight="bold", color=S.PV, va="top")
+    kx.text(0.38, 0.24, "fires more in Het, less in Hom", fontsize=S.NOTE - 1, color=S.PV, va="top")
+    Ce.sst(kx, Ce.frame((0.16, 0.8), (0, -0.026), (0.026, 0)), spine_lw=0.4, z=6)
+    kx.text(0.38, 0.55, "SST (HIPP) cell", fontsize=S.NOTE, fontweight="bold", color=S.SST, va="top")
+    kx.text(0.38, 0.77, "fires less in Het and Hom", fontsize=S.NOTE - 1, color=S.SST, va="top")
+    rows = [(3.2, 0.1, "mossy fiber", "mf"), (3.2, 0.38, "Schaffer collateral", "sc"), (3.2, 0.66, "entorhinal input", "ec"),
+            (3.2, 0.94, "SST terminal", "tb")]
+    for X2, yy, txt, kind in rows:
         if kind == "mf":
-            kx.plot([X2, X2 + 0.38], [yy, yy], c=S.GC, lw=1.4, ls=(0, (3, 2)))
-        elif kind == "ec":
-            kx.add_patch(FancyArrowPatch((X2, yy), (X2 + 0.4, yy), arrowstyle="-|>", mutation_scale=9, lw=1.4, color=S.INK, shrinkA=0,
-                                         shrinkB=0))
+            kx.plot([X2, X2 + 0.34], [yy, yy], c=S.GC, lw=1.1)
+            kx.add_patch(plt_circle((X2 + 0.34, yy), 0.045, S.GC))
+        elif kind in ("ec", "sc"):
+            kx.add_patch(FancyArrowPatch((X2, yy), (X2 + 0.38, yy), arrowstyle="-|>", mutation_scale=9, lw=1.35,
+                                         color=S.INK if kind == "ec" else SCH_C, shrinkA=0, shrinkB=0))
         else:
-            kx.plot([X2 + 0.05, X2 + 0.33], [yy, yy], c=Ce.SST_C, lw=1.3)
-            kx.plot([X2 + 0.33, X2 + 0.33], [yy - 0.06, yy + 0.06], c=Ce.SST_C, lw=2.4, solid_capstyle="butt")
-        kx.text(X2 + 0.52, yy, txt, fontsize=S.NOTE - 0.5, color=S.SOFT, va="center")
+            kx.plot([X2 + 0.05, X2 + 0.31], [yy, yy], c=Ce.SST_C, lw=1.3)
+            kx.plot([X2 + 0.31, X2 + 0.31], [yy - 0.06, yy + 0.06], c=Ce.SST_C, lw=2.4, solid_capstyle="butt")
+        kx.text(X2 + 0.48, yy, txt, fontsize=S.NOTE - 1, color=S.SOFT, va="center")
     S.save(fig, os.path.join(OUTDIR, "I_gate.png"))
     print("I_gate: %.2f x %.2f in; arc %.2f mm, crest at s=%.2f" % (W, H, ARC[-1], s_cr))
