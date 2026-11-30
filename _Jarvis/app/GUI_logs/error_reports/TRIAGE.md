@@ -15,7 +15,8 @@ does not show up in it.
   `%LOCALAPPDATA%\JarvisTriage`. It never commits.
 
 - Each report is `<day>@<machine shard>.txt`, written by `backend/dayreport.py`
-  (after 18:00 for today, on the first tick of a new day for yesterday). It
+  (after 18:00 for today, on the first tick of a new day for yesterday,
+  and since `2026.11.30.1` for any day of the week before with records). It
   covers **one computer only**. If a machine never ran Jarvis that day, it has
   no report.
 - Read the raw shards as well: `GUI_logs/errors/<day>@<shard>.jsonl`. Older
@@ -40,6 +41,38 @@ does not show up in it.
 - To find what the person was doing, read the activity lines the report
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
+
+## Pass 35: 2026-11-30 (morning, scheduled), 11-29 08:50 to 11-30 08:50
+
+Covered: HEAD is still `a926bfda`. Pass 34's section was left uncommitted in this file. `git fetch` moved `origin/master` to `82f4dd3b` (TheShanri and SkylerDY, 11-28 21:52 to 11-29 22:11). It brings Rain's 11-28 and 11-29 reports and stamps. The rest is lab figures (`KCNT1_DS_10Mice_IED_112826`), Seahorse and Sextant work (`2026.11.28.2`), `backend/er2/`, and Homebarry's Root Canal and bank files. No error shard came by git or sync. Bluebarry wrote no 11-29 report and has no 11-29 shard: Jarvis did not run here that day. The cloud, read only, from `2026-11-29T13:50Z` had 0 `errors` rows and 1 `activity` row (Rainberry `link.scope`, 00:16Z). One fix (`2026.11.30.1`).
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-27 | Rainberry (Rain) | 1 (pass 33) | **Never reported.** Rain's stamps go from 11-26 to 11-28. **Fixed** (1) |
+| 11-28 | Rainberry | 0 | 0 actions. Build `2026.11.28.2 4998bf50`, written 11-29 19:18 |
+| 11-29 | Rainberry | 0 | 0 actions. Same build and write time |
+
+1. **A day Jarvis was closed at six, followed by a day it never ran, got no report.** `_dayreport_tick` (`backend/app.py`) looked only at yesterday and today. Rain's Jarvis took the `braces/profile` fault on 11-27 at 14:00 local and was closed before 18:00. It stayed closed on 11-28, and next started on 11-29 at about 19:16. That start wrote 11-28 (yesterday) and 11-29 (today), but never 11-27. `dayreport.due`'s docstring already promises "an earlier day's whenever it is out of date (the computer was off at six...)". Only the tick fell short of that. Fix (`2026.11.30.1`, needs a restart): new `_dayreport_days` adds any day of the week before yesterday (`DAYREPORT_BACKFILL_DAYS = 7`) that has this computer's own error or activity file. The usual `due` stamp test then decides each day. A day with no records still gets no report. New `tools/check_dayreport_backfill.py`: with the old day list put back, 2 of its 8 checks FAIL (the missed day has no report). With the fix, all 8 pass. `tools/check_dayreport_race.py` and `tools/test_dayreport.py` still pass. Rain's 11-27 report will be written at Rain's first start after pulling, if that is by 12-04.
+
+Builds: Bluebarry `2026.11.28.1` (HEAD `a926bfda`). Rain is now on `2026.11.28.2 4998bf50`, the second machine with the day-report race fix. Homebarry `2026.11.27.1`, Daphne `2026.11.19.3`.
+
+Next pass: Bluebarry's 11-30 report. Then Rain's 11-27 (written by the fix once pulled) and 11-30 and later, Homebarry's 11-28 and later, Isabella's (Mac and Blackbarry) 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-11-30T13:50Z`. Open: pass 34's item 1 (start-up "stuck" rows), pass 33's items 1 (tool servers run the report loop) and 2 (Braces' first half-second), and pass 29's list. All are unchanged.
+
+## Pass 34: 2026-11-29 (morning, scheduled), 11-28 08:50 to 11-29 08:50
+
+Covered: HEAD is now `a926bfda` (maliajaff, 11-28 21:35). It commits pass 33's `2026.11.28.1` (the day-report race fix and `tools/check_dayreport_race.py`). `git fetch` left `origin/master` at HEAD, and the working tree is clean. HEAD's merges brought Bluebarry's 11-27 and 11-28 reports, Rain's 11-24 and 11-26, Homebarry's 11-24 to 11-27 (read in pass 33), and the **first report from Daphne Lyons's Mac** (`daphnes-air.home-2078`, 11-26). No new error shard came. The cloud, read only, from `2026-11-28T13:50Z` had 0 `errors` rows. It had 12 `activity` rows, all from Bluebarry, and the last was at 18:14Z. No code changed.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-26 | Daphne's Mac (`daphnes-air.home-2078`) | 0 | 0 actions. Build `2026.11.19.3 d81597fc`, ten days behind. No cloud row from it since at least 11-24 |
+| 11-27 | Bluebarry (Shahriar) | 0 | 7 actions. Build `2026.11.28.1 3ea03a06`, so the report was written by the race fix. No shard |
+| 11-28 | Bluebarry | 0 | 20 actions, same build. No shard. 3 "stuck" rows at 18:01Z (1) |
+
+1. **"Stuck" rows at start-up.** These were in the Seahorse view at 13:01 local: `GET /api/registry` 34.5 s, `POST /api/prefs` 34.2 s and `POST /api/csc/open` 32.5 s. They came 3 to 5 s after "Ready". All three waited while "Reading the recording list: merging every computer's records" ran. This is the same shape as Rain's start-ups in passes 27 and 29, and pass 24's lead. It is still not measured.
+
+Builds: Bluebarry runs `2026.11.28.1` (HEAD `a926bfda`), Rain `2026.11.24.1 c472756a`, Homebarry `2026.11.27.1 63701799`, Daphne `2026.11.19.3`. No `dayreport.write` fault has come since the fix, but only Bluebarry runs it.
+
+Next pass: Bluebarry's 11-29 report. Then Rain's 11-27 and later, Homebarry's 11-28 and later, Isabella's (Mac and Blackbarry) 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-11-29T13:50Z`. Open: pass 33's items 1 (tool servers run the report loop) and 2 (Braces' first half-second), and pass 29's list. All are unchanged.
 
 ## Pass 33: 2026-11-28 (morning, scheduled), 11-27 08:50 to 11-28 08:50
 

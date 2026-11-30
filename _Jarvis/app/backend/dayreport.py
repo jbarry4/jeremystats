@@ -15,8 +15,9 @@ counted and left out.
 Written to GUI_logs/error_reports/<day>@<machine shard>.txt -- one file per
 computer per day, so two computers never write one file -- and rewritten
 while the day's errors keep changing (`due`). app.py writes today's after
-six in the evening and yesterday's on the first tick of a new day, and the
-Errors view writes one on request.
+six in the evening, and yesterday's (and any day of the week before that
+this computer has records for) once the day has turned. The Errors view
+writes one on request.
 
 Pure functions over lists, so tools/test_dayreport.py can feed it records.
 """
