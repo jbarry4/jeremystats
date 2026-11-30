@@ -35105,6 +35105,7 @@ threading.Thread(target=_sweep_loop, daemon=True,
 # ==========================================================================
 REPORTS_DIR = os.path.join(LOGS_DIR, "error_reports")
 DAYREPORT_EVERY_S = 1200.0
+DAYREPORT_BACKFILL_DAYS = 7     # how far back a missed day is still written
 
 
 def _own_day(log, day):
@@ -35221,18 +35222,34 @@ def _dayreport_write(day, force=False):
         return {"path": None, "n": 0, "written": False, "error": str(exc)}
 
 
+def _dayreport_days(now):
+    """The days a tick looks at: yesterday and today, and any day of the
+    week before yesterday that this computer has its own records for. A
+    computer that was off at six one evening and all the next day never
+    reported the first day before (Rainberry 11-27, a braces/profile
+    fault): by the next start-up "yesterday" had moved on."""
+    d0 = now.date()
+    days = []
+    for back in range(DAYREPORT_BACKFILL_DAYS, 1, -1):
+        day = (d0 - datetime.timedelta(days=back)).isoformat()
+        if (os.path.exists(STORE.error_log.path(day))
+                or os.path.exists(STORE.activity_log.path(day))):
+            days.append(day)
+    return days + [(d0 - datetime.timedelta(days=1)).isoformat(),
+                   d0.isoformat()]
+
+
 def _dayreport_tick():
-    """Today's after six, yesterday's once the day has turned -- each only
+    """Today's after six, earlier days once the day has turned -- each only
     when its errors changed since it was last written."""
     now = datetime.datetime.now()
     today = now.date().isoformat()
-    yday = (now.date() - datetime.timedelta(days=1)).isoformat()
     try:
         with open(_dayreport_stamps_path(), "r", encoding="utf-8") as fh:
             stamps = json.load(fh) or {}
     except (OSError, ValueError):
         stamps = {}
-    for day in (yday, today):
+    for day in _dayreport_days(now):
         errs = [r for r in _own_day(STORE.error_log, day)
                 if not _is_test_error(r)]
         if dayreportmod.due(day, today, now.hour, stamps.get(day),

@@ -15,6 +15,23 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.11.30.1 - A day Jarvis was closed at six still gets its error report
+
+Needs a restart. A page reload is not enough: the change is in the server.
+
+- **The end-of-day report loop now looks back a week, not one day.** It
+  used to write only yesterday's and today's reports. A computer where
+  Jarvis was closed before six one evening and stayed closed the whole
+  next day never reported the first day. Rainberry's 11-27 had a Braces
+  fault at 14:00, and nobody's report shows it: Jarvis next started on
+  11-29, and wrote only 11-28 and 11-29. Now any day of the past week
+  that has this computer's own error or activity records is written too,
+  if it is out of date. A day with no records still gets no report.
+- `tools/check_dayreport_backfill.py` runs the loop with the clock two
+  days after such a day. It checks that the missed day is written with
+  its fault, and that a day with no records, or more than a week back, is
+  not. It also checks that a second run writes nothing.
+
 ## 2026.11.28.2 - Sextant finds the hilus, starts at once, and plays theta
 
 A page reload is enough for Seahorse; the refit route needs a restart.

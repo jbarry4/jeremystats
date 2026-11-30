@@ -12,7 +12,7 @@
     "extraction_set_archive": "2026-11-21T22:01:21.234179+00:00",
     "fav_scripts": "2026-09-02T23:21:29.293258+00:00",
     "figure_profile": "2026-10-23T19:05:47.379192+00:00",
-    "gobble": "2026-11-23T22:17:08.146226+00:00",
+    "gobble": "2026-11-26T01:12:01.766276+00:00",
     "lite": "2026-10-23T16:27:51.066433+00:00",
     "lock_hold": "2026-10-28T18:42:51.201738+00:00",
     "lock_trace_band": "2026-10-29T13:02:43.123053+00:00",
@@ -28,7 +28,7 @@
     "support_panels": "2026-11-19T22:16:54.737294+00:00",
     "support_panels_lab": "2026-11-19T22:36:55.108889+00:00",
     "themes": "2026-09-02T23:21:29.293258+00:00",
-    "updated": "2026-11-28T18:12:51.354237+00:00",
+    "updated": "2026-11-30T15:56:02.012743+00:00",
     "vacc": "2026-09-16T14:55:08.027793+00:00",
     "vacc_signed_ack": "2026-10-20T16:14:37.060022+00:00",
     "xf_chan_column": "2026-10-29T17:32:06.632090+00:00",
@@ -193,13 +193,25 @@
         "set",
         "2026-11-13T17:24:24.082187+00:00"
       ],
+      "xm-2db8feb0bc": [
+        "set",
+        "2026-11-28T04:32:52.214909+00:00"
+      ],
       "xm-320ab6681b": [
         "set",
         "2026-11-21T22:01:21.351000+00:00"
       ],
+      "xm-44fcfa16ac": [
+        "set",
+        "2026-11-28T04:32:51.406813+00:00"
+      ],
       "xm-4a4025594c": [
         "set",
         "2026-11-21T22:01:21.599238+00:00"
+      ],
+      "xm-4aec612316": [
+        "set",
+        "2026-11-27T22:16:41.027389+00:00"
       ],
       "xm-500fa6c3c5": [
         "set",
@@ -216,6 +228,10 @@
       "xm-b2d963ef1c": [
         "set",
         "2026-11-21T21:57:48.247317+00:00"
+      ],
+      "xm-cea705419b": [
+        "set",
+        "2026-11-27T22:16:40.498994+00:00"
       ],
       "xm-df8f89c45c34-v2": [
         "set",
@@ -759,7 +775,7 @@
       ],
       "DESKTOP-4H65AI7": [
         "set",
-        "2026-11-11T20:49:16.876000+00:00"
+        "2026-11-30T15:56:02.012743+00:00"
       ],
       "LCOM549913": [
         "set",
@@ -1199,9 +1215,13 @@
         "set",
         "2026-11-20T15:56:15.874521+00:00"
       ],
+      "Daphnes-Air.home": [
+        "set",
+        "2026-11-27T23:02:36.774482+00:00"
+      ],
       "Home": [
         "set",
-        "2026-09-03T00:09:05.747120+00:00"
+        "2026-11-26T01:12:04.320725+00:00"
       ],
       "Isabellas-MacBook-Air.local": [
         "set",
@@ -1308,7 +1328,7 @@
     }
   },
   "_shard": {
-    "at": "2026-11-28T18:12:51.354237+00:00",
+    "at": "2026-11-30T15:56:02.012743+00:00",
     "machine": "desktop-4h65ai7-d565",
     "schema": 1
   },
@@ -2054,6 +2074,18 @@
         "version": 2
       }
     },
+    "xm-2db8feb0bc": {
+      "at": "2026-11-27T23:32:52-05:00",
+      "by": "Shahriar Tafti",
+      "name": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom) Strict set",
+      "source": {
+        "artifact_id": "5296fb36b6d1",
+        "grace": null,
+        "kind": "ambiguous",
+        "nickname": "KCNT1 10 mice Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+        "version": 2
+      }
+    },
     "xm-320ab6681b": {
       "archived": true,
       "archived_at": "2026-11-21T00:00:00",
@@ -2066,6 +2098,18 @@
         "kind": "ambiguous",
         "nickname": "PTEN and CTL Baseline (Optimized Paramters/Snap/10% Grace[Extraction Room; No P-spikes]))",
         "version": 4
+      }
+    },
+    "xm-44fcfa16ac": {
+      "at": "2026-11-27T23:32:51-05:00",
+      "by": "Shahriar Tafti",
+      "name": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom) Halo set",
+      "source": {
+        "artifact_id": "dc508a37b24a",
+        "grace": null,
+        "kind": "ambiguous",
+        "nickname": "KCNT1 10 mice Ambiguous Halo set (Optimized Parameters/Snap; PTEN P-spike border)",
+        "version": 3
       }
     },
     "xm-4a4025594c": {
@@ -2084,6 +2128,18 @@
         ],
         "nickname": "Ambiguous Dataset (Optimized Parameters/Snap)",
         "version": 5
+      }
+    },
+    "xm-4aec612316": {
+      "at": "2026-11-27T17:16:40-05:00",
+      "by": "Shahriar Tafti",
+      "name": "KCNT1 prelim Strict set",
+      "source": {
+        "artifact_id": "702bfb1e0a44",
+        "grace": null,
+        "kind": "ambiguous",
+        "nickname": "KCNT1 prelim Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+        "version": 2
       }
     },
     "xm-500fa6c3c5": {
@@ -2152,6 +2208,18 @@
         ],
         "nickname": "Ambiguous Dataset (Optimized Parameters/Snap)",
         "version": 5
+      }
+    },
+    "xm-cea705419b": {
+      "at": "2026-11-27T17:16:40-05:00",
+      "by": "Shahriar Tafti",
+      "name": "KCNT1 prelim Halo set",
+      "source": {
+        "artifact_id": "3b70472fd070",
+        "grace": null,
+        "kind": "ambiguous",
+        "nickname": "KCNT1 prelim Ambiguous Halo set (Optimized Parameters/Snap; PTEN P-spike border)",
+        "version": 3
       }
     },
     "xm-df8f89c45c34-v2": {
@@ -3138,6 +3206,11 @@
       "from": "horizon-night",
       "year": 2026
     },
+    "Home": {
+      "chosen": true,
+      "from": "dark",
+      "year": 2026
+    },
     "Isabellas-MacBook-Air.local": {
       "chosen": false,
       "from": "thanksgiving",
@@ -3909,7 +3982,8 @@
     "DESKTOP-4H65AI7": "light",
     "DESKTOP-AH45FAE": "horizon-night",
     "DESKTOP-NR2H5O7": "horizon-night",
-    "Home": "dark",
+    "Daphnes-Air.home": "dark",
+    "Home": "jirai-yami",
     "Isabellas-MacBook-Air.local": "thanksgiving",
     "Jeremy-Barrys-MacBook-Pro-191.local": "dark",
     "LCOM549913": "horizon-night",
@@ -3922,7 +3996,7 @@
     "ip0af5d200.int.uvm.edu": "thanksgiving",
     "samarasahagia": "slate"
   },
-  "updated": "2026-11-28T13:12:51-05:00",
+  "updated": "2026-11-30T10:56:02-05:00",
   "vacc": {
     "BarryLab": true,
     "DESKTOP-4H65AI7": true,
