@@ -1,15 +1,16 @@
 {
   "_at": {
-    "added": "2026-11-13T17:57:56.237551+00:00",
+    "added": "2026-11-03T19:54:10.172971+00:00",
+    "aligned": "2026-11-25T01:23:35.000000+00:00",
     "by_label": "2026-11-13T17:57:56.237551+00:00",
     "curation_label": "2026-11-13T17:57:56.237551+00:00",
     "duration_s": "2026-11-13T17:57:56.237551+00:00",
-    "events": "2026-11-13T17:57:56.237551+00:00",
+    "events": "2026-11-25T01:23:35.000000+00:00",
     "gid": "2026-11-13T17:57:56.237551+00:00",
     "id": "2026-11-13T17:57:56.237551+00:00",
     "label_names": "2026-11-13T17:57:56.237551+00:00",
     "mouse": "2026-11-13T17:57:56.237551+00:00",
-    "n": "2026-11-13T17:57:56.237551+00:00",
+    "n": "2026-11-25T01:23:35.000000+00:00",
     "name": "2026-11-13T17:57:56.237551+00:00",
     "note": "2026-11-13T17:57:56.237551+00:00",
     "project": "2026-11-13T17:57:56.237551+00:00",
@@ -25,7 +26,7 @@
     "type": "2026-11-13T17:57:56.237551+00:00",
     "type_name": "2026-11-13T17:57:56.237551+00:00",
     "units": "2026-11-13T17:57:56.237551+00:00",
-    "version": "2026-11-13T17:57:56.237551+00:00"
+    "version": "2026-11-25T16:34:10.729981+00:00"
   },
   "_keys": {
     "history": {
@@ -47,9 +48,13 @@
         "set",
         "2026-11-13T17:57:56.237551+00:00"
       ],
+      "br-da48bcb00b": [
+        "set",
+        "2026-11-25T16:34:36.573240+00:00"
+      ],
       "c61ec88d5f39": [
         "set",
-        "2026-11-13T17:57:56.237551+00:00"
+        "2026-11-13T20:38:12.684108+00:00"
       ],
       "ea8a8f62c2c1": [
         "set",
@@ -58,7 +63,7 @@
     }
   },
   "_shard": {
-    "at": "2026-11-13T17:57:56.237551+00:00",
+    "at": "2026-11-25T16:34:36.573240+00:00",
     "machine": "lcom549913-e62b",
     "schema": 1
   },
@@ -66,6 +71,11 @@
     "at": "2026-11-03T14:54:10-05:00",
     "by": "Rain Younger",
     "machine": "BarryLab"
+  },
+  "aligned": {
+    "from_versions": true,
+    "tool": "jarvis.lock/1",
+    "version": 3
   },
   "by_label": {
     "garbage": 61,
@@ -75,3168 +85,804 @@
   "duration_s": null,
   "events": [
     {
-      "channel": 51,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 6.820028
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 9.081037
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 9.641039
     },
     {
-      "channel": 48,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
       "start": 13.066053
     },
     {
-      "channel": 16,
+      "from_t": 25.099102,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 13.708056
+      "start": 25.100669
     },
     {
-      "channel": 51,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 25.099102
-    },
-    {
-      "channel": 54,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 25.527104
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 33.126135
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 33.467137,
       "start": 33.467137
     },
     {
-      "channel": 13,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 33.533137
-    },
-    {
-      "channel": 49,
+      "from_t": 42.832175,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 33.569137
+      "start": 42.830905
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 34.960143
-    },
-    {
-      "channel": 55,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 35.689146
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 35.808146
-    },
-    {
-      "channel": 20,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "doppler",
-      "start": 35.836146
-    },
-    {
-      "channel": 17,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 35.860146
-    },
-    {
-      "channel": 5,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 39.561161
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 39.764162
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 39.970163
-    },
-    {
-      "channel": 55,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 40.210164
-    },
-    {
-      "channel": 12,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 40.466165
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 40.514165,
-      "start": 40.513165
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 40.543165
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 42.832675,
-      "start": 42.832175
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 48.334197
-    },
-    {
-      "channel": 54,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 56.034229
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 58.937241
     },
     {
-      "channel": 49,
+      "from_t": 59.085241,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 59.085241
+      "start": 59.084034
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 59.380242
     },
     {
-      "channel": 13,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 59.440243
-    },
-    {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 59.630243
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 59.811244,
       "start": 59.810244
     },
     {
-      "channel": 16,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 63.77926
-    },
-    {
-      "channel": 5,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 63.80626
-    },
-    {
-      "channel": 16,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 63.886261
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 63.916761
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 66.481271
     },
     {
-      "channel": 56,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 66.634272
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 66.680272
     },
     {
-      "channel": 5,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 67.035274
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 69.760285
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 70.618288
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 74.047302
     },
     {
-      "channel": 50,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 76.489312
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 81.796334
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 82.008335
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 82.133335
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
       "start": 84.160343
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 84.618345
-    },
-    {
-      "channel": 53,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 85.023347
-    },
-    {
-      "channel": 54,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 87.416357
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 87.513357
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 87.764358
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 90.69837
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 95.217389
-    },
-    {
-      "channel": 6,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 95.271389
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 95.47339,
-      "start": 95.47339
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 103.090921,
       "start": 103.089421
     },
     {
-      "channel": 56,
+      "from_t": 109.382446,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 109.382446,
-      "stamp": "incisor",
-      "start": 109.355446
+      "start": 109.380067
     },
     {
-      "channel": 10,
+      "from_t": 117.918481,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 117.379479
+      "start": 117.916491
     },
     {
-      "channel": 49,
+      "from_t": 129.88753,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 117.917981,
-      "start": 117.918481
+      "start": 129.886045
     },
     {
-      "channel": 9,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 123.527504
-    },
-    {
-      "channel": 6,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 123.731505
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 124.490508
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 124.512508
-    },
-    {
-      "channel": 51,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 125.00251
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 127.52052
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 129.88753
-    },
-    {
-      "channel": 58,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 131.898538
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 132.512541,
       "start": 132.510541
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 132.921543
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 133.102043,
       "start": 133.101543
     },
     {
-      "channel": 54,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 133.289544
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 142.567582
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 142.746583
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 142.747083,
-      "start": 142.747583
-    },
-    {
-      "channel": 48,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 142.909583
-    },
-    {
-      "channel": 2,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 142.996584
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 145.812595
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 145.837595
-    },
-    {
-      "channel": 16,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 146.9316
-    },
-    {
-      "channel": 19,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 147.0186
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 149.954112
-    },
-    {
-      "channel": 16,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 150.160613
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 153.979628
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 156.528639
     },
     {
-      "channel": 16,
+      "align_flag": "edge",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 158.530647
-    },
-    {
-      "channel": 16,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 158.656648
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 158.731648
-    },
-    {
-      "channel": 6,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 159.135649
-    },
-    {
-      "channel": 15,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 159.24165
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 159.27065
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 159.430151,
       "start": 159.430651
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 159.802652
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 160.130654,
-      "start": 160.130654
-    },
-    {
-      "channel": 16,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 160.206654
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 160.270654
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 165.641176,
       "start": 165.640676
     },
     {
-      "channel": 49,
+      "from_t": 169.902693,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 169.904193,
-      "start": 169.902693
+      "start": 169.901533
     },
     {
-      "channel": 17,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 170.134694
-    },
-    {
-      "channel": 57,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 170.186695
-    },
-    {
-      "channel": 17,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 170.236695
-    },
-    {
-      "channel": 49,
+      "from_t": 171.020698,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 170.627696
+      "start": 171.019303
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 171.022198,
-      "start": 171.020698
-    },
-    {
-      "channel": 15,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 171.064698
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 171.162699
-    },
-    {
-      "channel": 51,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 171.5412,
       "start": 171.5397
     },
     {
-      "channel": 10,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 171.658701
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 171.818701
     },
     {
-      "channel": 49,
+      "from_t": 179.727734,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 172.019702
+      "start": 179.728938
     },
     {
-      "channel": 49,
+      "from_t": 181.877742,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 179.727734
+      "start": 181.876612
     },
     {
-      "channel": 17,
+      "from_t": 182.711746,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 181.645741
+      "start": 182.710395
     },
     {
-      "channel": 49,
+      "from_t": 190.066776,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 181.877742
+      "start": 190.064109
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 182.108743
-    },
-    {
-      "channel": 19,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 182.455745
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 182.546745
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 182.712746,
-      "start": 182.711746
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 183.302748
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 188.977771
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 190.066776
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 190.409777
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 190.493777
-    },
-    {
-      "channel": 17,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 190.594778
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 196.910804,
-      "start": 196.911804
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 206.433843
     },
     {
-      "channel": 49,
+      "from_t": 207.474847,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 207.472847,
-      "start": 207.474847
+      "start": 207.473236
     },
     {
-      "channel": 53,
+      "from_t": 212.916869,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 208.095849
+      "start": 212.915119
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 212.915369,
-      "start": 212.916869
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 213.06087
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 216.209882
     },
     {
-      "channel": 49,
+      "from_t": 216.930885,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 216.930885
+      "start": 216.928615
     },
     {
-      "channel": 15,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 219.583896
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 220.337899
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 220.360399,
-      "start": 220.360899
-    },
-    {
-      "channel": 54,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 220.4419
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 220.5629
-    },
-    {
-      "channel": 6,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 220.5949
-    },
-    {
-      "channel": 54,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 220.788901
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 220.958902
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 224.335916
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 224.773917
     },
     {
-      "channel": 53,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 226.033923
-    },
-    {
-      "channel": 49,
+      "from_t": 237.75997,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 237.75997
+      "start": 237.758462
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 238.064972
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 243.718995
     },
     {
-      "channel": 53,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 244.367997
-    },
-    {
-      "channel": 48,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 244.522498
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 246.045504
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 247.58251
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 247.653011
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 249.183017
     },
     {
-      "channel": 54,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 254.393038
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 254.438538,
-      "start": 254.428038
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 255.825044
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 257.420551,
       "start": 257.421051
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 260.434063
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 261.276066
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 261.565068
     },
     {
-      "channel": 18,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 263.533576
+      "start": 266.469088
     },
     {
-      "channel": 52,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 264.51608
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 264.878081,
-      "start": 264.862081
-    },
-    {
-      "channel": 12,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 264.990082
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 266.257087
-    },
-    {
-      "channel": 40,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 266.469088,
-      "stamp": "incisor",
-      "start": 266.432087
-    },
-    {
-      "channel": 14,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 266.518088
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 266.723089
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 267.253091,
       "start": 267.254091
     },
     {
-      "channel": 54,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 268.398095
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 268.428096
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 272.303111
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 273.765117
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 274.46112
     },
     {
-      "channel": 5,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 286.360169
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 286.59767,
       "start": 286.59717
     },
     {
-      "channel": 48,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 287.130172
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 288.559178
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 288.720178
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 291.820191
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 293.621198
-    },
-    {
-      "channel": 30,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 293.895199
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 297.350714,
       "start": 297.349214
     },
     {
-      "channel": 49,
+      "from_t": 299.780224,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 299.780224
+      "start": 299.78183
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 301.782232,
       "start": 301.781232
     },
     {
-      "channel": 50,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 302.152233,
-      "start": 302.153233
-    },
-    {
-      "channel": 56,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 302.300234
-    },
-    {
-      "channel": 17,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 302.536235
-    },
-    {
-      "channel": 11,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 302.765236
-    },
-    {
-      "channel": 12,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 302.882236
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 303.022237
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 304.923245
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 308.116258
-    },
-    {
-      "channel": 53,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 312.175274
-    },
-    {
-      "channel": 56,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 317.730297
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 317.775297
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 325.734329
     },
     {
-      "channel": 49,
+      "from_t": 336.293373,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 331.395353
+      "start": 336.292237
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 336.293373,
-      "start": 336.293373
-    },
-    {
-      "channel": 5,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 336.388373
-    },
-    {
-      "channel": 18,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 336.436373
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 339.246385
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 339.364385
     },
     {
-      "channel": 54,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 339.453385
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 339.594386
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 339.712386
     },
     {
-      "channel": 49,
+      "from_t": 339.819387,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 339.819387,
-      "start": 339.819387
+      "start": 339.818381
     },
     {
-      "channel": 56,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 339.900387
-    },
-    {
-      "channel": 53,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 345.40241
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 346.856416
     },
     {
-      "channel": 49,
+      "from_t": 347.442418,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 347.442418
+      "start": 347.443547
     },
     {
-      "channel": 49,
+      "from_t": 348.526422,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 348.526422,
-      "start": 348.526422
+      "start": 348.524653
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 348.845424
     },
     {
-      "channel": 49,
+      "from_t": 350.537431,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 350.537431
+      "start": 350.53608
     },
     {
-      "channel": 8,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 358.525463
-    },
-    {
-      "channel": 4,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 364.639488
-    },
-    {
-      "channel": 10,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 365.238491
-    },
-    {
-      "channel": 12,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 371.857518
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 381.687558
     },
     {
-      "channel": 10,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 394.678611
+      "start": 437.123784
     },
     {
-      "channel": 13,
+      "from_t": 453.491851,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 396.111617
+      "start": 453.490432
     },
     {
-      "channel": 10,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 396.80962
-    },
-    {
-      "channel": 41,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 411.143678
-    },
-    {
-      "channel": 6,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 416.204699
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 419.098711
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 433.415769
-    },
-    {
-      "channel": 56,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "both",
-      "pair_t": 437.123784,
-      "stamp": "incisor",
-      "start": 437.087784
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 443.250809
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 453.491851
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 454.187854
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 454.209854
     },
     {
-      "channel": 7,
+      "from_t": 468.01491,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 458.774872
+      "start": 468.013808
     },
     {
-      "channel": 40,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 462.008886
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 468.01491
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 470.135919
     },
     {
-      "channel": 17,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 470.178919
-    },
-    {
-      "channel": 49,
+      "from_t": 470.243919,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 470.243419,
-      "start": 470.243919
+      "start": 470.242352
     },
     {
-      "channel": 49,
+      "from_t": 474.075935,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 474.075935
+      "start": 474.07424
     },
     {
-      "channel": 49,
+      "from_t": 475.944943,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 475.944443,
-      "start": 475.944943
+      "start": 475.943517
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 481.633966
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 485.861483,
       "start": 485.860983
     },
     {
-      "channel": 55,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 486.352985
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 489.175997
     },
     {
-      "channel": 11,
+      "from_t": 507.790072,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 496.035025
+      "start": 507.788818
     },
     {
-      "channel": 17,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 499.417038
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 505.019061
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 507.790072
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 508.889077
     },
     {
-      "channel": 55,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 511.653088
-    },
-    {
-      "channel": 8,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 514.001098
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 515.163103
     },
     {
-      "channel": 50,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 517.326611
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 521.335128
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 521.661129
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 521.76263,
       "start": 521.76213
     },
     {
-      "channel": 5,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 523.817138
-    },
-    {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 523.970639,
       "start": 523.970139
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 527.003651,
       "start": 527.003151
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 532.231172
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 535.203184
     },
     {
-      "channel": 56,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 536.906191
-    },
-    {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 536.961192,
       "start": 536.959192
     },
     {
-      "channel": 50,
+      "from_t": 540.732207,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 540.732207
+      "start": 540.729946
     },
     {
-      "channel": 48,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 547.899236
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 549.112241,
       "start": 549.113241
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 550.455247
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 550.678748,
-      "start": 550.679248
-    },
-    {
-      "channel": 17,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 550.823248
-    },
-    {
-      "channel": 30,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 550.900248
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 553.567259
-    },
-    {
-      "channel": 57,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 553.891261
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 556.28627
     },
     {
-      "channel": 49,
+      "from_t": 564.894306,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 559.286283
+      "start": 564.89287
     },
     {
-      "channel": 20,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 562.612296
-    },
-    {
-      "channel": 17,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 562.948298
-    },
-    {
-      "channel": 53,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 562.982298
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 564.894306
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 568.886322,
       "start": 568.888322
     },
     {
-      "channel": 50,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 569.550825
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 577.295856,
       "start": 577.296356
     },
     {
-      "channel": 49,
+      "from_t": 578.678362,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 578.678362
+      "start": 578.675996
     },
     {
-      "channel": 49,
+      "from_t": 586.403393,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 586.403393
+      "start": 586.401688
     },
     {
-      "channel": 57,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 586.751395
-    },
-    {
-      "channel": 49,
+      "from_t": 586.781395,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 586.780895,
-      "start": 586.781395
+      "start": 586.780199
     },
     {
-      "channel": 54,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 586.862395
-    },
-    {
-      "channel": 49,
+      "from_t": 587.033396,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 587.033396
+      "start": 587.031482
     },
     {
-      "channel": 13,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 587.097396
-    },
-    {
-      "channel": 55,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 587.302397
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 587.345397
     },
     {
-      "channel": 3,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 587.858399
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 587.894399
-    },
-    {
-      "channel": 44,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 587.9214
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 590.086408,
       "start": 590.087408
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 591.017412
     },
     {
-      "channel": 17,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 591.333413
-    },
-    {
-      "channel": 5,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 591.386414
-    },
-    {
-      "channel": 15,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 591.436414
-    },
-    {
-      "channel": 49,
+      "from_t": 592.723419,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 592.723419
+      "start": 592.721298
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 593.01142
-    },
-    {
-      "channel": 8,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 594.945428
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 595.33043
-    },
-    {
-      "channel": 7,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 598.168441
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 600.041449
-    },
-    {
-      "channel": 9,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 601.136453
-    },
-    {
-      "channel": 13,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 601.249454
-    },
-    {
-      "channel": 12,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 601.920457
-    },
-    {
-      "channel": 12,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 603.875465
-    },
-    {
-      "channel": 11,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 609.742489
-    },
-    {
-      "channel": 8,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 610.595492
-    },
-    {
-      "channel": 7,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "both",
-      "pair_t": 610.746493,
-      "start": 610.746493
-    },
-    {
-      "channel": 12,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 613.947506
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 617.38752
-    },
-    {
-      "channel": 2,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 618.047522
-    },
-    {
-      "channel": 15,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 621.752538
-    },
-    {
-      "channel": 10,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 623.085543
-    },
-    {
-      "channel": 11,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 625.681554
-    },
-    {
-      "channel": 11,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 625.839554
-    },
-    {
-      "channel": 8,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 626.760558
-    },
-    {
-      "channel": 2,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 629.051567
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 629.74757
-    },
-    {
-      "channel": 3,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 630.256572
-    },
-    {
-      "channel": 53,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 634.197588
-    },
-    {
-      "channel": 9,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 634.57559
-    },
-    {
-      "channel": 6,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 638.789607
-    },
-    {
-      "channel": 10,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 640.262613
-    },
-    {
-      "channel": 2,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 644.238629
-    },
-    {
-      "channel": 3,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 648.431646
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 654.06867
-    },
-    {
-      "channel": 50,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 654.835673
-    },
-    {
-      "channel": 1,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 654.911673
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 658.589688
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 659.513692
-    },
-    {
-      "channel": 9,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 665.053714
-    },
-    {
-      "channel": 8,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 665.872718
-    },
-    {
-      "channel": 8,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 667.737725
-    },
-    {
-      "channel": 6,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 667.911726
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 671.132739
-    },
-    {
-      "channel": 51,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 676.678762
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 683.794791
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 684.982796
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 688.60481
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 688.711811
-    },
-    {
-      "channel": 1,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 693.757831
-    },
-    {
-      "channel": 2,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 694.935836
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 695.82484
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 695.94184
-    },
-    {
-      "channel": 2,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 700.247858
-    },
-    {
-      "channel": 1,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 710.702901
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 717.743929
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 722.321948
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 725.31796
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 727.373969
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 730.08298
-    },
-    {
-      "channel": 9,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 739.506018
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 742.816032
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 745.283042
     },
     {
-      "channel": 9,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 752.784072
-    },
-    {
-      "channel": 50,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 753.030073
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 757.05609
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 762.01411
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 764.060118
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 765.794125
     },
     {
-      "channel": 49,
+      "from_t": 767.197131,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 767.197131
+      "start": 767.195472
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 769.581141
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 770.652145
     },
     {
-      "channel": 6,
+      "align_flag": "outlier",
+      "from_t": 776.947227,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 775.962223
+      "start": 776.95496
     },
     {
-      "channel": 49,
+      "from_t": 784.97426,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 775.988224
+      "start": 784.980606
     },
     {
-      "channel": 49,
+      "from_t": 802.854333,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 776.947227
+      "start": 802.860745
     },
     {
-      "channel": 49,
+      "from_t": 808.737357,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 784.98076,
-      "start": 784.97426
+      "start": 808.743307
     },
     {
-      "channel": 53,
+      "from_t": 809.549361,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 788.882276,
-      "start": 788.875276
+      "start": 809.555908
     },
     {
-      "channel": 3,
+      "align_flag": "outlier",
+      "from_t": 809.797362,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 792.29929
+      "start": 809.804295
     },
     {
-      "channel": 48,
+      "from_t": 819.972403,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 794.6033
+      "start": 819.978895
     },
     {
-      "channel": 51,
+      "from_t": 825.864427,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 802.533332
+      "start": 825.870572
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 802.860833,
-      "start": 802.854333
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 808.737357
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 809.33736
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 809.549361
-    },
-    {
-      "channel": 55,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 809.757361
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 809.803362,
-      "start": 809.797362
-    },
-    {
-      "channel": 16,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "doppler",
-      "start": 813.660377
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 819.972403
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 825.351425
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 825.868427,
-      "start": 825.864427
-    },
-    {
-      "channel": 2,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 854.444544
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 859.168563
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 859.676565
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 859.825566
     },
     {
-      "channel": 5,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 868.2676
-    },
-    {
-      "channel": 55,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 872.035616
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 872.267117,
       "start": 872.267617
     },
     {
-      "channel": 48,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 874.875627
-    },
-    {
-      "channel": 18,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 875.024628
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 875.400129,
       "start": 875.400629
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 883.111661
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
       "start": 883.237661
     },
     {
-      "channel": 49,
+      "from_t": 885.29867,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 885.29867
+      "start": 885.29676
     },
     {
-      "channel": 55,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 885.37667
-    },
-    {
-      "channel": 48,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 885.45067
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 888.732684
     },
     {
-      "channel": 49,
+      "from_t": 888.941685,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 888.942185,
-      "start": 888.941685
+      "start": 888.940569
     },
     {
-      "channel": 5,
+      "from_t": 902.56274,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 889.228686
+      "start": 902.561653
     },
     {
-      "channel": 5,
+      "from_t": 908.511764,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 900.717733
+      "start": 908.510756
     },
     {
-      "channel": 49,
+      "from_t": 908.924766,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 902.56174,
-      "start": 902.56274
+      "start": 908.923083
     },
     {
-      "channel": 5,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 905.197751
-    },
-    {
-      "channel": 55,
+      "from_t": 912.706782,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 905.341752
+      "start": 912.704544
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
+      "from_t": 912.896782,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 908.511764
+      "start": 912.89444
     },
     {
-      "channel": 20,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "doppler",
-      "start": 908.924766
-    },
-    {
-      "channel": 53,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 912.680781
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 912.705282,
-      "start": 912.706782
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 912.896782
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 913.288784
     },
     {
-      "channel": 6,
+      "from_t": 921.651818,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 921.259816
+      "start": 921.650151
     },
     {
-      "channel": 16,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 921.295817
-    },
-    {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 921.651318,
-      "start": 921.651818
-    },
-    {
-      "channel": 5,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 924.916831
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 925.028832
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 925.219833
     },
     {
-      "channel": 51,
+      "from_t": 925.335833,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 925.333833,
-      "start": 925.335833
+      "start": 925.334004
     },
     {
-      "channel": 56,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 925.403833
-    },
-    {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 927.198841
-    },
-    {
-      "channel": 5,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 927.279841
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 931.029856
     },
     {
-      "channel": 49,
+      "align_flag": "contested",
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 935.234874
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
       "start": 935.393874
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 935.498375,
       "start": 935.498875
     },
     {
-      "channel": 49,
+      "from_t": 935.903876,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 935.902876,
-      "start": 935.903876
+      "start": 935.902184
     },
     {
-      "channel": 19,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 938.928889
-    },
-    {
-      "channel": 6,
+      "from_t": 944.491911,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "both",
-      "pair_t": 938.960889,
-      "start": 938.956889
+      "start": 944.48959
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 942.864905
-    },
-    {
-      "channel": 54,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 942.968905
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 944.491411,
-      "start": 944.491911
-    },
-    {
-      "channel": 56,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 947.563924
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 947.903925
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 950.795937,
       "start": 950.796937
     },
     {
-      "channel": 49,
       "label": "Spike",
       "label_id": "spike",
-      "origin": "incisor",
-      "start": 951.016938
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 951.222939
-    },
-    {
-      "channel": 16,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 951.295939
-    },
-    {
-      "channel": 53,
-      "label": "Garbage",
-      "label_id": "garbage",
-      "origin": "incisor",
-      "start": 951.324939
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 953.669949
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 954.496952
-    },
-    {
-      "channel": 49,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 956.678961
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "both",
-      "pair_t": 956.880962,
       "start": 956.881962
-    },
-    {
-      "channel": 14,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 959.091971
-    },
-    {
-      "channel": 48,
-      "label": "Spike",
-      "label_id": "spike",
-      "origin": "incisor",
-      "start": 959.490973
     }
   ],
   "gid": "s655a06b22296",
@@ -3271,7 +917,7 @@
     "spike": "Spike"
   },
   "mouse": 1603,
-  "n": 442,
+  "n": 146,
   "name": "KCNT1 m1603 s2 2026-06-24 \u2014 pooled (Incisor + Doppler, 20 ms)",
   "note": "",
   "project": "KCNT1",
@@ -3317,7 +963,7 @@
   "type": "pooled",
   "type_name": "pooled",
   "units": "seconds relative to the start of the recording",
-  "version": 2,
+  "version": 3,
   "versions": [
     {
       "at": "2026-11-03T14:54:10-05:00",
@@ -6936,30 +4582,10 @@
         "garbage": 61,
         "spike": 381
       },
-      "changed": 299,
-      "confirmed": [
-        {
-          "at": "2026-11-13T12:54:33-05:00",
-          "by": "Isabella Piatek"
-        },
-        {
-          "at": "2026-11-13T12:57:56-05:00",
-          "by": "Isabella Piatek"
-        }
-      ],
       "from_id": "ea8a8f62c2c1",
       "from_v": 0,
-      "gained": 0,
       "id": "c61ec88d5f39",
-      "lost": 3,
       "machine": "LCOM549913",
-      "moves": {
-        "Flag \u00b7 likely garbage \u2192 Garbage": 60,
-        "Flag \u00b7 likely garbage \u2192 Spike": 129,
-        "Flag \u00b7 likely spike \u2192 Garbage": 1,
-        "Flag \u00b7 likely spike \u2192 Spike": 108,
-        "unspecified \u2192 Spike": 1
-      },
       "n": 442,
       "note": "Every event decided in Panning.",
       "snap": [
@@ -8733,6 +6359,610 @@
         ]
       ],
       "v": 2
+    },
+    {
+      "aligned": {
+        "tool": "jarvis.lock/1"
+      },
+      "at": "2026-11-24T19:23:35-06:00",
+      "by": "Isabella Piatek",
+      "by_label": {
+        "Spike": 146
+      },
+      "from_id": "b14bece5b1e7",
+      "from_v": 1,
+      "id": "br-da48bcb00b",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 146,
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v1. 55 stamp(s) moved by -2.7 to 7.7 ms; 390 left where they were. No labels changed.",
+      "shifted": 55,
+      "snap": [
+        [
+          9.641039,
+          "spike"
+        ],
+        [
+          13.066053,
+          "spike"
+        ],
+        [
+          25.100669,
+          "spike"
+        ],
+        [
+          33.126135,
+          "spike"
+        ],
+        [
+          33.467137,
+          "spike"
+        ],
+        [
+          42.830905,
+          "spike"
+        ],
+        [
+          58.937241,
+          "spike"
+        ],
+        [
+          59.084034,
+          "spike"
+        ],
+        [
+          59.380242,
+          "spike"
+        ],
+        [
+          59.810244,
+          "spike"
+        ],
+        [
+          66.481271,
+          "spike"
+        ],
+        [
+          66.680272,
+          "spike"
+        ],
+        [
+          69.760285,
+          "spike"
+        ],
+        [
+          70.618288,
+          "spike"
+        ],
+        [
+          74.047302,
+          "spike"
+        ],
+        [
+          81.796334,
+          "spike"
+        ],
+        [
+          84.160343,
+          "spike"
+        ],
+        [
+          103.089421,
+          "spike"
+        ],
+        [
+          109.380067,
+          "spike"
+        ],
+        [
+          117.916491,
+          "spike"
+        ],
+        [
+          129.886045,
+          "spike"
+        ],
+        [
+          132.510541,
+          "spike"
+        ],
+        [
+          132.921543,
+          "spike"
+        ],
+        [
+          133.101543,
+          "spike"
+        ],
+        [
+          156.528639,
+          "spike"
+        ],
+        [
+          159.430651,
+          "spike"
+        ],
+        [
+          160.270654,
+          "spike"
+        ],
+        [
+          165.640676,
+          "spike"
+        ],
+        [
+          169.901533,
+          "spike"
+        ],
+        [
+          171.019303,
+          "spike"
+        ],
+        [
+          171.5397,
+          "spike"
+        ],
+        [
+          171.818701,
+          "spike"
+        ],
+        [
+          179.728938,
+          "spike"
+        ],
+        [
+          181.876612,
+          "spike"
+        ],
+        [
+          182.710395,
+          "spike"
+        ],
+        [
+          190.064109,
+          "spike"
+        ],
+        [
+          206.433843,
+          "spike"
+        ],
+        [
+          207.473236,
+          "spike"
+        ],
+        [
+          212.915119,
+          "spike"
+        ],
+        [
+          213.06087,
+          "spike"
+        ],
+        [
+          216.209882,
+          "spike"
+        ],
+        [
+          216.928615,
+          "spike"
+        ],
+        [
+          220.958902,
+          "spike"
+        ],
+        [
+          224.335916,
+          "spike"
+        ],
+        [
+          224.773917,
+          "spike"
+        ],
+        [
+          237.758462,
+          "spike"
+        ],
+        [
+          243.718995,
+          "spike"
+        ],
+        [
+          249.183017,
+          "spike"
+        ],
+        [
+          255.825044,
+          "spike"
+        ],
+        [
+          257.421051,
+          "spike"
+        ],
+        [
+          261.565068,
+          "spike"
+        ],
+        [
+          266.469088,
+          "spike"
+        ],
+        [
+          267.254091,
+          "spike"
+        ],
+        [
+          274.46112,
+          "spike"
+        ],
+        [
+          286.59717,
+          "spike"
+        ],
+        [
+          291.820191,
+          "spike"
+        ],
+        [
+          297.349214,
+          "spike"
+        ],
+        [
+          299.78183,
+          "spike"
+        ],
+        [
+          301.781232,
+          "spike"
+        ],
+        [
+          304.923245,
+          "spike"
+        ],
+        [
+          317.775297,
+          "spike"
+        ],
+        [
+          325.734329,
+          "spike"
+        ],
+        [
+          336.292237,
+          "spike"
+        ],
+        [
+          339.364385,
+          "spike"
+        ],
+        [
+          339.712386,
+          "spike"
+        ],
+        [
+          339.818381,
+          "spike"
+        ],
+        [
+          346.856416,
+          "spike"
+        ],
+        [
+          347.443547,
+          "spike"
+        ],
+        [
+          348.524653,
+          "spike"
+        ],
+        [
+          348.845424,
+          "spike"
+        ],
+        [
+          350.53608,
+          "spike"
+        ],
+        [
+          381.687558,
+          "spike"
+        ],
+        [
+          437.123784,
+          "spike"
+        ],
+        [
+          453.490432,
+          "spike"
+        ],
+        [
+          454.209854,
+          "spike"
+        ],
+        [
+          468.013808,
+          "spike"
+        ],
+        [
+          470.135919,
+          "spike"
+        ],
+        [
+          470.242352,
+          "spike"
+        ],
+        [
+          474.07424,
+          "spike"
+        ],
+        [
+          475.943517,
+          "spike"
+        ],
+        [
+          481.633966,
+          "spike"
+        ],
+        [
+          485.860983,
+          "spike"
+        ],
+        [
+          489.175997,
+          "spike"
+        ],
+        [
+          507.788818,
+          "spike"
+        ],
+        [
+          508.889077,
+          "spike"
+        ],
+        [
+          515.163103,
+          "spike"
+        ],
+        [
+          521.335128,
+          "spike"
+        ],
+        [
+          521.661129,
+          "spike"
+        ],
+        [
+          521.76213,
+          "spike"
+        ],
+        [
+          523.970139,
+          "spike"
+        ],
+        [
+          527.003151,
+          "spike"
+        ],
+        [
+          532.231172,
+          "spike"
+        ],
+        [
+          535.203184,
+          "spike"
+        ],
+        [
+          536.959192,
+          "spike"
+        ],
+        [
+          540.729946,
+          "spike"
+        ],
+        [
+          549.113241,
+          "spike"
+        ],
+        [
+          556.28627,
+          "spike"
+        ],
+        [
+          564.89287,
+          "spike"
+        ],
+        [
+          568.888322,
+          "spike"
+        ],
+        [
+          577.296356,
+          "spike"
+        ],
+        [
+          578.675996,
+          "spike"
+        ],
+        [
+          586.401688,
+          "spike"
+        ],
+        [
+          586.780199,
+          "spike"
+        ],
+        [
+          587.031482,
+          "spike"
+        ],
+        [
+          587.345397,
+          "spike"
+        ],
+        [
+          590.087408,
+          "spike"
+        ],
+        [
+          591.017412,
+          "spike"
+        ],
+        [
+          592.721298,
+          "spike"
+        ],
+        [
+          745.283042,
+          "spike"
+        ],
+        [
+          765.794125,
+          "spike"
+        ],
+        [
+          767.195472,
+          "spike"
+        ],
+        [
+          769.581141,
+          "spike"
+        ],
+        [
+          770.652145,
+          "spike"
+        ],
+        [
+          776.95496,
+          "spike"
+        ],
+        [
+          784.980606,
+          "spike"
+        ],
+        [
+          802.860745,
+          "spike"
+        ],
+        [
+          808.743307,
+          "spike"
+        ],
+        [
+          809.555908,
+          "spike"
+        ],
+        [
+          809.804295,
+          "spike"
+        ],
+        [
+          819.978895,
+          "spike"
+        ],
+        [
+          825.870572,
+          "spike"
+        ],
+        [
+          859.676565,
+          "spike"
+        ],
+        [
+          859.825566,
+          "spike"
+        ],
+        [
+          872.267617,
+          "spike"
+        ],
+        [
+          875.400629,
+          "spike"
+        ],
+        [
+          883.111661,
+          "spike"
+        ],
+        [
+          883.237661,
+          "spike"
+        ],
+        [
+          885.29676,
+          "spike"
+        ],
+        [
+          888.732684,
+          "spike"
+        ],
+        [
+          888.940569,
+          "spike"
+        ],
+        [
+          902.561653,
+          "spike"
+        ],
+        [
+          908.510756,
+          "spike"
+        ],
+        [
+          908.923083,
+          "spike"
+        ],
+        [
+          912.704544,
+          "spike"
+        ],
+        [
+          912.89444,
+          "spike"
+        ],
+        [
+          913.288784,
+          "spike"
+        ],
+        [
+          921.650151,
+          "spike"
+        ],
+        [
+          925.219833,
+          "spike"
+        ],
+        [
+          925.334004,
+          "spike"
+        ],
+        [
+          931.029856,
+          "spike"
+        ],
+        [
+          935.393874,
+          "spike"
+        ],
+        [
+          935.498875,
+          "spike"
+        ],
+        [
+          935.902184,
+          "spike"
+        ],
+        [
+          944.48959,
+          "spike"
+        ],
+        [
+          950.796937,
+          "spike"
+        ],
+        [
+          956.881962,
+          "spike"
+        ]
+      ],
+      "v": 3
     }
   ]
 }
