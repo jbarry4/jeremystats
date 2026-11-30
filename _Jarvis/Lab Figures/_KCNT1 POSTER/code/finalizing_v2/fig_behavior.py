@@ -136,9 +136,9 @@ def main(out):
     ms = VALS["Het young"].index
     rk = (VALS["Het young"] - VALS["Het young"].median()).abs().rank() + (PATH[ms] - PATH[ms].median()).abs().rank()
     REPS["Het young"] = rk.idxmin()
-    R = 1.05
-    x_l, y_t = 0.62, 0.78 - UP1
-    PX, PJ, PR = 2.27, 1.1, 1.96                 # pitch of the genotype pairs, of the two days, of the two ages
+    R = 1.12                                     # fv4 (the user: "lots of space between the paths"): larger, closer
+    x_l, y_t = 0.55, 0.78 - UP1
+    PX, PJ, PR = 2.33, 1.15, 1.96                 # pitch of the genotype pairs, of the two days, of the two ages
     for c_, gen in enumerate(("WT", "Het", "Hom")):
         S.text_at(fig, x_l + c_ * PX + (PJ + R) / 2, y_t - 0.02, gen, fontsize=S.LABEL, fontweight="bold", color=S.GENO[gen], ha="center")
     for r_, age in enumerate(("young", "old")):

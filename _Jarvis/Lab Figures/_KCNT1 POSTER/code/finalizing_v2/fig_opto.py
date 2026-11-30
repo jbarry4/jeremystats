@@ -149,8 +149,7 @@ for y, h, txt, col, fs, fw in ((Y_B, H_B, "Light", LIGHT, S.NOTE + 0.5, "bold"),
 import cells as Ce  # noqa: E402
 from matplotlib.patches import Circle as _Ci  # noqa: E402
 cy_, cx_ = Y_K + H_K / 2 + 0.06, 0.57
-for rr, al in zip(np.linspace(0.45, 0.06, 14), np.linspace(0.025, 0.06, 14)):
-    bg.add_patch(_Ci((cx_, cy_), rr, fc=LIGHT, ec="none", alpha=al, zorder=1))
+# (Finalizing v4: no glow; the user: "the light around the SST unit still looks weird")
 u_ = 0.071
 Ce.sst(bg, Ce.frame((cx_, cy_), (0, -u_), (u_, 0)), z=3, spine_lw=0.4)
 Ce.axon(bg, [(cx_ + 0.03, cy_ + 0.05), (cx_ + 0.2, cy_ + 0.14), (cx_ + 0.42, cy_ + 0.15), (X0 - 0.13, cy_ + 0.08)], UNIT, lw=0.9, z=2)

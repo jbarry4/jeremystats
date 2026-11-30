@@ -1,9 +1,9 @@
 KCNT1 POSTER
 ============
-Current version (2026-11-29): KCNT1_poster_Finalizing_v2.pptx (with its .pdf and _preview.png). Its figures are in
+Current version (2026-11-29): KCNT1_poster_Finalizing_v3.pptx (with its .pdf and _preview.png). Its figures are in
 Finalizing_v2_assets/; its scripts are in code/finalizing_v2/; notes are in v2_sanity_check/SOURCES.md, in the "Finalizing v2"
-section. Every earlier deck (draft1, v2 to v11, the JeremyDraft, Finalizing v1) is in Poster Version Archive/, with its figure
-folder, untouched (Finalizing v1's .pptx joins them once PowerPoint has closed it). The file list below is from the first pass;
+section. Every earlier deck (draft1, v2 to v11, the JeremyDraft, Finalizing v1 and v2) is in Poster Version Archive/, with its figure
+folder, untouched. The file list below is from the first pass;
 those files are in that archive now.
 
 KCNT1 POSTER — first pass
@@ -141,3 +141,8 @@ Later versions
            - A 2.8 in banner and 0.78 in section bands; legends under the figures; funding at the foot of column 3.
            - The v1 comments: the molecular layer in two halves (no IML); Figure 5B without MUA, its band names on one line.
          Build: code/finalizing_v2/tools/build_converged.ps1, run on the archived v4. Export: tools/export_safe.ps1.
+
+  Finalizing v3 (2026-11-29)
+         Finalizing v2 with Figure 7C-D redone at spike level, as asked: every event pooled by genotype (share with 95% Wilson
+         intervals, Fisher's exact pairs, logistic regression for gene dose; each mouse's share as a circle). The mixed-model
+         P values are kept in the legend for comparison. Same code (code/finalizing_v2); deck data/measure_fv3.json.

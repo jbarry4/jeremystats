@@ -94,8 +94,9 @@ TEXT = {
                       "both blades, a PV basket cell at each granule layer, and a hilar SST (HIPP) cell whose axon inhibits the "
                       "outer molecular layer, where lateral entorhinal input (LEC) lands; medial input (MEC) reaches the middle "
                       "layer [6].")),
-    18: [[("Hypothesis. ", "b"), ("KCNT1 gain of function weakens hilar SST interneurons, the gate on entorhinal input. With the gate "
-          "failing, entorhinal drive spreads unchecked, seizures start in the hilus, and learning suffers.", "")]],
+    18: [[("Hypothesis. ", "b"), ("KCNT1 gain of function weakens hilar SST interneurons, the gate on entorhinal input. If so, "
+          "with gene dose, dentate spikes will reach further into the outer molecular layer, seizures will start in the hilus, "
+          "and spatial learning will decline.", "")]],
     # ------------------------------------------------------------------ methods: the prose, then Figure 2's legend
     24: [[("Recording. ", "b"), ("Awake, head-fixed ", ""), ("Kcnt1", "i"), (" Y777H WT, Het and Hom mice on a treadmill, a "
           "64-contact silicon probe through CA1 and both dentate blades (Figure 2A–C). Current source density (CSD) shows where "
@@ -195,8 +196,11 @@ ST4_LEG = fig_leg(7, "Borderline events (BT) fall between the WT dentate spike b
                   ("A", "Every event of the nine mice."),
                   ("B", "Each mouse's BT against its own DS (fast power, mouse medians; IED where a mouse has 3 or more; "
                         "Wilcoxon signed-rank); 2 Het mice had no BT."),
-                  ("C, D", "Each mouse's share of events called BT and IED (binomial mixed model)."),
-                  "B–D leave out the 30 IEDs the IED border is drawn from.")
+                  ("C, D", "Share of all events called BT and IED, every event pooled by genotype (bars, 95% Wilson interval; "
+                           "brackets, Fisher's exact test; gene dose, logistic regression; numbers, events; circles, each "
+                           "mouse). Pooled tests treat events as independent; with the mouse as a random effect, gene dose "
+                           "P" + NB + "=" + NB + "0.044 (BT) and 0.004 (IED). The 30 hand-sorted IEDs the IED border "
+                           "is drawn from are included."))
 BADGE = {62: "3", 34: "4", 37: "5", 40: "6", 46: "8", 54: "9"}      # (Figure 7's heading is added below)
 NAMES = {13: "Figure 1A", 15: "Figure 1B", 14: "Figure 1 legend", 16: "(unused)", 22: "Figure 2A-C", 24: "Methods text",
          25: "Figure 2D", 26: "Figure 2 legend", 27: "Figure 2E", 29: "Figure 2F", 31: "Stories card", 32: "Stories heading band",
@@ -421,12 +425,10 @@ def heading(i, x, y, w, sz, badge):
     on the heading's capitals. Returns the heading's height (measured)."""
     color(i, GREEN)
     size(i, sz)
-    bs = 0.5 * sz / 26.0 + 0.02
-    cap_mid = 0.216 * sz / 26.0
-    add_shape("Figure %s badge" % badge, x, y + cap_mid - bs / 2, bs, bs, fill=GOLD, geom="roundRect", radius=22000,
-              paras=[[(badge, sz * 0.9, GREEN, True, False)]], z_after=i)
+    bw = 0.13                                   # fv4: an unnumbered gold bar beside the heading (the number is in the legend)
     h = th(i, 0.43 * sz / 26.0)
-    place(i, x + bs + 0.16, y, w - bs - 0.16, h + 0.02)
+    add_shape("Figure %s accent" % badge, x, y + 0.04, bw, h - 0.04, fill=GOLD, geom="roundRect", radius=50000, z_after=i)
+    place(i, x + bw + 0.2, y, w - bw - 0.2, h + 0.02)
     return h
 
 
@@ -515,6 +517,10 @@ place(4, 0.6 + w3 + 0.32, (HB - LH) / 2, w4, LH)
 UW = 6.0
 place(5, 48.0 - 0.6 - UW, (HB - UW * 1.54 / 7.9) / 2, UW, UW * 1.54 / 7.9)
 size(6, 60); size(7, 24); size(8, 15)
+# fv4: Rain Younger second, after Shahriar Tafti (the name run and its superscript move together)
+_ar = el(7).findall(".//a:p", NS)[0].findall("a:r", NS)
+_ri = [k for k, r_ in enumerate(_ar) if "Rain Younger" in (r_.find("a:t", NS).text or "")][0]
+_ar[1].addnext(_ar[_ri + 1]); _ar[1].addnext(_ar[_ri])
 aff = el(8)
 ps = aff.findall(".//a:p", NS)
 spacer = copy.deepcopy(ps[0].findall("a:r", NS)[1]); spacer.find("a:t", NS).text = "      "
@@ -582,6 +588,14 @@ h24 = th(24, 2.2)
 we, he = picture(25, P("M_events.png"), L1, 0)
 wh, hh = picture(27, P("M_histology.png"), L1, 0)
 wa, ha = picture(29, P("M_arena.png"), L1, 0)
+# fv4: 2D gets the room; 2E and 2F shrink to a narrow column beside it
+WR = 2.3
+s_r = WR / max(wh, wa)
+wh, hh, wa, ha = wh * s_r, hh * s_r, wa * s_r, ha * s_r
+place(27, w=wh, h=hh); place(29, w=wa, h=ha)
+s_e = (R1 - L1 - 0.5 - WR) / we
+we, he = we * s_e, he * s_e
+place(25, w=we, h=he)
 w1, h1 = picture(22, P("M_record.png"), L1, 0)
 size(26, LEG_PT)
 h26 = th(26, 1.8)
@@ -602,6 +616,7 @@ place(25, L1, y2)
 XR2 = R1 - max(wh, wa)
 place(27, XR2, y2)
 place(29, XR2, y2 + row2_h - ha)
+# (2E above, 2F at the foot of 2D)
 leg_y = y2 + row2_h + G_L
 place(26, L1, leg_y, R1 - L1, h26 + 0.02)
 METH_END = leg_y + h26 + PAD_BOTTOM
@@ -693,7 +708,7 @@ place(57, L3, y, R3 - L3, h57 + 0.02)
 OPTO_END = y + h57 + PAD_BOTTOM
 card((49, 50, 51), TOPO, OPTO_END - TOPO)
 # ================================================================== column 3: conclusions, then funding at the foot
-FUND_H = 1.2
+FUND_H = 0.72                                                # fv4: a slim strip (was 1.2)
 FY = BOTTOM - FUND_H
 TOPC = OPTO_END + G_CARD
 CON_END = FY - G_CARD
@@ -705,16 +720,16 @@ h68 = th(68, 2.8)
 avail = CON_END - (TOPC + BAND)
 place(68, L3, TOPC + BAND + (avail - h68) / 2, R3 - L3, h68 + 0.02)
 add_shape("Funding strip", 31.7, FY, 15.8, FUND_H, fill=DARK, geom="rect", z_after=68)
-add_shape("Funding heading", L3, FY, 3.0, FUND_H, paras=[[("FUNDING", 28, "FFFFFF", True, False, HEAD)]], algn="l", anchor="ctr")
-lw_p, lw_n = 3.0, 1.45
+add_shape("Funding heading", L3, FY, 2.6, FUND_H, paras=[[("FUNDING", 22, "FFFFFF", True, False, HEAD)]], algn="l", anchor="ctr")
+lw_p, lw_n = 2.1, 0.95
 with Image.open(P("logo_pten_white.png")) as im_:
     lh_p = lw_p * im_.height / im_.width
 with Image.open(P("logo_nih_white.png")) as im_:
     lh_n = lw_n * im_.height / im_.width
-add_picture("PTEN Research logo (white)", P("logo_pten_white.png"), 35.4, FY + (FUND_H - lh_p) / 2, lw_p)
-add_picture("NIH logo (white)", P("logo_nih_white.png"), 39.25, FY + (FUND_H - lh_n) / 2, lw_n)
-add_shape("Grant numbers", 41.15, FY, R3 - 41.15, FUND_H, paras=[[("NIH R21-NS133670-02", 17, "FFFFFF", False, False)],
-                                                               [("NIH R01-MH134787-02", 17, "FFFFFF", False, False)]], algn="l", anchor="ctr")
+add_picture("PTEN Research logo (white)", P("logo_pten_white.png"), 34.6, FY + (FUND_H - lh_p) / 2, lw_p)
+add_picture("NIH logo (white)", P("logo_nih_white.png"), 37.2, FY + (FUND_H - lh_n) / 2, lw_n)
+add_shape("Grant numbers", 38.6, FY, R3 - 38.6, FUND_H, paras=[[("NIH R21-NS133670-02  ·  NIH R01-MH134787-02", 15, "FFFFFF", False, False)]],
+          algn="l", anchor="ctr")
 log += [("seizure card ends", SEZ_END), ("opto card ends", OPTO_END), ("conclusions: room / text", (avail, h68))]
 
 t.write(sp, xml_declaration=True, encoding="UTF-8", standalone=True)

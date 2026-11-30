@@ -48,7 +48,7 @@ NUM = {}
 W = 15.0                    # every story figure spans the card (in)
 AY, AH = 0.55, 1.58         # the axes' top and height (in): the letter and a line of numbers, then the panel
 H = 2.78
-DS_C, BT_C, IED_C = "#2B7A87", "#E3A21A", "#B2182B"        # the event classes: the methods' teal and crimson, amber between
+DS_C, BT_C, IED_C = "#2F6DB5", "#C39BD3", "#D62728"   # fv4: the PTEN poster's classes; BT a light lilac, apart from Hom's dark purple
 
 
 def pstr(p):
@@ -456,7 +456,7 @@ def story4():
     # B: each mouse's BT against its own DS (and IED), fast power
     rows, none_bt = [], []
     for l in TESTED:
-        v = {k: d["hf"][(d["lab"] == l) & (d["kind"] == k) & ~drawn] for k in ("DS", "BT", "IED")}
+        v = {k: d["hf"][(d["lab"] == l) & (d["kind"] == k)] for k in ("DS", "BT", "IED")}
         if not v["BT"].size:
             none_bt.append(l)
             continue
@@ -480,17 +480,72 @@ def story4():
     letter(fig, 3.8, "b", sub="BT above DS in %d of %d mice, median %+.1f dB\npaired %s" % (npos, len(gaps), float(np.median(gaps)),
                                                                                              peq(w_p)))
     # C, D: the share of each mouse's events called BT and IED
-    bt_e = {l: (d["kind"][(d["lab"] == l) & ~drawn] == "BT").astype(float) for l in TESTED}
-    ied_e = {l: (d["kind"][(d["lab"] == l) & ~drawn] == "IED").astype(float) for l in TESTED}
-    pc = geno_panel(fig, 8.8, 1.75, bt_e, "Events called\nBT (%)", how="share")
-    letter(fig, 7.85, "c", sub=pc[5].replace(" · mice", "\nmice"))
-    pdd = geno_panel(fig, 12.25, 1.75, ied_e, "Events called\nIED (%)", how="share")
-    letter(fig, 11.3, "d", sub=pdd[5].replace(" · mice", "\nmice"))
+    bt_e = {l: (d["kind"][d["lab"] == l] == "BT").astype(float) for l in TESTED}
+    ied_e = {l: (d["kind"][d["lab"] == l] == "IED").astype(float) for l in TESTED}
+    # Finalizing v3 (the user, on v2: "Redo the analysis for C and D, but at spike level ... normalized/controlled for number of
+    # spikes so we get more power"): every event pooled by genotype, each a yes/no, so each mouse counts by its number of events.
+    # Bars: the genotype's share of all its events with a 95% Wilson interval; brackets: Fisher's exact test of each pair; the
+    # gene-dose trend by logistic regression on every event. Dots: each mouse's own share, for reference. (These pooled tests
+    # treat every event as independent; the mixed model with the mouse as a random effect, v2's C and D, gives gene dose P 0.042
+    # for BT and 0.023 for IED.)
+    pc = pooled_panel(fig, 8.8, 1.75, bt_e, "Events called\nBT (%)")
+    letter(fig, 7.85, "c", sub="every event: gene dose %s" % peq(pc["dose"]))
+    pdd = pooled_panel(fig, 12.25, 1.75, ied_e, "Events called\nIED (%)")
+    letter(fig, 11.3, "d", sub="every event: gene dose %s" % peq(pdd["dose"]))
     save(fig, "E_story4.png")
     NUM["s4"] = {"bt_gap_p": w_p, "bt_gap_n": [npos, len(gaps)], "bt_gap_med": float(np.median(gaps)), "none_bt": none_bt,
-                 "n_events": n_, "bt_est": {g: list(pc[4][g]) for g in GORD}, "bt_p": {k: pc[1].get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")},
-                 "ied_est": {g: list(pdd[4][g]) for g in GORD}, "ied_p": {k: pdd[1].get(k) for k in ("dose", "WT_Het", "WT_Hom", "Het_Hom")},
-                 "bt_rho": pc[3], "ied_rho": pdd[3]}
+                 "n_events": n_, "bt_pooled": pc, "ied_pooled": pdd}
+
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return c - h, c + h
+
+
+def pooled_panel(fig, x, w, per_event, ylabel):
+    """every event of each genotype pooled: the share (%) with its 95% Wilson interval as a bar, Fisher's exact test for each
+    pair as brackets, logistic regression of every event on gene dose; each mouse's own share as a small dot beside it."""
+    import statsmodels.formula.api as smf
+    import pandas as pd
+    from scipy import stats as st_
+    ax = S.ax_at(fig, x, AY, w, AH)
+    rows = [(l, GENO[l], float(v)) for l in TESTED for v in np.asarray(per_event[l], float)]
+    df = pd.DataFrame(rows, columns=["lab", "geno", "y"])
+    df["dose"] = df.geno.map({"WT": 0, "Het": 1, "Hom": 2})
+    k = {g: int(df.y[df.geno == g].sum()) for g in GORD}
+    n = {g: int((df.geno == g).sum()) for g in GORD}
+    est = {g: (100 * k[g] / n[g],) + tuple(100 * v for v in wilson(k[g], n[g])) for g in GORD}
+    dose = float(smf.logit("y ~ dose", df).fit(disp=0).pvalues["dose"])
+    pairs = {}
+    for a, b in (("WT", "Het"), ("WT", "Hom"), ("Het", "Hom")):
+        pairs[a + "_" + b] = float(st_.fisher_exact([[k[a], n[a] - k[a]], [k[b], n[b] - k[b]]])[1])
+    mice = {l: 100 * float(np.mean(per_event[l])) for l in TESTED}
+    ax.set_xlim(-0.55, 2.55)
+    lo = 0.0
+    hi = max([est[g][2] for g in GORD] + list(mice.values()))
+    top = brackets(ax, [(GORD.index(a), GORD.index(b), pairs[a + "_" + b]) for a, b in (("WT", "Het"), ("WT", "Hom"), ("Het", "Hom"))],
+                   lo, hi, pad_lo=0.04)
+    for i, g in enumerate(GORD):
+        ax.bar(i + 0.1, est[g][0], width=0.46, color=GC[g], alpha=0.85, zorder=2)
+        ax.errorbar([i + 0.1], [est[g][0]], yerr=[[est[g][0] - est[g][1]], [est[g][2] - est[g][0]]], fmt="none", ecolor=S.INK,
+                    elinewidth=1.6, capsize=4.5, capthick=1.5, zorder=4)
+        ys = [mice[l] for l in TESTED if GENO[l] == g]
+        ax.scatter(np.full(len(ys), i - 0.27) + np.linspace(-0.04, 0.04, len(ys)), ys, s=30, facecolor="white", edgecolor=GC[g],
+                   lw=1.1, zorder=5)
+    import matplotlib.ticker as mticker
+    y0 = ax.get_ylim()[0]
+    tk = mticker.MaxNLocator(nbins=4, steps=[1, 2, 2.5, 5, 10]).tick_values(0, top)
+    ax.set_yticks([t_ for t_ in tk if 0 <= t_ <= top + 1e-9])
+    ax.set_ylim(min(y0, 0), ax.get_ylim()[1])
+    ax.set_xticks(range(3))
+    ax.set_xticklabels(["%s\n%s" % (g, "{:,}".format(n[g])) for g in GORD])          # (events; the legend says so)
+    for tl, g in zip(ax.get_xticklabels(), GORD):
+        tl.set_color(GC[g])
+    ax.tick_params(axis="x", length=0, pad=5)
+    ax.set_ylabel(ylabel)
+    return {"share": est, "k": k, "n": n, "dose": dose, "pairs": pairs, "mice": mice}
 
 
 def clean(o):
