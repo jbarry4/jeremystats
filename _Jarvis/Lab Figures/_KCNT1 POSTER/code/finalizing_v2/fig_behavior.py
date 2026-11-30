@@ -65,8 +65,8 @@ for a, b in (("WT young", "Het young"), ("WT young", "Hom young"), ("WT old", "H
     e, s_ = L @ B, np.sqrt(L @ COV @ L)
     GEE[b] = dict(ratio=np.exp(e), lo=np.exp(e - 1.96 * s_), hi=np.exp(e + 1.96 * s_), p=2 * st.norm.sf(abs(e / s_)))
 INT = {("Het" if "Het" in t else "Hom"): float(FIT.pvalues[t]) for t in FIT.params.index if t.count(":") == 2}
-PAIR_P = {g: st.ttest_ind(VALS["WT " + g.split()[1]].values, VALS[g].values, equal_var=False, trim=0.2).pvalue
-          for g in G6 if not g.startswith("WT")}
+# fv5 (the user: "Can GEE not put a number on this? The hell is a Yuen test? I thought we did GEE?"): C's bracket is the GEE's
+# own old Hom against old WT contrast (the same model and number as D), no longer Yuen's trimmed-means test
 
 
 def trim_stats(x, tr=0.2):
@@ -219,21 +219,20 @@ def main(out):
         x = xpos[g]
         jit = (rs.rand(v.size) - 0.5) * 0.32           # v9: every mouse alike (the user: outliers kept, no note needed)
         ax.scatter(x - 0.12 + jit, v.values, s=34, color=col(g), alpha=0.9, zorder=3, edgecolors="white", linewidths=0.6)
-        tm, dvar, h = trim_stats(v.values)
-        ci = st.t.ppf(0.975, h - 1) * np.sqrt(dvar)
-        ax.errorbar(x + 0.26, tm, yerr=ci, fmt="o", ms=8, color=col(g), mec=S.INK, mew=1.2, ecolor=S.INK, elinewidth=1.6,
-                    capsize=5, capthick=1.6, zorder=6)
+        # fv5: the group's mean +- SEM (as B); the tests are the GEE's (D), not a trimmed-means test
+        ax.errorbar(x + 0.26, float(v.mean()), yerr=float(v.sem()), fmt="o", ms=8, color=col(g), mec=S.INK, mew=1.2, ecolor=S.INK,
+                    elinewidth=1.6, capsize=5, capthick=1.6, zorder=6)
     ax.axhline(0, color=S.FAINT, lw=1.0, zorder=0)
     top = float(IMP.max())
 
-    def bracket(x1, x2, y, txt, fs=S.NOTE):
+    def bracket(x1, x2, y, txt, fs=S.PSIZE + 0.5):
         ax.plot([x1, x1, x2, x2], [y - 0.07, y, y, y - 0.07], color=S.INK, lw=1.1, clip_on=False)
         ax.text((x1 + x2) / 2, y + 0.04, txt, ha="center", va="bottom", fontsize=fs)
 
     y1 = top + 0.18
-    bracket(3.6, 5.6, y1, "%s  %s" % (stars(PAIR_P["Hom old"]), plab(PAIR_P["Hom old"])))
-    bracket(2, 5.6, y1 + 0.5, "Hom \u00d7 age (GEE)  %s  %s" % (stars(INT["Hom"]), plab(INT["Hom"])))
-    ax.set_ylim(float(IMP.min()) - 0.2, y1 + 0.85)
+    bracket(3.6, 5.6, y1, "GEE  %s  %s" % (stars(GEE["Hom old"]["p"]), plab(GEE["Hom old"]["p"])))
+    bracket(2, 5.6, y1 + 0.42, "Hom \u00d7 age (GEE)  %s  %s" % (stars(INT["Hom"]), plab(INT["Hom"])))
+    ax.set_ylim(float(IMP.min()) - 0.2, y1 + 0.72)
     ax.set_xlim(-0.55, 6.15)
     ax.set_xticks([xpos[g] for g in G6])
     ax.set_xticklabels(["%s\n%d" % (g.split()[0], NG[g]) for g in G6], fontsize=S.TICK)
@@ -251,7 +250,7 @@ def main(out):
         ax.plot([r["lo"], r["hi"]], [yy, yy], color=col(g), lw=3.0, solid_capstyle="round")
         ax.scatter(r["ratio"], yy, s=70, color=col(g), edgecolor=S.INK, lw=1.1, zorder=3)
         ax.text(1.04, yy, ("%s %s" % (stars(r["p"]), plab(r["p"]))) if r["p"] < 0.05 else "n.s.", transform=ax.get_yaxis_transform(), va="center",
-                fontsize=S.NOTE, fontweight="bold" if r["p"] < 0.05 else "normal", color=S.INK if r["p"] < 0.05 else S.SOFT)
+                fontsize=S.PSIZE + 0.5, fontweight="bold" if r["p"] < 0.05 else "normal", color=S.INK if r["p"] < 0.05 else S.SOFT)
     ax.axvline(1, color=S.FAINT, lw=1.1, ls=(0, (3, 3)), zorder=0)
     ax.axhline(1.75, color=S.GRID, lw=1.0, zorder=0)
     ax.set_xscale("log")
