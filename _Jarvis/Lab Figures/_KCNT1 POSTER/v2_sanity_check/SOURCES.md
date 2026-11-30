@@ -581,3 +581,52 @@ v11 answers the seven notes left on `KCNT1_poster_v10.pptx`. Those notes were ne
 | Dividers | "these faint borders are awesome" | Kept. |
 
 **Note.** The behavior figure's source tables moved on 11-27 into `KCNT1 POSTER/Poster Resources/Behavior/Archive/`. `fig_behavior.py` (v11) looks there when they are not at the old place. The figure itself is unchanged.
+
+# Finalizing v1 (2026-11-29): the comments on the JeremyDraft
+
+Finalizing v1 answers the three comments on `KCNT1_poster_JeremyDraft.pptx`. Every earlier deck, PDF and figure folder is now in `Poster Version Archive/`, untouched.
+
+- Scripts: `code/finalizing_v1/`. Figures: `Finalizing_v1_assets/`.
+- **Build:** from `code/finalizing_v1/`, run `tools/build_converged.ps1 -V4 "../../Poster Version Archive/KCNT1_poster_v4.pptx" -Png ../../Finalizing_v1_assets -Out <deck>`. It loops build, PowerPoint measure, build until the text heights settle. The last measure is `code/finalizing_v1/data/measure_fv1.json`.
+- **Text:** every prose box's text is in one place, the `TEXT` table at the top of `build_fv1.py`.
+- **Export:** use `tools/export_safe.ps1` for the PNG and PDF. It closes only the deck it opened. The old `code/export.ps1` quits PowerPoint, and with it any deck the user has open.
+
+| Where | Comment | What Finalizing v1 does |
+|---|---|---|
+| Intro, the circuit (id 15) | "DG shaped, show the circuitry more clearly, show where the probe goes in, and where the cells are ... modernize and polish the older version ... add both blades ... show where the probe is recording ... use the new modern cell bundles" | `fig_dg.py` redraws the lab's older drawing. <ul><li>**Left:** the dorsal hippocampus as it is at the probe: Seahorse's 10 µm laminae, Allen CCFv3, AP −1.9 mm, the m459 section. Every layer has its own color, and the molecular layer is shown in thirds. The probe goes in as a shank with its 64 contacts, and the mossy fibers run out to CA3.</li><li>**Right:** the layers along the probe, magnified, at their atlas depths (ML 1.4 mm). Both blades are shown, with the lab's cell bundles: CA1 pyramidal cells, both blades' granule cells, a PV basket cell at each granule layer, and the hilar SST cell with its axon and terminals in both outer layers. The entorhinal inputs arrive by layer (EC III, LEC II, MEC II), and the contacts are drawn at their depths.</li><li>A key names PV and SST with what KCNT1 does to each.</li></ul> |
+| The "Where discharges start" card (id 33) | "Replace this part with the 3 new stories ... use the figures that best fit here." | The card is now "Dentate spikes by gene dose (preliminary)", with one full-width row per story, drawn by `fig_stories.py` with the menu's own code (`kstory_tight.py`), so every number matches the Tight-border menu (`KCNT1_DS_Story_Menu_Tight_bars_fixed_112926.pdf`). <ul><li>**B, place:** mean CSD by depth; the share of DS reaching the outer layer (binomial mixed model: gene dose P 0.003, WT–Het P 0.015, WT–Hom P 0.003); each mouse's distribution; every DS.</li><li>**C, power:** time-frequency maps; band by band (15–250 Hz fall with gene dose; 1–12 Hz do not); 30–60 Hz per mouse (gene dose P 0.010, WT–Hom P 0.012, Het–Hom P 0.022).</li><li>**D, shape:** half-width (gene dose P 0.010, WT–Hom P 0.011, Het–Hom P 0.016); each mouse's distribution; amplitude (P 0.73) and fast power (P 0.92) unchanged.</li></ul>The old panels (IED from the hilus, the two-step discharge, urethane IED rates) are in `v11_assets/` in the archive. The panel letters stay A to F. |
+| Header (id 2) | "Put all the text back refine it." | All the prose is back from v11 and refined. <ul><li>Plain wording and American spelling (gray, color, fibers).</li><li>A caption for the new dentate figure and for each story.</li><li>The hypothesis ends on entorhinal drive.</li><li>Conclusion 2 is now the dentate spike stories; its old text (where IEDs start) went with those panels.</li><li>"Next" is shorter.</li><li>No awkward line breaks: every box's last line was checked in PowerPoint's measure.</li></ul> |
+| SST optogenetics | (the user deleted the gold "2024 example, Jeremy's new examples to add" tag on the JeremyDraft) | Left out. |
+
+## Worth checking
+
+1. **The stories card says "preliminary" in its heading.** The captions give the mouse counts and say the P values are uncorrected. Change the heading in `TEXT[33]` if it should read differently.
+2. **D's caption says that half-width is also one of the three numbers that sort DS from IEDs.** That is the menu's caveat: the story and the sorting are not independent.
+3. **The old conclusion "Discharges start in the hilus" is gone.** Panel B (the IED from the hilus) left with it. The seizure (E) still shows the hilus first.
+4. **`_PTEN POSTER/code/v6/jeremy_draft.py` reads `_KCNT1 POSTER/KCNT1_poster_v11.pptx`.** That deck is now in the archive, so point the script there if it is ever run again.
+
+
+# Finalizing v2 (2026-11-29): figures, letters and legends
+
+v2 answers the user's notes on Finalizing v1, plus two comments left on the v1 deck in PowerPoint (unsaved there).
+
+- **Files.** Scripts are in `code/finalizing_v2/`, figures in `Finalizing_v2_assets/`. v1's PDF, preview and figure folder are in `Poster Version Archive/`. Its .pptx stays at the top until PowerPoint closes it.
+- **Build.** From `code/finalizing_v2/`, run `tools/build_converged.ps1 -V4 "../../Poster Version Archive/KCNT1_poster_v4.pptx" -Png ../../Finalizing_v2_assets -Out <deck>`. The last measure is `data/measure_fv2.json`.
+- **Export.** Use `tools/export_safe.ps1`.
+- **Text.** Every prose box is in `TEXT` at the top of `build_fv2.py`. Legends are built with `fig_leg(n, ...)`.
+
+| The user asked | What v2 does |
+|---|---|
+| "I like the MAJOR HEADINGS. But I also like the PTEN's use of capital letters and a classic Figure description ... a different method of labeling" | <ul><li>Figures are numbered 1 to 9.</li><li>Each results figure keeps its major heading (the finding, in green), with its number in the gold badge.</li><li>Every panel inside a figure is a capital letter, drawn in the figure with `style.letter()` at 21 pt bold. Panel titles are gone.</li><li>Under each figure is one classic legend: "Figure N." in bold, then each panel's letter in bold. That legend replaces the captions and the texts that sat beside the figures.</li></ul> |
+| "add a 4 section to the spike section on the BTs" | Figure 7 (`fig_stories.py`, `story4`), from the Tight-border menu's Story 3 d and e plus a map of every event. <ul><li>A: every event of the nine mice by amplitude and fast power (DS teal, BT amber, IED crimson).</li><li>B: each mouse's BT against its own DS. BT are higher in 6 of 7 mice (median +5.0 dB, Wilcoxon P 0.031).</li><li>C, D: the share of events called BT (gene dose P 0.042) and IED (P 0.023).</li></ul> |
+| "The mouse on the wheel with probe in (methods) and anatomy/probe figure (intro) feel like they can be consolidated" | <ul><li>Figure 2A–C (`fig_record.py`) is one chain: the head-fixed mouse, the probe in the hippocampal section, then the layers its contacts record, with the lab's cells and the 64 traces, joined by zoom lines.</li><li>The introduction keeps the circuit, drawn on the real dentate gyrus to place SST and PV (Figure 1B, `fig_gate.py`). Granule cells follow both blades along the atlas's own granule layer; there is a PV basket cell at each granule layer and the hilar SST cell's axon and terminals in both outer layers. LEC and MEC fibers run along the outer and middle layers, and mossy fibers go to CA3.</li><li>The methods prose is one block of four short paragraphs.</li></ul> |
+| "how thick the section header line is, how much space the poster top banner is taking up" | <ul><li>The banner is 2.8 in tall (was 3.32), with a 60 pt title.</li><li>The section bands are 0.78 in (were 1.1).</li><li>The methods card now runs to the poster's bottom margin; its spare space goes into even gaps.</li><li>The funding strip moved to the foot of column 3 to make room for Figure 7.</li></ul> |
+| "Minimize white space, but also minimize text crowdedness around figures ... visible on print" | <ul><li>Legends sit under the figures, not beside them.</li><li>The hypothesis box fills the intro's right column at 24 pt.</li><li>The smallest type on the poster is 11.5 pt, the figures' own smallest.</li><li>Every box's last line was checked in PowerPoint's measure.</li></ul> |
+| v1 comment (Figure 1B): "Remove IML from this. Just split the difference between OML and MML" | Figures 1B and 2B, and Figure 4A's depth bands, show the molecular layer in two halves, outer (peach) and middle (pink). A point is in the outer half when it lies nearer the layer's outer edge than the granule layer. |
+| v1 comment (Figure 5B): "Numbers are sized weirdly under b ... Also take out MUA" | The six frequency bands, each named on one line at one size. MUA is out of the figure and the legend. |
+
+## Worth checking
+
+1. **Badges carry figure numbers.** The intro and methods figures (1, 2) have no major heading of their own, only their legends.
+2. **Figure 1B is the real dentate at AP −1.9 mm.** Its crest is thick in that atlas section and is left without cells.
+3. **The BT colour is amber.** It is the traffic light between the methods' teal DS and crimson IED. It is close to the SST amber, but the two never share a figure.

@@ -1,3 +1,11 @@
+KCNT1 POSTER
+============
+Current version (2026-11-29): KCNT1_poster_Finalizing_v2.pptx (with its .pdf and _preview.png). Its figures are in
+Finalizing_v2_assets/; its scripts are in code/finalizing_v2/; notes are in v2_sanity_check/SOURCES.md, in the "Finalizing v2"
+section. Every earlier deck (draft1, v2 to v11, the JeremyDraft, Finalizing v1) is in Poster Version Archive/, with its figure
+folder, untouched (Finalizing v1's .pptx joins them once PowerPoint has closed it). The file list below is from the first pass;
+those files are in that archive now.
+
 KCNT1 POSTER — first pass
 =========================
 Built 2026-11-25. Files here:
@@ -113,3 +121,23 @@ Later versions
          in the f-I matrix, the mossy fibre's arrow on its curve, layer-coloured laminar traces, smoother E rate and
          zone graphs on unbroken stage bands, F's summaries on separate cards. Figures in v11_assets/, scripts in
          code/v11/, notes in v2_sanity_check/SOURCES.md (v11 section)
+
+  Finalizing v1 (2026-11-29)
+         The JeremyDraft's comments answered:
+           - The dentate gyrus figure is redrawn after the lab's older drawing: the hippocampus at the probe (Seahorse atlas,
+             AP -1.9 mm), the probe and its 64 contacts, both blades' layers magnified with the lab's cells, and the circuit.
+           - The "Where discharges start" card is replaced by the three dentate spike stories of the Tight-border story menu
+             (B place, C power, D shape).
+           - All the prose is back and refined.
+         Build: code/finalizing_v1/tools/build_converged.ps1, run on the archived v4. Export: tools/export_safe.ps1.
+
+  Finalizing v2 (2026-11-29)
+         The notes on Finalizing v1 answered:
+           - Figures numbered 1 to 9: each results figure keeps its major heading with its number in the gold badge, every
+             panel inside a figure is a capital letter, and each figure has one classic legend ("Figure N. A ... B ...").
+           - Figure 7, borderline events (BT), added to the dentate spike section.
+           - The head-fixed mouse and the probe-and-anatomy drawing as one chain in the methods (Figure 2A-C); the
+             introduction keeps the circuit on the real dentate gyrus to place SST and PV (Figure 1B).
+           - A 2.8 in banner and 0.78 in section bands; legends under the figures; funding at the foot of column 3.
+           - The v1 comments: the molecular layer in two halves (no IML); Figure 5B without MUA, its band names on one line.
+         Build: code/finalizing_v2/tools/build_converged.ps1, run on the archived v4. Export: tools/export_safe.ps1.

@@ -1,0 +1,170 @@
+{
+  "_at": {
+    "added": "2026-11-30T00:33:23.819453+00:00",
+    "deleted": "2026-11-30T00:33:25.419720+00:00",
+    "id": "2026-11-30T00:33:23.819453+00:00",
+    "kind": "2026-11-30T00:33:23.819453+00:00",
+    "name": "2026-11-30T00:33:23.819453+00:00",
+    "nickname": "2026-11-30T00:33:23.819453+00:00",
+    "schema": "2026-11-30T00:33:23.819453+00:00",
+    "subject": "2026-11-30T00:33:23.819453+00:00",
+    "subject_key": "2026-11-30T00:33:23.819453+00:00",
+    "version": "2026-11-30T00:33:25.419720+00:00"
+  },
+  "_keys": {
+    "versions": {
+      "4fb2c9a66e79": [
+        "set",
+        "2026-11-30T00:33:23.819453+00:00"
+      ],
+      "c8f87e72194a": [
+        "set",
+        "2026-11-30T00:33:25.419720+00:00"
+      ],
+      "e0a000037b28": [
+        "set",
+        "2026-11-30T00:33:24.942429+00:00"
+      ]
+    }
+  },
+  "_shard": {
+    "at": "2026-11-30T00:33:25.419720+00:00",
+    "machine": "home-14fe",
+    "schema": 1
+  },
+  "added": {
+    "at": "2026-11-29T19:33:23-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+  },
+  "cited": [],
+  "deleted": null,
+  "id": "4b2e6c85dec8",
+  "kind": "rootcanal_workflow",
+  "name": "Ambiguous \u00b7 CTL & PTEN CNO Ambiguous Halo set (Optimized Parameters/Snap; CTL DS border, PTEN P-spike border)",
+  "nickname": "CTL & PTEN CNO Ambiguous Halo set (Optimized Parameters/Snap; CTL DS border, PTEN P-spike border)",
+  "schema": "arc.artifact/1",
+  "subject": {
+    "kind": "ambiguous",
+    "name": "Ambiguous \u00b7 CTL & PTEN CNO Ambiguous Halo set (Optimized Parameters/Snap; CTL DS border, PTEN P-spike border)",
+    "workflow_key": "af4625190902464a9dcfbd0891d4900a"
+  },
+  "subject_key": "rootcanal_workflow|af4625190902464a9dcfbd0891d4900a",
+  "version": 3,
+  "versions": [
+    {
+      "app_version": null,
+      "at": "2026-11-29T19:33:23-05:00",
+      "by": "Shahriar Tafti",
+      "commit": null,
+      "digest": "1558c0cc61df",
+      "id": "4fb2c9a66e79",
+      "inputs": [],
+      "machine": "Homebarry",
+      "n_summary": {
+        "bank": null,
+        "events": null,
+        "grace": null,
+        "kept": null,
+        "kind": "ambiguous",
+        "ran": false,
+        "target": "CTL & PTEN CNO (Optimized parameters)"
+      },
+      "nickname": "defined",
+      "nickname_at": "2026-11-29T19:33:23-05:00",
+      "note": null,
+      "params": {
+        "kind": "ambiguous"
+      },
+      "params_hash": "ba15d5531fb3",
+      "v": 1
+    },
+    {
+      "app_version": null,
+      "at": "2026-11-29T19:33:24-05:00",
+      "by": "Shahriar Tafti",
+      "commit": null,
+      "digest": "8afc96b825cd",
+      "id": "e0a000037b28",
+      "inputs": [
+        {
+          "artifact_id": "f45b70bd604d",
+          "kind": "rootcanal_pool",
+          "version": 1
+        },
+        {
+          "artifact_id": "178daabb125c",
+          "kind": "rootcanal_workflow",
+          "version": 4
+        },
+        {
+          "artifact_id": "4e5ce690d4b1",
+          "kind": "rootcanal_workflow",
+          "version": 2
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "bank": null,
+        "events": 8242,
+        "grace": null,
+        "kept": 1401,
+        "kind": "ambiguous",
+        "ran": true,
+        "target": "CTL & PTEN CNO (Optimized parameters)"
+      },
+      "note": "Run",
+      "params": {
+        "grace": null,
+        "kind": "ambiguous"
+      },
+      "params_hash": "d641b95abdb1",
+      "v": 2
+    },
+    {
+      "app_version": null,
+      "at": "2026-11-29T19:33:25-05:00",
+      "by": "Shahriar Tafti",
+      "commit": null,
+      "digest": "4c04c8165f3e",
+      "id": "c8f87e72194a",
+      "inputs": [
+        {
+          "artifact_id": "f45b70bd604d",
+          "kind": "rootcanal_pool",
+          "version": 1
+        },
+        {
+          "artifact_id": "178daabb125c",
+          "kind": "rootcanal_workflow",
+          "version": 4
+        },
+        {
+          "artifact_id": "4e5ce690d4b1",
+          "kind": "rootcanal_workflow",
+          "version": 2
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "bank": null,
+        "events": 8242,
+        "grace": null,
+        "kept": 632,
+        "kind": "ambiguous",
+        "ran": true,
+        "target": "CTL & PTEN CNO (Optimized parameters)"
+      },
+      "note": "Halo applied (reach 2\u00d7, margin 1.5\u00d7) to the run of v2",
+      "params": {
+        "halo": {
+          "margin": 1.5,
+          "reach": 2.0
+        },
+        "kind": "ambiguous"
+      },
+      "params_hash": "148ab3a4eff1",
+      "v": 3
+    }
+  ]
+}

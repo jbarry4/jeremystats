@@ -64,7 +64,7 @@ TEXT = {
     14: [[("SST", "b"), (" and ", ""), ("PV", "b"), ("-type interneurons under KCNT1 gain of function, each against its own WT (gray), "
           "mean ± SEM, as published. Het: SST and PV interneurons (Shore et al., eLife 2024, Fig. 4C, CC BY 4.0). Hom: non-fast-spiking "
           "and fast-spiking cells (Shore et al., Cell Rep 2020, Fig. 4). Redrawn; traces at each row's scale.", "")]],
-    16: [[("The hippocampus where the probe went down (AP −1.9" + NB + "mm), and the layers its 64 contacts span, magnified. Hilar "
+    16: [[("The hippocampus where the probe went down (AP" + NB + "−1.9" + NB + "mm), and the layers its 64 contacts span, magnified. Hilar "
            "SST (HIPP) axons inhibit the outer molecular layer, where lateral entorhinal input lands [6].", "")]],
     18: [[("Hypothesis. ", "b"), ("KCNT1 gain of function weakens hilar SST interneurons, the gate on entorhinal input. With the gate "
           "failing, entorhinal drive spreads unchecked, seizures start in the hilus, and learning suffers.", "")]],
@@ -79,8 +79,8 @@ TEXT = {
           "more than twice as large, fills both blades and the hilus at once, and carries a burst of power between 100 and "
           "600" + NB + "Hz.", "")]],
     28: [[("Optogenetics. ", "b"), ("SST-Cre × ", ""), ("Kcnt1", "i"), (" Y777H mice received Cre-dependent ChR2 (AAV-PHP.eB "
-          "CAG-DIO-ChR2); the fiber delivered 5–12" + NB + "Hz light. Left: SST (green) and NeuN (red) in the dentate, 20×; arrows "
-          "mark two SST cells.", "")]],
+          "CAG-DIO-ChR2); the fiber delivered light at 5, 7, 10 and 12" + NB + "Hz. Left: SST (green) and NeuN (red) in the "
+          "dentate, 20×; arrows, two SST cells.", "")]],
     30: [[("Active place avoidance. ", "b"), ("Mice learn to avoid a shock zone fixed in the room while the floor turns: eight "
           "10-min sessions a day for 2 days; 56 mice, young (7–16 weeks) and old (19–46 weeks).", "")]],
     62: [[("A  Old Hom mice fail to improve overnight in active place avoidance", "b")]],
@@ -91,7 +91,7 @@ TEXT = {
     # ---------------------------------------------------------- the dentate spike stories (B, C, D)
     33: [[("DENTATE SPIKES BY GENE DOSE (PRELIMINARY)", "b")]],
     34: [[("B  More dentate spike sinks reach the outer molecular layer with gene dose", "b")]],
-    36: [[("Every dentate spike (DS) in one baseline recording from each of 9 mice (2 WT, 4 Het, 3 Hom; 4,537 DS). Depth runs from "
+    36: [[("Every dentate spike (DS) in one baseline recording from each of 9 mice (2 WT, 4 Het, 3 Hom; over 4,500 DS). Depth runs from "
            "each blade's granule layer (0) to the DS's main sink (1, about 130" + NB + "µm). ", ""), ("b: ", "b"),
           ("the share of DS still a sink at depth 1.4, in the outer layer; ", ""), ("c, d: ", "b"), ("where each DS's sink ends. "
            "Dots, mice; circles and bars, genotype mean and comparison interval from a mixed model of every DS with the mouse as a "
@@ -386,6 +386,13 @@ log = []
 # every prose box gets its text first (sizes and measures come after)
 for i_, paras_ in TEXT.items():
     rich(i_, paras_)
+# fv1: names that say what each box now is (the template's were legacy: "C subheading" held D's heading), for the Selection Pane
+NAMES = {15: "Dentate gyrus and probe", 16: "Dentate gyrus caption", 31: "Stories card", 32: "Stories heading band",
+         33: "Stories heading", 34: "B subheading", 35: "B figure", 36: "B caption", 37: "C subheading", 38: "C figure",
+         39: "C caption", 40: "D subheading", 41: "D figure", 42: "D caption", 46: "E subheading", 47: "E figure",
+         48: "E caption", 54: "F subheading", 55: "F figure", 57: "F caption", 62: "A subheading", 63: "A figure", 64: "A caption"}
+for i_, n_ in NAMES.items():
+    el(i_).find(".//p:cNvPr", NS).set("name", n_)
 
 # ================================================================== type: Aptos everywhere, Aptos Display for the big lines
 HEADS = {6, 11, 21, 33, 45, 51, 61, 67, 71, 77}
@@ -461,7 +468,6 @@ place(15, x=XC)
 describe(15, "The dorsal hippocampus at the probe (Allen CCF, AP -1.9 mm) with the probe's 64 contacts through CA1 and both "
              "dentate blades, and the layers along the probe magnified: CA1 pyramidal cells, both blades' granule cells, PV "
              "basket cells, the hilar SST cell and its axon in the outer molecular layer, and the entorhinal inputs.")
-el(15).find(".//p:cNvPr", NS).set("name", "Dentate gyrus and probe")
 size(16, 15.5)
 h16 = th(16, 1.3)
 place(16, XC, YF + hc + G_CAP, wc, h16 + 0.02)
@@ -553,7 +559,6 @@ for k_, (hid, pid, cid, png, alt) in enumerate(STORY):
     y += hS + G_HEAD
     wS, hS_ = picture(pid, P(png), L2, y)
     describe(pid, alt)
-    el(pid).find(".//p:cNvPr", NS).set("name", "Story %d figure" % (k_ + 1))
     y += hS_ + G_CAP
     size(cid, 15)
     hc_ = th(cid, 0.75)

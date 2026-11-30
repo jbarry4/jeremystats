@@ -264,7 +264,7 @@ def story1():
     a.set_ylim(-0.45, 2.2); a.set_xlim(-1.12, 0.9)
     a.set_yticks([0, 1, 2]); a.set_xticks([-1, 0, 0.5]); a.set_xticklabels(["−1", "0", "0.5"])
     a.set_xlabel("CSD at the DS peak")
-    a.set_ylabel("Depth from the\ngranule layer")
+    a.set_ylabel("Depth from the\ngranule layer", labelpad=7)
     a.text(0.02, 1.02, "← sink", transform=a.transAxes, fontsize=S.SMALL + 0.5, color="#2171B5", fontweight="bold", va="bottom")
     a.text(0.98, 1.02, "source →", transform=a.transAxes, fontsize=S.SMALL + 0.5, color="#CB181D", fontweight="bold", va="bottom",
            ha="right")
