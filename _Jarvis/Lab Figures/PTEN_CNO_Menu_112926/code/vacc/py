@@ -1,6 +1,0 @@
-#!/bin/bash
-export PYTHONPATH=/gpfs2/scratch/sakhava1/kcnt1_prelim/pylib:/gpfs2/scratch/sakhava1/pten_cno/k
-export CMICE=/gpfs2/scratch/sakhava1/pten_cno/k/cmice.json
-export MPLBACKEND=Agg
-export PYTHONIOENCODING=utf-8
-exec /users/s/a/sakhava1/jarvis/env/bin/python "$@"

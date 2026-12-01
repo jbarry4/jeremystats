@@ -42,6 +42,12 @@ does not show up in it.
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
 
+## Pass 36: 2026-12-01 (morning, scheduled), 11-30 08:50 to 12-01 08:50
+
+Covered: Bluebarry's 11-30 report (0 faults, 8 actions, build `2026.11.30.1 a926bfda`, so the backfill fix was running; no 11-29 or 11-30 shard). HEAD is now `e35da15b`, which commits pass 35's `2026.11.30.1` and brought Rain's 11-28 and 11-29 reports (read in pass 35). `git fetch` moved `origin/master` to `c37bf375` (Rain and TheShanri, 11-30 to 16:15). It brings only `Lab Figures/` poster work, with no report, stamp, shard or app code. Rain's stamps on origin still end at 11-29 and lack 11-27, so Rain has not yet started a build with the backfill fix. The cloud was not read. No code changed.
+
+Next pass: Bluebarry's 12-01 report. Then Rain's 11-27 (due at Rain's first start on `2026.11.30.1` or later, if that is by 12-04) and 11-30 and later, Homebarry's 11-28 and later, Isabella's (Mac and Blackbarry) 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-11-30T13:50Z`. Open: pass 34's item 1, pass 33's items 1 and 2, and pass 29's list. All are unchanged.
+
 ## Pass 35: 2026-11-30 (morning, scheduled), 11-29 08:50 to 11-30 08:50
 
 Covered: HEAD is still `a926bfda`. Pass 34's section was left uncommitted in this file. `git fetch` moved `origin/master` to `82f4dd3b` (TheShanri and SkylerDY, 11-28 21:52 to 11-29 22:11). It brings Rain's 11-28 and 11-29 reports and stamps. The rest is lab figures (`KCNT1_DS_10Mice_IED_112826`), Seahorse and Sextant work (`2026.11.28.2`), `backend/er2/`, and Homebarry's Root Canal and bank files. No error shard came by git or sync. Bluebarry wrote no 11-29 report and has no 11-29 shard: Jarvis did not run here that day. The cloud, read only, from `2026-11-29T13:50Z` had 0 `errors` rows and 1 `activity` row (Rainberry `link.scope`, 00:16Z). One fix (`2026.11.30.1`).

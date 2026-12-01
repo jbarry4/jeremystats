@@ -1,5 +1,0 @@
-#!/bin/bash
-export PYTHONPATH=/gpfs2/scratch/sakhava1/kcnt1_prelim/pylib:/gpfs2/scratch/sakhava1/kcnt1_n10/k
-export KMICE=/gpfs2/scratch/sakhava1/kcnt1_n10/k/kmice.json
-export MPLBACKEND=Agg
-exec /users/s/a/sakhava1/jarvis/env/bin/python "$@"
