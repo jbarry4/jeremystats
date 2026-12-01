@@ -1,0 +1,20 @@
+{
+ "i": 50,
+ "mouse": "m530",
+ "gid": "sbe6942b19db2",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 96,
+ "cfg_lines": [
+  "Cheetah2025-11-12_15-08-56_wheel_test.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m530 Het  L  entry AP -2.66 ML -1.48  tilts 0.0/-10.0  size 0.95  depth c1 1463 c64 2723  [guess/guess/guess/guess]  102 s",
+ "ok": true
+}

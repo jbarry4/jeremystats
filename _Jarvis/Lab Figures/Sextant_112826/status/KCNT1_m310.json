@@ -1,0 +1,17 @@
+{
+ "i": 32,
+ "mouse": "m310",
+ "gid": "s979147ba0040",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 96,
+ "cfg_lines": [],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"Source 01 Subject Ground\"",
+  "-AcqEntName Analog10",
+  "-ADChannel 9"
+ ],
+ "placed": "m310 Hom  L  entry AP -2.15 ML -1.44  tilts 12.5/17.5  size 1.15  depth c1 1209 c64 2469  [guess/guess/guess/guess]  68 s",
+ "ok": true
+}

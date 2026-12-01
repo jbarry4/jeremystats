@@ -1,0 +1,18 @@
+{
+ "i": 9,
+ "mouse": "m21",
+ "gid": "s37c7c8edfe10",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m21  CTL  L  entry AP -2.30 ML -1.79  tilts -5.0/0.0  size 1.05  depth c1 1038 c64 2298  [guess/guess/guess/guess]  53 s",
+ "normal": "m21  normal-range fit: dentate stretch k 1.35 [0.95, 1.60]",
+ "ok": true
+}

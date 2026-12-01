@@ -1,0 +1,21 @@
+{
+ "i": 1,
+ "mouse": "m2",
+ "gid": "s79ba9ba163c4",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2023-11-16_13-23-22_H3_Headfixed.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m2   CTL  R  entry AP -2.20 ML 1.44  tilts -2.5/7.5  size 1.05  depth c1 1324 c64 2584  [guess/guess/guess/guess]  92 s",
+ "normal": "m2   normal-range fit: dentate stretch k 1.60 [0.95, 1.60]",
+ "ok": true
+}

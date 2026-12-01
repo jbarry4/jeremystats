@@ -1,0 +1,20 @@
+{
+ "i": 36,
+ "mouse": "m418",
+ "gid": "s7400b7758dc6",
+ "project": "KCNT1",
+ "section": "rest",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2024-01-26_17-58-25_H3Acute_video.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m418 Hom  L  entry AP -2.44 ML -1.50  tilts 0.0/-10.0  size 1.05  depth c1 1105 c64 2365  [guess/guess/guess/guess]  48 s",
+ "ok": true
+}

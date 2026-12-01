@@ -1,0 +1,137 @@
+BAR AUDIT: 27 panels, 81 pairs; bars and brackets disagree on 0; stars that moved since the last version: 0
+
+page 2 | Tight KCNT1 border (main)
+    bars (mean, low, high): WT [35.4899, 19.8145, 55.0522]; Het [78.4397, 67.3357, 86.5243]; Hom [90.7312, 83.5766, 94.9571]
+    WT_Het       P 0.015     *    bars apart     OK
+    WT_Hom       P 0.003     **   bars apart     OK
+    Het_Hom      P 0.095     n.s. bars overlap   OK
+page 2 | Direct PTEN border
+    bars (mean, low, high): WT [35.6066, 20.1708, 54.7529]; Het [78.479, 67.6459, 86.4134]; Hom [91.5734, 85.1192, 95.3802]
+    WT_Het       P 0.014     *    bars apart     OK
+    WT_Hom       P 0.002     **   bars apart     OK
+    Het_Hom      P 0.067     n.s. bars overlap   OK
+page 2 | Curated KCNT1 border
+    bars (mean, low, high): WT [33.529, 17.3096, 54.8629]; Het [76.5528, 63.5933, 85.9206]; Hom [92.4497, 85.3847, 96.2495]
+    WT_Het       P 0.023     *    bars apart     OK
+    WT_Hom       P 0.003     **   bars apart     OK
+    Het_Hom      P 0.056     n.s. bars overlap   OK
+page 2 | Lower blade
+    bars (mean, low, high): WT [1.4008, 1.3069, 1.4947]; Het [1.5371, 1.4709, 1.6033]; Hom [1.5832, 1.5081, 1.6582]
+    WT_Het       P 0.082     n.s. bars overlap   OK
+    WT_Hom       P 0.038     *    bars apart     OK
+    Het_Hom      P 0.46      n.s. bars overlap   OK
+page 2 | Upper blade
+    bars (mean, low, high): WT [1.3578, 1.247, 1.4686]; Het [1.4096, 1.3315, 1.4878]; Hom [1.4905, 1.402, 1.579]
+    WT_Het       P 0.53      n.s. bars overlap   OK
+    WT_Hom       P 0.15      n.s. bars overlap   OK
+    Het_Hom      P 0.28      n.s. bars overlap   OK
+page 2 | DS2 whose sink reaches the outer molecular layer (%)
+    bars (mean, low, high): WT [28.2775, 0.5855, 96.3493]; Het [65.3061, 15.5569, 95.0575]; Hom [74.638, 21.2987, 96.9699]
+    WT_Het       P 0.54      n.s. bars overlap   OK
+    WT_Hom       P 0.44      n.s. bars overlap   OK
+    Het_Hom      P 0.81      n.s. bars overlap   OK
+page 3 | 2b band 1–4 Hz
+    bars (mean, low, high): WT [0.0711, 0.0233, 0.1189]; Het [0.08, 0.0473, 0.1127]; Hom [0.093, 0.0553, 0.1307]
+    WT_Het       P 0.8       n.s. bars overlap   OK
+    WT_Hom       P 0.55      n.s. bars overlap   OK
+    Het_Hom      P 0.67      n.s. bars overlap   OK
+page 3 | 2b band 4–12 Hz
+    bars (mean, low, high): WT [0.1477, 0.1095, 0.186]; Het [0.1029, 0.0762, 0.1296]; Hom [0.12, 0.0904, 0.1496]
+    WT_Het       P 0.14      n.s. bars overlap   OK
+    WT_Hom       P 0.36      n.s. bars overlap   OK
+    Het_Hom      P 0.49      n.s. bars overlap   OK
+page 3 | 2b band 15–30 Hz
+    bars (mean, low, high): WT [0.1109, 0.0697, 0.1521]; Het [0.078, 0.0484, 0.1075]; Hom [-0.0162, -0.0477, 0.0153]
+    WT_Het       P 0.3       n.s. bars overlap   OK
+    WT_Hom       P 0.005     **   bars apart     OK
+    Het_Hom      P 0.009     **   bars apart     OK
+page 3 | 2b band 30–60 Hz
+    bars (mean, low, high): WT [0.1637, 0.09, 0.2375]; Het [0.1111, 0.0588, 0.1633]; Hom [-0.0289, -0.0881, 0.0303]
+    WT_Het       P 0.35      n.s. bars overlap   OK
+    WT_Hom       P 0.012     *    bars apart     OK
+    Het_Hom      P 0.022     *    bars apart     OK
+page 3 | 2b band 60–100 Hz
+    bars (mean, low, high): WT [0.1023, 0.042, 0.1626]; Het [0.058, 0.016, 0.1]; Hom [-0.0235, -0.0718, 0.0248]
+    WT_Het       P 0.33      n.s. bars overlap   OK
+    WT_Hom       P 0.03      *    bars apart     OK
+    Het_Hom      P 0.069     n.s. bars overlap   OK
+page 3 | 2b band 100–250 Hz
+    bars (mean, low, high): WT [0.056, 0.0325, 0.0795]; Het [0.0261, 0.0102, 0.0421]; Hom [-0.0152, -0.0337, 0.0033]
+    WT_Het       P 0.11      n.s. bars overlap   OK
+    WT_Hom       P 0.006     **   bars apart     OK
+    Het_Hom      P 0.026     *    bars apart     OK
+page 3 | 2b band MUA Hz
+    bars (mean, low, high): WT [0.0994, 0.0251, 0.1737]; Het [0.04, -0.0119, 0.0918]; Hom [0.0426, -0.018, 0.1033]
+    WT_Het       P 0.29      n.s. bars overlap   OK
+    WT_Hom       P 0.34      n.s. bars overlap   OK
+    Het_Hom      P 0.96      n.s. bars overlap   OK
+page 3 | 15–30 Hz
+    bars (mean, low, high): WT [0.1109, 0.0697, 0.1521]; Het [0.078, 0.0484, 0.1075]; Hom [-0.0162, -0.0477, 0.0153]
+    WT_Het       P 0.3       n.s. bars overlap   OK
+    WT_Hom       P 0.005     **   bars apart     OK
+    Het_Hom      P 0.009     **   bars apart     OK
+page 3 | 30–60 Hz
+    bars (mean, low, high): WT [0.1637, 0.09, 0.2375]; Het [0.1111, 0.0588, 0.1633]; Hom [-0.0289, -0.0881, 0.0303]
+    WT_Het       P 0.35      n.s. bars overlap   OK
+    WT_Hom       P 0.012     *    bars apart     OK
+    Het_Hom      P 0.022     *    bars apart     OK
+page 4 | Half-width
+    bars (mean, low, high): WT [9.9036, 9.275, 10.5748]; Het [9.5056, 9.0743, 9.9573]; Hom [8.3175, 7.8925, 8.7653]
+    WT_Het       P 0.4       n.s. bars overlap   OK
+    WT_Hom       P 0.011     *    bars apart     OK
+    Het_Hom      P 0.016     *    bars apart     OK
+page 4 | Amplitude
+    bars (mean, low, high): WT [1259.6345, 917.1201, 1602.1489]; Het [1074.5905, 832.8252, 1316.3559]; Hom [1150.4128, 876.9159, 1423.9096]
+    WT_Het       P 0.47      n.s. bars overlap   OK
+    WT_Hom       P 0.68      n.s. bars overlap   OK
+    Het_Hom      P 0.73      n.s. bars overlap   OK
+page 4 | Fast power (PTEN's signal)
+    bars (mean, low, high): WT [14.9887, 13.1753, 16.8022]; Het [14.4824, 13.2079, 15.757]; Hom [14.7785, 13.3315, 16.2256]
+    WT_Het       P 0.7       n.s. bars overlap   OK
+    WT_Hom       P 0.88      n.s. bars overlap   OK
+    Het_Hom      P 0.8       n.s. bars overlap   OK
+page 4 | Called BT
+    bars (mean, low, high): WT [0.8246, 0.3165, 2.1311]; Het [0.7879, 0.3691, 1.6738]; Hom [2.9978, 1.5993, 5.5502]
+    WT_Het       P 0.95      n.s. bars overlap   OK
+    WT_Hom       P 0.092     n.s. bars overlap   OK
+    Het_Hom      P 0.056     n.s. bars overlap   OK
+page 4 | Called IED
+    bars (mean, low, high): WT [0.1021, 0.0113, 0.9116]; Het [0.3372, 0.1212, 0.9346]; Hom [1.9599, 0.7945, 4.7528]
+    WT_Het       P 0.4       n.s. bars overlap   OK
+    WT_Hom       P 0.058     n.s. bars overlap   OK
+    Het_Hom      P 0.066     n.s. bars overlap   OK
+page 4 | 3f fast power, PTEN (t test on the mice, df 12)
+    bars (mean, low, high): PTEN control [13.2387, 12.7301, 13.7473]; PTEN IED− [10.2417, 9.4631, 11.0202]; PTEN IED+ [17.1124, 16.5288, 17.696]
+    PTEN control_PTEN IED− P 0.0003    ***  bars apart     OK
+    PTEN control_PTEN IED+ P < 0.0001  ***  bars apart     OK
+    PTEN IED−_PTEN IED+ P < 0.0001  ***  bars apart     OK
+page 4 | 3f fast power, KCNT1 (t test on the mice, df 6)
+    bars (mean, low, high): KCNT1 WT [15.1583, 13.2269, 17.0896]; KCNT1 Het [14.4166, 13.0526, 15.7805]; KCNT1 Hom [14.587, 13.0447, 16.1292]
+    KCNT1 WT_KCNT1 Het P 0.6       n.s. bars overlap   OK
+    KCNT1 WT_KCNT1 Hom P 0.7       n.s. bars overlap   OK
+    KCNT1 Het_KCNT1 Hom P 0.89      n.s. bars overlap   OK
+page 4 | 3f half-width, PTEN (t test on the mice, df 12)
+    bars (mean, low, high): PTEN control [9.7967, 9.2791, 10.3144]; PTEN IED− [9.385, 8.5925, 10.1775]; PTEN IED+ [9.5676, 8.9736, 10.1616]
+    PTEN control_PTEN IED− P 0.51      n.s. bars overlap   OK
+    PTEN control_PTEN IED+ P 0.66      n.s. bars overlap   OK
+    PTEN IED−_PTEN IED+ P 0.78      n.s. bars overlap   OK
+page 4 | 3f half-width, KCNT1 (t test on the mice, df 6)
+    bars (mean, low, high): KCNT1 WT [9.8692, 9.0474, 10.6909]; KCNT1 Het [9.2571, 8.6768, 9.8375]; KCNT1 Hom [7.994, 7.3378, 8.6502]
+    KCNT1 WT_KCNT1 Het P 0.33      n.s. bars overlap   OK
+    KCNT1 WT_KCNT1 Hom P 0.021     *    bars apart     OK
+    KCNT1 Het_KCNT1 Hom P 0.047     *    bars apart     OK
+page 1 | Story 1 · outer layer
+    bars (mean, low, high): WT [35.4899, 19.8145, 55.0522]; Het [78.4397, 67.3357, 86.5243]; Hom [90.7312, 83.5766, 94.9571]
+    WT_Het       P 0.015     *    bars apart     OK
+    WT_Hom       P 0.003     **   bars apart     OK
+    Het_Hom      P 0.095     n.s. bars overlap   OK
+page 1 | Story 2 · the fast answer
+    bars (mean, low, high): WT [0.1637, 0.09, 0.2375]; Het [0.1111, 0.0588, 0.1633]; Hom [-0.0289, -0.0881, 0.0303]
+    WT_Het       P 0.35      n.s. bars overlap   OK
+    WT_Hom       P 0.012     *    bars apart     OK
+    Het_Hom      P 0.022     *    bars apart     OK
+page 1 | Story 3 · shape
+    bars (mean, low, high): WT [9.9036, 9.275, 10.5748]; Het [9.5056, 9.0743, 9.9573]; Hom [8.3175, 7.8925, 8.7653]
+    WT_Het       P 0.4       n.s. bars overlap   OK
+    WT_Hom       P 0.011     *    bars apart     OK
+    Het_Hom      P 0.016     *    bars apart     OK

@@ -1,0 +1,20 @@
+{
+ "i": 64,
+ "mouse": "m1606",
+ "gid": "s9a8f6138b49e",
+ "project": "KCNT1",
+ "section": "lock",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "Cheetah2025-07-21_13-49-57_H3Probe_NewWheel.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m1606 Het  L  entry AP -2.19 ML -1.54  tilts -5.0/-5.0  size 1.15  depth c1 1009 c64 2269  [guess/guess/guess/guess]  92 s",
+ "ok": true
+}

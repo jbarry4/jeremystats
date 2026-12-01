@@ -1,0 +1,14 @@
+{
+ "rig_host": "132.198.72.150",
+ "rig_port": 5150,
+ "token": "d9ec740d9d65a71d26804301",
+ "n_channels": 64,
+ "pitch_um": 20.0,
+ "bad_channels": [
+  59
+ ],
+ "invert": true,
+ "notch": true,
+ "replay_folder": "replay_data/excerpt_m2",
+ "http_port": 8770
+}

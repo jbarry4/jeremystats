@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poster Stories</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--fg:#1d2433;--mut:#5a6273;--line:#e2e3e6;--green:#154734;--gold:#FFD416;--keep:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header a{color:#2f6db5}
+#saved{color:var(--mut);font-size:12px}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.card.rec{border:2px solid var(--green)}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{background:var(--gold);color:var(--green);font-weight:800;border-radius:6px;padding:1px 9px}
+.rec-tag{background:var(--green);color:#fff;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700}
+h2{margin:0;font-size:20px;color:var(--green);line-height:1.3}
+.short{font-size:16px;margin:8px 0 10px}
+.fig img{width:100%;border:1px solid var(--line);border-radius:8px;cursor:zoom-in;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:10px}
+.lbl{font-weight:700;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+ul{margin:4px 0 0 18px;padding:0}
+.cap{background:#f7f7f2;border:1px dashed #cfcfc4;border-radius:8px;padding:10px 12px;font-size:14px;position:relative}
+.cap button{position:absolute;top:6px;right:6px;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.ctl button{border:2px solid var(--line);background:#fff;border-radius:6px;padding:5px 14px;font-weight:700;cursor:pointer}
+.ctl button.on{background:var(--keep);border-color:var(--keep);color:#fff}
+.ctl input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
+.nh{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--mut)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:97vw;max-height:95vh;background:#fff}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><a href="index.html">← Review home</a><b>Poster stories (round 3)</b><a href="img/stories/KCNT1_DS_Story_Menu_112926.pdf" target="_blank">The full story menu (PDF, 5 pages)</a><span id="saved"></span></header>
+<main>
+<div class="intro" id="intro"></div>
+<div id="cards"></div>
+<div class="nh"><div class="lbl">Leads that did not hold</div><ul id="nh"></ul></div>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+let D={},P={},timer=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){clearTimeout(timer);timer=setTimeout(()=>{fetch("/api/stories",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(P)})
+ .then(r=>{document.getElementById("saved").textContent=r.ok?"saved "+new Date().toLocaleTimeString():"NOT saved"})
+ .catch(()=>{document.getElementById("saved").textContent="NOT saved: is start_review.bat running?"})},300)}
+function draw(){
+ document.getElementById("intro").textContent=D.run;
+ const box=document.getElementById("cards");box.innerHTML="";
+ D.stories.forEach(s=>{const p=P[s.key]||{},c=document.createElement("div");c.className="card"+(s.recommended?" rec":"");
+  c.innerHTML=`<div class="head"><span class="badge">${s.rank}</span><h2>${esc(s.title)}</h2>${s.recommended?'<span class="rec-tag">for the poster</span>':""}</div>
+  <div class="short">${esc(s.short)}</div>
+  <div class="fig"><img src="${s.fig}" alt="figure for story ${s.rank}"></div>
+  <div class="grid"><div><div class="lbl">The numbers</div><ul>${s.numbers.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul></div>
+  <div><div class="lbl">How sure</div><div>${esc(s.robust)}</div><div class="lbl" style="margin-top:8px">Caveat</div><div>${esc(s.caveat)}</div></div>
+  <div><div class="lbl">Where it goes on the poster</div><div>${esc(s.poster)}</div></div>
+  <div><div class="lbl">Caption, ready to paste</div><div class="cap"><button>copy</button>${esc(s.caption)}</div></div></div>
+  <div class="ctl"><button class="k ${p.call=="keep"?"on":""}">Use it</button><input placeholder="note" value="${esc(p.note||"")}"></div>`;
+  c.querySelector(".cap button").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(s.caption);e.target.textContent="copied"};
+  c.querySelector(".k").onclick=()=>{P[s.key]=Object.assign(P[s.key]||{},{call:p.call=="keep"?"":"keep",title:s.title});save();draw()};
+  c.querySelector("input").oninput=e=>{P[s.key]=Object.assign(P[s.key]||{},{note:e.target.value,title:s.title});save()};
+  c.querySelector(".fig img").onclick=e=>{const z=document.getElementById("zoom");z.querySelector("img").src=e.target.src;z.style.display="flex"};
+  box.appendChild(c)});
+ document.getElementById("nh").innerHTML=(D.not_held||[]).map(x=>"<li>"+esc(x)+"</li>").join("")}
+document.getElementById("zoom").onclick=e=>e.currentTarget.style.display="none";
+Promise.all([fetch("stories.json",{cache:"no-store"}).then(r=>r.json()),fetch("/api/stories",{cache:"no-store"}).then(r=>r.json()).catch(()=>({}))])
+ .then(([a,b])=>{D=a;P=b||{};delete P._saved;draw()});
+</script></body></html>

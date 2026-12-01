@@ -1,0 +1,20 @@
+{
+ "i": 23,
+ "mouse": "m48",
+ "gid": "s23f920a8e30d",
+ "project": "PTEN",
+ "section": "pten",
+ "n_ncs": 64,
+ "cfg_lines": [
+  "CheetahLastConfiguration.cfg",
+  "CheetahSystemConfiguration.cfg"
+ ],
+ "ncs_header": [
+  "-ApplicationName Cheetah \"6.4.2 Development\"",
+  "-ReferenceChannel \"External Hardware Reference\"",
+  "-AcqEntName CSC1",
+  "-ADChannel 84"
+ ],
+ "placed": "m48  DKO  L  entry AP -1.89 ML -1.60  tilts 0.0/-5.0  size 1.10  depth c1 1418 c64 2833  [guess/guess/guess/guess]  92 s",
+ "ok": true
+}

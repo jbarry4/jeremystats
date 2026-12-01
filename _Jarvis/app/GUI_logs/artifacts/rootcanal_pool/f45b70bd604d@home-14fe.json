@@ -1,0 +1,673 @@
+{
+  "_at": {
+    "added": "2026-11-30T00:33:23.576602+00:00",
+    "deleted": "2026-11-30T00:33:26.867691+00:00",
+    "id": "2026-11-30T00:33:23.576602+00:00",
+    "kind": "2026-11-30T00:33:23.576602+00:00",
+    "name": "2026-11-30T00:33:23.576602+00:00",
+    "nickname": "2026-11-30T00:33:23.576602+00:00",
+    "schema": "2026-11-30T00:33:23.576602+00:00",
+    "subject": "2026-11-30T00:33:23.576602+00:00",
+    "subject_key": "2026-11-30T00:33:23.576602+00:00",
+    "version": "2026-11-30T00:33:23.576602+00:00"
+  },
+  "_keys": {
+    "cited": {
+      "f45b70bd604d:b9f59c039281>4b2e6c85dec8:2": [
+        "set",
+        "2026-11-30T00:33:24.961112+00:00"
+      ],
+      "f45b70bd604d:b9f59c039281>95848b0363a7:2": [
+        "set",
+        "2026-11-30T00:33:26.867691+00:00"
+      ]
+    },
+    "versions": {
+      "b9f59c039281": [
+        "set",
+        "2026-11-30T00:33:23.576602+00:00"
+      ]
+    }
+  },
+  "_shard": {
+    "at": "2026-11-30T00:33:26.867691+00:00",
+    "machine": "home-14fe",
+    "schema": 1
+  },
+  "added": {
+    "at": "2026-11-29T19:33:23-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+  },
+  "cited": [
+    {
+      "at": "2026-11-30T00:33:24+00:00",
+      "by_id": "4b2e6c85dec8",
+      "by_version": 2,
+      "digest": "f181d72985e2",
+      "id": "f45b70bd604d:b9f59c039281>4b2e6c85dec8:2",
+      "version": 1,
+      "version_id": "b9f59c039281"
+    },
+    {
+      "at": "2026-11-30T00:33:26+00:00",
+      "by_id": "95848b0363a7",
+      "by_version": 2,
+      "digest": "f181d72985e2",
+      "id": "f45b70bd604d:b9f59c039281>95848b0363a7:2",
+      "version": 1,
+      "version_id": "b9f59c039281"
+    }
+  ],
+  "deleted": null,
+  "id": "f45b70bd604d",
+  "kind": "rootcanal_pool",
+  "name": "Root Canal pool \u00b7 PTEN \u00b7 15 recordings, 14 mice",
+  "nickname": "CTL & PTEN CNO (Optimized parameters)",
+  "schema": "arc.artifact/1",
+  "subject": {
+    "gids": [
+      "s08c93e795383",
+      "s0a1cd99454b9",
+      "s0d29c92fef19",
+      "s110a7941c417",
+      "s1563f9c932bc",
+      "s81e818bd402d",
+      "s838980579a4b",
+      "s83ce541881d3",
+      "s8d50a361b096",
+      "sb00c1b34d80b",
+      "sddf3e5010ff2",
+      "se0695d94e768",
+      "se942a3f42a33",
+      "sef04f3b4eb4d",
+      "sf357f48d27eb"
+    ],
+    "n_mice": 14,
+    "n_recordings": 15,
+    "name": "Root Canal pool \u00b7 PTEN \u00b7 15 recordings, 14 mice",
+    "pool_key": "7589c59773834acda5535f612eb38cec",
+    "projects": [
+      "PTEN"
+    ]
+  },
+  "subject_key": "rootcanal_pool|7589c59773834acda5535f612eb38cec",
+  "version": 1,
+  "versions": [
+    {
+      "app_version": null,
+      "at": "2026-11-29T19:33:23-05:00",
+      "by": "Shahriar Tafti",
+      "commit": null,
+      "digest": "f181d72985e2",
+      "id": "b9f59c039281",
+      "inputs": [
+        {
+          "banked": false,
+          "entry_id": "cb74d97dac17",
+          "key": "u:cb74d97dac17:a0b5c779a341",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "a0b5c779a341",
+          "rows_digest": "75ce512850ed"
+        },
+        {
+          "banked": false,
+          "entry_id": "b0bc31123462",
+          "key": "u:b0bc31123462:478d30120fb0",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "478d30120fb0",
+          "rows_digest": "ab2278687c0f"
+        },
+        {
+          "banked": false,
+          "entry_id": "a4eeaa794729",
+          "key": "u:a4eeaa794729:c59cff44de58",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "c59cff44de58",
+          "rows_digest": "f682e50b7ceb"
+        },
+        {
+          "banked": false,
+          "entry_id": "4acbac930c91",
+          "key": "u:4acbac930c91:a3a4c15c3c9d",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "a3a4c15c3c9d",
+          "rows_digest": "eec6cf0507b2"
+        },
+        {
+          "banked": false,
+          "entry_id": "7bf60917e493",
+          "key": "u:7bf60917e493:4d3044c68566",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "4d3044c68566",
+          "rows_digest": "e18bb1854ee2"
+        },
+        {
+          "banked": false,
+          "entry_id": "6f26e207fd03",
+          "key": "u:6f26e207fd03:1f66c37213c9",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "1f66c37213c9",
+          "rows_digest": "3bc88e14a927"
+        },
+        {
+          "banked": false,
+          "entry_id": "a7369cdf5fe8",
+          "key": "u:a7369cdf5fe8:c70357cd687a",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "c70357cd687a",
+          "rows_digest": "36688c1c5337"
+        },
+        {
+          "banked": false,
+          "entry_id": "ff963f6c4f30",
+          "key": "u:ff963f6c4f30:b508aae88d8f",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "b508aae88d8f",
+          "rows_digest": "b7fdc4ba10b3"
+        },
+        {
+          "banked": false,
+          "entry_id": "7a1fb57293ae",
+          "key": "u:7a1fb57293ae:eaabc569f742",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "eaabc569f742",
+          "rows_digest": "a5c167b7c5ca"
+        },
+        {
+          "banked": false,
+          "entry_id": "05bf008c6ec3",
+          "key": "u:05bf008c6ec3:1739a5bcf4a5",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "1739a5bcf4a5",
+          "rows_digest": "ae2d0098961d"
+        },
+        {
+          "banked": false,
+          "entry_id": "0d93df89cafd",
+          "key": "u:0d93df89cafd:2ca8ff59823b",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "2ca8ff59823b",
+          "rows_digest": "875349b7ceb3"
+        },
+        {
+          "banked": false,
+          "entry_id": "114ab036831c",
+          "key": "u:114ab036831c:28c485077c8c",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "28c485077c8c",
+          "rows_digest": "1df94588ef1b"
+        },
+        {
+          "banked": false,
+          "entry_id": "b6dad0cf157b",
+          "key": "u:b6dad0cf157b:2098ebbbc700",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "2098ebbbc700",
+          "rows_digest": "4748bc9d1a7e"
+        },
+        {
+          "banked": false,
+          "entry_id": "6d30e61d8ef3",
+          "key": "u:6d30e61d8ef3:3e75d0c70934",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "3e75d0c70934",
+          "rows_digest": "b4d82182df67"
+        },
+        {
+          "banked": false,
+          "entry_id": "7288d9478f30",
+          "key": "u:7288d9478f30:cca1c5732279",
+          "params": {
+            "band_hi": 420.0,
+            "band_lo": 240.0,
+            "centres": null,
+            "cluster_calls": {},
+            "cluster_names": {},
+            "complete_only": false,
+            "cross_ms": 75.0,
+            "drawn": [],
+            "filt": "custom",
+            "flank_ms": [
+              30.0,
+              60.0
+            ],
+            "flips": [],
+            "hi_hz": 150.0,
+            "k": 2,
+            "lo_hz": 10.0,
+            "mains_out": true,
+            "margin": null,
+            "n_init": 10,
+            "order": 3,
+            "retry": [],
+            "seed": 0,
+            "win_ms": 33.0
+          },
+          "read": "cca1c5732279",
+          "rows_digest": "c34eab6ae119"
+        }
+      ],
+      "machine": "Homebarry",
+      "n_summary": {
+        "delta_bic": 2988.184777888986,
+        "events": 8242,
+        "members": 15,
+        "mice": 14,
+        "stats": null,
+        "switch_rate": 0.1817520019412764,
+        "unbanked": 15
+      },
+      "note": "Every Locked CNO recording of the PTEN study (7 controls, IED- m8 and m33, IED+ m5, m13, m28 and m34; m59 s11 and m6 pooled too, in no test), deduped 2026-11-29 (the PTEN rule), measured with the PTEN pools' Optimized parameters. Built on the VACC, 2026-11-29.",
+      "params": {
+        "all_ds": false,
+        "band": [
+          240.0,
+          420.0
+        ],
+        "band_pool": false,
+        "cluster_calls": {},
+        "cluster_names": {},
+        "complete_only": false,
+        "dbic_scale": [
+          [
+            2.0,
+            "no support for two groups"
+          ],
+          [
+            6.0,
+            "positive support for two groups"
+          ],
+          [
+            10.0,
+            "strong support for two groups"
+          ],
+          [
+            null,
+            "very strong support for two groups"
+          ]
+        ],
+        "drawn": [],
+        "gmm": {
+          "compare": [
+            1,
+            2
+          ],
+          "covariance": "full",
+          "min_n": 20,
+          "n_init": 5,
+          "random_state": 0
+        },
+        "k": 2,
+        "margin_mode": null,
+        "measure": {
+          "band_hi": 420.0,
+          "band_lo": 240.0,
+          "cross_ms": 75.0,
+          "filt": "custom",
+          "filter_label": "custom filter, 10\u2013150 Hz, 60 Hz mains out",
+          "hi_hz": 150.0,
+          "lo_hz": 10.0,
+          "mains_out": true,
+          "order": 3,
+          "win_ms": 33.0
+        },
+        "n_init": 10,
+        "random_state": 0,
+        "scale": "pooled raw"
+      },
+      "params_hash": "fcb1ecc5e687",
+      "v": 1
+    }
+  ]
+}
