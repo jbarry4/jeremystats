@@ -31787,6 +31787,11 @@ FIGURES = figroutesmod.install(app, sys.modules[__name__])
 # or on the VACC. Its routes live in er2routes.py.
 from . import er2routes as er2routesmod                       # noqa: E402
 er2routesmod.install(app, sys.modules[__name__])
+
+# Sextant (Seahorse): where a recording's probe was. Its routes live in
+# backend/sextant/routes.py; the placements are made by tools/sextant/run.py.
+from .sextant import routes as sextantroutesmod                # noqa: E402
+sextantroutesmod.install(app, sys.modules[__name__])
 # PROJECT EVOLVE (2026-11-21): branching labels out of a bank entry and
 # every thing's family (evolveroutes.py, family.py); the Cells -- curated
 # Kilosort units, read, versioned, banked and viewed (cellroutes.py,
@@ -31833,7 +31838,9 @@ insidemod.install(app, fail, reg=lambda: REG, bank=lambda: BANK, curate=lambda: 
 weeklymod.install(app, fail, who=lambda: (PROFILE.effective() or {}).get("user"),
                   machine=_vacc_device, shard=shardsmod_id, reg=lambda: REG,
                   bank=lambda: BANK, curate=lambda: CURATE, is_test=peoplemod.is_test_name,
-                  save=lambda blob, name: save_output(blob, name, subdir="Weekly"))
+                  save=lambda blob, name: save_output(blob, name, subdir="Weekly"),
+                  # Read at print time: CLOUD is made further down this file.
+                  cloud=lambda: CLOUD.cloud)
 # StrataScope Beta's Consult (2026-11-19): the page primes a consult, Claude
 # Code answers it (tools/strata_consult.py), the reply lands over /api/link.
 from . import strataconsult as strataconsultmod               # noqa: E402
@@ -35098,6 +35105,7 @@ threading.Thread(target=_sweep_loop, daemon=True,
 # ==========================================================================
 REPORTS_DIR = os.path.join(LOGS_DIR, "error_reports")
 DAYREPORT_EVERY_S = 1200.0
+DAYREPORT_BACKFILL_DAYS = 7     # how far back a missed day is still written
 
 
 def _own_day(log, day):
@@ -35122,6 +35130,39 @@ def _own_day(log, day):
 
 def _dayreport_stamps_path():
     return os.path.join(REPORTS_DIR, "stamps@%s.json" % shards.machine_id())
+
+
+def _dayreport_put(path, text, newline=None):
+    """Write `text` to `path` through a scratch file of this writer's own,
+    then rename it over the target.
+
+    More than one writer can get here at once: the report loop and the
+    Errors view's "write it now" in one server, a second Jarvis on the same
+    computer (start.py gives it the next port), or any script that imports
+    backend.app and outlives the loop's first 90 s, since each starts its
+    own report loop. With one shared "<path>.tmp", the second writer's
+    rename found its scratch file already renamed by the first: "[WinError
+    2] ... stamps@home-14fe.json.tmp" (Homebarry, 2026-11-27 18:00:12).
+    They write the same day's report, so the last rename winning loses
+    nothing. Windows also refuses a rename while another process has the
+    target open for a moment (the next tick reading the stamps), so that is
+    tried again rather than filed as a fault, as shards._write_json does."""
+    tmp = "%s.%d.%s.tmp" % (path, os.getpid(), uuid.uuid4().hex[:6])
+    with open(tmp, "w", encoding="utf-8", newline=newline) as fh:
+        fh.write(text)
+    last = None
+    for attempt in range(6):
+        try:
+            os.replace(tmp, path)
+            return
+        except OSError as exc:
+            last = exc
+            time.sleep(0.05 * (attempt + 1))
+    try:
+        os.remove(tmp)
+    except OSError:
+        pass
+    raise last
 
 
 def _dayreport_write(day, force=False):
@@ -35161,17 +35202,13 @@ def _dayreport_write(day, force=False):
             build_id=" ".join(x for x in (ver, commit) if x) or None,
             tests_left_out=len(tests), resolved=marks)
         os.makedirs(REPORTS_DIR, exist_ok=True)
-        with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-        os.replace(path + ".tmp", path)
+        _dayreport_put(path, text, newline="\n")
         stamps[day] = want
         # A month of stamps is plenty; older days are never rewritten.
         keep = sorted(stamps)[-31:]
         stamps = {k: stamps[k] for k in keep}
-        with open(_dayreport_stamps_path() + ".tmp", "w",
-                  encoding="utf-8") as fh:
-            json.dump(stamps, fh, indent=1, sort_keys=True)
-        os.replace(_dayreport_stamps_path() + ".tmp", _dayreport_stamps_path())
+        _dayreport_put(_dayreport_stamps_path(),
+                       json.dumps(stamps, indent=1, sort_keys=True))
         STORE._stage(path)
         STORE._stage(_dayreport_stamps_path())
         return {"path": path, "n": len(errs),
@@ -35185,18 +35222,34 @@ def _dayreport_write(day, force=False):
         return {"path": None, "n": 0, "written": False, "error": str(exc)}
 
 
+def _dayreport_days(now):
+    """The days a tick looks at: yesterday and today, and any day of the
+    week before yesterday that this computer has its own records for. A
+    computer that was off at six one evening and all the next day never
+    reported the first day before (Rainberry 11-27, a braces/profile
+    fault): by the next start-up "yesterday" had moved on."""
+    d0 = now.date()
+    days = []
+    for back in range(DAYREPORT_BACKFILL_DAYS, 1, -1):
+        day = (d0 - datetime.timedelta(days=back)).isoformat()
+        if (os.path.exists(STORE.error_log.path(day))
+                or os.path.exists(STORE.activity_log.path(day))):
+            days.append(day)
+    return days + [(d0 - datetime.timedelta(days=1)).isoformat(),
+                   d0.isoformat()]
+
+
 def _dayreport_tick():
-    """Today's after six, yesterday's once the day has turned -- each only
+    """Today's after six, earlier days once the day has turned -- each only
     when its errors changed since it was last written."""
     now = datetime.datetime.now()
     today = now.date().isoformat()
-    yday = (now.date() - datetime.timedelta(days=1)).isoformat()
     try:
         with open(_dayreport_stamps_path(), "r", encoding="utf-8") as fh:
             stamps = json.load(fh) or {}
     except (OSError, ValueError):
         stamps = {}
-    for day in (yday, today):
+    for day in _dayreport_days(now):
         errs = [r for r in _own_day(STORE.error_log, day)
                 if not _is_test_error(r)]
         if dayreportmod.due(day, today, now.hour, stamps.get(day),

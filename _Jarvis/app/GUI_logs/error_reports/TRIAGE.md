@@ -15,7 +15,8 @@ does not show up in it.
   `%LOCALAPPDATA%\JarvisTriage`. It never commits.
 
 - Each report is `<day>@<machine shard>.txt`, written by `backend/dayreport.py`
-  (after 18:00 for today, on the first tick of a new day for yesterday). It
+  (after 18:00 for today, on the first tick of a new day for yesterday,
+  and since `2026.11.30.1` for any day of the week before with records). It
   covers **one computer only**. If a machine never ran Jarvis that day, it has
   no report.
 - Read the raw shards as well: `GUI_logs/errors/<day>@<shard>.jsonl`. Older
@@ -40,6 +41,193 @@ does not show up in it.
 - To find what the person was doing, read the activity lines the report
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
+
+## Pass 36: 2026-12-01 (morning, scheduled), 11-30 08:50 to 12-01 08:50
+
+Covered: Bluebarry's 11-30 report (0 faults, 8 actions, build `2026.11.30.1 a926bfda`, so the backfill fix was running; no 11-29 or 11-30 shard). HEAD is now `e35da15b`, which commits pass 35's `2026.11.30.1` and brought Rain's 11-28 and 11-29 reports (read in pass 35). `git fetch` moved `origin/master` to `c37bf375` (Rain and TheShanri, 11-30 to 16:15). It brings only `Lab Figures/` poster work, with no report, stamp, shard or app code. Rain's stamps on origin still end at 11-29 and lack 11-27, so Rain has not yet started a build with the backfill fix. The cloud was not read. No code changed.
+
+Next pass: Bluebarry's 12-01 report. Then Rain's 11-27 (due at Rain's first start on `2026.11.30.1` or later, if that is by 12-04) and 11-30 and later, Homebarry's 11-28 and later, Isabella's (Mac and Blackbarry) 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-11-30T13:50Z`. Open: pass 34's item 1, pass 33's items 1 and 2, and pass 29's list. All are unchanged.
+
+## Pass 35: 2026-11-30 (morning, scheduled), 11-29 08:50 to 11-30 08:50
+
+Covered: HEAD is still `a926bfda`. Pass 34's section was left uncommitted in this file. `git fetch` moved `origin/master` to `82f4dd3b` (TheShanri and SkylerDY, 11-28 21:52 to 11-29 22:11). It brings Rain's 11-28 and 11-29 reports and stamps. The rest is lab figures (`KCNT1_DS_10Mice_IED_112826`), Seahorse and Sextant work (`2026.11.28.2`), `backend/er2/`, and Homebarry's Root Canal and bank files. No error shard came by git or sync. Bluebarry wrote no 11-29 report and has no 11-29 shard: Jarvis did not run here that day. The cloud, read only, from `2026-11-29T13:50Z` had 0 `errors` rows and 1 `activity` row (Rainberry `link.scope`, 00:16Z). One fix (`2026.11.30.1`).
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-27 | Rainberry (Rain) | 1 (pass 33) | **Never reported.** Rain's stamps go from 11-26 to 11-28. **Fixed** (1) |
+| 11-28 | Rainberry | 0 | 0 actions. Build `2026.11.28.2 4998bf50`, written 11-29 19:18 |
+| 11-29 | Rainberry | 0 | 0 actions. Same build and write time |
+
+1. **A day Jarvis was closed at six, followed by a day it never ran, got no report.** `_dayreport_tick` (`backend/app.py`) looked only at yesterday and today. Rain's Jarvis took the `braces/profile` fault on 11-27 at 14:00 local and was closed before 18:00. It stayed closed on 11-28, and next started on 11-29 at about 19:16. That start wrote 11-28 (yesterday) and 11-29 (today), but never 11-27. `dayreport.due`'s docstring already promises "an earlier day's whenever it is out of date (the computer was off at six...)". Only the tick fell short of that. Fix (`2026.11.30.1`, needs a restart): new `_dayreport_days` adds any day of the week before yesterday (`DAYREPORT_BACKFILL_DAYS = 7`) that has this computer's own error or activity file. The usual `due` stamp test then decides each day. A day with no records still gets no report. New `tools/check_dayreport_backfill.py`: with the old day list put back, 2 of its 8 checks FAIL (the missed day has no report). With the fix, all 8 pass. `tools/check_dayreport_race.py` and `tools/test_dayreport.py` still pass. Rain's 11-27 report will be written at Rain's first start after pulling, if that is by 12-04.
+
+Builds: Bluebarry `2026.11.28.1` (HEAD `a926bfda`). Rain is now on `2026.11.28.2 4998bf50`, the second machine with the day-report race fix. Homebarry `2026.11.27.1`, Daphne `2026.11.19.3`.
+
+Next pass: Bluebarry's 11-30 report. Then Rain's 11-27 (written by the fix once pulled) and 11-30 and later, Homebarry's 11-28 and later, Isabella's (Mac and Blackbarry) 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-11-30T13:50Z`. Open: pass 34's item 1 (start-up "stuck" rows), pass 33's items 1 (tool servers run the report loop) and 2 (Braces' first half-second), and pass 29's list. All are unchanged.
+
+## Pass 34: 2026-11-29 (morning, scheduled), 11-28 08:50 to 11-29 08:50
+
+Covered: HEAD is now `a926bfda` (maliajaff, 11-28 21:35). It commits pass 33's `2026.11.28.1` (the day-report race fix and `tools/check_dayreport_race.py`). `git fetch` left `origin/master` at HEAD, and the working tree is clean. HEAD's merges brought Bluebarry's 11-27 and 11-28 reports, Rain's 11-24 and 11-26, Homebarry's 11-24 to 11-27 (read in pass 33), and the **first report from Daphne Lyons's Mac** (`daphnes-air.home-2078`, 11-26). No new error shard came. The cloud, read only, from `2026-11-28T13:50Z` had 0 `errors` rows. It had 12 `activity` rows, all from Bluebarry, and the last was at 18:14Z. No code changed.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-26 | Daphne's Mac (`daphnes-air.home-2078`) | 0 | 0 actions. Build `2026.11.19.3 d81597fc`, ten days behind. No cloud row from it since at least 11-24 |
+| 11-27 | Bluebarry (Shahriar) | 0 | 7 actions. Build `2026.11.28.1 3ea03a06`, so the report was written by the race fix. No shard |
+| 11-28 | Bluebarry | 0 | 20 actions, same build. No shard. 3 "stuck" rows at 18:01Z (1) |
+
+1. **"Stuck" rows at start-up.** These were in the Seahorse view at 13:01 local: `GET /api/registry` 34.5 s, `POST /api/prefs` 34.2 s and `POST /api/csc/open` 32.5 s. They came 3 to 5 s after "Ready". All three waited while "Reading the recording list: merging every computer's records" ran. This is the same shape as Rain's start-ups in passes 27 and 29, and pass 24's lead. It is still not measured.
+
+Builds: Bluebarry runs `2026.11.28.1` (HEAD `a926bfda`), Rain `2026.11.24.1 c472756a`, Homebarry `2026.11.27.1 63701799`, Daphne `2026.11.19.3`. No `dayreport.write` fault has come since the fix, but only Bluebarry runs it.
+
+Next pass: Bluebarry's 11-29 report. Then Rain's 11-27 and later, Homebarry's 11-28 and later, Isabella's (Mac and Blackbarry) 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-11-29T13:50Z`. Open: pass 33's items 1 (tool servers run the report loop) and 2 (Braces' first half-second), and pass 29's list. All are unchanged.
+
+## Pass 33: 2026-11-28 (morning, scheduled), 11-27 08:50 to 11-28 08:50
+
+Covered: HEAD is now `3ea03a06` (maliajaff, 11-27 16:13). Its merges brought
+Rainberry's 11-24 and 11-26 reports. `git fetch` moved `origin/master` to
+`a14c5d75` (TheShanri and SkylerDY, 11-27 to 21:47). It brings the first
+reports by git from **Homebarry** (`home-14fe`, Shahriar at home), 11-24 to
+11-27, plus Seahorse film tools, `backend/er2/engine.py` and
+`backend/extraction.py`. Two error shards came by sync and are on disk:
+`2026-11-25@Isabellas-MacBook-Air.local.jsonl` and
+`2026-11-27@Rainberry.jsonl`. The cloud, read only, from `2026-11-24T13:50Z`
+(passes 30 to 32 skipped it): 6 `errors` rows, the same six faults below
+and no others. 3,100 `activity` rows: Isabella's Mac 1,438, Rainberry 880,
+Blackbarry 408, Homebarry 290, Bluebarry 69, DESKTOP-NR2H5O7 15. 225 of them
+are `client.error` ("stuck") rows. Floss was not read. One fix
+(`2026.11.28.1`) and one open item.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-24 | Rainberry (Rain) | 0 | 782 actions. Build `2026.11.24.1 c14179ef` |
+| 11-24 to 11-26 | Homebarry (`home-14fe`) | 0 | 0, 1 and 95 actions. Build `2026.11.24.1 058efc16` |
+| 11-24, 11-25 | Blackbarry (Isabella) | 0 `errors` rows | 257 and 151 actions in the cloud. No report by git since 11-23 |
+| 11-25 | Isabella's Mac | 4, 1 distinct | `braces/profile` "None of those channels could be read here.", set `bre1fa5fb2eb`, 22:15:55Z to 22:24:03Z. No report by git; shard and cloud. **Open** (2) |
+| 11-25 | DESKTOP-NR2H5O7 (Avery) | 0 `errors` rows | 15 actions in the cloud |
+| 11-26 | Rainberry | 0 | 0 actions. Build `2026.11.24.1 c472756a` |
+| 11-27 | Homebarry | 1 | `dayreport.write` "[WinError 2] ... `stamps@home-14fe.json.tmp` -> ..." at 18:00:12. Build `2026.11.27.1 63701799`. **Fixed** (1) |
+| 11-27 | Rainberry | 1 | The same `braces/profile` line, 19:00:10Z, same set. No report by git yet. **Open** (2) |
+| 11-27 | Bluebarry (Shahriar) | 0 | 7 actions, 15:18 to 16:16; no shard. No report yet: the server stopped before 18:00, so its first tick today writes it |
+| 11-24 to 11-28 | all | 0 | 225 "stuck" rows. Slow, not faults (3) |
+
+1. **Two writers of the day report raced on one scratch file.**
+   `_dayreport_write` (`backend/app.py`) wrote the report and
+   `stamps@<shard>.json` through a fixed `<file>.tmp`. When two writers run
+   at once, the first renames the scratch file, and the second's rename
+   finds it gone. That is the exact message. Nothing serialized writers. A
+   second Jarvis on the same computer (start.py takes the next port), the
+   Errors view's "write it now", and **any process that imports
+   `backend.app`** each start their own `barry-dayreport` loop, 90 s after
+   import. On Homebarry, three Seahorse pages started at 17:59:30, :32 and
+   :34 local. Each page shows its own "Indexing the analysis scripts" run,
+   with different start times and lengths (23.5, 24.3 and 25.7 s), so three
+   servers indexed separately. Origin's new film tools
+   (`tools/seahorse/film/render_film.py`, through `tools/ui_shots.py`
+   `serve`) start a private server in their own process, without
+   `BARRY_HARNESS_SERVER`. Three started together at about 17:58:40 would
+   all tick at about 18:00:10, the first tick to find 11-27 due. That is
+   the likely trio. Fix (`2026.11.28.1`, needs a restart):
+   `_dayreport_put` writes through a scratch name of each writer's own
+   (pid and a random tag, like `shards._write_json`). It also retries the
+   rename that Windows refuses while another process has the target open.
+   Both writers write the same day, so the last rename wins and nothing is
+   lost. New `tools/check_dayreport_race.py`:
+   - Part 1 runs a second writer to completion between the first one
+     writing its stamps and renaming them.
+   - Part 2 makes Windows refuse one rename.
+   - On the old code, 5 checks FAIL, one with the exact Homebarry message.
+     With the fix, all 10 pass. `tools/test_dayreport.py` still passes.
+
+   **The user's call:** should tools that run a private server set
+   `BARRY_HARNESS_SERVER`, or something narrower? These are
+   `tools/ui_shots.py`, the film tools that use it, and the lab scripts
+   that `from backend.app import app` (Beyond Lock Steps,
+   KCNT1_DS_Prelim). Today they run the report loop and the other
+   background loops. Their pages' activity and stalls are also logged as
+   the machine's real activity. Homebarry's cloud rows are almost all
+   headless pages: 107 `link.scope` with nothing else done, and 140 of its
+   142 "stuck" rows in the Seahorse view, 11-26 to 11-28.
+2. **Braces cannot draw, or search, the first half-second of a
+   recording.** All five `braces/profile` faults came seconds after set
+   `bre1fa5fb2eb` (KCNT1 m1604 s2, a VACC session) was opened. Braces
+   opens on row 0, which is stamped at 0.261 s. The viewer's curve asks for
+   `was ± window` (0.061 to 0.461 s). `profile_window` reads from
+   `max(0, t0 - PAD_S)` = 0. Then `span_csd` (`backend/braces.py:866`) sets
+   the wanted part to that clamped start `+ PAD_S`, which is 0.5 s. That
+   leaves 0.5 to 0.461 s, which is nothing. So `span_csd` returns None, and
+   the cluster's copy says "None of those channels could be read here." The
+   channels were read; the window is in the first half-second. Row 1
+   (0.290 s) fails the same way. The bench card's wider window still draws,
+   but starts at 0.5 s. **The aligning pass has the same trim**
+   (`find_peaks` keeps only `lo:hi`, `braces.py:1103`, and `event_template`
+   at :954). So candidates before 0.5 s are never considered. In this set,
+   rows 0 and 1 are the set's only two `no_peak` rows. Row `i`=3 moved
+   0.450 → 0.523 s (+73 ms, not flagged) into the first allowed stretch.
+   Across the 190 sets on disk, 17 stamps lie within 0.5 s plus reach of
+   a start. Seven were pushed just past 0.5 s: PTEN m5 s2 0.429 → 0.518
+   (three sets) and → 0.569 (one), m56 s8 0.338 → 0.533, m59 s11
+   0.352 → 0.549, and the m1604 row above. All but the m1604 row are
+   flagged ("near the edge" or "unlike the others"). This has been so since
+   `6bb57fc1` (11-03).
+   Left alone, because each fix changes what Braces measures near a start,
+   which is the user's decision. Options:
+   - (a) Use the caller's own start when the padding was clamped. The
+     first 0.5 s is then filtered with no margin, and the Butterworth's edge
+     ringing could become a "peak".
+   - (b) Keep the first half-second out, but say so: "Braces needs half a
+     second of recording before a window to filter it". Do not file that
+     as a fault (pass 25's question on handled refusals).
+   - (c) As (b), and flag those stamps "near the edge" instead of moving
+     them to the first sample after 0.5 s.
+
+   For VACC sessions the cluster runs its own copy of `braces.py`, so any
+   fix there arrives when that copy is updated.
+3. **"Stuck" rows.**
+   - Homebarry: 140 in the Seahorse view, all headless film or screenshot
+     pages (item 1). Not a person waiting.
+   - Rainberry: 18 in Xplorefinder on 11-27. One was "waiting 33 s ...
+     Working in Braces" at 19:01:53Z, just before the 274-call commit of
+     `bre1fa5fb2eb`. Also 10 in the ToolKit on 11-24.
+   - Blackbarry 16, Bluebarry 14, DESKTOP-NR2H5O7 10, Isabella's Mac 8.
+
+   Not measured; pass 24's lead stands.
+
+Builds: Bluebarry has HEAD `3ea03a06`. On disk it also has the other
+session's uncommitted Sextant and Seahorse work (`tools/sextant/run.py`,
+`web/js/seahorse*.js`, `web/seahorse.css`, `web/seahorse/sextant/*`), which
+this pass did not touch. It also has this pass's `2026.11.28.1`
+(`backend/app.py`: `_dayreport_put` and the two calls to it in
+`_dayreport_write`; `CHANGELOG.md`; `tools/check_dayreport_race.py`). Rain
+runs `2026.11.24.1 c472756a`, Homebarry `2026.11.27.1 63701799`. Isabella's
+Mac on 11-25 is unknown, since no report came. The braces fault is in code
+from 11-03, so every build has it.
+
+Next pass: Bluebarry's 11-27 and 11-28 reports. Then Rain's 11-27,
+Homebarry's 11-28, and Isabella's (Mac and Blackbarry) 11-24 and later.
+Then Samara's and Strawbarry's when git brings them. Then `git fetch`, then
+the cloud from `2026-11-28T13:50Z`. A `dayreport.write` "[WinError 2]" on a
+build at or after `2026.11.28.1` would mean the fix failed. Before that build
+it is the old code. `braces/profile` "None of those channels could be read
+here." will recur whenever a set whose first stamp is before about 0.3 s is
+opened, until item 2 is decided. Open: items 1 (tool servers) and 2
+(Braces' first half-second) above; pass 29's list, unchanged.
+
+## Pass 32: 2026-11-27 (morning, scheduled), 11-26 08:50 to 11-27 08:50
+
+Covered: Bluebarry's 11-26 report (0 faults, 0 actions, build `2026.11.24.1 b4fe3377`; no 11-26 shard). `git fetch` left `origin/master` at `058efc16`, so no other machine's report or shard arrived; HEAD is still `21774364`. The cloud was not read. No code changed.
+
+Next pass: Bluebarry's 11-27 report; Rain's, Isabella's (Mac and Blackbarry) and Samara's 11-24 and later; Strawbarry's 11-20 and later when git brings them; the cloud from `2026-11-24T13:50Z`. Every open item from pass 29 stands unchanged.
+
+## Pass 31: 2026-11-26 (morning, scheduled), 11-25 08:50 to 11-26 08:50
+
+Covered: Bluebarry's 11-25 report (0 faults, 16 actions, build `2026.11.24.1 b4fe3377`; no 11-24 or 11-25 shard) and, by HEAD's merges (HEAD `21774364`), Isabella's Mac 11-24 report (0 faults, 858 actions, build `2026.11.24.1 5fdc7ced`). `git fetch` moved `origin/master` to `058efc16`; it brings PTEN manuscript handoff code under `Barry Playground/` but no report, shard or app code. The cloud was not read. No code changed.
+
+Next pass: Bluebarry's 11-26 report; Rain's, Isabella's (Mac and Blackbarry) and Samara's 11-24 and later; Strawbarry's 11-20 and later when git brings them; the cloud from `2026-11-24T13:50Z`. Every open item from pass 29 stands unchanged.
+
+## Pass 30: 2026-11-25 (morning, scheduled), 11-24 08:50 to 11-25 08:50
+
+Covered: Bluebarry's 11-24 report (0 faults, 48 actions, build `2026.11.24.1 8528bd44`; no 11-24 shard). HEAD is `1fc9aa72`; its merges brought Blackbarry's (`lcom549913-e62b`, Isabella) 11-19 to 11-23 reports: 0 faults, 0/6/0/0/521 actions, builds `2026.11.18.2` then `2026.11.23.1`. `git fetch` moved `origin/master` to `6ecec712`; it brings curation, event-bank, prefs and session files but no report, shard or app code. The cloud was not read this pass. No code changed.
+
+Next pass: Bluebarry's 11-25 report; Rain's, Isabella's (Mac and Blackbarry) and Samara's 11-24 and later; Strawbarry's 11-20 and later when git brings them; the cloud from `2026-11-24T13:50Z`. Every open item from pass 29 stands unchanged.
 
 ## Pass 29: 2026-11-24 (morning, scheduled), 11-23 08:50 to 11-24 08:50
 

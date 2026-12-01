@@ -84,6 +84,10 @@ BARRY.views.seahorse = (function () {
   const typeOfInst = (key) => { const i = instOf(key); return i ? (i.type || i.key) : key; };
   const isRide = () => !!(S.play && S.play.kind === 'ride');
   const isEvent = () => !!(S.play && S.play.kind === 'event');
+  const isStory = () => !!(S.play && S.play.kind === 'story');
+  const isSext = () => !!(S.play && S.play.kind === 'sextant');
+  /* a ride or a story has the stage to itself: the navigator and the tools step away */
+  const cinematic = () => isRide() || isStory() || isSext();
   function regionOfLayer(k) {
     if (!k) return null;
     if (/^(oml|mml|iml|gcl)/.test(k) || k === 'hil') return 'dg';
@@ -93,7 +97,7 @@ BARRY.views.seahorse = (function () {
     if (k === 'sub' || k === 'pros') return 'sub';
     return null;
   }
-  function refText(k) { return (S.kb && S.kb.refs[k]) || (S.rides && S.rides.refs[k]) || k; }
+  function refText(k) { return (S.kb && S.kb.refs[k]) || (S.rides && S.rides.refs[k]) || (BARRY.shStory && BARRY.shStory.REFS[k]) || (BARRY.shSextant && BARRY.shSextant.REFS[k]) || k; }
   /* "Wong RKS, Traub RD (1983) ..." -> "Wong & Traub 1983"; three or more
      authors -> "Amaral et al. 2007". */
   function refShort(k) {
@@ -130,13 +134,15 @@ BARRY.views.seahorse = (function () {
 
   /* ==================================================================
      The palette. Regions are clay in 3D and the accent bar of their box in
-     the circuit; layers and cells are data (kb.json). One plate: the
-     dentate in teal-blues, CA3 brick, CA2 terracotta, CA1 rose, the
-     subiculum sand, the entorhinal cortex blue (medial) and orchid
-     (lateral), the para-hippocampal rim in lavender and stone.
+     the circuit; layers and cells are data (kb.json). One plate, the KCNT1
+     poster's (v8, 2026-11-26): CA1 green, the dentate's granule cell blades
+     pink (the lower blade lighter), the hilus amber like its SST cells, PV
+     cells blue; around them CA3 teal, CA2 sea green, the subiculum sand,
+     the entorhinal cortex blue (medial) and periwinkle (lateral), the
+     para-hippocampal rim in stone.
      ================================================================== */
-  const REGION_COLORS = { DG: '#3d9a8f', CA1: '#cc5f80', CA2: '#d98a63', CA3: '#bd4e52', SUB: '#d2b06c', ProS: '#c4a364',
-    ENTl: '#c785b0', ENTm: '#5f8acb', PRE: '#a196cc', POST: '#968bc4', PAR: '#8d9ccc', PERI: '#b3b292', ECT: '#a7a68c', VISpor: '#86aab4' };
+  const REGION_COLORS = { DG: '#e5838a', CA1: '#9fd062', CA2: '#7cc6a2', CA3: '#45b0a8', SUB: '#d2b06c', ProS: '#c4a364',
+    ENTl: '#8f8fe0', ENTm: '#5f8acb', PRE: '#a9a6b9', POST: '#9d9aae', PAR: '#b3b0c3', PERI: '#b3b292', ECT: '#a7a68c', VISpor: '#86aab4' };
   /* the circuit's boxes (kb region keys) in the same colors */
   const SCHEM_COLORS = { ctx: '#a9b2ae', per: REGION_COLORS.PERI, por: REGION_COLORS.VISpor, lec2: REGION_COLORS.ENTl, mec2: REGION_COLORS.ENTm,
     ec3: '#9aa3cb', ec5: '#8c95b8', dg: REGION_COLORS.DG, ca3: REGION_COLORS.CA3, ca2: REGION_COLORS.CA2, ca1: REGION_COLORS.CA1,
@@ -288,18 +294,20 @@ BARRY.views.seahorse = (function () {
     };
   }
   /* Load what is not here yet, behind the window; then build what needs it. */
-  async function need(names, title, sub) {
+  async function need(names, title, sub, o) {
     const want = names.filter((n) => n === 'three' ? !S.three : n === 'rides.json' ? !S.rides : !S.blobs[n]);
     if (!want.length) return true;
-    if (S.loading) { await S.loading; return need(names, title, sub); }
+    if (S.loading) { await S.loading; return need(names, title, sub, o); }
     let release;
     S.loading = new Promise((r) => { release = r; });
-    const win = loadingWindow(title, sub, want);
+    // quiet: in the background, no window (Sextant's later volumes, 2026-11-28)
+    const nop = () => {};
+    const win = o && o.quiet ? { start: nop, bytes: nop, done: nop, building: nop, close: nop, fail: nop } : loadingWindow(title, sub, want);
     try {
       for (const n of want) {
         win.start(n);
         if (n === 'three') {
-          S.three = await import('./seahorse3d.js?v=5');
+          S.three = await import('./seahorse3d.js?v=8');
           win.bytes(n, 700000, 700000);
         } else if (n === 'rides.json') {
           S.rides = await getJSON('rides.json');
@@ -555,7 +563,7 @@ BARRY.views.seahorse = (function () {
     const nav = $('.sh-nav');
     if (!nav) return;
     nav.innerHTML = '';
-    nav.classList.toggle('away', isRide());
+    nav.classList.toggle('away', cinematic());
     const now = ladderNow();
     const lad = el('div', { class: 'sh-ladder sh-glass', role: 'group', 'aria-label': 'How close' });
     (LADDERS[S.mode] || []).forEach(([k, words, tip], i) => {
@@ -609,7 +617,7 @@ BARRY.views.seahorse = (function () {
     const t = $('.sh-tools');
     if (!t) return;
     t.innerHTML = '';
-    t.classList.toggle('away', isRide());
+    t.classList.toggle('away', cinematic());
     if (S.mode === 'schematic') return;
     t.appendChild(UI.button({ icon: 'sliders', text: 'View', cls: 'sh-view-btn', title: 'What the stage shows', onclick: (e) => openViewSheet(e.currentTarget) }));
     t.appendChild(UI.button({ icon: 'frame', cls: 'icon', aria: 'Recenter', title: 'Recenter the view', onclick: recenter }));
@@ -668,6 +676,7 @@ BARRY.views.seahorse = (function () {
      ================================================================== */
   async function setMode(m) {
     if (isRide() && m !== '3d') stopPlay();
+    if ((isStory() || isSext()) && !S.play.moving && m !== S.mode) stopPlay();       // you took the wheel: the story ends
     UI.closeAll();
     const changed = S.mode !== m;
     S.mode = m;
@@ -693,7 +702,7 @@ BARRY.views.seahorse = (function () {
       if (!ok2) return;
       S.stage.setView('slice');
       S.stage.setSliceMode(S.slice.layer);
-      S.stage.mini = S.slice.mini;
+      S.stage.mini = S.slice.mini && !isStory() && !isSext();
       if (!S.slice.C) sliceZoom('hippocampus'); else pushSlice();
       ensureCrowd();
     }
@@ -761,7 +770,7 @@ BARRY.views.seahorse = (function () {
     renderRail();
   }
   function applyCut() {
-    if (!S.stage || S.mode !== '3d' || isRide()) return;
+    if (!S.stage || S.mode !== '3d' || cinematic()) return;
     if (S.level === 'brain') S.stage.setCut({ kind: 'none' });
     else if (S.level === 'slab') S.stage.setCut({ kind: 'slab', pos: S.cut.pos, thick: 300 });
     else S.stage.setCut({ kind: S.cut.kind, pos: S.cut.pos });
@@ -771,7 +780,7 @@ BARRY.views.seahorse = (function () {
   function placeMini() {
     const f = $('.sh-miniframe'), cap = $('.sh-minicap');
     if (!f) return;
-    const on = S.mode === 'slice' && S.slice.mini && S.stage && S.stage.view === 'slice' && S.stage.miniRect;
+    const on = S.mode === 'slice' && S.slice.mini && S.stage && S.stage.view === 'slice' && S.stage.miniRect && !isStory() && !isSext();
     f.classList.toggle('on', !!on);
     cap.classList.toggle('on', !!on);
     if (!on) return;
@@ -935,6 +944,8 @@ BARRY.views.seahorse = (function () {
     clearTimeout(camT);
     camT = setTimeout(updateHere, 160);
     if (S.mode === 'slice') syncLadder();
+    if (isStory()) { storyOverlay(true); return; }
+    if (isSext()) { sextOverlay(true); return; }
     const lb = $('.sh-labels');
     if (lb && S.mode === '3d') lb.classList.add('moving');
     clearTimeout(labT);
@@ -942,6 +953,7 @@ BARRY.views.seahorse = (function () {
   }
   function onStageFrame() {
     if (isRide()) updateRideTag();
+    else if (isStory()) placeStoryWords();
     else placeSelTag();
   }
   /* What sits at the middle of the view: the "you are here" of the map. */
@@ -1002,7 +1014,7 @@ BARRY.views.seahorse = (function () {
     box.innerHTML = '';
     S.labelPos = new Map();
     const B = stageBox();
-    if (!B || !S.stage || S.mode === 'schematic' || !S.volumesUp || isRide()) { placeSelTag(); return; }
+    if (!B || !S.stage || S.mode === 'schematic' || !S.volumesUp || cinematic()) { placeSelTag(); return; }
     const placed = panelBoxes(B);
     const put = (x, y, text, cls, w0, kids) => {
       const w = w0 || text.length * 6.6 + 10, h = 18;
@@ -1341,7 +1353,8 @@ BARRY.views.seahorse = (function () {
     markReach();
   }
   /* Paint the selection, the hover and any event into the sections. */
-  const SINK = '#d8453a', SOURCE = '#3a76d6';
+  /* sinks blue, sources red: the KCNT1 poster's convention (v8), and Jarvis's */
+  const SINK = '#3a76d6', SOURCE = '#d8453a';
   function applyHighlights() {
     if (!S.stage || !S.volumesUp) return;
     const acc = hexRgb(tok('--accent', '#e5a823'));
@@ -1374,6 +1387,19 @@ BARRY.views.seahorse = (function () {
       const sink = hexRgb(SINK), src = hexRgb(SOURCE);
       P.sink.forEach((k) => { const c = codeOf(k); if (c) pulse.set(c, sink.concat(0.7)); });
       (P.source || []).forEach((k) => { const c = codeOf(k); if (c) pulse.set(c, src.concat(0.45)); });
+    } else if (P && P.kind === 'story') {
+      // the story: recorded zones in ember (how far each is from its quiet self), or the model's
+      // sink and source, or the loop's burning cut face; everything else steps back
+      const R = BARRY.shStory;
+      const put = (k, lv) => { const c = codeOf(k), a = R.alphaOf(lv); if (c && a) pulse.set(c, R.ramp(lv).concat(Math.min(0.88, a))); };
+      if (P.stop && P.stop.measure) P.D.zones.forEach((z) => z.layers.forEach((k) => put(k, P.levels[z.key] || 0)));
+      else if (P.extra) for (const [k, lv] of P.extra) put(k, lv);
+      else if (P.modelPaint) {
+        const sink = hexRgb(SINK), src = hexRgb(SOURCE);
+        for (const [k, v] of P.modelPaint) { const c = codeOf(k); if (c && Math.abs(v) > 0.04) pulse.set(c, (v < 0 ? sink : src).concat(Math.min(0.92, 0.4 + Math.abs(v) * 0.8))); }
+      }
+      if (P.light != null) { const c = codeOf('hil'); if (c) pulse.set(c, hexRgb(LIGHT).concat(0.16 + 0.64 * P.light)); }
+      dimRest = !!(P.stop && (P.stop.measure || P.model || P.extra || P.light != null));
     }
     S.stage.setHighlights({ lam, allen, pulse, dimRest });
     if (P && P.kind === 'event' && S.stage.setPulse) S.stage.setPulse(1);
@@ -1390,6 +1416,7 @@ BARRY.views.seahorse = (function () {
   function schemKind() {
     if (S.schemPick !== 'auto') return S.schemPick;
     if (S.mode === 'schematic') return S.schemFullPick || 'circuit';
+    if (isStory() && S.play.stop) return S.play.stop.map || 'dentate';
     if (S.sel && S.sel.type === 'cell' && !isRide()) return 'cell';
     if (S.play && (S.play.kind === 'event' || ['ds1', 'ds2', 'dentate'].includes(S.play.key))) return 'dentate';
     if (S.mode === '3d' && S.level === 'slab') return 'dentate';
@@ -1496,7 +1523,7 @@ BARRY.views.seahorse = (function () {
      Cards: one system. A sticky head (kicker, name), a lede, the things
      you can do, then sections that fold (remembered by their heading).
      ================================================================== */
-  const FOLDED = new Set(['References', 'Sources', 'The crowd', 'Method']);
+  const FOLDED = new Set(['References', 'Sources', 'The crowd', 'Method', 'Every stop', 'The recording']);
   function showCard(sel) {
     if (S.quiz && S.quiz.open && !(sel && sel.type === 'quiz')) S.quiz.open = false;
     const card = $('.sh-card');
@@ -1526,6 +1553,8 @@ BARRY.views.seahorse = (function () {
     if (sel.type === 'views') return renderViews(card, sel);
     if (sel.type === 'quiz') return renderQuiz(card);
     if (sel.type === 'event') return renderEventCard(card);
+    if (sel.type === 'story') return renderStoryCard(card);
+    if (sel.type === 'sextant') return renderSextantCard(card);
     if (sel.type === 'allen') return renderAllen(card, sel);
     return renderAbout(card);
   }
@@ -1973,7 +2002,9 @@ BARRY.views.seahorse = (function () {
   }
   function syncProbe() {
     if (!S.stage) return;
-    const pr = S.probe.on ? probeForStage() : null;
+    if (isSext()) { sextStage(S.play); updateLabels(); return; }
+    // a story draws its own probe (the recorded one) on the section
+    const pr = S.probe.on && !isStory() ? probeForStage() : null;
     // the ribbon beside the shank: each contact in its layer's color
     if (pr && S.blobs['brain50.shb.gz']) pr.ribbon = contactLayers().map((k) => (k ? lamColor(k) : null) || '#8a8a8a');
     S.stage.setProbe(pr);
@@ -1987,6 +2018,7 @@ BARRY.views.seahorse = (function () {
   }
   const probeSave = () => ({ on: S.probe.on, ap: S.probe.ap, ml: S.probe.ml, depth: S.probe.depth, angML: S.probe.angML, angAP: S.probe.angAP });
   function onProbeDrag(ccf, end) {
+    if (isSext() && S.play.review) { sextDrag(ccf, end); return; }
     if (end) { store.set({ probe: probeSave() }); select({ type: 'probe' }); return; }
     if (!ccf) return;
     // keep the angle, slide the tip: the entry follows along the shank
@@ -2282,13 +2314,16 @@ BARRY.views.seahorse = (function () {
       syncPaths();
     }
     if (p.kind === 'event') { stopEventAnim(); if (S.stage && S.stage.setPulse) S.stage.setPulse(null); }
+    if (p.kind === 'story') endStory(p);
+    if (p.kind === 'sextant') endSextant(p);
     S.play = null;
-    if (p.kind === 'event') applyHighlights();      // the sink and source paint goes with the event
+    if (p.kind === 'event' || p.kind === 'story') applyHighlights();      // the paint goes with it
     hideInset();
-    // an event's model panel belongs to the event: give the card back
-    if ($('.sh-card .sh-lam') && !(S.quiz && S.quiz.open)) showCard(S.sel);
+    // an event's model panel and a story's card belong to them: give the card back
+    if (($('.sh-card .sh-lam') || $('.sh-card .sh-story-head') || $('.sh-card .sh-sext-head')) && !(S.quiz && S.quiz.open)) showCard(S.sel);
     const rt = $('.sh-ridetag'); if (rt) rt.remove();
     showExtras();
+    if (p.kind === 'story' || p.kind === 'sextant') { syncProbe(); placeMini(); renderNav(); renderTools(); renderDock(); renderRail(); applyCut(); updateLabels(); }
     if (!quiet) {
       S.focus = S.sel ? focusFor(S.sel) : null;
       applyFocusAll();
@@ -2559,6 +2594,1621 @@ BARRY.views.seahorse = (function () {
   }
 
   /* ==================================================================
+     Stories: one recorded event told click by click (seahorse_story.js).
+     On the probe, the section is painted from the recording itself; beyond
+     it, the 3D stage draws our hypothesis. The stage goes dark for it, and
+     nothing moves on to the next stop without a click.
+     ================================================================== */
+  const ST = () => BARRY.shStory;
+  const STORY_SPEEDS = [[0.05, '1/20'], [0.2, '1/5'], [0.5, '1/2'], [1, 'Real time'], [2, '2×']];
+  const COOL = '#6fd3ff';                // the septum's pacing
+  const LIGHT = '#4f9dff';               // the light on the hilus
+  const EMBER = (lv) => 'rgb(' + ST().ramp(lv).join(',') + ')';
+  const fmtStoryT = (t, span) => (t < -0.0049 ? '−' : '') + Math.abs(t).toFixed(span > 12 ? 1 : 2) + ' s';
+  async function startStory(key, o) {
+    o = o || {};
+    const story = ST().stories().find((s) => s.key === key);
+    if (!story) return;
+    if (!o.fromTour) endTour();
+    stopPlay(true);
+    UI.closeAll();
+    const ok = await need(['three', 'mesh_brain.shb.gz', 'mesh_hpf.shb.gz', 'mesh_lamina.shb.gz', 'cells.shb.gz', 'brain50.shb.gz', 'hip20.shb.gz', 'fine10.shb.gz'],
+      'Getting the seizure ready', 'The section the probe went through, the hippocampus around it, and the whole brain beyond.');
+    if (!ok) return;
+    let D = S.storyData && S.storyData[key];
+    if (!D) {
+      try { D = await getJSON(story.data); } catch (err) {
+        toast('The story\'s recording is missing (web/seahorse/' + story.data + '). Build it with: python tools/seahorse/story_m459.py', 'err');
+        return;
+      }
+      S.storyData = Object.assign(S.storyData || {}, { [key]: D });
+    }
+    // the card's picture of the probe; the story still plays without it, and says how to build it
+    if (story.blob && !S.blobs[story.blob]) {
+      try { S.blobs[story.blob] = unpack(await gunzip(await fetchBytes(story.blob))); } catch (err) {
+        toast('The probe\'s picture is missing (web/seahorse/' + story.blob + '). Build it with: python tools/seahorse/story_m459.py', 'err');
+      }
+    }
+    const P = { kind: 'story', key, story, D, B: (story.blob && S.blobs[story.blob]) || null, i: -1, stop: null, t: 0, speed: 1, paused: true, held: false,
+                levels: {}, extra: null, fxN: {}, timers: [], words: [], moving: false, speeds: {}, seq: 0, pic: null };
+    P.geo = storyGeo(story, D);
+    S.play = P;
+    allenCentres();
+    // the 3D stops cut the hippocampus open at the probe: get those programs compiled now, in the
+    // background, while the first stops play in the section; and the story keeps full resolution
+    if (S.stage && S.stage.prewarm) S.stage.prewarm({ kind: 'coronal', pos: P.geo.ap });
+    if (S.stage && S.stage.holdFull) S.stage.holdFull(true);
+    await runStop(o.at || 0);
+    startStoryClock();
+  }
+  /* Where each recorded zone sits on a probe line through the atlas's section:
+     its layers, top to bottom, sampled along the shank. */
+  function storyGeo(story, D) {
+    const ap = story.probe.ap, ml = story.probe.ml;
+    const codeZone = new Map();
+    D.zones.forEach((z) => z.layers.forEach((k) => { const l = lamOf(k); if (l) codeZone.set(l.code, z.key); }));
+    const zones = {};
+    for (let dv = 900; dv <= 3400; dv += 10) {
+      const zk = codeZone.get(sampleAt(ap, dv, ml).lam);
+      if (!zk) continue;
+      const z = zones[zk] || (zones[zk] = { dv0: dv, dv1: dv + 10 });
+      z.dv0 = Math.min(z.dv0, dv); z.dv1 = Math.max(z.dv1, dv + 10);
+    }
+    // a zone the atlas misses here keeps the place it has on the measured line (AP -1.80, ML 1.40 mm)
+    const FALLBACK = { ca1o: [1420, 1600], ca1r: [1600, 2000], supd: [2000, 2160], supp: [2160, 2230], supg: [2230, 2340],
+                       hil: [2340, 2520], infg: [2520, 2600], infp: [2600, 2670], infd: [2670, 2790] };
+    D.zones.forEach((z) => { if (!zones[z.key] && FALLBACK[z.key]) zones[z.key] = { dv0: FALLBACK[z.key][0], dv1: FALLBACK[z.key][1] }; });
+    const vals = Object.values(zones);
+    const top = Math.min(...vals.map((z) => z.dv0)), bottom = Math.max(...vals.map((z) => z.dv1));
+    // the sorted unit: its contact's place inside its zone
+    const uz = D.zones.find((z) => D.unit.csc >= z.csc[0] && D.unit.csc <= z.csc[1]);
+    const g = uz && zones[uz.key];
+    const unitDv = g ? g.dv0 + (g.dv1 - g.dv0) * ((D.unit.csc - uz.csc[0] + 0.5) / (uz.csc[1] - uz.csc[0] + 1)) : null;
+    return { ap, ml, zones, top, bottom, unitDv };
+  }
+  /* Allen structures' middles (CCF um) on each side, from the 50 um labels, in
+     one pass: the septum, the cortex the discharge reaches, the thalamus, the brainstem. */
+  const ALLEN_IDS = { MS: 564, MOp: 985, SSp: 322, AUD: 247, VISp: 385, RSP: 254, ACA: 31, TH: 549, MB: 313, P: 771, MY: 354 };
+  let allenC = null;
+  function allenCentres() {
+    if (allenC) return allenC;
+    const B = S.blobs['brain50.shb.gz'];
+    if (!B) return {};
+    const st = B.header.structures, names = Object.keys(ALLEN_IDS), ids = names.map((n) => ALLEN_IDS[n]);
+    const slot = new Int16Array(st.length).fill(-1);
+    st.forEach((s, i) => { const hit = ids.findIndex((id) => s.id === id || (s.path || []).includes(id)); if (hit >= 0) slot[i] = hit; });
+    const acc = new Float64Array(ids.length * 8), L = B.arrays.labels;
+    for (let i = 0; i < 264; i++) for (let j = 0; j < 160; j++) {
+      const row = (i * 160 + j) * 228;
+      for (let k = 0; k < 228; k++) {
+        const s = slot[L[row + k]];
+        if (s < 0) continue;
+        const o = (s * 2 + (k * 50 + 25 >= 5700 ? 0 : 1)) * 4;
+        acc[o]++; acc[o + 1] += i; acc[o + 2] += j; acc[o + 3] += k;
+      }
+    }
+    allenC = {};
+    names.forEach((n, s) => {
+      const get = (side) => { const o = (s * 2 + side) * 4, c = acc[o]; return c ? [acc[o + 1] / c * 50 + 25, acc[o + 2] / c * 50 + 25, acc[o + 3] / c * 50 + 25] : null; };
+      const r = get(0), l = get(1);
+      allenC[n] = { r, l, m: r && l ? [(r[0] + l[0]) / 2, (r[1] + l[1]) / 2, 5700] : (r || l) };
+    });
+    return allenC;
+  }
+  const allenW = (name, side) => { const c = (allenCentres()[name] || {})[side || 'r']; return c ? S.three.W(c[0], c[1], c[2]) : null; };
+  const hpfW = (k, side) => { const c = S.stage && S.stage.centroid('hpf', k, true); return c && side === 'l' ? [-c[0], c[1], c[2]] : c; };
+  const geoW = (P, dv) => S.three.W(P.geo.ap, dv, P.geo.ml);
+
+  async function runStop(i) {
+    const P = S.play;
+    if (!P || P.kind !== 'story') return;
+    const stops = P.story.stops;
+    i = Math.max(0, Math.min(stops.length - 1, i));
+    clearStoryFx(P);
+    const st = stops[i];
+    P.i = i; P.stop = st; P.seq++;
+    const seq = P.seq;
+    P.levels = {}; P.extra = null; P.fxN = {}; P.bump = {}; P.fxT0 = performance.now(); P.drawAt = 0; P.schemAt = 0;
+    P.paintSig = null; P.paintAt = 0; P.schemSig = null; P.timeText = null;
+    if (st.clip) {
+      P.t = st.clip[0];
+      P.speed = P.speeds[st.key] || st.speed || 1;
+      P.paused = false; P.held = false;
+      // a still picture where motion is unwelcome: the clip's busiest moment
+      if (reducedMotion()) { P.t = storyPeak(P, st); P.paused = true; P.held = true; }
+    } else { P.t = 0; P.paused = false; P.held = true; }
+    P.model = st.model ? storyModel(st.model) : null;
+    // the rail: the map lit for this stop, and the story's card
+    S.focus = { cells: new Set(), regionKeys: new Set((st.focus || {}).regions || []), conns: new Set((st.focus || {}).conns || []), layers: new Set() };
+    renderDock();
+    showCard({ type: 'story' });
+    renderRail();
+    P.moving = true;
+    try { await storyView(P, st); } finally { P.moving = false; }
+    if (S.play !== P || P.seq !== seq || !S.stage) return;
+    S.stage.setDark(true);
+    S.stage.mini = false;
+    if (S.stage.setPulse) S.stage.setPulse(1);
+    if (S.stage.setPulseSide) S.stage.setPulseSide(1);      // the probe was in the right hemisphere
+    placeMini();
+    syncProbe();
+    // the cells this stop is about stand out; the rest step back
+    const types = (st.focus || {}).cells || [];
+    if (types.length && S.mode !== 'schematic') S.stage.focus({ cells: new Set(types.flatMap((t) => instancesOfType(t))), regions: new Set(), layers: new Set() });
+    else S.stage.focus(null);
+    P.words = storyWords(P, st);
+    renderNav();
+    renderTools();
+    applyHighlights();
+    storyOverlay(true);
+    updateLabels();
+  }
+  function storyGo(i) { const P = S.play; if (P && P.kind === 'story') runStop(i); }
+  function storyNext() {
+    const P = S.play;
+    if (!P || P.kind !== 'story') return;
+    if (P.i >= P.story.stops.length - 1) stopPlay(); else runStop(P.i + 1);
+  }
+  /* The view a stop asks for: the section through the probe (gliding, not
+     jumping, from one framing to the next), or the 3D hippocampus or brain. */
+  async function storyView(P, st) {
+    const v = st.view;
+    if (v === 'probe' || v === 'dentate') {
+      const fr = storyFrame(P, v);
+      const ap = fr.C[0];
+      const same = S.mode === 'slice' && S.slice.plane === 'coronal' && Math.abs(S.slice.pos - ap) < 1 && !S.slice.tiltA && !S.slice.tiltB && !S.slice.custom;
+      S.slice.plane = 'coronal'; S.slice.pos = ap; S.slice.tiltA = 0; S.slice.tiltB = 0; S.slice.custom = null;
+      if (S.mode !== 'slice') { S.slice.C = fr.C; S.slice.k = fr.k; await setMode('slice'); }
+      else await glideSlice(fr.C, fr.k, same ? 900 : 0);
+      return;
+    }
+    const lv = v === 'hpf' ? 'hpf' : 'brain';
+    if (S.mode !== '3d') { S.level = lv; await setMode('3d'); }
+    else if (S.level !== lv) await setLevel(lv);
+    if (!S.stage) return;
+    // the hippocampus is cut open at the probe's section; the brain is whole
+    S.stage.setCut(lv === 'brain' ? { kind: 'none' } : { kind: 'coronal', pos: P.geo.ap });
+    const cam = storyCam(P, v);
+    if (cam) S.stage.fly(cam.pos, cam.target, 1700);
+  }
+  /* Where the camera stands for a 3D stop: far enough back to see the whole
+     of what the stop is about, aimed a little low so it sits above the dock
+     (the 3D camera sees 35 degrees top to bottom). */
+  function storyCam(P, v) {
+    const aim = (target, dir, d) => {
+      const n = Math.hypot(...dir);
+      return { pos: target.map((x, i) => x + dir[i] / n * d), target };
+    };
+    if (v === 'hpf') return aim([2.6, -0.8, 1.5], [0.72, 0.5, -0.48], 14.5);          // the right hippocampal formation, cut at the probe
+    if (v === 'brain-septum') return aim([1.4, -0.9, 0.3], [0.9, 0.36, -0.25], 17);     // the septum, the dentate, the entorhinal cortex
+    if (v === 'brain') return aim([0, -1.4, 0.2], [0.82, 0.42, 0.38], 27);              // the whole brain from the right, a little behind
+    return null;
+  }
+  /* The middle of some layers where a coronal plane crosses them (right side, CCF um). */
+  const planeC = new Map();
+  function planeCentre(keys, ap) {
+    const id = keys.join(',') + '@' + ap;
+    if (planeC.has(id)) return planeC.get(id);
+    const codes = new Set(keys.map((k) => (lamOf(k) || {}).code).filter(Boolean));
+    let n = 0, d = 0, m = 0;
+    for (let ml = 5760; ml < 10200; ml += 20) for (let dv = 900; dv < 4600; dv += 20) { if (codes.has(sampleAt(ap, dv, ml).lam)) { n++; d += dv; m += ml; } }
+    const c = n ? [ap, d / n, m / n] : null;
+    planeC.set(id, c);
+    return c;
+  }
+  /* The loop's stations: the dentate, CA3 and CA1 where the probe's section crosses
+     them; the subiculum and the entorhinal cortex behind it. */
+  function loopPt(P, k) {
+    const lay = { DG: ['hil'], CA3: ['ca3sp'], CA1: ['ca1sp'] }[k];
+    const c = lay && planeCentre(lay, P.geo.ap);
+    return c ? S.three.W(c[0], c[1], c[2]) : hpfW(k);
+  }
+  /* The section's framing: the probe, top to bottom (or closer, on the dentate), in the room above the dock. */
+  function storyFrame(P, v) {
+    const g = P.geo;
+    const host = $('.sh-host').getBoundingClientRect();
+    const W = Math.max(240, host.width), H = Math.max(240, host.height);
+    const dock = $('.sh-dock');
+    const dockH = dock ? dock.getBoundingClientRect().height : 190;
+    const room = Math.max(180, H - dockH - 2 * 16 - 24);
+    const ap = g.ap;
+    let wUm, hUm, cx, cy;
+    if (v === 'dentate') { wUm = 2400; hUm = (g.zones.infd || { dv1: g.bottom }).dv1 - (g.zones.supd || { dv0: g.top }).dv0 + 420; cx = g.ml + 260; cy = ((g.zones.supd || { dv0: g.top }).dv0 + (g.zones.infd || { dv1: g.bottom }).dv1) / 2; }
+    else { wUm = 4400; hUm = g.bottom - g.top + 320; cx = g.ml + 300; cy = (g.top + g.bottom) / 2; }
+    const k = Math.max(wUm / (W * 0.94), hUm / room);
+    const yWant = 16 + room / 2;
+    return { C: [ap, cy + (H / 2 - yWant) * k, cx], k };
+  }
+  let glideRaf = 0;
+  const overlayNow = () => { if (isSext()) sextOverlay(true); else storyOverlay(true); };
+  function glideSlice(C1, k1, ms) {
+    cancelAnimationFrame(glideRaf);
+    const A = S.slice.custom || sliceAxes();
+    const C0 = S.slice.C ? S.slice.C.slice() : C1.slice(), k0 = S.slice.k || k1;
+    if (!S.stage || reducedMotion() || !ms) { S.slice.C = C1; S.slice.k = k1; pushSlice(); syncLadder(); overlayNow(); return Promise.resolve(); }
+    return new Promise((done) => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const u = Math.min(1, (now - t0) / ms);
+        const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        S.slice.C = C0.map((x, i) => x + (C1[i] - x) * e);
+        S.slice.k = Math.exp(Math.log(k0) + (Math.log(k1) - Math.log(k0)) * e);       // zoom evenly
+        if (S.stage) S.stage.setSlice({ N: A.N, U: A.U, V: A.V, C: S.slice.C, k: S.slice.k });
+        overlayNow();
+        if (u < 1) glideRaf = requestAnimationFrame(step);
+        else { glideRaf = 0; pushSlice(); syncLadder(); done(); }
+      };
+      glideRaf = requestAnimationFrame(step);
+    });
+  }
+  /* The model dentate spike (the gate stop): seahorse_phys.js's DS2, its sink held at its peak. */
+  function storyModel(key) {
+    const ev = BARRY.shPhys.EVENTS[key];
+    if (!ev) return null;
+    let cm = 1e-9, peak = 0;
+    for (let t = 0; t <= ev.ms; t += 0.5) for (const v of BARRY.shPhys.layerCsd(ev, t).values()) if (Math.abs(v) > cm) { cm = Math.abs(v); peak = t; }
+    return { ev, cm, peak };
+  }
+  function storyPeak(P, st) {
+    let best = st.clip[0], bv = -1;
+    for (let t = st.clip[0]; t <= st.clip[1]; t += 0.02) {
+      const lv = ST().zoneLevels(P.D, t, st.measure);
+      const s = Object.values(lv).reduce((a, b) => a + b, 0);
+      if (s > bv) { bv = s; best = t; }
+    }
+    return best;
+  }
+
+  /* the lights come back up: everything the story put on the stage goes */
+  function endStory(P) {
+    stopStoryClock();
+    cancelAnimationFrame(glideRaf);
+    P.seq++;
+    clearStoryFx(P);
+    if (S.stage) {
+      S.stage.setDark(false);
+      if (S.stage.setPulse) S.stage.setPulse(null);
+      if (S.stage.setPulseSide) S.stage.setPulseSide(0);
+      if (S.stage.holdFull) S.stage.holdFull(false);
+      S.stage.mini = S.slice.mini;
+      S.stage.focus(null);
+    }
+    ['.sh-story-over', '.sh-story-words'].forEach((q) => { const n = $(q); if (n) n.remove(); });
+    const svg = $('.sh-map svg');
+    if (svg && BARRY.shSchem.heat) BARRY.shSchem.heat(svg, new Map());
+    if (P.pic) { P.pic.ro.disconnect(); P.pic = null; }
+  }
+
+  /* ---------- the story's clock ---------- */
+  let stRaf = 0, stLast = 0;
+  function startStoryClock() {
+    cancelAnimationFrame(stRaf);
+    stLast = performance.now();
+    const tick = (now) => {
+      const P = S.play;
+      if (!P || P.kind !== 'story') { stRaf = 0; return; }
+      const dt = Math.min(100, now - stLast);
+      stLast = now;
+      try { storyTick(P, now, dt); } catch (err) { reportClientError('seahorse:story', err.message, err.stack); }
+      stRaf = requestAnimationFrame(tick);
+    };
+    stRaf = requestAnimationFrame(tick);
+  }
+  function stopStoryClock() { cancelAnimationFrame(stRaf); stRaf = 0; }
+  function storyTick(P, now, dt) {
+    const st = P.stop;
+    if (!st || P.moving && st.view !== 'probe' && st.view !== 'dentate') return;
+    if (st.clip && !P.paused) {
+      P.t += dt / 1000 * P.speed;
+      if (P.t >= st.clip[1]) { P.t = st.clip[1]; P.paused = true; syncStoryPlay(); if (!P.held) { P.held = true; renderDock(); } }
+    }
+    if (st.measure) {
+      // recorded: each zone's level now, with a short afterglow on screen so a 50 ms discharge still reads
+      const lv = ST().zoneLevels(P.D, P.t, st.measure);
+      const fall = Math.exp(-dt / 240);
+      for (const k in lv) P.levels[k] = P.paused ? lv[k] : Math.max(lv[k], (P.levels[k] || 0) * fall);
+    } else if (P.model) {
+      // the volley arrives, the sink holds long enough to be read, it fades, a rest
+      const M = P.model, ms = (now - P.fxT0) % 3200;
+      let t = null;
+      if (ms < 700) t = M.peak - 14 + 14 * (ms / 700);
+      else if (ms < 2000) t = M.peak;
+      else if (ms < 2600) t = M.peak + 20 * ((ms - 2000) / 600);
+      P.modelT = t;
+      const m = new Map();
+      if (t != null) for (const [k, v] of BARRY.shPhys.layerCsd(M.ev, t)) m.set(k, v / M.cm);
+      P.modelPaint = m;
+    }
+    if (st.fx && S.mode !== 'schematic' && S.stage) storyFx(P, now - P.fxT0);
+    // The section and the probe on it are repainted only when what they show has changed
+    // enough to see, at most 30 times a second. Repainted every frame, paused or not, they
+    // kept a laptop's graphics redrawing a still picture at 60 a second (11-25).
+    const sig = storySig(P);
+    if (sig !== P.paintSig && now - P.paintAt >= 32) {
+      P.paintSig = sig; P.paintAt = now;
+      applyHighlights();
+      paintStoryOverlay(P);
+    }
+    paintProbe(P);
+    if (now - P.drawAt > 33) { P.drawAt = now; syncStoryTime(P); }
+    if (now - P.schemAt > 120 && P.schemSig !== P.paintSig) { P.schemAt = now; P.schemSig = P.paintSig; storySchemHeat(P); }
+  }
+  /* What the section shows at this moment, coarsely (1/48 of each zone's light):
+     the same signature means nothing anyone could see has changed. */
+  function storySig(P) {
+    const q = (v) => Math.round((v || 0) * 48);
+    let s = '';
+    if (P.stop.measure) for (const z of P.D.zones) s += q(P.levels[z.key]) + ',';
+    else if (P.extra) for (const [k, v] of P.extra) s += k + q(v) + ',';
+    else if (P.modelPaint) for (const [k, v] of P.modelPaint) s += k + q(v) + ',';
+    if (P.light != null) s += 'L' + q(P.light);
+    if (P.stop.unit) s += 'U' + ST().unitRate(P.D, P.t);
+    return s;
+  }
+  function toggleStoryPause() {
+    const P = S.play;
+    if (!P || P.kind !== 'story' || !P.stop.clip) return;
+    if (P.paused && P.t >= P.stop.clip[1] - 1e-6) { P.t = P.stop.clip[0]; P.levels = {}; }
+    P.paused = !P.paused;
+    syncStoryPlay();
+  }
+  function syncStoryPlay() {
+    const P = S.play;
+    const b = $('.sh-tr-play');
+    if (!b || !P || P.kind !== 'story') return;
+    b.replaceWith(playBtn(!P.paused, toggleStoryPause));
+  }
+  function syncStoryTime(P) {
+    const text = fmtStoryT(P.t, P.stop.clip ? P.stop.clip[1] - P.stop.clip[0] : 0);
+    if (text === P.timeText) return;              // nothing to write: the dock stays as it is
+    P.timeText = text;
+    const t = $('.sh-story-t b');
+    if (t) t.textContent = text;
+    const sc = $('.sh-tr-scrub');
+    if (sc && sc.set && !sc.matches(':active')) sc.set(P.t);
+  }
+
+  /* ---------- what the 3D stage draws beyond the probe (all of it hypothesis) ---------- */
+  function clearStoryFx(P) {
+    P.timers.forEach(clearTimeout);
+    P.timers = [];
+    P.extra = null; P.modelPaint = null; P.light = null; P.words = [];
+    const w = $('.sh-story-words'); if (w) w.innerHTML = '';
+    const st = S.stage;
+    if (!st || !st.setHeat) return;
+    st.clearBeacons(); st.glowBrain(null); st.setHeat(null); st.fadeCrowd(null);
+  }
+  const fxOnce = (P, key, ms, at, fn) => { if (ms >= at && !P.fxN[key]) { P.fxN[key] = 1; fn(); } };
+  const fxEvery = (P, key, ms, period, fn) => { const n = Math.floor(ms / period); if (P.fxN[key] == null || P.fxN[key] < n) { P.fxN[key] = n; fn(n); } };
+  const fxLater = (P, ms, fn) => { const id = setTimeout(() => { if (S.play === P && P.stop) fn(); }, ms); P.timers.push(id); };
+  const LOOP_LAYERS = ['oml1', 'mml1', 'iml1', 'gcl1', 'hil', 'gcl2', 'iml2', 'mml2', 'oml2', 'ca3so', 'ca3sp', 'ca3slu', 'ca3sr', 'ca2so', 'ca2sp', 'ca2sr', 'ca1so', 'ca1sp', 'ca1sr', 'ca1slm'];
+  function storyFx(P, ms) {
+    const st = S.stage, f = P.stop.fx, now = performance.now();
+    P.bump = P.bump || {};
+    // the clay keeps its own colors: a low glow where a region is seizing, and a flash where a discharge lands
+    const land = (k) => { P.bump[k] = performance.now(); };
+    const glow = (base) => {
+      const h = {};
+      ['DG', 'CA3', 'CA2', 'CA1', 'SUB', 'ProS', 'ENTm', 'ENTl'].forEach((k) => {
+        const b = P.bump[k] ? 0.6 * Math.exp(-(now - P.bump[k]) / 650) : 0;
+        h[k] = Math.min(1, (base[k] != null ? base[k] : base._ || 0) + b);
+      });
+      st.setHeat(h, '#ff6a2a');
+    };
+    if (f === 'loop') {
+      // laps around the loop, each landing harder on the dentate; the cut face burns hotter lap by lap
+      const LAP = 3000, lap = ms / LAP;
+      fxEvery(P, 'lap', ms, LAP, (n) => {
+        const w = Math.min(1, 0.35 + n * 0.22);
+        [['DG', 'CA3', 'gc'], ['CA3', 'CA1', 'ca3'], ['CA1', 'SUB', 'ca1'], ['SUB', 'ENTm', null], ['ENTm', 'DG', 'stel']].forEach(([a, b, cell], i) => fxLater(P, i * 540, () => {
+          const A = loopPt(P, a), B = loopPt(P, b);
+          if (A && B) st.volley(A, B, EMBER(0.5 + 0.45 * w), 1050, { size: 0.9 + w * 0.9, lift: 0.6 });
+          if (cell) instancesOfType(cell).forEach((k) => st.pulseCell(k, 950));
+          fxLater(P, 870, () => land(b));
+        }));
+      });
+      glow({ _: Math.min(0.26, 0.04 + lap * 0.06) });
+      const h = Math.min(0.78, 0.22 + lap * 0.12);
+      const flick = 0.8 + 0.2 * Math.sin(ms / 120) * Math.sin(ms / 410);
+      P.extra = new Map(LOOP_LAYERS.map((k, i) => [k, Math.min(1, h * flick * (0.78 + 0.22 * Math.sin(i * 1.7 + ms / 300)))]));
+    } else if (f === 'septum') {
+      const sep = allenW('MS', 'm');
+      fxOnce(P, 'beacon', ms, 0, () => { if (sep) st.beacon('septum', sep, COOL, { hz: 0.72, size: 1.25 }); });
+      // each breath of the septum (theta, slowed down to be seen) goes out to the hilus and the entorhinal cortex
+      fxEvery(P, 'pace', ms, 1390, () => {
+        const dg = loopPt(P, 'DG'), ec = hpfW('ENTm');
+        if (sep && dg) st.volley(sep, dg, COOL, 1150, { size: 0.85, lift: 0.35, land: false });
+        if (sep && ec) fxLater(P, 240, () => st.volley(sep, ec, COOL, 1350, { size: 0.85, lift: 0.5, land: false }));
+        // and the disinhibited dentate answers, in ember
+        fxLater(P, 1000, () => { const d = loopPt(P, 'DG'); if (d) st.flareAt(d, EMBER(0.72), 950); land('DG'); });
+      });
+      glow({ DG: 0.24, _: 0.1 });
+    } else if (f === 'global') {
+      const ec = hpfW('ENTl') || hpfW('ENTm');
+      fxEvery(P, 'wave', ms, 3400, () => {
+        land('ENTl'); land('ENTm');
+        ['SSp', 'MOp', 'AUD', 'VISp', 'RSP', 'ACA'].forEach((n, i) => fxLater(P, i * 240, () => { const b = allenW(n, 'r'); if (ec && b) st.volley(ec, b, EMBER(0.7), 1350, { size: 1.15, lift: 0.4 }); }));
+        fxLater(P, 500, () => { const th = allenW('TH', 'r'), dg = hpfW('DG'); if (th && dg) st.volley(dg, th, EMBER(0.62), 1250, { size: 1.05, lift: 0.3 }); });
+        // across the commissure to the other hippocampus
+        fxLater(P, 1300, () => { const a = hpfW('DG'), b = hpfW('DG', 'l'); if (a && b) st.volley(a, b, EMBER(0.8), 1400, { size: 1.15, lift: 0.55 }); });
+      });
+      const k = Math.min(1, ms / 6500);
+      st.glowBrain({ Isocortex: { color: '#ff7a2f', a: 0.12 + 0.48 * k }, TH: { color: '#ff9a3c', a: 0.1 + 0.42 * k } });
+      glow({ _: 0.22 });
+    } else if (f === 'clonic') {
+      // jerks in time with the cortical discharge (drawn at a pace you can follow)
+      const beat = 2.2, ph = (ms / 1000 * beat) % 1, kick = Math.exp(-ph * 5);
+      st.glowBrain({ Isocortex: { color: '#ff7a2f', a: 0.26 + 0.5 * kick }, TH: { color: '#ff9a3c', a: 0.4 } });
+      fxEvery(P, 'jerk', ms, 1000 / beat, () => { ['r', 'l'].forEach((s) => { const p = allenW('MOp', s); if (p) st.flareAt(p, '#ffe0a0', 650); }); });
+      glow({ _: 0.22 });
+    } else if (f === 'tonic') {
+      const k = Math.min(1, ms / 2600), sh = 0.9 + 0.1 * Math.sin(ms / 230);
+      const stem = { color: '#ffd27a', a: (0.3 + 0.6 * k) * sh };
+      st.glowBrain({ Isocortex: { color: '#ff7a2f', a: 0.3 }, TH: { color: '#ff9a3c', a: 0.4 }, MB: stem, P: stem, MY: stem });
+      fxEvery(P, 'stiff', ms, 1100, () => { const p = allenW('P', 'm') || allenW('P', 'r'); if (p) st.flareAt(p, '#fff1c0', 1300); });
+      glow({ _: 0.22 });
+    } else if (f === 'damage') {
+      // the hilar interneurons stand out for a moment, then fade away, somata and tracings both
+      const up = Math.min(1, ms / 800), k = Math.max(0, Math.min(1, (ms - 1300) / 4200));
+      const v = (1 + 1.6 * up) * (1 - 0.96 * k * k * (3 - 2 * k));
+      st.fadeCells(instancesOfType('hipp'), Math.min(1, v));
+      const hk = ((S.kb.crowd || {}).kinds || []).findIndex((x) => x.key === 'hipp');
+      if (hk >= 0) st.fadeCrowd(hk, v);
+    } else if (f === 'opto') {
+      // light on the hilus at a steady rhythm (drawn at 2 a second); with each flash the hilar interneurons fire together
+      const ph = (ms / 1000 * 2) % 1;
+      P.light = ph < 0.42 ? 1 - ph : 0.1;
+      const hk = ((S.kb.crowd || {}).kinds || []).findIndex((x) => x.key === 'hipp');
+      if (hk >= 0) st.fadeCrowd(hk, 1 + 1.6 * P.light);
+      fxEvery(P, 'flash', ms, 500, () => instancesOfType('hipp').forEach((k) => st.pulseCell(k, 430)));
+    }
+  }
+  /* Words on the 3D stage for what the hypothesis stops talk about. */
+  function storyWords(P, st) {
+    if (S.mode === 'schematic') return [];
+    const w = (text, at, cls) => (at ? { text, at, cls } : null);
+    const f = st.fx;
+    let out = [];
+    if (f === 'loop') out = [w('Dentate gyrus', loopPt(P, 'DG')), w('CA3', loopPt(P, 'CA3')), w('CA1', loopPt(P, 'CA1')), w('Subiculum', hpfW('SUB')), w('Entorhinal cortex', hpfW('ENTm'))];
+    else if (f === 'septum') out = [w('Medial septum', allenW('MS', 'm'), 'cool'), w('Dentate gyrus', loopPt(P, 'DG')), w('Entorhinal cortex', hpfW('ENTm'))];
+    else if (f === 'global') out = [w('Neocortex', allenW('SSp', 'r')), w('Thalamus', allenW('TH', 'r')), w('The other hippocampus', hpfW('DG', 'l')), w('Entorhinal cortex', hpfW('ENTl'))];
+    else if (f === 'clonic') out = [w('Motor cortex', allenW('MOp', 'r')), w('Motor cortex', allenW('MOp', 'l'))];
+    else if (f === 'tonic') out = [w('Brainstem', allenW('P', 'm') || allenW('P', 'r')), w('Motor cortex', allenW('MOp', 'r'))];
+    else if (f === 'damage' || f === 'opto') {
+      const h = P.geo.zones.hil, at = h ? geoW(P, (h.dv0 + h.dv1) / 2) : null;
+      out = [w(f === 'damage' ? 'Hilar interneurons: fewer after seizures?' : 'Light on the hilus', at, f === 'opto' ? 'cool' : '')];
+    }
+    return out.filter(Boolean);
+  }
+  function placeStoryWords() {
+    const P = S.play;
+    let box = $('.sh-story-words');
+    if (!P || P.kind !== 'story' || !P.words || !P.words.length || S.mode === 'schematic' || !S.stage) { if (box && box.childNodes.length) box.innerHTML = ''; return; }
+    const B = stageBox();
+    if (!B) return;
+    if (!box) { box = el('div', { class: 'sh-story-words', 'aria-hidden': 'true' }); $('.sh-stage').appendChild(box); }
+    if (box.childNodes.length !== P.words.length) { box.innerHTML = ''; P.words.forEach((x) => box.appendChild(el('span', { class: 'sh-word sh-sword ' + (x.cls || ''), text: x.text }))); }
+    // whole words only: one that would run off the stage is slid back onto it, and one
+    // that would sit under the dock (or is far off the stage) waits until it can be read whole
+    const dk = $('.sh-dock > *'), dr = dk ? dk.getBoundingClientRect() : null, sr = B.sr;
+    P.words.forEach((x, i) => {
+      const p = S.stage.project(x.at);
+      const n = box.childNodes[i];
+      const w = n.offsetWidth || x.text.length * 7, h = 18;
+      let cx = p[0], cy = p[1] - 22;
+      const far = p[2] > 1 || cx < -80 || cy < -80 || cx > B.W + 80 || cy > B.H + 80;
+      cx = Math.max(w / 2 + 8, Math.min(B.W - w / 2 - 8, cx));
+      cy = Math.max(h / 2 + 8, Math.min(B.H - h / 2 - 8, cy));
+      const ax = sr.left + B.ox + cx, ay = sr.top + B.oy + cy;
+      const under = dr && ax + w / 2 > dr.left - 6 && ax - w / 2 < dr.right + 6 && ay + h / 2 > dr.top - 6 && ay - h / 2 < dr.bottom + 6;
+      n.style.visibility = far || under ? 'hidden' : '';
+      n.style.transform = 'translate(' + Math.round(B.ox + cx) + 'px,' + Math.round(B.oy + cy) + 'px) translate(-50%, -50%)';
+    });
+  }
+
+  /* ---------- the probe on the section ---------- */
+  function storyOverlay(rebuild) {
+    const P = S.play;
+    let box = $('.sh-story-over');
+    const on = P && P.kind === 'story' && P.stop && P.stop.probe !== false && (P.stop.view === 'probe' || P.stop.view === 'dentate') && S.mode === 'slice' && S.stage && S.stage.view === 'slice';
+    if (!on) { if (box) box.remove(); return; }
+    const B = stageBox();
+    if (!B) return;
+    if (!box) { box = el('div', { class: 'sh-story-over', 'aria-hidden': 'true' }); $('.sh-stage').appendChild(box); rebuild = true; }
+    if (rebuild) buildProbeOverlay(box, P, B);
+    paintStoryOverlay(P);
+  }
+  function buildProbeOverlay(box, P, B) {
+    const g = P.geo, R = ST();
+    const px = (dv) => S.stage.ccfToSlicePx([g.ap, dv, g.ml]);
+    const a = px(g.top - 150), b = px(g.bottom + 150);
+    const x = a[0];
+    const svg = el('svg', { class: 'sh-svg', width: B.W, height: B.H, viewBox: '0 0 ' + B.W + ' ' + B.H });
+    svg.appendChild(el('line', { class: 'shank-halo', x1: x, y1: a[1], x2: b[0], y2: b[1] }));
+    svg.appendChild(el('line', { class: 'shank', x1: x, y1: a[1], x2: b[0], y2: b[1] }));
+    svg.appendChild(el('path', { class: 'tip', d: 'M' + (b[0] - 4) + ',' + b[1] + ' L' + b[0] + ',' + (b[1] + 9) + ' L' + (b[0] + 4) + ',' + b[1] + ' Z' }));
+    // the zones along the shank, and their names in a column beside it
+    const rows = P.D.zones.map((z) => { const gz = g.zones[z.key]; const p0 = px(gz.dv0), p1 = px(gz.dv1); return { z, y0: p0[1], y1: p1[1], ym: (p0[1] + p1[1]) / 2, x: p0[0] }; });
+    rows.forEach((r) => svg.appendChild(el('line', { class: 'zone', 'data-z': r.z.key, style: '--zc:' + lamColor(r.z.layers[0]), x1: r.x, y1: r.y0 + 1.5, x2: r.x, y2: Math.max(r.y0 + 2, r.y1 - 1.5) })));
+    // names only for the zones in view (a close framing leaves CA1 above the top), laid out so none overlap
+    const named = rows.filter((r) => r.ym > 14 && r.ym < B.H - 14);
+    const lx = x + 30, gap = 17;
+    const ys = named.map((r) => r.ym);
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + gap);
+    const over = ys.length ? ys[ys.length - 1] - (B.H - 18) : 0;
+    if (over > 0) for (let i = ys.length - 1; i >= 0; i--) { ys[i] -= over; if (i && ys[i - 1] > ys[i] - gap) ys[i - 1] = ys[i] - gap; }
+    named.forEach((r, i) => {
+      const zc = '--zc:' + lamColor(r.z.layers[0]);
+      const y = ys[i];
+      svg.appendChild(el('path', { class: 'lead', d: 'M' + (r.x + 6) + ',' + r.ym + ' C' + (r.x + 18) + ',' + r.ym + ' ' + (lx - 14) + ',' + y + ' ' + (lx - 4) + ',' + y }));
+      svg.appendChild(el('circle', { class: 'zdot', 'data-z': r.z.key, style: zc, cx: lx + 1, cy: y, r: 3.6 }));
+      svg.appendChild(el('text', { class: 'zlabel', x: lx + 10, y: y + 3.8 }, [R.ZONE_WORDS[r.z.key][0]]));
+    });
+    if (P.stop.unit && g.unitDv != null) {
+      const u = px(g.unitDv);
+      const uc = (cellOf('hipp') || {}).color || '#8fd';
+      svg.appendChild(el('circle', { class: 'unit-halo', cx: u[0] - 12, cy: u[1], r: 9, fill: uc }));
+      svg.appendChild(el('circle', { class: 'unit', cx: u[0] - 12, cy: u[1], r: 4.2, fill: uc }));
+      const ut = el('text', { class: 'ulabel', x: u[0] - 26, y: u[1] + 4 }, ['contact ' + P.D.unit.csc]);
+      svg.appendChild(ut);
+    }
+    box.innerHTML = '';
+    box.appendChild(svg);
+    Object.assign(box.style, { left: B.ox + 'px', top: B.oy + 'px', width: B.W + 'px', height: B.H + 'px' });
+  }
+  function paintStoryOverlay(P) {
+    const box = $('.sh-story-over');
+    if (!box || !P.stop) return;
+    const R = ST(), measure = P.stop.measure;
+    box.querySelectorAll('[data-z]').forEach((n) => {
+      const k = n.getAttribute('data-z');
+      if (measure) {
+        const lv = P.levels[k] || 0, a = R.alphaOf(lv);
+        const c = 'rgb(' + R.ramp(lv).join(',') + ')';
+        n.style.stroke = n.tagName === 'line' ? (a ? c : '') : '';
+        n.style.fill = n.tagName === 'circle' ? (a ? c : '') : '';
+        n.style.opacity = n.tagName === 'line' ? String(Math.max(0.34, a)) : String(a ? Math.max(0.5, a) : 0.35);
+      } else { n.style.stroke = ''; n.style.fill = ''; n.style.opacity = ''; }
+    });
+    const u = box.querySelector('circle.unit'), uh = box.querySelector('circle.unit-halo');
+    if (u) {
+      const hz = R.unitRate(P.D, P.t), k = Math.min(1, hz / 60);
+      u.setAttribute('r', (3.4 + 3.6 * k).toFixed(2));
+      uh.setAttribute('r', (6 + 12 * k).toFixed(2));
+      uh.style.opacity = (0.08 + 0.5 * k).toFixed(3);
+      u.style.opacity = (0.45 + 0.55 * Math.min(1, hz / 8)).toFixed(3);
+    }
+  }
+  /* the map: the same heat in the plate's bands */
+  function storySchemHeat(P) {
+    const svg = $('.sh-map svg');
+    if (!svg || !BARRY.shSchem.heat) return;
+    const R = ST(), m = new Map();
+    if (P.stop && P.stop.measure) P.D.zones.forEach((z) => { const lv = P.levels[z.key] || 0, a = R.alphaOf(lv); if (a) z.layers.forEach((k) => m.set(k, ['rgb(' + R.ramp(lv).join(',') + ')', Math.min(0.9, a)])); });
+    else if (P.extra) for (const [k, lv] of P.extra) { const a = R.alphaOf(lv); if (a) m.set(k, ['rgb(' + R.ramp(lv).join(',') + ')', Math.min(0.9, a)]); }
+    else if (P.modelPaint) for (const [k, v] of P.modelPaint) if (Math.abs(v) > 0.06) m.set(k, [v < 0 ? SINK : SOURCE, Math.min(0.85, 0.3 + Math.abs(v) * 0.7)]);
+    BARRY.shSchem.heat(svg, m);
+  }
+
+  /* ---------- the dock ---------- */
+  function fillStory(box) {
+    const P = S.play, st = P.stop, R = ST();
+    if (!st) return;
+    const n = P.story.stops.length;
+    const act = R.ACTS.find((a) => a.key === st.act) || { label: '' };
+    const tag = R.TAGS[st.tag] || R.TAGS.recorded;
+    box.appendChild(trHead('Seizure · mouse 459', act.label, [ofN('Stop', P.i + 1, n),
+      st.clip ? el('span', { class: 'sh-story-t', title: 'Seconds from the hilar onset, 888.7 s into the session' }, ['t = ', el('b', { text: fmtStoryT(P.t, st.clip[1] - st.clip[0]) })]) : null]));
+    box.appendChild(el('div', { class: 'sh-tr-say' }, [el('span', { class: 'sh-evtag ' + tag.cls, title: tag.label + ': ' + tag.sub, text: tag.label }), ' ', el('b', { text: st.title + '. ' }), st.say]));
+    box.appendChild(storyDots(P));
+    const last = P.i >= n - 1;
+    const ctl = el('div', { class: 'sh-tr-ctl' }, [
+      UI.button({ icon: 'prev', cls: 'icon quiet', aria: 'Back a stop', title: 'Back a stop (←)', disabled: P.i <= 0, onclick: () => storyGo(P.i - 1) })]);
+    if (st.clip) {
+      ctl.appendChild(playBtn(!P.paused, toggleStoryPause));
+      const span = st.clip[1] - st.clip[0];
+      const scrub = UI.range({ min: st.clip[0], max: st.clip[1], step: span > 12 ? 0.05 : 0.01, value: P.t, fmt: (v) => fmtStoryT(+v, span), aria: 'Time in the recording', wide: true,
+        on: (v) => { P.paused = true; P.t = +v; syncStoryPlay(); } });
+      scrub.classList.add('sh-tr-scrub');
+      ctl.appendChild(scrub);
+    } else ctl.appendChild(el('span', { class: 'grow' }));
+    ctl.appendChild(UI.button({ icon: 'next', text: last ? 'Finish' : 'Next', cls: 'sm sh-next' + (P.held ? ' solid sh-ready' : ''),
+      title: (last ? 'Finish the story' : 'Next stop') + ' (→)', onclick: () => storyNext() }));
+    box.appendChild(ctl);
+    const ctl2 = el('div', { class: 'sh-tr-ctl' });
+    if (st.clip) ctl2.appendChild(UI.seg('Speed', STORY_SPEEDS.map(([v, t]) => [v, t, t === 'Real time' ? 'As it happened' : t === '2×' ? 'Twice as fast as it happened' : t + ' of real time']), P.speed,
+      (v) => { P.speed = v; P.speeds[st.key] = v; }, { small: true }));
+    ctl2.appendChild(storyLegend(P));
+    ctl2.appendChild(el('span', { class: 'grow' }));
+    ctl2.appendChild(UI.button({ text: 'End', cls: 'sm quiet', title: 'End the story (Esc)', onclick: () => stopPlay() }));
+    box.appendChild(ctl2);
+  }
+  function storyDots(P) {
+    const R = ST();
+    const box = el('div', { class: 'sh-story-dots' });
+    R.ACTS.forEach((a) => {
+      const idx = P.story.stops.map((s, i) => [s, i]).filter(([s]) => s.act === a.key);
+      if (!idx.length) return;
+      box.appendChild(el('div', { class: 'sh-story-act' + (idx.some(([, i]) => i === P.i) ? ' on' : ''), title: a.label, style: '--n:' + idx.length }, idx.map(([s, i]) =>
+        el('button', { type: 'button', tabindex: '-1', class: (i < P.i ? 'done ' : i === P.i ? 'now ' : '') + (R.TAGS[s.tag] || {}).cls, title: s.title, 'aria-label': 'Stop ' + (i + 1) + ': ' + s.title, onclick: () => storyGo(i) }))));
+    });
+    return box;
+  }
+  function storyLegend(P) {
+    const st = P.stop;
+    if (st.measure) {
+      const [lo, hi] = ST().SCALE[st.measure];
+      return el('span', { class: 'sh-heatkey', title: st.measure === 'mua' ? 'Each zone\'s multi-unit firing against its own quiet baseline' : 'Each zone\'s current density against its own quiet baseline (figure A\'s measure)' }, [
+        el('span', { text: st.measure === 'mua' ? 'Firing' : 'Current' }), el('i', { style: 'background:' + ST().rampCss() }),
+        el('span', { class: 'ends', text: lo + '× to ' + hi + '× quiet' })]);
+    }
+    if (P.model) return el('span', { class: 'sh-legend' }, [el('span', { class: 'sink', text: 'sink' }), el('span', { class: 'source', text: 'source' })]);
+    if (st.fx) return el('span', { class: 'sh-small', text: 'Drawn, not recorded' });
+    return el('span');
+  }
+
+  /* ---------- the card ---------- */
+  /* The same order at every stop: what kind of claim it is and its title, the
+     probe's picture (one picture for the whole story, so it never moves), then
+     the words. */
+  function renderStoryCard(card) {
+    const P = S.play;
+    if (!P || P.kind !== 'story' || !P.stop) return renderAbout(card);
+    const st = P.stop, R = ST(), tag = R.TAGS[st.tag] || R.TAGS.recorded;
+    const head = cardHead([el('span', { class: 'sh-evtag ' + tag.cls, text: tag.label }), el('span', { text: tag.sub })], st.title, {});
+    head.classList.add('sh-story-head');
+    card.appendChild(head);
+    card.appendChild(probePanel(P));
+    card.appendChild(el('p', { class: 'sh-lede', text: st.lede || '' }));
+    (st.more || []).forEach((t) => card.appendChild(el('p', { text: t })));
+    if (st.refs && st.refs.length) card.appendChild(el('div', { class: 'sh-actions' }, [citeChips(st.refs)]));
+    card.appendChild(el('h3', { text: 'Every stop (' + P.story.stops.length + ')' }));
+    card.appendChild(el('div', { class: 'sh-story-toc' }, R.ACTS.map((a) => {
+      const idx = P.story.stops.map((s, i) => [s, i]).filter(([s]) => s.act === a.key);
+      if (!idx.length) return null;
+      return el('div', { class: 'sh-story-tocact' }, [el('div', { class: 'k', text: a.label })].concat(idx.map(([s, i]) =>
+        el('button', { type: 'button', class: 'sh-story-tocrow' + (i === P.i ? ' on' : ''), onclick: () => storyGo(i) }, [
+          el('i', { class: (R.TAGS[s.tag] || {}).cls }), el('span', { text: s.title })]))));
+    })));
+    const D = P.D, B = P.B;
+    card.appendChild(el('h3', { text: 'The recording' }));
+    card.appendChild(el('div', { class: 'sh-src' }, [
+      el('div', {}, [el('b', { text: D.what + '. ' }), 't = 0 is the hilar onset, ' + D.onset_s + ' s into the session; quiet baseline ' + D.baseline_s[0] + ' to ' + D.baseline_s[1] + ' s.']),
+      el('div', { text: D.source + '. Built by tools/seahorse/story_m459.py (' + D.built + ').' }),
+      B ? el('div', { text: 'The picture is figure A\'s recipe (m459_panelA_v6.py) run on the raw: the current source density of CSC ' + B.header.csd.csc[0] + '–' +
+        B.header.csd.csc[B.header.csd.csc.length - 1] + ' (60 Hz low-pass, smoothed over 1.2 contacts and 4 ms; colour limit the 98.5th percentile of its four stages), the 1–300 Hz potentials of every fourth contact (2 mV to four contacts), and the interneuron sorted on CSC 35–48.' }) : null,
+      el('div', { text: 'The section places each zone where its layers are in the atlas, on a probe line at AP −1.80, ML +1.40 mm; the zones themselves are the recorded contacts.' }),
+      el('div', { text: 'No video: the session saved no movie (no VT1.mpg), and its tracker file (VT1.nvt) found nothing to follow in any of its 64,128 frames.' }),
+    ]));
+  }
+
+  /* ---------- the probe's picture in the card ---------- */
+  /* One element for the whole story, moved into each stop's card and redrawn
+     for it: a canvas drawn once per stop (seahorse_story.js), and over it a
+     cursor and a veil on what is still to come, moved by transform while a
+     clip plays. */
+  function probePanel(P) {
+    const R = ST();
+    let g = P.pic;
+    if (!g) {
+      g = P.pic = {};
+      g.el = el('figure', { class: 'sh-probe' });
+      g.head = el('div', { class: 'sh-probe-head' });
+      g.box = el('div', { class: 'sh-probe-box' });
+      g.cv = el('canvas', { class: 'sh-probe-cv', role: 'img' });
+      g.veil = el('i', { class: 'veil' }); g.cur = el('i', { class: 'cur' }); g.ocur = el('i', { class: 'cur' });
+      g.plot = el('div', { class: 'sh-probe-plot' }, [g.veil, g.cur]);
+      g.ov = el('div', { class: 'sh-probe-ov' }, [g.ocur]);
+      g.box.append(g.cv, g.plot, g.ov);
+      g.cap = el('figcaption', { class: 'sh-probe-cap' });
+      g.el.append(g.head, g.box, g.cap);
+      wireProbe(P, g);
+      g.ro = new ResizeObserver(() => { if (g.geo && Math.abs(g.box.clientWidth - g.geo.w) > 1) drawPic(P); });
+      g.ro.observe(g.box);
+    }
+    const st = P.stop, v = R.picOf(st);
+    g.v = v; g.x = null;
+    g.box.classList.toggle('live', v.live);
+    g.cap.textContent = P.B ? v.note : 'The probe\'s picture is not built yet: python tools/seahorse/story_m459.py writes web/seahorse/' + (P.story.blob || '') + '.';
+    g.head.innerHTML = '';
+    g.where = el('span', { class: 'where', text: picWindow(v.win) });
+    g.head.append(el('b', { text: 'Mouse 459\'s probe' }), g.where, el('span', { class: 'grow' }), g.key = el('span', { class: 'key' }));
+    g.cv.setAttribute('aria-label', 'Current source density on every contact, ' + picWindow(v.win) + (v.zones.length ? '; marked: ' + v.zones.map((k) => R.ZONE_WORDS[k][0]).join(', ') : ''));
+    requestAnimationFrame(() => drawPic(P));
+    return g.el;
+  }
+  const picT = (t) => (t < 0 ? '−' : '') + String(+Math.abs(t).toFixed(2));
+  const picWindow = (w) => picT(w[0]) + ' to ' + picT(w[1]) + ' s';
+  /* Draw the picture for the stop now showing (and again when the card is resized or the theme changes). */
+  function drawPic(P) {
+    const g = P.pic;
+    if (!g || !P.B || !g.el.isConnected || !P.stop) return;
+    const R = ST(), v = g.v, dark = isDarkTheme();
+    const tx = hexRgb(tok('--text', '#222'));
+    const ink = (a) => 'rgba(' + tx[0] + ',' + tx[1] + ',' + tx[2] + ',' + a + ')';
+    const bg = hexRgb(tok('--bg-2', dark ? '#181c20' : '#f4f4f2'));
+    const zero = dark ? bg.map((x) => Math.round(x * 0.72)) : [247, 247, 247];
+    const c = {
+      text: tok('--text', '#222'), text2: tok('--text-2', '#555'), text3: tok('--text-3', '#888'), accent: tok('--accent', '#e5a823'),
+      zero, line: ink(dark ? 0.2 : 0.26), frame: ink(0.16), onset: ink(dark ? 0.45 : 0.4), tick: ink(0.55), band: ink(0.05), hatch: ink(0.17),
+      trace: dark ? [236, 241, 246] : [26, 26, 26], halo: dark ? 'rgba(4, 6, 9, 0.75)' : 'rgba(255, 255, 255, 0.85)',
+      dim: dark ? 'rgba(6, 9, 12, 0.55)' : 'rgba(255, 255, 255, 0.6)', cell: (cellOf('hipp') || {}).color || '#3d9a8f',
+      label: dark ? 'rgb(' + zero.join(',') + ')' : '#ffffff',
+    };
+    const L = R.drawProbe(g.cv, P.D, P.B, { win: v.win, zones: v.zones, marks: v.marks, offs: v.offs, dark, c, font: tok('--sans', 'sans-serif'),
+      unitLit: !!P.stop.unit, zoneColor: (k) => { const z = P.D.zones.find((x) => x.key === k); return lamColor(z ? z.layers[0] : k); } });
+    g.geo = L;
+    const pw = L.x1 - L.x0;
+    Object.assign(g.plot.style, { left: L.x0 + 'px', top: (L.y0 - 1) + 'px', width: pw + 'px', height: (L.u1 - L.y0 + 2) + 'px' });
+    Object.assign(g.ov.style, { left: L.x0 + 'px', top: (L.o0 - 2) + 'px', width: pw + 'px', height: (L.o1 - L.o0 + 4) + 'px' });
+    g.box.style.setProperty('--veil', dark ? 'rgba(' + zero.join(',') + ',0.66)' : 'rgba(255, 255, 255, 0.66)');
+    g.key.innerHTML = '';
+    g.key.append(el('span', { text: 'sink' }), el('i', { style: 'background:' + R.lutCss(P.B._lut.lut, 9) }), el('span', { text: 'source' }));
+    g.x = null;
+    paintProbe(P, true);
+  }
+  /* The cursor and the veil follow the clip: a transform each, nothing redrawn. */
+  function paintProbe(P, force) {
+    const g = P.pic;
+    if (!g || !g.geo || !g.v || !g.v.live) return;
+    const L = g.geo, pw = L.x1 - L.x0;
+    const x = (Math.max(L.t0, Math.min(L.t1, P.t)) - L.t0) / (L.t1 - L.t0) * pw;
+    if (!force && g.x != null && Math.abs(g.x - x) < 0.25) return;
+    g.x = x;
+    g.veil.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+    g.cur.style.transform = 'translateX(' + (x - 1).toFixed(1) + 'px)';
+    g.ocur.style.transform = 'translateX(' + ((P.t - L.T0) / (L.T1 - L.T0) * pw - 0.5).toFixed(1) + 'px)';
+  }
+  /* Point at the picture to read where and when; on a stop that plays, press
+     and drag along it to move through the clip. */
+  function wireProbe(P, g) {
+    const R = ST();
+    const zoneAt = (csc) => P.D.zones.find((z) => csc >= z.csc[0] && csc <= z.csc[1]);
+    const at = (e) => {
+      const L = g.geo;
+      if (!L) return null;
+      const r = g.cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < L.x0 || x > L.x1) return null;
+      const f = (x - L.x0) / (L.x1 - L.x0);
+      if (y >= L.y0 - 8 && y <= L.u1 + 2) return { t: L.t0 + f * (L.t1 - L.t0), csc: y < L.y1 ? R.cscAt(P.B, L, y) : null, unit: y >= L.u0 - 1 };
+      if (y >= L.o0 - 3 && y <= L.o1 + 3) return { t: L.T0 + f * (L.T1 - L.T0), whole: true };
+      return null;
+    };
+    const say = (h) => {
+      if (!g.where || !g.v) return;
+      if (!h) { g.where.textContent = picWindow(g.v.win); g.where.classList.remove('on'); return; }
+      const z = h.csc != null ? zoneAt(h.csc) : null;
+      g.where.textContent = picT(Math.round(h.t * 100) / 100) + ' s' + (h.csc != null ? ' · ' + (z ? R.ZONE_WORDS[z.key][1] : 'between zones') + ', ch ' + h.csc
+        : h.unit ? ' · the interneuron' : h.whole ? ' · the whole seizure' : '');
+      g.where.classList.add('on');
+    };
+    let drag = false;
+    const scrub = (h) => {
+      const st = P.stop;
+      if (!h || h.whole || !st || !st.clip || S.play !== P) return false;
+      P.paused = true;
+      P.t = Math.max(st.clip[0], Math.min(st.clip[1], h.t));
+      syncStoryPlay();
+      paintProbe(P, true);
+      return true;
+    };
+    g.box.addEventListener('pointermove', (e) => { const h = at(e); say(h); if (drag) scrub(h); });
+    g.box.addEventListener('pointerleave', () => { if (!drag) say(null); });
+    g.box.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !scrub(at(e))) return;
+      drag = true;
+      g.box.setPointerCapture(e.pointerId);
+      g.box.classList.add('drag');
+    });
+    const up = () => { if (!drag) return; drag = false; g.box.classList.remove('drag'); say(null); };
+    g.box.addEventListener('pointerup', up);
+    g.box.addEventListener('pointercancel', up);
+  }
+
+  /* ==================================================================
+     Sextant: where was the probe? (rebuilt 2026-11-27 on the user's 12
+     answers: skull with its hole, dive in, the skull fades; a cylinder of
+     straight-down probes, then the cone tilt adds; then the evidence narrows
+     depth, ML, the angle, AP in turn -- each step "evidence / so / ruled
+     out", the volume shrinking and one probe gliding to its new best; four
+     range bars; the section with its layers at the end; Method A and B side
+     by side last.) The narrowing is drawn from the placement's own numbers:
+     a parameter not yet narrowed is drawn from the craniotomy prior, one
+     narrowed from the posterior cloud, pairing samples so each line glides.
+     ================================================================== */
+  const SX = () => BARRY.shSextant;
+  let sextIdx = null;
+  async function sextIndex(force) {
+    if (sextIdx && !force) return sextIdx;
+    try { sextIdx = await getJSON('sextant/index.json'); } catch (err) { sextIdx = { recordings: [] }; }
+    return sextIdx;
+  }
+  const sideWord = (s) => (s === 'L' ? 'left' : s === 'R' ? 'right' : 'side unknown');
+  const sextGroup = (g) => ({ CTL: 'control', PTEN: 'PTEN', DKO: 'PTEN DKO', WT: 'KCNT1 WT', Het: 'KCNT1 Het', Hom: 'KCNT1 Hom' }[g] || g);
+  async function sextMenu(anchor) {
+    // the cached index opens the menu at once (fetched when the launcher was
+    // drawn); a fresh copy is fetched behind it for next time
+    const idx = sextIdx || await sextIndex(true);
+    if (sextIdx) sextIndex(true);
+    const rows = idx.recordings || [];
+    if (!rows.length) { toast('No placements yet. Make them with: python tools/sextant/run.py --all', 'err', 8000); return; }
+    const item = (r) => ({ label: r.mouse + ' · ' + sextGroup(r.group) + ' · ' + sideWord(r.side),
+      sub: SX().ap(r.entry.ap) + ', ' + SX().ml(Math.abs(r.entry.ml), r.side) + ' mm from bregma',
+      icon: 'sextant', on: () => startSextant(r.gid) });
+    // the PTEN pilot's groups, then KCNT1's (2026-11-28: KCNT1 H3 mice placed too)
+    const GROUPS = [['CTL', 'Controls'], ['PTEN', 'PTEN'], ['DKO', 'PTEN DKO'],
+      ['WT', 'KCNT1 WT'], ['Het', 'KCNT1 Het'], ['Hom', 'KCNT1 Hom']];
+    const known = new Set(GROUPS.map((g) => g[0]));
+    UI.menu(anchor, GROUPS.map(([g, title]) => ({ title, items: rows.filter((r) => r.group === g).map(item) }))
+      .concat([{ title: 'Other', items: rows.filter((r) => !known.has(r.group)).map(item) }])
+      .filter((g) => g.items.length), { where: 'above-center', width: 400 });
+  }
+  const lineMid = (l) => l[0].map((x, i) => (x + l[1][i]) / 2);
+  function lineAt(l, x, st) {
+    let f = x / 63;
+    if (st && st.k && st.hinge != null && Math.abs(st.k - 1) > 1e-3) {
+      const h = st.hinge, k = st.k;
+      f = (x <= h ? x : h + k * (x - h)) / (h + k * (63 - h));
+    }
+    return l[0].map((v, i) => v + (l[1][i] - v) * f);
+  }
+  const sextStretch = (P) => { const a = P && P.D && P.D.answer.stretch; return a ? { k: a.k, hinge: a.hinge } : null; };
+  function layersAlong(l, st) {
+    const out = [];
+    for (let c = 0; c < 64; c++) { const p = lineAt(l, c, st); const s = sampleAt(p[0], p[1], p[2]); const lam = s.lam ? lamByCode(s.lam) : null; out.push(lam ? lam.key : ''); }
+    return out;
+  }
+
+  /* ---------- a probe as five numbers, and back ---------- */
+  const CRAN = { ap: 5400 + 2200, ml: 5700 + 1400 };            // the craniotomy, CCF um (drawn on the right)
+  /* the brain surface from a 50 um grid (brain_surface.json, 20 KB), so the
+     3D stops need no section volume: those load behind the first stops */
+  let sextSurf = null;
+  async function sextSurface() {
+    if (!sextSurf) { try { sextSurf = await getJSON('sextant/brain_surface.json'); } catch (err) { sextSurf = { dv: null }; } }
+    return sextSurf;
+  }
+  function sextSurfaceDv(ap, ml) {
+    const G = sextSurf;
+    if (!G || !G.dv) return surfaceDvAt(ap, ml);
+    if (ml < 5700) ml = 11400 - ml;
+    const i = Math.floor((ap - G.ap0) / G.step), k = Math.floor((ml - G.ml0) / G.step);
+    const v = G.dv[Math.max(0, Math.min(G.dv.length - 1, i))];
+    const d = v ? v[Math.max(0, Math.min(v.length - 1, k))] : null;
+    return d == null ? surfaceDvAt(ap, ml) : d;
+  }
+  function surfacePt(ap, ml) { return [ap, sextSurfaceDv(ap, ml), ml]; }
+  function paramsOfLine(l) {
+    const d = [0, 1, 2].map((i) => l[1][i] - l[0][i]);
+    const L = Math.hypot(...d), u = d.map((x) => x / L);
+    let e = l[0].slice();
+    for (let i = 0; i < 160; i++) { if (e[1] <= sextSurfaceDv(e[0], e[2])) break; e = e.map((x, k) => x - u[k] * 25); }
+    return { ap: e[0], ml: e[2], tml: Math.atan2(u[2], u[1]) * 180 / Math.PI, tap: Math.atan2(u[0], u[1]) * 180 / Math.PI,
+             d1: Math.hypot(l[0][0] - e[0], l[0][1] - e[1], l[0][2] - e[2]), L };
+  }
+  function lineOfParams(p) {
+    const a = p.tap * Math.PI / 180, b = p.tml * Math.PI / 180;
+    const d = [Math.tan(a), 1, Math.tan(b)], n = Math.hypot(...d), u = d.map((x) => x / n);
+    const e = surfacePt(p.ap, p.ml);
+    const c1 = e.map((x, i) => x + u[i] * p.d1);
+    return [c1, c1.map((x, i) => x + u[i] * p.L)];
+  }
+  /* seeded, so the same recording always starts from the same cloud */
+  function rngOf(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function gauss(r) { const u = Math.max(1e-9, r()), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const STAGES = [
+    { id: 'skull', title: 'The craniotomy' },
+    { id: 'cylinder', title: 'Every straight-down probe' },
+    { id: 'cone', title: 'And every tilt' },
+    { id: 'depth', title: 'Depth', dims: ['depth'] },
+    { id: 'ml', title: 'Medial to lateral', dims: ['depth', 'ml'] },
+    { id: 'angle', title: 'The angle', dims: ['depth', 'ml', 'angle'] },
+    { id: 'ap', title: 'Front to back', dims: ['depth', 'ml', 'angle', 'ap'] },
+    { id: 'answer', title: 'The layers on each contact', dims: ['depth', 'ml', 'angle', 'ap'] },
+    { id: 'methods', title: 'Two methods, one answer', dims: ['depth', 'ml', 'angle', 'ap'] },
+  ];
+  function sextBuild(D) {
+    const r = rngOf(parseInt(D.gid.slice(1, 9), 16) || 7);
+    const N = 90;
+    const post = D.cloud.map(paramsOfLine);
+    const ans = paramsOfLine(D.answer.line);
+    const prior = [];
+    for (let i = 0; i < N; i++) {
+      prior.push({ ap: CRAN.ap + 600 * gauss(r), ml: Math.max(5850, CRAN.ml + 450 * gauss(r)),
+                   tml: Math.max(-20, Math.min(20, 8 * gauss(r))), tap: Math.max(-20, Math.min(20, 8 * gauss(r))),
+                   d1: 700 + 1700 * r(), L: ans.L });
+    }
+    const centre = { ap: CRAN.ap, ml: CRAN.ml, tml: 0, tap: 0, d1: 1500, L: ans.L };
+    const sets = {};
+    STAGES.forEach((st) => {
+      const has = new Set(st.dims || []);
+      const mix = (pr, po) => ({
+        ap: has.has('ap') ? po.ap : pr.ap, ml: has.has('ml') ? po.ml : pr.ml,
+        tml: has.has('angle') ? po.tml : (st.id === 'cylinder' || st.id === 'skull' ? 0 : pr.tml),
+        tap: has.has('angle') ? po.tap : (st.id === 'cylinder' || st.id === 'skull' ? 0 : pr.tap),
+        d1: has.has('depth') ? po.d1 : pr.d1, L: has.has('depth') ? po.L : pr.L });
+      const ps = prior.map((pr, i) => mix(pr, post[i % post.length]));
+      const best = mix(centre, ans);
+      sets[st.id] = { params: ps, lines: ps.map(lineOfParams), best: lineOfParams(best), bestP: best };
+    });
+    // how much of what the craniotomy allowed each step rules out
+    const rg = D.answer.ranges;
+    const out = (vals, lo, hi) => Math.round(100 * vals.filter((v) => v < lo || v > hi).length / vals.length);
+    const ruled = {
+      depth: out(prior.map((p) => p.d1), rg.depth1.lo, rg.depth1.hi),
+      ml: out(prior.map((p) => Math.abs(p.ml - 5700) / 1000), rg.entry_ml.lo, rg.entry_ml.hi),
+      angle: Math.round(100 * prior.filter((p) => p.tml < rg.tilt_ml.lo || p.tml > rg.tilt_ml.hi || p.tap < rg.tilt_ap.lo || p.tap > rg.tilt_ap.hi).length / N),
+      ap: out(prior.map((p) => (5400 - p.ap) / 1000), rg.entry_ap.lo, rg.entry_ap.hi),
+    };
+    return { sets, ruled, prior, ans };
+  }
+  /* the four ranges, now (half-widths of the middle 95% of the stage's probes) */
+  function sextRanges(set) {
+    const q = (vals) => { const v = vals.slice().sort((a, b) => a - b); return (v[Math.floor(0.975 * (v.length - 1))] - v[Math.floor(0.025 * (v.length - 1))]) / 2; };
+    return { ap: q(set.params.map((p) => p.ap)) / 1000, ml: q(set.params.map((p) => p.ml)) / 1000,
+             depth: q(set.params.map((p) => p.d1)), tilt: Math.max(q(set.params.map((p) => p.tml)), q(set.params.map((p) => p.tap))) };
+  }
+
+  async function startSextant(gid, o) {
+    o = o || {};
+    endTour();
+    stopPlay(true);
+    UI.closeAll();
+    // only what the 3D stops draw is waited for; the section's volumes load
+    // quietly behind the first stops (a fresh visit waited 4.5 s for all of
+    // them before anything moved, 2026-11-28)
+    const ok = await need(['three', 'mesh_brain.shb.gz', 'mesh_hpf.shb.gz'],
+      'Getting Sextant ready', 'The skull and the brain under it.');
+    if (!ok) return;
+    let D;
+    try { [D] = await Promise.all([getJSON('sextant/' + gid + '.json'), sextSurface()]); } catch (err) {
+      toast('This placement is missing (web/seahorse/sextant/' + gid + '.json). Make it with: python tools/sextant/run.py', 'err', 8000);
+      return;
+    }
+    const B = sextBuild(D);
+    const P = { kind: 'sextant', gid, D, B, stops: STAGES, i: -1, stop: null, seq: 0, moving: false, review: null, accepted: null,
+                ap: lineMid(D.answer.line)[0], shown: null, prior0: sextRanges(B.sets.cone) };
+    S.play = P;
+    sextAccepted(P);
+    getJSON('sextant/planted.json').then((pl) => { P.planted = pl; }).catch(() => {});
+    await runSextStop(o.at || 0);
+    if (S.play === P) P.bg = need(SEXT_LATER, '', '', { quiet: true });
+  }
+  const SEXT_LATER = ['mesh_lamina.shb.gz', 'cells.shb.gz', 'brain50.shb.gz', 'hip20.shb.gz', 'fine10.shb.gz'];
+  const is3dStop = (id) => id !== 'answer';
+  async function runSextStop(i) {
+    const P = S.play;
+    if (!P || P.kind !== 'sextant') return;
+    i = Math.max(0, Math.min(P.stops.length - 1, i));
+    const prev = P.stop;
+    const st = P.stops[i];
+    P.i = i; P.stop = st; P.seq++;
+    const seq = P.seq;
+    if (st.id !== 'answer') P.review = null;
+    renderDock();
+    showCard({ type: 'sextant' });
+    P.moving = true;
+    try {
+      if (is3dStop(st.id)) {
+        if (S.mode !== '3d') { S.level = 'brain'; await setMode('3d'); }
+        if (S.level !== 'brain') await setLevel('brain');
+        if (!S.stage || S.play !== P || P.seq !== seq) return;
+        S.stage.setCut({ kind: 'none' });
+        sextShapes(P);
+        sextCamera(P, st);
+        await sextGlide(P, prev, st, seq);
+      } else {
+        sextClear3d(P);
+        // the section's volumes (normally loaded by now, behind the 3D stops)
+        if (!(await need(SEXT_LATER, 'Getting the section ready', 'The layers at 10 µm, under the probe.'))) return;
+        if (S.play !== P || P.seq !== seq) return;
+        const fr = sextFrame(P);
+        S.slice.plane = 'coronal'; S.slice.pos = P.ap; S.slice.tiltA = 0; S.slice.tiltB = 0; S.slice.custom = null;
+        if (S.mode !== 'slice') { S.slice.C = fr.C; S.slice.k = fr.k; await setMode('slice'); }
+        else await glideSlice(fr.C, fr.k, 0);
+      }
+    } finally { P.moving = false; }
+    if (S.play !== P || P.seq !== seq || !S.stage) return;
+    S.stage.mini = false;
+    placeMini();
+    renderNav();
+    renderTools();
+    sextStage(P);
+    sextOverlay(true);
+    renderDock();
+    updateLabels();
+    if (st.id === 'answer') sextTheta(P);
+  }
+  function sextGo(i) { const P = S.play; if (P && P.kind === 'sextant' && !P.moving) runSextStop(i); }
+  function sextNext() {
+    const P = S.play;
+    if (!P || P.kind !== 'sextant' || P.moving) return;
+    if (P.i >= P.stops.length - 1) stopPlay(); else runSextStop(P.i + 1);
+  }
+  /* the skull's cap over the brain, the hole at the craniotomy, bregma marked */
+  function sextShapes(P) {
+    if (!S.stage.setShape || P.shapesMade) return;
+    const W = S.three.W;
+    const hole = W(CRAN.ap, sextSurfaceDv(CRAN.ap, CRAN.ml) - 120, CRAN.ml);
+    const breg = W(5400, (S.blobs['brain50.shb.gz'] ? surfaceDvAt(5400, 5700) : 330) - 140, 5700);
+    S.stage.setShape('skull', { kind: 'skull', c: [0, 1.6, -0.3], r: [5.2, 2.5, 6.4], hole: [hole[0], hole[1] + 0.05, hole[2]], holeR: 0.42,
+                                bregma: [breg[0], breg[1] + 0.05, breg[2]], rim: tok('--accent', '#e5a823') });
+    const top = W(CRAN.ap, sextSurfaceDv(CRAN.ap, CRAN.ml), CRAN.ml);
+    S.stage.setShape('cyl', { kind: 'cyl', top, h: 3.2, rx: 0.45, rz: 0.6, color: tok('--accent', '#e5a823'), opacity: 0.14 });
+    S.stage.setShape('cone', { kind: 'cone', top, h: 3.2, rx: 3.2 * Math.tan(20 * Math.PI / 180) + 0.45, rz: 3.2 * Math.tan(20 * Math.PI / 180) + 0.6, color: tok('--accent', '#e5a823'), opacity: 0.08 });
+    ['skull', 'cyl', 'cone'].forEach((k) => S.stage.shapeOpacity(k, 0));
+    P.shapesMade = true;
+  }
+  const SHAPES_AT = {
+    skull: { skull: 1, cyl: 0, cone: 0, cloud: 0, probe: 0 },
+    cylinder: { skull: 0.18, cyl: 1, cone: 0, cloud: 1, probe: 1 },
+    cone: { skull: 0, cyl: 0.5, cone: 1, cloud: 1, probe: 1 },
+    depth: { skull: 0, cyl: 0, cone: 0.35, cloud: 1, probe: 1 },
+    ml: { skull: 0, cyl: 0, cone: 0.15, cloud: 1, probe: 1 },
+    angle: { skull: 0, cyl: 0, cone: 0, cloud: 1, probe: 1 },
+    ap: { skull: 0, cyl: 0, cone: 0, cloud: 1, probe: 1 },
+    methods: { skull: 0, cyl: 0, cone: 0, cloud: 0.5, probe: 1 },
+  };
+  function sextCamera(P, st) {
+    const W = S.three.W;
+    const t = W(CRAN.ap, 1700, CRAN.ml);
+    const near = W(...lineMid(P.D.answer.line));
+    const views = {
+      skull: [t.map((x, k) => x + [2.5, 15, 10][k]), t],                     // from above and behind: the top of the skull
+      cylinder: [t.map((x, k) => x + [6.5, 4.2, 6.5][k]), t],
+      cone: [t.map((x, k) => x + [7, 3.6, 6][k]), t],
+      depth: [near.map((x, k) => x + [6.2, 2.8, 4.8][k]), near],
+      ml: [near.map((x, k) => x + [0.6, 1.6, 7.4][k]), near],               // from behind: medial-lateral reads left-right
+      angle: [near.map((x, k) => x + [0.4, 1.2, 7][k]), near],
+      ap: [near.map((x, k) => x + [7.4, 1.6, 0.4][k]), near],               // from the side: front-back reads left-right
+      methods: [near.map((x, k) => x + [5.5, 2.6, 5][k]), near],
+    };
+    const v = views[st.id] || views.depth;
+    S.stage.fly(v[0], v[1], reducedMotion() ? 0 : 1400);
+  }
+  /* each sample line glides from where it was to where this stop puts it;
+     the shapes fade to this stop's levels; the main probe glides too */
+  function sextGlide(P, prev, st, seq) {
+    const B = P.B;
+    const to = B.sets[st.id] || B.sets.ap, from = (prev && B.sets[prev.id]) || to;
+    const lv1 = SHAPES_AT[st.id] || SHAPES_AT.ap, lv0 = (prev && SHAPES_AT[prev.id]) || { skull: 0, cyl: 0, cone: 0, cloud: 0, probe: 0 };
+    const ms = reducedMotion() ? 0 : (st.id === 'skull' ? 900 : 1600);
+    const acc = tok('--accent', '#e5a823');
+    return new Promise((done) => {
+      const t0 = performance.now();
+      const frame = (now) => {
+        if (S.play !== P || P.seq !== seq || !S.stage) { done(); return; }
+        const u = ms ? Math.min(1, (now - t0) / ms) : 1;
+        const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        const mixL = (a, b) => [0, 1].map((j) => a[j].map((x, k) => x + (b[j][k] - x) * e));
+        ['skull', 'cyl', 'cone'].forEach((k) => S.stage.shapeOpacity(k, lv0[k] + (lv1[k] - lv0[k]) * e));
+        const cl = lv0.cloud + (lv1.cloud - lv0.cloud) * e;
+        if (cl > 0.01) S.stage.setCloud(to.lines.map((l, i) => mixL(from.lines[i], l)), { color: acc, opacity: 0.32 * cl });
+        else S.stage.setCloud(null);
+        const pr = lv0.probe + (lv1.probe - lv0.probe) * e;
+        if (pr > 0.01) S.stage.setProbe(sextProbeSpec(mixL(from.best, to.best), []));
+        else S.stage.setProbe(null);
+        P.shown = { ranges: sextRanges({ params: to.params.map((p, i) => { const q = from.params[i]; return { ap: q.ap + (p.ap - q.ap) * e, ml: q.ml + (p.ml - q.ml) * e, d1: q.d1 + (p.d1 - q.d1) * e, tml: q.tml + (p.tml - q.tml) * e, tap: q.tap + (p.tap - q.tap) * e }; }) }) };
+        paintBars(P);
+        if (u < 1) requestAnimationFrame(frame); else done();
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+  function sextClear3d(P) {
+    if (!S.stage) return;
+    ['skull', 'cyl', 'cone'].forEach((k) => S.stage.shapeOpacity && S.stage.shapeOpacity(k, 0));
+    if (S.stage.setCloud) S.stage.setCloud(null);
+  }
+  function sextFrame(P) {
+    const host = $('.sh-host').getBoundingClientRect();
+    const W = Math.max(240, host.width), H = Math.max(240, host.height);
+    const dock = $('.sh-dock');
+    const dockH = dock ? dock.getBoundingClientRect().height : 190;
+    const room = Math.max(180, H - dockH - 2 * 16 - 24);
+    const l = P.D.answer.line;
+    const m0 = Math.min(l[0][2], l[1][2]), m1 = Math.max(l[0][2], l[1][2]), d0 = Math.min(l[0][1], l[1][1]), d1 = Math.max(l[0][1], l[1][1]);
+    const wUm = Math.max(2200, m1 - m0 + 1600), hUm = Math.max(1600, d1 - d0 + 500);
+    const k = Math.max(wUm / (W * 0.92), hUm / room);
+    const yWant = 16 + room / 2;
+    return { C: [P.ap, (d0 + d1) / 2 + (H / 2 - yWant) * k, (m0 + m1) / 2 + 250], k };
+  }
+  function sextProbeSpec(l, layers) {
+    const d = [0, 1, 2].map((i) => l[1][i] - l[0][i]);
+    const len = Math.hypot(...d), u = d.map((x) => x / len);
+    const pitch = len / 63, first = 50 * pitch / 20;
+    const tip = l[1].map((x, i) => x + u[i] * first);
+    const ribbon = [];
+    for (let i = 0; i < 64; i++) { const k = layers[63 - i]; ribbon.push(k ? lamColor(k) : null); }
+    return { tip, dir: u, contacts: 64, pitch, first, length: len + first + 600, ribbon: layers.length ? ribbon.map((c) => c || '#8a8a8a') : null };
+  }
+  /* what the stage holds when a stop has settled */
+  function sextStage(P) {
+    if (!S.stage || !P || !P.stop) return;
+    const st = P.stop;
+    if (S.mode === '3d' && is3dStop(st.id)) {
+      const to = P.B.sets[st.id] || P.B.sets.ap;
+      const lv = SHAPES_AT[st.id] || SHAPES_AT.ap;
+      ['skull', 'cyl', 'cone'].forEach((k) => S.stage.shapeOpacity(k, lv[k]));
+      if (lv.cloud) S.stage.setCloud(to.lines, { color: tok('--accent', '#e5a823'), opacity: 0.32 * lv.cloud }); else S.stage.setCloud(null);
+      const best = st.id === 'methods' ? P.D.answer.line : to.best;
+      S.stage.setProbe(lv.probe ? sextProbeSpec(best, st.id === 'methods' ? P.D.answer.layers : []) : null);
+    } else {
+      sextClear3d(P);
+      S.stage.setProbe(P.review ? sextProbeSpec(P.review.line, P.review.layers) : null);
+    }
+  }
+  /* ---------- the section at the end: the probe and the layer under each contact ---------- */
+  function sextOverlay(rebuild) {
+    const P = S.play;
+    let box = $('.sh-sext-over');
+    const on = P && P.kind === 'sextant' && P.stop && P.stop.id === 'answer' && S.mode === 'slice' && S.stage && S.stage.view === 'slice';
+    if (!on) { if (box) box.remove(); return; }
+    const B = stageBox();
+    if (!B) return;
+    if (!box) { box = el('div', { class: 'sh-sext-over', 'aria-hidden': 'true' }); $('.sh-stage').appendChild(box); rebuild = true; }
+    if (rebuild) buildSextOverlay(box, P, B);
+  }
+  function buildSextOverlay(box, P, B) {
+    const D = P.D;
+    const px = (p) => S.stage.ccfToSlicePx(p);
+    const svg = el('svg', { class: 'sh-svg', width: B.W, height: B.H, viewBox: '0 0 ' + B.W + ' ' + B.H });
+    const line = P.review ? P.review.line : D.answer.line;
+    const lay = P.review ? P.review.layers : D.answer.layers;
+    const stx = sextStretch(P);
+    const a = px(line[0]), b = px(line[1]);
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L, ny = dx / L;
+    if (!P.review) {
+      svg.appendChild(el('line', { class: 'shank-halo', x1: a[0], y1: a[1], x2: b[0], y2: b[1] }));
+      svg.appendChild(el('line', { class: 'shank', x1: a[0], y1: a[1], x2: b[0], y2: b[1] }));
+    }
+    const rib = el('g', { class: 'sext-ribbon' });
+    for (let c = 0; c < 64; c++) {
+      if (!lay[c]) continue;
+      const p0 = px(lineAt(line, c - 0.5, stx)), p1 = px(lineAt(line, c + 0.5, stx));
+      rib.appendChild(el('line', { x1: p0[0] + nx * 7, y1: p0[1] + ny * 7, x2: p1[0] + nx * 7, y2: p1[1] + ny * 7, style: 'stroke:' + lamColor(lay[c]) }));
+    }
+    svg.appendChild(rib);
+    // the layers named once each, in a column beside the shank
+    const runs = [];
+    lay.forEach((k, c) => { if (!k) return; const r = runs[runs.length - 1]; if (r && r.k === k) r.c1 = c; else runs.push({ k, c0: c, c1: c }); });
+    const rows = runs.filter((r) => r.c1 - r.c0 >= 1).map((r) => { const p = px(lineAt(line, (r.c0 + r.c1) / 2, stx)); return { r, y: p[1], x: p[0] }; });
+    const lx = Math.max(a[0], b[0]) + 42, gap = 16;
+    const ys = rows.map((r) => r.y);
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + gap);
+    rows.forEach((r, i) => {
+      svg.appendChild(el('path', { class: 'lead', d: 'M' + (r.x + 10) + ',' + r.y + ' C' + (r.x + 22) + ',' + r.y + ' ' + (lx - 16) + ',' + ys[i] + ' ' + (lx - 4) + ',' + ys[i] }));
+      svg.appendChild(el('text', { class: 'sext-lmlabel', x: lx, y: ys[i] + 4 }, [((lamOf(r.r.k) || {}).label || r.r.k) + ' · contacts ' + (r.r.c0 + 1) + '–' + (r.r.c1 + 1)]));
+    });
+    [[0, '1'], [63, '64']].forEach(([c, t]) => { const p = px(lineAt(line, c, stx)); svg.appendChild(el('text', { class: 'sext-cno', x: p[0] - nx * 10 - (nx > 0 ? 14 : 0), y: p[1] - ny * 10 + 4 }, [t])); });
+    box.innerHTML = '';
+    box.appendChild(svg);
+    Object.assign(box.style, { left: B.ox + 'px', top: B.oy + 'px', width: B.W + 'px', height: B.H + 'px' });
+  }
+  /* ---------- theta, played down the shank, so you can judge it yourself
+     (asked 2026-11-28). Four seconds of the recording's strongest walking
+     theta (tools/sextant/theta_clip.py: 4-12 Hz, 250 Hz): its current source
+     density as a raster beside the probe, one row per contact at that
+     contact's height, the atlas's layer boundaries drawn across it; the
+     newest moment (the raster's right edge) lights the contacts and washes
+     out into the layers on either side of the shank. Half speed, looping. */
+  function sextThetaLoad(P) {
+    if (!P.thetaP) {
+      P.thetaP = getJSON('sextant/theta/' + P.gid + '.json').then((T) => {
+        const dec = (b64) => { const z = atob(b64); const a = new Int8Array(z.length); for (let i = 0; i < z.length; i++) a[i] = (z.charCodeAt(i) << 24) >> 24; return a; };
+        T.C = dec(T.csd); T.V = dec(T.lfp);
+        return T;
+      }).catch(() => null);
+    }
+    return P.thetaP;
+  }
+  async function sextTheta(P) {
+    const T = await sextThetaLoad(P);
+    if (!T || S.play !== P || !P.stop || P.stop.id !== 'answer') return;
+    P.theta = T;
+    if (P.thetaPlay == null) P.thetaPlay = !reducedMotion();
+    if (P.thetaT == null) P.thetaT = 1.0;
+    renderDock();
+    showCard({ type: 'sextant' });
+    cancelAnimationFrame(P.thetaRaf);
+    let last = performance.now();
+    const frame = (now) => {
+      const box = $('.sh-sext-over');
+      if (S.play !== P || !P.stop || P.stop.id !== 'answer' || S.mode !== 'slice' || !box) {
+        const cv = box && box.querySelector('canvas.sh-sext-theta'); if (cv) cv.remove();
+        P.thetaRaf = 0;
+        return;
+      }
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (P.thetaPlay) P.thetaT += dt * 0.5;
+      drawSextTheta(P, box);
+      P.thetaRaf = requestAnimationFrame(frame);
+    };
+    P.thetaRaf = requestAnimationFrame(frame);
+  }
+  function sextThetaPlay(on) { const P = S.play; if (P && P.kind === 'sextant') { P.thetaPlay = !!on; renderDock(); } }
+  function drawSextTheta(P, box) {
+    const T = P.theta, B = stageBox();
+    if (!T || !B) return;
+    let cv = box.querySelector('canvas.sh-sext-theta');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!cv) { cv = el('canvas', { class: 'sh-sext-theta' }); box.insertBefore(cv, box.firstChild); }
+    if (cv.width !== Math.round(B.W * dpr) || cv.height !== Math.round(B.H * dpr)) {
+      cv.width = Math.round(B.W * dpr); cv.height = Math.round(B.H * dpr);
+      cv.style.width = B.W + 'px'; cv.style.height = B.H + 'px';
+    }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, B.W, B.H);
+    const line = P.review ? P.review.line : P.D.answer.line;
+    const lay = P.review ? P.review.layers : P.D.answer.layers;
+    const stx = sextStretch(P);
+    const pts = [];
+    for (let c = 0; c < 64; c++) pts.push(S.stage.ccfToSlicePx(lineAt(line, c, stx)));
+    const a = pts[0], b = pts[63];
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L, ny = dx / L;
+    const n = T.n, fs = T.fs, win = 1.0;
+    const now = ((P.thetaT % (n / fs)) + n / fs) % (n / fs);
+    const at = (c, tsec) => { let i = Math.floor(tsec * fs) % n; if (i < 0) i += n; return T.C[c * n + i] / 127; };
+    const sk = hexRgb(SINK), so = hexRgb(SOURCE);
+    // the wash: the newest moment spreading into the layers either side of the shank
+    for (let c = 0; c < 64; c++) {
+      const v = Math.max(-1, Math.min(1, at(c, now)));
+      if (Math.abs(v) < 0.08) continue;
+      const col = v < 0 ? sk : so, al = Math.min(0.5, Math.abs(v) * 0.5);
+      const p = pts[c], half = (c < 63 ? Math.hypot(pts[c + 1][0] - p[0], pts[c + 1][1] - p[1]) : Math.hypot(p[0] - pts[c - 1][0], p[1] - pts[c - 1][1])) / 2 + 0.6;
+      const reach = 90;
+      const gr = g.createLinearGradient(p[0] - nx * reach, p[1] - ny * reach, p[0] + nx * reach, p[1] + ny * reach);
+      const rgba = (x) => 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + x + ')';
+      gr.addColorStop(0, rgba(0)); gr.addColorStop(0.5, rgba(al)); gr.addColorStop(1, rgba(0));
+      g.save();
+      g.beginPath();
+      const ux = dx / L, uy = dy / L;
+      g.moveTo(p[0] - ux * half - nx * reach, p[1] - uy * half - ny * reach);
+      g.lineTo(p[0] + ux * half - nx * reach, p[1] + uy * half - ny * reach);
+      g.lineTo(p[0] + ux * half + nx * reach, p[1] + uy * half + ny * reach);
+      g.lineTo(p[0] - ux * half + nx * reach, p[1] - uy * half + ny * reach);
+      g.closePath();
+      g.fillStyle = gr;
+      g.fill();
+      g.restore();
+    }
+    // the raster, left of the shank: rows at each contact's height
+    const minX = Math.min(...pts.map((p) => p[0]));
+    const x1 = Math.round(minX - 104);
+    const w = Math.min(280, x1 - 14);
+    const yTop = Math.round(Math.min(a[1], b[1]) - 4), yBot = Math.round(Math.max(a[1], b[1]) + 4);
+    const h = yBot - yTop;
+    if (w >= 90 && h > 40) {
+      const x0 = x1 - w;
+      const ys = pts.map((p) => p[1]);
+      const rowOf = new Int16Array(h);
+      for (let y = 0; y < h; y++) {
+        const Y = yTop + y;
+        let best = 0, bd = 1e9;
+        for (let c = 0; c < 64; c++) { const d = Math.abs(ys[c] - Y); if (d < bd) { bd = d; best = c; } }
+        rowOf[y] = best;
+      }
+      const img = g.createImageData(Math.round(w * dpr), Math.round(h * dpr));
+      const W2 = img.width, H2 = img.height, D = img.data;
+      const bg = [10, 13, 18];
+      for (let xx = 0; xx < W2; xx++) {
+        const tsec = now - win + win * (xx / W2);
+        let i = Math.floor(tsec * fs) % n; if (i < 0) i += n;
+        for (let yy = 0; yy < H2; yy++) {
+          const c = rowOf[Math.min(h - 1, Math.floor(yy / dpr))];
+          const v = Math.max(-1, Math.min(1, T.C[c * n + i] / 127));
+          const col = v < 0 ? sk : so, f = Math.min(1, Math.abs(v) * 1.15);
+          const o = (yy * W2 + xx) * 4;
+          D[o] = bg[0] + (col[0] - bg[0]) * f; D[o + 1] = bg[1] + (col[1] - bg[1]) * f; D[o + 2] = bg[2] + (col[2] - bg[2]) * f; D[o + 3] = 236;
+        }
+      }
+      g.putImageData(img, Math.round(x0 * dpr), Math.round(yTop * dpr));
+      // the potentials, every fourth contact
+      g.lineWidth = 0.9;
+      g.strokeStyle = 'rgba(240, 234, 220, 0.55)';
+      const pitchPx = Math.abs(ys[63] - ys[0]) / 63;
+      for (let c = 1; c < 64; c += 4) {
+        if (T.bad && T.bad.includes(c + 1)) continue;
+        g.beginPath();
+        for (let xx = 0; xx <= w; xx += 1.5) {
+          const tsec = now - win + win * (xx / w);
+          let i = Math.floor(tsec * fs) % n; if (i < 0) i += n;
+          const y = ys[c] - (T.V[c * n + i] / 127) * pitchPx * 2.2;
+          if (xx === 0) g.moveTo(x0 + xx, y); else g.lineTo(x0 + xx, y);
+        }
+        g.stroke();
+      }
+      // the atlas's layer boundaries across it, named at the left
+      g.font = '600 10px ' + tok('--sans', 'sans-serif');
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      let lastY = -1e9;
+      for (let c = 1; c < 64; c++) {
+        if (lay[c] === lay[c - 1]) continue;
+        const y = (ys[c] + ys[c - 1]) / 2;
+        g.strokeStyle = 'rgba(245, 240, 228, 0.7)';
+        g.setLineDash([3, 3]);
+        g.beginPath(); g.moveTo(x0, y); g.lineTo(x1 + 30, y); g.stroke();
+        g.setLineDash([]);
+        const k = lay[c];
+        const lab = k ? ((lamOf(k) || {}).label || k) : 'outside';
+        if (y - lastY > 11) {
+          // named inside the raster's left edge, just below its line (the layer it starts)
+          g.lineWidth = 3; g.strokeStyle = 'rgba(5, 8, 12, 0.9)'; g.strokeText(lab, x0 + 4, y + 6);
+          g.fillStyle = k ? lamColor(k) : '#bbb'; g.fillText(lab, x0 + 4, y + 6);
+          g.lineWidth = 0.9;
+          lastY = y;
+        }
+      }
+      // the newest moment: the raster's right edge, joined to the shank
+      g.strokeStyle = tok('--accent', '#e5a823');
+      g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(x1, yTop); g.lineTo(x1, yBot); g.stroke();
+      g.textAlign = 'left';
+      g.font = '600 11px ' + tok('--sans', 'sans-serif');
+      const head = 'Theta current, 1 s, half speed';
+      g.lineWidth = 3.4; g.strokeStyle = 'rgba(5, 8, 12, 0.88)'; g.strokeText(head, x0, yTop - 10);
+      g.fillStyle = '#ece5d6'; g.fillText(head, x0, yTop - 10);
+      g.font = '500 10px ' + tok('--sans', 'sans-serif');
+      const key = (hexRgb(SINK)[2] > hexRgb(SINK)[0] ? 'blue sink · red source' : 'red sink · blue source') + ' · lines: potential';
+      g.strokeText(key, x0, yBot + 12); g.fillStyle = 'rgba(236, 229, 214, 0.85)'; g.fillText(key, x0, yBot + 12);
+    }
+    // the contacts, lit by the newest moment
+    for (let c = 0; c < 64; c++) {
+      const v = Math.max(-1, Math.min(1, at(c, now)));
+      const col = v < 0 ? sk : so, f = Math.min(1, Math.abs(v) * 1.2);
+      g.fillStyle = 'rgb(' + Math.round(40 + (col[0] - 40) * f) + ',' + Math.round(44 + (col[1] - 44) * f) + ',' + Math.round(50 + (col[2] - 50) * f) + ')';
+      g.beginPath(); g.arc(pts[c][0] - nx * 7, pts[c][1] - ny * 7, 2.6, 0, 2 * Math.PI); g.fill();
+    }
+  }
+  function endSextant(P) {
+    P.seq++;
+    cancelAnimationFrame(P.thetaRaf);
+    cancelAnimationFrame(glideRaf);
+    const n = $('.sh-sext-over'); if (n) n.remove();
+    if (S.stage) {
+      ['skull', 'cyl', 'cone'].forEach((k) => S.stage.setShape && S.stage.setShape(k, null));
+      if (S.stage.setCloud) S.stage.setCloud(null);
+      S.stage.setProbe(null);
+      S.stage.mini = S.slice.mini;
+    }
+  }
+
+  /* ---------- the words of each step: evidence / so / ruled out ---------- */
+  function sextWords(P, st) {
+    const D = P.D, a = D.answer, r = a.ranges, R = SX();
+    const L = (k) => D.landmarks.find((l) => l.key === k);
+    const at = (k) => { const l = L(k); return l ? 'contact ' + (l.x + 1).toFixed(0) : null; };
+    const sideTxt = D.side === 'L' ? 'left (drawn on the right, where the layer atlas is)' : sideWord(D.side);
+    const W = (e, so, out) => ({ e, so, out });
+    if (st.id === 'skull') return W('Your craniotomy: AP −2.2 mm, ML ±1.4 mm from bregma (the red ring). This recording was in the ' + sideTxt + ' hemisphere.',
+      'The probe went in somewhere through this hole, at some depth and some angle.', 'Nothing is ruled out yet.');
+    if (st.id === 'cylinder') return W('If the probe went straight down, it lies inside this cylinder: anywhere under the hole (±0.6 mm front to back, ±0.45 mm side to side), at any depth.',
+      'Each faint line is one probe the craniotomy allows; the solid one is the middle of them.', 'Nothing is ruled out yet.');
+    if (st.id === 'cone') return W('Probes are rarely perfectly vertical. Allowing up to ±20° of tilt widens the cylinder into this cone.',
+      'This is everything the surgery leaves possible: where, how deep, at what angle.', 'Nothing is ruled out yet. From here, the recording narrows it.');
+    if (st.id === 'depth') {
+      const e = [];
+      if (L('sp')) e.push('Ripples stand out most at ' + at('sp') + ': CA1’s cell layer.'); else if (L('sp_above')) e.push('Ripples grow toward the top contact: CA1’s cell layer is just above the probe.');
+      if (L('ml_a')) e.push('Dentate spikes sink current at ' + at('ml_a') + (L('ml_b') ? ' and ' + at('ml_b') : '') + ': the dentate’s molecular layer' + (L('ml_b') ? 's' : '') + '.');
+      return W(e.join(' '), 'Those layers sit at known depths, so contact 1 must be ' + (a.depth_um.contact1 / 1000).toFixed(2) + ' mm under the surface (±' + Math.round(r.depth1.half) + ' µm).',
+        'Ruled out: ' + P.B.ruled.depth + '% of the depths that were possible.');
+    }
+    if (st.id === 'ml') {
+      const gap = L('ml_a') && L('ml_b') ? Math.round(Math.abs(L('ml_b').x - L('ml_a').x) * 20) : null;
+      const ga = L('gc_a'), gb = L('gc_b');
+      const gcTxt = ga && gb ? (ga.one ? ' Between them the current comes back out in one band (' + at('gc_a') + '): the granule layers are close together here, as at the crest.' :
+        ' Between them the current comes back out in two bands ' + Math.round(20 * (gb.x - ga.x)) + ' µm apart (' + at('gc_a') + ' and ' + at('gc_b') + '): the two granule layers, with the hilus between them.') : '';
+      return W(gap ? 'The two dentate sinks are ' + gap + ' µm apart along the shank.' + gcTxt + ' Near the middle of the brain the dentate’s blades meet at its crest and both gaps are small; farther out the blades open around the hilus and they grow.' :
+        'Only one dentate blade shows, so the probe passed where the dentate is thin.',
+        'Only a band of side-to-side positions gives this gap: ML ' + Math.abs(a.entry.ml).toFixed(2) + ' mm (±' + r.entry_ml.half.toFixed(2) + ').',
+        'Ruled out: ' + P.B.ruled.ml + '% of the side-to-side positions.');
+    }
+    if (st.id === 'angle') {
+      return W('A tilted probe crosses each layer at a slant, so every layer looks thicker along the shank. Comparing CA1’s thickness here (cell layer to fissure' + (L('fissure') ? ', ' + at('fissure') : '') + ') with the dentate’s says how much slant there is.',
+        'The probe leans ' + Math.abs(a.tilt_ml).toFixed(1) + '° ' + (a.tilt_ml >= 0 ? 'outward' : 'inward') + ' and ' + Math.abs(a.tilt_ap).toFixed(1) + '° ' + (a.tilt_ap >= 0 ? 'backward' : 'forward') + ' (±' + Math.max(r.tilt_ml.half, r.tilt_ap.half).toFixed(1) + '°).',
+        'Ruled out: ' + P.B.ruled.angle + '% of the angles.');
+    }
+    if (st.id === 'ap') {
+      return W('Front to back, the dorsal hippocampus changes slowly: its layers look nearly the same over a millimeter. What is left (the exact spacings, the thalamus below' + (L('th_top') ? ' at ' + at('th_top') : '') + ') narrows it only a little.',
+        'AP ' + a.entry.ap.toFixed(2) + ' mm (±' + r.entry_ap.half.toFixed(2) + '): the least certain of the four, honestly.',
+        'Ruled out: ' + P.B.ruled.ap + '% of the front-to-back positions.');
+    }
+    if (st.id === 'answer') return W('The probe, on the section it passes through, with the layer the atlas puts under each contact.' +
+      (P.theta ? ' Beside it, the recording’s own theta current (' + P.theta.t0_s.toFixed(0) + ' s in, its strongest walking theta), one row per contact: theta’s biggest sink should sit at the fissure, where CA1’s lacunosum-moleculare meets the dentate’s outer molecular layer (Buzsáki 2002), and the current should change across each boundary. Judge the dashed lines against it.' : ''),
+      a.stretch ? 'This PTEN dentate is ' + a.stretch.k.toFixed(2) + '× as thick as CA1’s size predicts' + (a.stretch.normal ? ' (controls: ×' + a.stretch.normal.lo.toFixed(2) + '–' + a.stretch.normal.hi.toFixed(2) + ')' : '') + '.' : 'These are the layers StrataScope is offered as a proposal.',
+      'You can move it yourself (Yours) and Sextant will refit around it.');
+    if (st.id === 'methods') {
+      const M = D.methods;
+      const gap = Math.round(1000 * Math.hypot(M.A.entry.ap - M.B.entry.ap, Math.abs(M.A.entry.ml) - Math.abs(M.B.entry.ml)));
+      return W('Method A matched the landmarks to the atlas; Method B simulated each pathway’s current on the atlas layers and matched whole profiles.',
+        'Alone they put the entry ' + gap + ' µm apart; the answer adds both.', 'Every claim above is checked by dropping each signal in turn (in the card).');
+    }
+    return W('', '', '');
+  }
+
+  /* ---------- the dock: the step, its three lines, four range bars ---------- */
+  function paintBars(P) {
+    const box = $('.sh-sext-bars');
+    if (!box || !P.shown) return;
+    const r = P.shown.ranges, p0 = P.prior0;
+    const set = (k, v, full, txt) => {
+      const row = box.querySelector('[data-k="' + k + '"]');
+      if (!row) return;
+      row.querySelector('i').style.width = Math.max(3, Math.min(100, 100 * v / full)).toFixed(1) + '%';
+      row.querySelector('b').textContent = txt;
+    };
+    set('depth', r.depth, p0.depth || 1, '±' + Math.round(r.depth) + ' µm');
+    set('ml', r.ml, p0.ml || 1, '±' + r.ml.toFixed(2) + ' mm');
+    set('tilt', r.tilt, p0.tilt || 1, '±' + r.tilt.toFixed(1) + '°');
+    set('ap', r.ap, p0.ap || 1, '±' + r.ap.toFixed(2) + ' mm');
+  }
+  function fillSextant(box) {
+    const P = S.play, st = P.stop, D = P.D;
+    if (!st) return;
+    const n = P.stops.length;
+    box.appendChild(trHead('Sextant', D.mouse + ' · ' + sextGroup(D.group) + ' · ' + sideWord(D.side) + ' hemisphere',
+      [ofN('Step', P.i + 1, n), P.accepted ? el('span', { class: 'sh-sext-acc', text: 'Accepted' }) : null]));
+    const w = P.review ? { e: P.review.say || 'Grab the probe’s tip on the section and move it. When you let go, Sextant refits around where you put it.', so: '', out: '' } : sextWords(P, st);
+    box.appendChild(el('div', { class: 'sh-sext-steps' }, [
+      el('div', { class: 'sh-sext-st' }, [el('b', { text: (P.review ? 'Your probe' : st.title) + '.' })]),
+      w.e ? el('div', { class: 'sh-sext-l ev' }, [el('span', { class: 'k', text: 'Evidence' }), el('span', { text: w.e })]) : null,
+      w.so ? el('div', { class: 'sh-sext-l so' }, [el('span', { class: 'k', text: 'So' }), el('span', { text: w.so })]) : null,
+      w.out ? el('div', { class: 'sh-sext-l out' }, [el('span', { class: 'k', text: 'Ruled out' }), el('span', { text: w.out.replace(/^Ruled out: /, '') })]) : null,
+    ]));
+    const bar = (k, t) => el('div', { class: 'sh-sext-bar', 'data-k': k }, [el('span', { text: t }), el('span', { class: 'track' }, [el('i')]), el('b')]);
+    box.appendChild(el('div', { class: 'sh-sext-bars', title: 'How wide each number still is: 95% of the probes still possible' },
+      [bar('depth', 'Depth'), bar('ml', 'ML'), bar('tilt', 'Angle'), bar('ap', 'AP')]));
+    requestAnimationFrame(() => paintBars(P));
+    const last = P.i >= n - 1;
+    const ctl = el('div', { class: 'sh-tr-ctl' }, [
+      UI.button({ icon: 'prev', cls: 'icon quiet', aria: 'Back a step', title: 'Back a step (←)', disabled: P.i <= 0, onclick: () => sextGo(P.i - 1) }),
+      el('div', { class: 'sh-tr-dots sh-sext-dots' }, P.stops.map((s, i) => el('button', { type: 'button', tabindex: '-1', class: (i < P.i ? 'done' : i === P.i ? 'now' : ''), title: s.title, 'aria-label': 'Step ' + (i + 1) + ': ' + s.title, onclick: () => sextGo(i) }))),
+    ]);
+    if (st.id === 'answer') {
+      ctl.appendChild(UI.seg('Probe', [['answer', 'Sextant’s', 'Sextant’s answer, from the recording alone'], ['review', 'Yours', 'Move the probe yourself; Sextant refits around it']],
+        P.review ? 'review' : 'answer', (v) => sextReview(v === 'review'), { small: true }));
+      ctl.appendChild(UI.button({ icon: 'check', text: 'Accept', cls: 'sm', title: 'Keep this placement for ' + D.mouse + ' (StrataScope then offers its layers as a proposal)', onclick: () => sextAccept() }));
+      if (P.theta) ctl.appendChild(UI.seg('Theta', [['on', 'Playing', 'The recording’s theta current plays down the shank'], ['off', 'Paused', 'Hold the theta current where it is']],
+        P.thetaPlay ? 'on' : 'off', (v) => sextThetaPlay(v === 'on'), { small: true }));
+    }
+    ctl.appendChild(UI.button({ icon: 'next', text: last ? 'Finish' : 'Next', cls: 'sm sh-next solid sh-ready', title: (last ? 'Finish' : 'Next step') + ' (→)', onclick: () => sextNext() }));
+    ctl.appendChild(UI.button({ text: 'End', cls: 'sm quiet', title: 'End (Esc)', onclick: () => stopPlay() }));
+    box.appendChild(ctl);
+  }
+  /* ---------- review: you move it, Sextant refits ---------- */
+  function sextReview(on) {
+    const P = S.play;
+    if (!P || P.kind !== 'sextant') return;
+    if (!on) { P.review = null; renderDock(); sextStage(P); sextOverlay(true); showCard({ type: 'sextant' }); return; }
+    P.review = { line: P.D.answer.line.map((p) => p.slice()), layers: P.D.answer.layers.slice(), state: 'answer', say: null };
+    const go = () => { renderDock(); sextStage(P); sextOverlay(true); showCard({ type: 'sextant' }); };
+    const both = P.stops.findIndex((s) => s.id === 'answer');
+    if (P.stop.id !== 'answer') runSextStop(both).then(() => { P.review = P.review || { line: P.D.answer.line.map((p) => p.slice()), layers: P.D.answer.layers.slice(), state: 'answer' }; go(); });
+    else go();
+  }
+  function sextDrag(ccf, end) {
+    const P = S.play;
+    if (!P || !P.review) return;
+    if (!end) {
+      if (!ccf) return;
+      const l = P.review.line;
+      const len = Math.hypot(...l[1].map((x, i) => x - l[0][i]));
+      const u = l[1].map((x, i) => (x - l[0][i]) / len);
+      const pitch = len / 63, first = 50 * pitch / 20;
+      const c64 = ccf.map((x, i) => x - u[i] * first);
+      P.review.line = [c64.map((x, i) => x - u[i] * len), c64];
+      P.review.layers = layersAlong(P.review.line, sextStretch(P));
+      P.review.state = 'moved';
+      sextStage(P);
+      sextOverlay(true);
+      return;
+    }
+    sextRefit(P);
+  }
+  async function sextRefit(P) {
+    const seq = P.seq;
+    P.review.say = 'Refitting around where you put it…';
+    renderDock();
+    try {
+      const res = await apiPost('/api/sextant/' + encodeURIComponent(P.gid) + '/refit', { line: P.review.line });
+      if (S.play !== P || P.seq !== seq || !P.review) return;
+      P.review.line = res.line;
+      P.review.layers = layersAlong(res.line, sextStretch(P));
+      P.review.state = 'refit';
+      P.review.res = res;
+      const d = res.delta;
+      P.review.say = 'Sextant refitted around where you put it (it moved ' + Math.round(res.moved_um) + ' µm to fit). ' +
+        (d > -2 ? 'It fits about as well as Sextant’s own answer: the recording cannot tell the two apart.' :
+          'It fits worse than Sextant’s own answer by ' + Math.abs(d).toFixed(1) + ' (log-likelihood): ' + (res.worst ? res.worst + ' disagree most.' : ''));
+      sextStage(P);
+      sextOverlay(true);
+      renderDock();
+      showCard({ type: 'sextant' });
+    } catch (err) {
+      P.review.say = 'The refit needs Jarvis’s server (' + err.message + ').';
+      renderDock();
+    }
+  }
+  async function sextAccepted(P) {
+    try {
+      const res = await apiPost('/api/sextant/' + encodeURIComponent(P.gid) + '/accepted', {});
+      if (S.play === P && res && res.accepted) { P.accepted = res.accepted; renderDock(); }
+    } catch (err) { /* no server: nothing accepted to show */ }
+  }
+  async function sextAccept() {
+    const P = S.play;
+    if (!P || P.kind !== 'sextant') return;
+    const line = P.review ? P.review.line : P.D.answer.line;
+    try {
+      const res = await apiPost('/api/sextant/' + encodeURIComponent(P.gid) + '/accept',
+        { line, source: P.review ? P.review.state : 'sextant', layers: P.review ? P.review.layers : P.D.answer.layers });
+      P.accepted = res.accepted;
+      toast('Accepted for ' + P.D.mouse + '. StrataScope now offers these layers as a proposal on this recording.', 'ok', 7000);
+      renderDock();
+    } catch (err) { toast('Not accepted: ' + err.message, 'err', 8000); }
+  }
+
+  /* ---------- the card: one graph and the step's three lines; the numbers and
+     the checks only at the end, folded ---------- */
+  const STEP_GRAPH = {
+    depth: [['ripple_theta', 'ripples ÷ theta'], ['ds_csd', 'dentate spike current', 'csd']],
+    ml: [['ds_csd', 'dentate spike current', 'csd']],
+    angle: [['theta', 'theta amplitude']],
+    ap: [['mua', 'multiunit']],
+    answer: [['ds_csd', 'dentate spike current', 'csd']],
+  };
+  const STEP_LMS = { depth: ['sp', 'sp_above', 'ml_a', 'ml_b'], ml: ['ml_a', 'ml_b', 'gc_a', 'gc_b'], angle: ['sp', 'fissure', 'ml_a'], ap: ['th_top', 'dg_end'], answer: [] };
+  function renderSextantCard(card) {
+    const P = S.play;
+    if (!P || P.kind !== 'sextant' || !P.stop) return renderAbout(card);
+    const st = P.stop, D = P.D, R = SX();
+    const head = cardHead([el('span', { class: 'sh-evtag rec', text: 'Sextant' }), el('span', { text: D.mouse + ' · step ' + (P.i + 1) + ' of ' + P.stops.length })], st.title, {});
+    head.classList.add('sh-sext-head');
+    card.appendChild(head);
+    const w = sextWords(P, st);
+    card.appendChild(el('div', { class: 'sh-sext-steps card' }, [
+      w.e ? el('div', { class: 'sh-sext-l ev' }, [el('span', { class: 'k', text: 'Evidence' }), el('span', { text: w.e })]) : null,
+      w.so ? el('div', { class: 'sh-sext-l so' }, [el('span', { class: 'k', text: 'So' }), el('span', { text: w.so })]) : null,
+      w.out ? el('div', { class: 'sh-sext-l out' }, [el('span', { class: 'k', text: 'Ruled out' }), el('span', { text: w.out.replace(/^Ruled out: /, '') })]) : null,
+    ]));
+    if (STEP_GRAPH[st.id]) card.appendChild(el('div', { class: 'sh-story-panel' }, [el('canvas', { class: 'sh-sext-cv' }),
+      el('div', { class: 'sh-small', text: 'Down the shank, contact 1 at the top. The orange line is where the recording found the layer; the strip shows the atlas’s layer at each contact for the answer.' })]));
+    if (st.id === 'methods' || st.id === 'answer') {
+      const a = D.answer, r = a.ranges;
+      const row = (k, v, w2) => el('div', {}, [el('span', { class: 'ch', text: k }), el('span', { text: v }), w2 ? el('span', { class: 'sh-sext-word ' + w2, text: w2 }) : null]);
+      const nums = el('details', { class: 'sh-fold' }, [el('summary', {}, ['The numbers']), el('div', { class: 'sh-probe-table sh-sext-nums' }, [
+        row('Entry', R.ap(a.entry.ap) + ', ' + R.ml(Math.abs(a.entry.ml), D.side) + ' mm', a.words.ap),
+        row('Contact 1', (a.depth_um.contact1 / 1000).toFixed(2) + ' mm deep (±' + Math.round(r.depth1.half) + ' µm)', a.words.depth),
+        row('Tilt', a.tilt_ml.toFixed(1) + '° side, ' + a.tilt_ap.toFixed(1) + '° front-back', a.words.tilt),
+      ].concat(a.stretch ? [row('Dentate', '×' + a.stretch.k.toFixed(2) + (a.stretch.normal ? ' (controls ×' + a.stretch.normal.lo.toFixed(2) + '–' + a.stretch.normal.hi.toFixed(2) + ')' : ''), a.stretch.normal ? (a.stretch.outside ? 'outside normal' : 'normal') : null)] : []))]);
+      card.appendChild(nums);
+      const pl = P.planted && P.planted.summary;
+      const checks = [el('div', { class: 'sh-small', text: 'Each signal dropped in turn; how far the answer moves:' })].concat(D.drops.map((d) => el('div', { class: 'sh-small' }, [
+        (R.LM_WORDS[d.key] || d.key) + ': ' + d.move_um + ' µm', d.fragile ? ' (the answer leans on it)' : ''])));
+      if (pl) checks.push(el('div', { class: 'sh-small', text: P.planted.n + ' planted probes, found blind: median miss ' + pl.ap.median_abs.toFixed(2) + ' mm AP, ' + pl.ml.median_abs.toFixed(2) + ' mm ML, ' + Math.round(1000 * pl.depth.median_abs) + ' µm depth.' }));
+      card.appendChild(el('details', { class: 'sh-fold' }, [el('summary', {}, ['How sure']), el('div', {}, checks)]));
+    }
+    requestAnimationFrame(() => drawSextPanels(P));
+  }
+  function drawSextPanels(P) {
+    const cv = $('.sh-card canvas.sh-sext-cv');
+    if (!cv || !P.stop || !STEP_GRAPH[P.stop.id]) return;
+    const R = SX();
+    R.CURVES[P.stop.id] = STEP_GRAPH[P.stop.id];
+    R.LM_OF[P.stop.id] = STEP_LMS[P.stop.id];
+    const tx = hexRgb(tok('--text', '#222'));
+    const ink = (a) => 'rgba(' + tx[0] + ',' + tx[1] + ',' + tx[2] + ',' + a + ')';
+    const st = Object.assign({}, P.stop, { layers: P.review ? P.review.layers : P.D.answer.layers });
+    R.drawEvidence(cv, P.D, st, { font: tok('--sans', 'sans-serif'), ink1: ink(0.1), ink2: ink(0.62), ink3: ink(0.42), soft: ink(0.05),
+      line: tok('--text', '#222'), accent: tok('--accent', '#e5a823'), sink: SINK, source: SOURCE, seen: new Set(),
+      layerColor: (k) => (k ? lamColor(k) : null), layerShort: (k) => (k ? ((lamOf(k) || {}).label || k) : '—') });
+  }
+
+  /* ==================================================================
      Tours, and the pathways hop by hop
      ================================================================== */
   function startTour(key) {
@@ -2652,6 +4302,8 @@ BARRY.views.seahorse = (function () {
     else if (kind === 'ride') fillRide(box);
     else if (kind === 'event') fillEvent(box);
     else if (kind === 'path') fillPath(box);
+    else if (kind === 'story') fillStory(box);
+    else if (kind === 'sextant') fillSextant(box);
     updateLabels();
   }
   function fillLauncher(box) {
@@ -2666,6 +4318,15 @@ BARRY.views.seahorse = (function () {
     box.appendChild(b('wave', 'Play an event', 'Dentate spikes, ripples, theta: model laminar profiles', eventMenu));
     box.appendChild(el('span', { class: 'sep' }));
     box.appendChild(b('tour', 'Take a tour', 'Guided tours, and the pathways hop by hop', tourMenu));
+    box.appendChild(el('span', { class: 'sep' }));
+    box.appendChild(b('burst', 'Watch a seizure', 'A recorded seizure, click by click: where the circuit first fails, how it spreads, what follows', storyMenu));
+    box.appendChild(el('span', { class: 'sep' }));
+    box.appendChild(b('sextant', 'Place a probe', 'Sextant: where a recording\u2019s probe was, from its own signals, click by click', sextMenu));
+    if (!sextIdx) setTimeout(() => sextIndex(), 1500);
+  }
+  function storyMenu(anchor) {
+    UI.menu(anchor, [{ title: 'Recorded, then explained', items: ST().stories().map((s) => ({ label: s.label, sub: s.blurb, icon: 'burst', on: () => startStory(s.key) })) }],
+      { where: 'above-center', width: 380 });
   }
   const evColor = (kind) => kind === 'ds' ? tok('--call-ds', '#5aa9ff') : kind === 'pspike' ? tok('--call-p', '#ff6b5e') : kind === 'custom' ? tok('--text-3', '#999') : tok('--accent', '#e5a823');
   function rideMenu(anchor) {
@@ -2765,7 +4426,7 @@ BARRY.views.seahorse = (function () {
     box.appendChild(trHead('Tour', T.label, [ofN('Stop', T.i + 1, T.beats.length)]));
     box.appendChild(el('div', { class: 'sh-tr-say' }, [el('b', { text: b.title + '. ' }), b.say || '']));
     if (P && P.kind === 'ride' && P.step) box.appendChild(el('div', { class: 'sh-tr-lab' }, [el('b', { text: P.step.title + ': ' }), P.step.say || '']));
-    if (P && P.kind === 'event') box.appendChild(el('div', { class: 'sh-tr-lab' }, [el('b', { text: P.ev.label + ', a model: ' }), 'the layers light red where the current sinks and blue where it returns.']));
+    if (P && P.kind === 'event') box.appendChild(el('div', { class: 'sh-tr-lab' }, [el('b', { text: P.ev.label + ', a model: ' }), 'the layers light blue where the current sinks and red where it returns.']));
     box.appendChild(el('div', { class: 'sh-tr-dots', 'aria-hidden': 'true' }, T.beats.map((x, i) => el('i', { class: i < T.i ? 'done' : i === T.i ? 'now' : '', title: x.title }))));
     const ctl = el('div', { class: 'sh-tr-ctl' });
     if (P && P.kind === 'ride') { rideButtons(P, S.stage && S.stage.rideState).forEach((b) => ctl.appendChild(b)); ctl.appendChild(el('span', { class: 'sep-v' })); }
@@ -2876,6 +4537,7 @@ BARRY.views.seahorse = (function () {
       else if (t.ride) startRide(t.ride);
       else if (t.event) playEvent(t.event);
       else if (t.tour) startTour(t.tour);
+      else if (t.story) startStory(t.story);
       else if (t.view) openView((S.lab.views[t.view] || {}).state);
       else pick(t, 'search');
     };
@@ -2884,7 +4546,8 @@ BARRY.views.seahorse = (function () {
       const code = parseCode(v);
       if (code) { items = [{ label: 'Open the shared view', sub: 'From a copied code', kind: 'view', target: { code } }]; at = 0; paint(); return; }
       const idx = BARRY.shLearn.index(S.kb, { rides: (S.rides || {}).rides, events: BARRY.shPhys.EVENTS,
-        tours: BARRY.shLearn.tours(S.kb, { probeAp: 7300 }), views: Object.entries(S.lab.views || {}).filter(([, x]) => x).map(([id, x]) => ({ id, name: x.name, by: x.by })) });
+        tours: BARRY.shLearn.tours(S.kb, { probeAp: 7300 }), views: Object.entries(S.lab.views || {}).filter(([, x]) => x).map(([id, x]) => ({ id, name: x.name, by: x.by })),
+        stories: ST().stories() });
       items = BARRY.shLearn.search(idx, v);
       at = 0;
       paint();
@@ -3026,6 +4689,16 @@ BARRY.views.seahorse = (function () {
       if (e.key === 'f' || e.key === 'F') { S.stage.reframe(); renderDock(); return; }
     }
     if (P && P.kind === 'event' && e.key === ' ') { e.preventDefault(); toggleEventPause(); return; }
+    if (P && P.kind === 'story') {
+      // Space: pause and play a clip, or on to the next stop when this one waits for you
+      if (e.key === ' ') { e.preventDefault(); if (P.held && (!P.stop.clip || P.paused)) storyNext(); else toggleStoryPause(); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); storyNext(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); storyGo(P.i - 1); return; }
+    }
+    if (P && P.kind === 'sextant') {
+      if (e.key === 'ArrowRight' || (e.key === ' ' && !P.review)) { e.preventDefault(); sextNext(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); sextGo(P.i - 1); return; }
+    }
     if (e.key === 'Escape') {
       if (UI.current()) return;
       if (S.tour) { endTour(); stopPlay(); }
@@ -3035,6 +4708,7 @@ BARRY.views.seahorse = (function () {
   }
   function themeChanged() {
     if (S.stage) { S.stage.theme(stageColors()); applyHighlights(); }
+    if (isStory()) drawPic(S.play);
     S.schemShown = null;
     renderRail();
     if (S.mode === 'schematic') renderSchemFull();
@@ -3078,13 +4752,15 @@ BARRY.views.seahorse = (function () {
     if (S.stage) S.stage.pause();
     if (isRide() && S.stage) S.stage.pauseRide(true);
     stopEventAnim();
+    stopStoryClock();
   }
   function onReturn() {
     if (S.stage && S.mode !== 'schematic') S.stage.resume();
     if (isEvent()) { showEventPanel(); startEventClock(); }
+    if (isStory()) startStoryClock();
   }
 
   // _do: the tab's own verbs, for the screenshot harnesses (tools/ui_shots.py --steps)
   return { onShow, onHide, onReturn, _state: S,
-           _do: { select, pick, showCard, setMode, setLevel, playEvent, startRide, stopPlay, startTour, startPath, openQuiz } };
+           _do: { select, pick, showCard, setMode, setLevel, playEvent, startRide, stopPlay, startTour, startPath, openQuiz, startStory, storyGo, startSextant, sextGo, sextReview, sextDrag, sextThetaPlay } };
 })();

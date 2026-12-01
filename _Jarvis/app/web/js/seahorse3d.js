@@ -135,11 +135,12 @@ const SLICE_FS = `
   uniform sampler2D lamLut; uniform sampler2D alLut;    // 256 x 1, 1024 x 1 (a = inside HPF)
   uniform sampler2D hiLut; uniform sampler2D alHi;      // highlights
   uniform sampler2D pulseLut;                           // pulsing highlights (DS sinks)
-  uniform float pulse; uniform float dimRest;
+  uniform float pulse; uniform float pulseSide; uniform float dimRest;   // pulseSide 1: paint the right hemisphere only
   uniform int mode;                                     // 0 layers, 1 Allen, 2 Nissl
   uniform int mask;                                     // 0 everything, 1 hippocampal formation only
   uniform vec3 paper; uniform vec3 ink;
   uniform float lineK; uniform float alpha;
+  uniform float seamUm;                                 // the smooth section's blend across the 10 um box's faces (um)
   #include <clipping_planes_pars_fragment>
 
   bool inside(vec3 p, vec3 org, float um, vec3 dim) {
@@ -150,32 +151,116 @@ const SLICE_FS = `
     ivec3 c = clamp(v, ivec3(0), ivec3(dim) - 1);
     return texelFetch(t, ivec3(c.z, c.y, c.x), 0).r;
   }
-  // soft label: the eight voxels vote with their trilinear weights
+  // soft label: the eight voxels vote with their trilinear weights.
+  // Written out in scalars, with no arrays and no loops: ANGLE's Direct3D
+  // compiler kept the arrays as memory-backed temporaries, and on a laptop's
+  // Intel graphics one redraw of a 2x section took 30-50 ms (11-25). Inside
+  // a structure, which is most of every section, the eight agree and the
+  // vote is skipped: same label, same margin.
+  #define VOTE(l) ((l == l0 ? w0 : 0.0) + (l == l1 ? w1 : 0.0) + (l == l2 ? w2 : 0.0) + (l == l3 ? w3 : 0.0) + (l == l4 ? w4 : 0.0) + (l == l5 ? w5 : 0.0) + (l == l6 ? w6 : 0.0) + (l == l7 ? w7 : 0.0))
   void soft(vec3 p, usampler3D t, vec3 org, float um, vec3 dim, out uint best, out float margin) {
     vec3 q = (p - org) / um - 0.5;
-    vec3 b = floor(q); vec3 f = q - b;
-    uint L[8]; float Wt[8];
-    for (int i = 0; i < 8; i++) {
-      ivec3 o = ivec3(i & 1, (i >> 1) & 1, (i >> 2) & 1);
-      L[i] = fetchL(t, ivec3(b) + o, dim);
-      vec3 w3 = mix(1.0 - f, f, vec3(o));
-      Wt[i] = w3.x * w3.y * w3.z;
+    vec3 b = floor(q); vec3 f = q - b; vec3 g = 1.0 - f;
+    ivec3 v = ivec3(b);
+    uint l0 = fetchL(t, v, dim), l1 = fetchL(t, v + ivec3(1, 0, 0), dim);
+    uint l2 = fetchL(t, v + ivec3(0, 1, 0), dim), l3 = fetchL(t, v + ivec3(1, 1, 0), dim);
+    uint l4 = fetchL(t, v + ivec3(0, 0, 1), dim), l5 = fetchL(t, v + ivec3(1, 0, 1), dim);
+    uint l6 = fetchL(t, v + ivec3(0, 1, 1), dim), l7 = fetchL(t, v + ivec3(1, 1, 1), dim);
+    float w0 = g.x * g.y * g.z, w1 = f.x * g.y * g.z, w2 = g.x * f.y * g.z, w3 = f.x * f.y * g.z;
+    float w4 = g.x * g.y * f.z, w5 = f.x * g.y * f.z, w6 = g.x * f.y * f.z, w7 = f.x * f.y * f.z;
+    if (l0 == l1 && l0 == l2 && l0 == l3 && l0 == l4 && l0 == l5 && l0 == l6 && l0 == l7) {
+      best = l0; margin = w0 + w1 + w2 + w3 + w4 + w5 + w6 + w7;
+      return;
     }
-    float A[8]; int bi = 0;
-    for (int i = 0; i < 8; i++) {
-      float a = 0.0;
-      for (int j = 0; j < 8; j++) a += (L[j] == L[i]) ? Wt[j] : 0.0;
-      A[i] = a;
-      if (a > A[bi]) bi = i;
-    }
+    float a0 = VOTE(l0), a1 = VOTE(l1), a2 = VOTE(l2), a3 = VOTE(l3);
+    float a4 = VOTE(l4), a5 = VOTE(l5), a6 = VOTE(l6), a7 = VOTE(l7);
+    // the first of the strongest wins, as the loop's strict > had it
+    uint bl = l0; float ba = a0;
+    if (a1 > ba) { ba = a1; bl = l1; }
+    if (a2 > ba) { ba = a2; bl = l2; }
+    if (a3 > ba) { ba = a3; bl = l3; }
+    if (a4 > ba) { ba = a4; bl = l4; }
+    if (a5 > ba) { ba = a5; bl = l5; }
+    if (a6 > ba) { ba = a6; bl = l6; }
+    if (a7 > ba) { ba = a7; bl = l7; }
     float second = 0.0;
-    for (int i = 0; i < 8; i++) if (L[i] != L[bi]) second = max(second, A[i]);
-    best = L[bi]; margin = A[bi] - second;
+    if (l0 != bl) second = max(second, a0);
+    if (l1 != bl) second = max(second, a1);
+    if (l2 != bl) second = max(second, a2);
+    if (l3 != bl) second = max(second, a3);
+    if (l4 != bl) second = max(second, a4);
+    if (l5 != bl) second = max(second, a5);
+    if (l6 != bl) second = max(second, a6);
+    if (l7 != bl) second = max(second, a7);
+    best = bl; margin = ba - second;
   }
   float nis(vec3 p, sampler3D t, vec3 org, float um, vec3 dim) {
     vec3 q = (p - org) / um / dim;
     return texture(t, vec3(q.z, q.y, q.x)).r;
   }
+#ifdef SMOOTH_LAB
+  // The smooth section (setSmoothSection: the film's, not the app's: it costs 64 fetches a volume a pixel).
+  // The cubic B-spline's weights for the voxels at -1, 0, +1, +2 from the one below p (they add to 1).
+  vec4 bsw(float f) {
+    float f2 = f * f, f3 = f2 * f, g = 1.0 - f;
+    return vec4(g * g * g, 3.0 * f3 - 6.0 * f2 + 4.0, -3.0 * f3 + 3.0 * f2 + 3.0 * f + 1.0, f3) / 6.0;
+  }
+  // soft label, smoother: the 4 x 4 x 4 voxels round p vote with B-spline weights for the labels of the
+  // eight nearest (those hold 58% of the weight or more, so no other label could win). A boundary comes
+  // out as a smooth curve through the voxels rather than a staircase along their faces.
+  // best: the winner, margin: its lead over the runner-up, va: its share of the vote.
+  void softB(vec3 p, usampler3D t, vec3 org, float um, vec3 dim, out uint best, out float margin, out float va) {
+    vec3 q = (p - org) / um - 0.5;
+    vec3 b = floor(q); vec3 f = q - b;
+    ivec3 v = ivec3(b);
+    uint l0 = fetchL(t, v, dim), l1 = fetchL(t, v + ivec3(1, 0, 0), dim);
+    uint l2 = fetchL(t, v + ivec3(0, 1, 0), dim), l3 = fetchL(t, v + ivec3(1, 1, 0), dim);
+    uint l4 = fetchL(t, v + ivec3(0, 0, 1), dim), l5 = fetchL(t, v + ivec3(1, 0, 1), dim);
+    uint l6 = fetchL(t, v + ivec3(0, 1, 1), dim), l7 = fetchL(t, v + ivec3(1, 1, 1), dim);
+    vec4 wx = bsw(f.x), wy = bsw(f.y), wz = bsw(f.z);
+    float a0 = 0.0, a1 = 0.0, a2 = 0.0, a3 = 0.0, a4 = 0.0, a5 = 0.0, a6 = 0.0, a7 = 0.0;
+    for (int k = 0; k < 4; k++) {
+      for (int j = 0; j < 4; j++) {
+        float wjk = wy[j] * wz[k];
+        for (int i = 0; i < 4; i++) {
+          float w = wx[i] * wjk;
+          uint L = fetchL(t, v + ivec3(i - 1, j - 1, k - 1), dim);
+          a0 += L == l0 ? w : 0.0; a1 += L == l1 ? w : 0.0; a2 += L == l2 ? w : 0.0; a3 += L == l3 ? w : 0.0;
+          a4 += L == l4 ? w : 0.0; a5 += L == l5 ? w : 0.0; a6 += L == l6 ? w : 0.0; a7 += L == l7 ? w : 0.0;
+        }
+      }
+    }
+    uint bl = l0; float ba = a0;
+    if (a1 > ba) { ba = a1; bl = l1; }
+    if (a2 > ba) { ba = a2; bl = l2; }
+    if (a3 > ba) { ba = a3; bl = l3; }
+    if (a4 > ba) { ba = a4; bl = l4; }
+    if (a5 > ba) { ba = a5; bl = l5; }
+    if (a6 > ba) { ba = a6; bl = l6; }
+    if (a7 > ba) { ba = a7; bl = l7; }
+    float second = 0.0;
+    if (l0 != bl) second = max(second, a0);
+    if (l1 != bl) second = max(second, a1);
+    if (l2 != bl) second = max(second, a2);
+    if (l3 != bl) second = max(second, a3);
+    if (l4 != bl) second = max(second, a4);
+    if (l5 != bl) second = max(second, a5);
+    if (l6 != bl) second = max(second, a6);
+    if (l7 != bl) second = max(second, a7);
+    best = bl; margin = ba - second; va = ba;
+  }
+  // one label's B-spline share of the vote at p
+  float voteFor(vec3 p, usampler3D t, vec3 org, float um, vec3 dim, uint lab) {
+    vec3 q = (p - org) / um - 0.5;
+    vec3 b = floor(q); vec3 f = q - b;
+    ivec3 v = ivec3(b);
+    vec4 wx = bsw(f.x), wy = bsw(f.y), wz = bsw(f.z);
+    float a = 0.0;
+    for (int k = 0; k < 4; k++) for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++)
+      a += fetchL(t, v + ivec3(i - 1, j - 1, k - 1), dim) == lab ? wx[i] * wy[j] * wz[k] : 0.0;
+    return a;
+  }
+#endif
   vec4 lut(sampler2D t, uint i, float n) { return texture(t, vec2((float(i) + 0.5) / n, 0.5)); }
 
   void main() {
@@ -186,10 +271,40 @@ const SLICE_FS = `
     bool left = pm.z < 5700.0;
     if (left) pm.z = 11400.0 - pm.z;
     uint lam = 0u; float lm = 1.0; bool inHip = false; float um = 50.0; float n = -1.0;
+#ifdef SMOOTH_LAB
+    // smooth labels everywhere; and where the 10 um box gives way to the 20 um volume (its ventral and
+    // lateral faces cross the hippocampus), the two volumes' votes are mixed over seamUm, so a boundary
+    // the two draw differently bends from one to the other instead of breaking along the box's edge
+    bool inF = hasF > 0.5 && inside(pm, orgF, 10.0, dimF), inH = hasH > 0.5 && inside(pm, orgH, 20.0, dimH);
+    float sF = 0.0, va;
+    if (inF) {
+      vec3 qf = (pm - orgF) / 10.0, lo = qf - 1.0, hi = dimF - 1.0 - qf;
+      float d = min(min(min(lo.x, hi.x), min(lo.y, hi.y)), hi.z) * 10.0;   // not the medial face: that is the midline
+      sF = inH ? smoothstep(0.0, seamUm, d) : 1.0;
+    }
+    if (inF && sF > 0.999) { softB(pm, labF, orgF, 10.0, dimF, lam, lm, va); inHip = true; um = 10.0; if (!left) n = nis(pm, nisF, orgF, 10.0, dimF); }
+    else if (inF) {
+      uint bF, bH; float mF, mH, vF, vH;
+      softB(pm, labF, orgF, 10.0, dimF, bF, mF, vF);
+      softB(pm, labH, orgH, 20.0, dimH, bH, mH, vH);
+      if (bF == bH) { lam = bF; lm = mix(mH, mF, sF); }
+      else {
+        float cF = sF * vF + (1.0 - sF) * voteFor(pm, labH, orgH, 20.0, dimH, bF);
+        float cH = sF * voteFor(pm, labF, orgF, 10.0, dimF, bH) + (1.0 - sF) * vH;
+        lam = cF >= cH ? bF : bH; lm = abs(cF - cH);
+      }
+      inHip = true; um = mix(20.0, 10.0, sF);
+      if (!left) n = mix(nis(pm, nisH, orgH, 20.0, dimH), nis(pm, nisF, orgF, 10.0, dimF), sF);
+    }
+    else if (inH) { softB(pm, labH, orgH, 20.0, dimH, lam, lm, va); inHip = true; um = 20.0; if (!left) n = nis(pm, nisH, orgH, 20.0, dimH); }
+    uint al; float am;
+    softB(vCcf, labB, vec3(0.0), 50.0, dimB, al, am, va);
+#else
     if (hasF > 0.5 && inside(pm, orgF, 10.0, dimF)) { soft(pm, labF, orgF, 10.0, dimF, lam, lm); inHip = true; um = 10.0; if (!left) n = nis(pm, nisF, orgF, 10.0, dimF); }
     else if (hasH > 0.5 && inside(pm, orgH, 20.0, dimH)) { soft(pm, labH, orgH, 20.0, dimH, lam, lm); inHip = true; um = 20.0; if (!left) n = nis(pm, nisH, orgH, 20.0, dimH); }
     uint al; float am;
     soft(vCcf, labB, vec3(0.0), 50.0, dimB, al, am);
+#endif
     if (n < 0.0) n = nis(vCcf, nisB, vec3(0.0), 50.0, dimB);
     // derivatives first: after a discard they are not to be trusted
     float pxum = length(fwidth(vCcf));
@@ -208,8 +323,12 @@ const SLICE_FS = `
     }
     vec4 h = lam > 0u ? lut(hiLut, lam, 256.0) : lut(alHi, al, 1024.0);
     vec4 p = lut(pulseLut, lam, 256.0);
-    // when something is highlighted, the rest steps back so it reads at a glance
-    if (dimRest > 0.0 && h.a < 0.05 && p.a < 0.05) col = mix(col, paper, 0.55 * dimRest);
+    if (left && pulseSide > 0.5) p.a = 0.0;            // a recording paints the side its probe was in
+    // when something is highlighted, the rest steps back so it reads at a glance; a layer comes
+    // forward with its highlight's strength (fully from 0.25), so a highlight easing in or out, or a
+    // recorded zone's paint near its threshold, never flips its layer between dim and bright
+    float litK = smoothstep(0.0, 0.25, max(h.a, p.a));
+    if (dimRest > 0.0) col = mix(col, paper, 0.55 * dimRest * (1.0 - litK));
     col = mix(col, h.rgb, h.a);
     col = mix(col, p.rgb, p.a * pulse);
     // outlines: where the two strongest labels are close to a tie
@@ -306,6 +425,9 @@ function crowdMaterial() {
       uniform float uScale; uniform float uOrtho; uniform float uPx;
       varying vec3 vC; varying float vFade; varying float vA;
       #include <clipping_planes_pars_vertex>
+      #if NUM_CLIPPING_PLANES > 0
+        uniform vec4 clippingPlanes[ NUM_CLIPPING_PLANES ];
+      #endif
       void main() {
         vC = col; vA = a;
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
@@ -315,6 +437,15 @@ function crowdMaterial() {
         gl_PointSize = clamp(s, 1.0, 26.0);
         gl_Position = projectionMatrix * mvPosition;
         #include <clipping_planes_vertex>
+        #if NUM_CLIPPING_PLANES > 0
+          // A point is kept or clipped whole (its one vertex carries the clip position), so the
+          // fragment's test is made here, once, and a clipped point is not drawn at all. The
+          // crowd is clipped to a thin sheet, and rasterizing all of it only to discard nearly
+          // every pixel cost a 3D story frame 15 ms on a laptop's graphics (11-25).
+          for (int i = 0; i < UNION_CLIPPING_PLANES; i++) {
+            if (dot(vClipPosition, clippingPlanes[i].xyz) > clippingPlanes[i].w) { gl_PointSize = 0.0; gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }
+          }
+        #endif
       }`,
     fragmentShader: `
       uniform float alpha; varying vec3 vC; varying float vFade; varying float vA;
@@ -606,7 +737,8 @@ export function create(host, opts) {
   const G = { brain: new THREE.Group(), hpf: new THREE.Group(), lamina: new THREE.Group(), caps: new THREE.Group(),
               cells: new THREE.Group(), crowd: new THREE.Group(), probe: new THREE.Group(), fx: new THREE.Group(), plane: new THREE.Group() };
   ['brain', 'hpf', 'lamina', 'caps', 'plane'].forEach((k) => sceneT.add(G[k]));
-  ['cells', 'crowd', 'probe', 'fx'].forEach((k) => sceneC.add(G[k]));
+  G.cloud = new THREE.Group();
+  ['cells', 'crowd', 'probe', 'fx', 'cloud'].forEach((k) => sceneC.add(G[k]));
   const byKey = { brain: {}, hpf: {}, lamina: {}, cells: {} };
   const outlines = [];
   const S = {
@@ -625,12 +757,21 @@ export function create(host, opts) {
   /* ---------- sizing, and auto quality ---------- */
   // When frames run slower than ~40 fps while something moves, draw at a
   // lower resolution without outlines; put them back once things stop.
-  const quality = { low: false, ema: 16, last: 0, still: 0 , maxDraw: 0, maxAt: 0 };
+  // holdFull (a story) keeps full resolution whatever the frame rate: its
+  // animations never stop, so one slow transition used to leave every 3D stop
+  // after it blurred until the story ended, and its section stops, most of
+  // it, now draw at 60 fps at full resolution (11-25).
+  const quality = { low: false, hold: false, ema: 16, gaps: [], last: 0, still: 0, maxDraw: 0, maxAt: 0 };
   function setLow(v) {
     if (quality.low === v) return;
     quality.low = v;
+    quality.gaps.length = 0; quality.last = 0;      // the new resolution is judged on its own frames
     outlines.forEach((o) => { o.visible = !v; });
     size();
+  }
+  function holdFull(v) {
+    quality.hold = !!v;
+    if (quality.hold && quality.low) { setLow(false); quality.ema = 16; dirty = true; }
   }
   let Wpx = 10, Hpx = 10;
   function size() {
@@ -669,9 +810,9 @@ export function create(host, opts) {
       dimF: { value: new THREE.Vector3(1, 1, 1) }, dimH: { value: new THREE.Vector3(1, 1, 1) }, dimB: { value: new THREE.Vector3(1, 1, 1) },
       hasF: { value: 0 }, hasH: { value: 0 },
       lamLut: { value: lut(256) }, alLut: { value: lut(1024) }, hiLut: { value: lut(256) }, alHi: { value: lut(1024) }, pulseLut: { value: lut(256) },
-      pulse: { value: 0 }, dimRest: { value: 0 }, mode: { value: 0 }, mask: { value: 0 },
+      pulse: { value: 0 }, pulseSide: { value: 0 }, dimRest: { value: 0 }, mode: { value: 0 }, mask: { value: 0 },
       paper: { value: new THREE.Color('#fbfaf6') }, ink: { value: new THREE.Color('#1d2421') },
-      lineK: { value: 1.2 }, alpha: { value: 1 },
+      lineK: { value: 1.2 }, alpha: { value: 1 }, seamUm: { value: 120 },
     };
   }
   function tex3(data, dims, integer, bytes) {
@@ -777,6 +918,9 @@ export function create(host, opts) {
   /* Hover and selection on the 3D structures: the hovered one glows and
      the rest step back; the selected one keeps an accent outline. */
   const HL = { hover: null, sel: null };
+  // the seizure story's heat on the clay (setHeat): it sits under hover and selection
+  const heatCol = new THREE.Color('#ff7a2f');
+  let heat = {};
   function highlight(kind, t) {
     HL[kind] = t && ((t.regions && t.regions.size) || (t.layers && t.layers.size) || (t.cells && t.cells.size)) ? t : null;
     const acc = new THREE.Color(S.colors.accent || '#e5a823');
@@ -798,6 +942,7 @@ export function create(host, opts) {
           if (hov && !isH && !isS) m.material.color.lerp(bg, 0.6);
         }
         m.material.emissive.copy(isH ? acc : isS ? acc : new THREE.Color(0, 0, 0)).multiplyScalar(isH ? 0.42 : isS ? 0.18 : 0);
+        if (!isH && !isS && g === 'hpf' && heat[k]) m.material.emissive.copy(heatCol).multiplyScalar(0.8 * heat[k]);
         const o = m.children.find((c) => c.userData.outlineOf);
         if (o) { o.material.uniforms.color.value.copy(isS || isH ? acc : ink); o.material.uniforms.px.value = isS || isH ? 2.6 : 1.1; o.material.uniforms.alpha.value = isS || isH ? 1 : 0.38; }
       }
@@ -822,7 +967,18 @@ export function create(host, opts) {
     if (pulseAnim) { anims.delete(pulseAnim); pulseAnim = null; }
     U.pulse.value = 1;
   }
+  /* the pulsing paint on one side only (1: the right hemisphere, where a probe was) or both (0) */
+  function setPulseSide(v) { U.pulseSide.value = v ? 1 : 0; dirty = true; }
   function setSliceMode(m) { U.mode.value = { lamina: 0, allen: 1, nissl: 2 }[m] || 0; dirty = true; }
+  /* The smooth section, for a film rendered offline: layer boundaries as smooth curves (a B-spline vote over
+     4 x 4 x 4 voxels, not the eight nearest) and no seam where the 10 um box ends. Off by default: it costs
+     the app's interactive frame rate on a laptop. Recompiles the section's program. */
+  function setSmoothSection(on) {
+    if (!!capMat.defines.SMOOTH_LAB === !!on) return;
+    capMat.defines = on ? { SMOOTH_LAB: 1 } : {};
+    capMat.needsUpdate = true;
+    dirty = true;
+  }
 
   /* ---------- theme ---------- */
   function theme(colors) {
@@ -850,10 +1006,18 @@ export function create(host, opts) {
     if (S.ride) { rideTick(now); dirty = true; }
     if (dirty || moving) {
       const gap = quality.last ? now - quality.last : 16;
-      if (gap < 250) quality.ema = quality.ema * 0.88 + gap * 0.12;
+      if (gap < 250) {
+        quality.ema = quality.ema * 0.88 + gap * 0.12;
+        quality.gaps.push(gap);
+        if (quality.gaps.length > 24) quality.gaps.shift();
+      }
       quality.last = now;
       quality.still = now;
-      if (!quality.low && quality.ema > 25 && (moving || S.ride || anims.size)) setLow(true);
+      // Decided on the median of the last frames, not their running mean: a lone slow frame
+      // (a long task, or the resize a switch itself costs) is not a slow stage, and a lower
+      // resolution would not have made it any faster.
+      const med = quality.gaps.length >= 12 ? quality.gaps.slice().sort((a, b) => a - b)[quality.gaps.length >> 1] : 16;
+      if (!quality.low && !quality.hold && med > 25 && (moving || S.ride || anims.size)) setLow(true);
       const d0 = performance.now();
       draw();
       const dd = performance.now() - d0;
@@ -864,6 +1028,7 @@ export function create(host, opts) {
     } else {
       quality.last = 0;
       if (quality.low && now - quality.still > 700) { setLow(false); quality.ema = 16; dirty = true; }
+      quality.gaps.length = 0;                       // a pause is not a slow frame
     }
     raf = requestAnimationFrame(frame);
   }
@@ -902,8 +1067,8 @@ export function create(host, opts) {
       crowd.material.uniforms.uOrtho.value = isO ? 1 : 0;
       crowd.material.uniforms.uPx.value = pxOrtho;
       crowd.material.uniforms.uScale.value = 1 / pxPersp;
-      // the crowd steps back while a ride plays or a cell is in the spotlight
-      const quiet = S.ride || (S.focus && S.focus.cells && S.focus.cells.size);
+      // the crowd steps back while a ride plays, the stage is dark (a story), or a cell is in the spotlight
+      const quiet = S.ride || S.dark > 0.5 || (S.focus && S.focus.cells && S.focus.cells.size);
       crowd.material.uniforms.alpha.value = quiet ? 0.32 : 0.85;
       if (glyphs) {
         // a 10 um soma this many pixels across: the dendrites come in as you close in
@@ -1087,6 +1252,64 @@ export function create(host, opts) {
     scheduleGlyphs(crowd && crowd.visible ? crowdPlanes : null);
     if (glyphs) glyphs.visible = !!(crowd && crowd.visible);
     dirty = true;
+  }
+  /* Compile ahead, in the background, the programs the 3D views need the
+     first time they draw: the tissue whole and cut open (one clipping plane),
+     the crowd at a cut (two), the cells, the dendrite glyphs, and the fx
+     (lines, sparks, glows), which were otherwise made at their first volley.
+     On a laptop's Intel graphics (Direct3D) those first compiles, all at
+     once, froze a story for 2-10 s at its first 3D stop (11-25).
+
+     three.js's compile() keys each program by the renderer's clipping state
+     as the last render left it, not by the material's own planes; so each
+     batch first renders an empty scene, off screen, with that many global
+     planes (a program depends on how many planes, not whose). A material
+     keeps every program it has had, and the fx keepers hold theirs, so
+     nothing here is compiled twice and nothing on screen changes. */
+  const warm = { rt: null, empty: null, keep: null, busy: null };
+  // never drawn: these hold the fx programs, so the first volley finds them made
+  function warmKeepers() {
+    if (warm.keep) return warm.keep;
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0.001, 0)]);
+    warm.keep = [new THREE.Line(geo, new THREE.LineBasicMaterial({ transparent: true, depthTest: false })),
+      new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.1, transparent: true, depthTest: false })),
+      new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, depthTest: false })),
+      new THREE.LineSegments(geo, glyphMaterial())];
+    return warm.keep;
+  }
+  function prewarm(cut) {
+    if (warm.busy || !renderer.compileAsync || !volumesReady) return warm.busy;
+    if (!warm.rt) { warm.rt = new THREE.WebGLRenderTarget(1, 1); warm.empty = new THREE.Scene(); }
+    const jobs = [];
+    const far = () => new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e4);
+    const twin = (o) => new o.constructor(o.geometry, o.material);
+    const batch = (nPlanes, objects, target) => {
+      if (!objects.length) return;
+      const root = new THREE.Group();
+      objects.forEach((o) => root.add(o));
+      const prev = renderer.getRenderTarget();
+      renderer.clippingPlanes = Array.from({ length: nPlanes }, far);
+      renderer.setRenderTarget(warm.rt);
+      renderer.render(warm.empty, camera);           // draws nothing; leaves the clipping state at nPlanes
+      renderer.setRenderTarget(prev);
+      try { jobs.push(renderer.compileAsync(root, camera, target).catch(() => {})); } catch (e) { /* compiled on first draw instead */ }
+    };
+    const tissue = [];
+    for (const g of [G.brain, G.hpf, G.lamina]) g.traverse((o) => { if (o.isMesh && o.material) tissue.push(o); });
+    const cells = Object.values(byKey.cells).map((c) => c.mesh);
+    try {
+      batch(0, warmKeepers().concat(cells.map(twin)), sceneC);
+      batch(0, tissue.map(twin), sceneT);
+      if (cut && cut.kind && cut.kind !== 'none') {
+        batch(1, tissue.map(twin), sceneT);
+        if (crowd) batch(2, [twin(crowd)], sceneC);
+      }
+    } finally {
+      renderer.clippingPlanes = [];
+    }
+    dirty = true;
+    warm.busy = Promise.all(jobs);
+    return warm.busy;
   }
   /* The section faces: a quad on each cut plane, painted by the slice shader. */
   function rebuildCaps() {
@@ -1334,8 +1557,31 @@ export function create(host, opts) {
     crowd.frustumCulled = false;
     G.crowd.add(crowd);
     crowdData = data;
+    crowdA0 = null;
     glyphSig = '';
     applyClipping();
+  }
+  /* One kind of soma fading out of the crowd (kind: its index in the crowd's
+     kinds; v x its own alpha); fadeCrowd(null) brings every dot back. A story
+     calls it every frame, so the whole crowd's alpha is rewritten and sent to
+     the graphics card again only when the change could be seen (1/64), at most
+     20 times a second: every frame, it held the stops that fade the hilar
+     cells to 8-12 fps on a laptop (11-25). */
+  let crowdA0 = null;
+  let crowdFade = null;
+  function fadeCrowd(kind, v) {
+    if (!crowd || !crowdData || !crowdData.kind) return;
+    const a = crowd.geometry.attributes.a;
+    if (!crowdA0) { if (kind == null) return; crowdA0 = Float32Array.from(a.array); }
+    const now = performance.now(), q = kind == null ? null : Math.round(v * 64) / 64;
+    const f = crowdFade;
+    if (f && f.kind === kind && f.q === q) return;
+    if (f && kind != null && f.kind === kind && now - f.at < 50) return;      // the next frame's call will catch up
+    crowdFade = { kind, q, at: now };
+    const K = crowdData.kind;
+    for (let i = 0; i < K.length; i++) a.array[i] = kind != null && K[i] === kind ? crowdA0[i] * q : crowdA0[i];
+    a.needsUpdate = true;
+    dirty = true;
   }
   /* Up close the crowd's dots are drawn out as cells: each soma in the
      section's sheet gets its dendrites, laid in the plane of the section
@@ -1392,7 +1638,22 @@ export function create(host, opts) {
     if (!sig) { dropGlyphs(); return; }
     glyphT = setTimeout(() => buildGlyphs(planes), 140);
   }
-  function dropGlyphs() { if (glyphs) { G.crowd.remove(glyphs); glyphs.geometry.dispose(); glyphs.material.dispose(); glyphs = null; dirty = true; } }
+  // one material for every set of glyphs: a fresh one per rebuild threw its program
+  // away and compiled it again each time the plane moved
+  let glyphMat = null;
+  function glyphMaterial() {
+    if (glyphMat) return glyphMat;
+    glyphMat = new THREE.ShaderMaterial({
+      uniforms: { reveal: { value: glyphReveal } },
+      vertexShader: `attribute vec4 col; varying vec4 vC;
+        void main() { vC = col; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform float reveal; varying vec4 vC;
+        void main() { if (reveal < 0.01) discard; gl_FragColor = vec4(vC.rgb, vC.a * reveal); }`,
+      transparent: true, depthWrite: false, depthTest: false,
+    });
+    return glyphMat;
+  }
+  function dropGlyphs() { if (glyphs) { G.crowd.remove(glyphs); glyphs.geometry.dispose(); glyphs = null; dirty = true; } }
   let glyphMs = 0, glyphN = 0;
   function buildGlyphs(planes) {
     const t0 = performance.now();
@@ -1439,14 +1700,8 @@ export function create(host, opts) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('col', new THREE.Float32BufferAttribute(col, 4));
-    const m = new THREE.ShaderMaterial({
-      uniforms: { reveal: { value: glyphReveal } },
-      vertexShader: `attribute vec4 col; varying vec4 vC;
-        void main() { vC = col; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `uniform float reveal; varying vec4 vC;
-        void main() { if (reveal < 0.01) discard; gl_FragColor = vec4(vC.rgb, vC.a * reveal); }`,
-      transparent: true, depthWrite: false, depthTest: false,
-    });
+    const m = glyphMaterial();
+    m.uniforms.reveal.value = glyphReveal;
     glyphs = new THREE.LineSegments(g, m);
     glyphs.renderOrder = 19;
     glyphs.frustumCulled = false;
@@ -1507,7 +1762,11 @@ export function create(host, opts) {
   const contactMat = new THREE.MeshBasicMaterial({ color: S.colors.contact || '#e5a823', depthTest: false });
   /* pr: {tip: [ap,dv,ml], dir: [dap,ddv,dml] (unit, into the brain), contacts, pitch, first (um), length (um)} */
   function setProbe(pr) {
-    while (G.probe.children.length) { const o = G.probe.children.pop(); o.geometry.dispose(); }
+    while (G.probe.children.length) {
+      const o = G.probe.children.pop();
+      o.geometry.dispose();
+      if (o.material && o.material !== probeMat && o.material !== contactMat) o.material.dispose();
+    }
     if (!pr) { dirty = true; return; }
     const tip = wv(pr.tip);
     const d = dirW(pr.dir);
@@ -1536,14 +1795,14 @@ export function create(host, opts) {
     inst.instanceMatrix.needsUpdate = true;
     inst.renderOrder = 46;              // the contacts read through the shank
     G.probe.add(inst);
-    // the layer ribbon: beside the shank, one tile per contact in its layer's colour
+    // the layer ribbon: beside the shank, one tile per contact in its layer's colour (ribbonAlpha: how much of it shows)
     if (pr.ribbon && pr.ribbon.length) {
       const nrm = S.view === 'slice' && S.slice ? dirW(S.slice.N) : new THREE.Vector3(0, 0, 1);
       const sd = new THREE.Vector3().crossVectors(d, nrm);
       if (sd.lengthSq() < 1e-6) sd.set(1, 0, 0);
       sd.normalize();
       const tile = new THREE.BoxGeometry(0.03, (pr.pitch * 0.96) / 1000, 0.003);
-      const rib = new THREE.InstancedMesh(tile, new THREE.MeshBasicMaterial({ depthTest: false, transparent: true, opacity: 0.92 }), pr.contacts);
+      const rib = new THREE.InstancedMesh(tile, new THREE.MeshBasicMaterial({ depthTest: false, transparent: true, opacity: 0.92 * (pr.ribbonAlpha == null ? 1 : pr.ribbonAlpha) }), pr.contacts);
       const col = new THREE.Color();
       for (let i = 0; i < pr.contacts; i++) {
         const p = tip.clone().addScaledVector(d, -((pr.first || 40) + i * pr.pitch) / 1000).addScaledVector(sd, 0.05);
@@ -1558,6 +1817,77 @@ export function create(host, opts) {
       G.probe.userData.side = sd;
     }
     G.probe.userData.tip = tip;
+    dirty = true;
+  }
+
+  /* ---------- a cloud of probes (Sextant): thin lines between CCF-um ends ---------- */
+  function setCloud(lines, o) {
+    while (G.cloud.children.length) { const x = G.cloud.children.pop(); x.geometry.dispose(); x.material.dispose(); }
+    if (lines && lines.length) {
+      const pos = new Float32Array(lines.length * 6);
+      lines.forEach((l, i) => { const a = wv(l[0]), b = wv(l[1]); pos.set([a.x, a.y, a.z, b.x, b.y, b.z], i * 6); });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const m = new THREE.LineBasicMaterial({ color: (o && o.color) || '#e5a823', transparent: true, opacity: (o && o.opacity) || 0.18, depthTest: false });
+      const ls = new THREE.LineSegments(g, m);
+      ls.renderOrder = 39;
+      G.cloud.add(ls);
+    }
+    dirty = true;
+  }
+
+  /* ---------- Sextant's shapes: the skull and its hole, the cylinder and cone of
+     possible probes. Made once by id, then only their opacity changes. ---------- */
+  G.shapes = new THREE.Group();
+  sceneC.add(G.shapes);
+  const shapes = {};
+  function setShape(id, spec) {
+    const old = shapes[id];
+    if (old) { G.shapes.remove(old); old.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); delete shapes[id]; }
+    if (!spec) { dirty = true; return; }
+    const grp = new THREE.Group();
+    const mat = (c, a, o) => new THREE.MeshBasicMaterial(Object.assign({ color: c, transparent: true, opacity: a, depthWrite: false, side: THREE.DoubleSide }, o || {}));
+    if (spec.kind === 'skull') {
+      const g = new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5);
+      const m = new THREE.Mesh(g, mat(spec.color || '#efe6d2', spec.opacity == null ? 0.55 : spec.opacity));
+      m.scale.set(spec.r[0], spec.r[1], spec.r[2]);
+      m.position.set(spec.c[0], spec.c[1], spec.c[2]);
+      grp.add(m);
+      const edge = new THREE.Mesh(new THREE.SphereGeometry(1.002, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), mat('#8a7d66', 0.25, { wireframe: true }));
+      edge.scale.copy(m.scale); edge.position.copy(m.position); grp.add(edge);
+      if (spec.hole) {
+        const h = new THREE.Mesh(new THREE.CircleGeometry(spec.holeR || 0.45, 48), mat('#1b1410', 0.92));
+        h.position.set(spec.hole[0], spec.hole[1], spec.hole[2]); h.rotation.x = -Math.PI / 2; h.renderOrder = 41; grp.add(h);
+        const rim = new THREE.Mesh(new THREE.RingGeometry(spec.holeR || 0.45, (spec.holeR || 0.45) + 0.06, 48), mat(spec.rim || '#e5a823', 0.95));
+        rim.position.copy(h.position); rim.position.y += 0.002; rim.rotation.x = -Math.PI / 2; rim.renderOrder = 42; grp.add(rim);
+      }
+      if (spec.bregma) {
+        const b = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.11, 24), mat('#c0392b', 0.95));
+        b.position.set(spec.bregma[0], spec.bregma[1], spec.bregma[2]); b.rotation.x = -Math.PI / 2; b.renderOrder = 42; grp.add(b);
+      }
+    } else if (spec.kind === 'cyl' || spec.kind === 'cone') {
+      const H = spec.h;
+      const g = spec.kind === 'cyl' ? new THREE.CylinderGeometry(1, 1, H, 48, 1, true) : new THREE.ConeGeometry(1, H, 48, 1, true);
+      const m = new THREE.Mesh(g, mat(spec.color || '#e5a823', spec.opacity == null ? 0.16 : spec.opacity));
+      // a cone's apex is at +y: at the hole, widening downward with depth
+      m.scale.set(spec.rx, 1, spec.rz);
+      m.position.set(spec.top[0], spec.top[1] - H / 2, spec.top[2]);
+      m.renderOrder = 38;
+      grp.add(m);
+      const w = new THREE.Mesh(g.clone(), mat(spec.color || '#e5a823', 0.22, { wireframe: true }));
+      w.rotation.copy(m.rotation); w.scale.copy(m.scale); w.position.copy(m.position); grp.add(w);
+    }
+    grp.userData.base = [];
+    grp.traverse((o) => { if (o.material) grp.userData.base.push([o.material, o.material.opacity]); });
+    shapes[id] = grp;
+    G.shapes.add(grp);
+    dirty = true;
+  }
+  function shapeOpacity(id, f) {
+    const g = shapes[id];
+    if (!g) return;
+    g.userData.base.forEach(([m, a]) => { m.opacity = a * f; });
+    g.visible = f > 0.01;
     dirty = true;
   }
 
@@ -1592,18 +1922,21 @@ export function create(host, opts) {
     glowTex = new THREE.CanvasTexture(c);
     return glowTex;
   }
-  function volley(from, to, color, ms) {
+  /* o: {size: spark scale, lift: how high the arc rises (1 = the usual), alpha, land: flare where it lands (default on)} */
+  function volley(from, to, color, ms, o) {
+    o = o || {};
     const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
     const mid = a.clone().add(b).multiplyScalar(0.5);
-    mid.y += a.distanceTo(b) * 0.35 + 0.2;
+    mid.y += (a.distanceTo(b) * 0.35 + 0.2) * (o.lift == null ? 1 : o.lift);
     const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
     const pts = curve.getPoints(80);
+    const la = 0.55 * (o.alpha == null ? 1 : o.alpha);
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.55, depthTest: false }));
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: la, depthTest: false }));
     line.renderOrder = 20;
     G.fx.add(line);
     const N = 14;
-    const sparks = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color, size: Math.max(0.09, camera.position.distanceTo(controls.target) * 0.012), transparent: true, opacity: 0.95, depthTest: false }));
+    const sparks = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color, size: Math.max(0.09, camera.position.distanceTo(controls.target) * 0.012) * (o.size || 1), transparent: true, opacity: 0.95, depthTest: false }));
     sparks.geometry.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
     G.fx.add(sparks);
     const s = performance.now(), dur = ms || 2200;
@@ -1613,14 +1946,93 @@ export function create(host, opts) {
     anims.add((now) => {
       const k = (now - s) / dur;
       if (k > 1.25) { done(); return false; }
-      if (k >= 0.83 && !landed) { landed = true; flare(b, color, 900); }
+      if (k >= 0.83 && !landed) { landed = true; if (o.land !== false) flare(b, color, 900); }
       const pos = sparks.geometry.attributes.position;
       for (let i = 0; i < N; i++) { const p = curve.getPoint(Math.min(1, Math.max(0, k * 1.2 - i * 0.035))); pos.setXYZ(i, p.x, p.y, p.z); }
       pos.needsUpdate = true;
-      line.material.opacity = 0.55 * Math.max(0, 1 - Math.max(0, k - 1) * 4);
+      line.material.opacity = la * Math.max(0, 1 - Math.max(0, k - 1) * 4);
       return true;
     });
     start();
+  }
+  /* ---------- a seizure's spread, drawn on the clay (the seizure story) ---------- */
+  /* Heat: hippocampal regions glow from inside, {key: 0..1}; null cools them all. */
+  function heatOf(m, k) {
+    const isH = HL.hover && HL.hover.regions && HL.hover.regions.has(k);
+    const isS = HL.sel && HL.sel.regions && HL.sel.regions.has(k);
+    if (isH || isS) return;
+    m.material.emissive.copy(heatCol).multiplyScalar(0.8 * (heat[k] || 0));
+  }
+  function setHeat(map, color) {
+    heat = map || {};
+    if (color) heatCol.set(color);
+    for (const [k, m] of Object.entries(byKey.hpf)) heatOf(m, k);
+    dirty = true;
+  }
+  /* The brain's divisions (Isocortex, TH, MB, P, MY, ...) as glowing ghosts:
+     {key: {color, a: 0..1, from0}}; a division left out, or null, goes back as it was.
+     A ghost shows at a tenth as soon as a > 0; from0: it fades in from nothing as a
+     rises (a ghost that eases in, and out, without popping). */
+  function glowBrain(map) {
+    for (const [k, m] of Object.entries(byKey.brain)) {
+      if (k === 'root' || k === 'HPF' || !m.material.uniforms) continue;
+      const u = m.material.uniforms;
+      if (!m.userData.orig) m.userData.orig = { color: u.color.value.clone(), opacity: u.opacity.value, visible: m.visible };
+      const g = map && map[k];
+      if (g && g.a > 0.005) {
+        u.color.value.set(g.color || '#ff7a2f');
+        u.opacity.value = (0.1 + 0.62 * Math.min(1, g.a)) * (g.from0 ? Math.min(1, g.a / 0.16) : 1);
+        m.material.blending = S.dark > 0.5 ? THREE.AdditiveBlending : THREE.NormalBlending;
+        m.visible = true;
+      } else if (m.userData.glowing !== false) {
+        u.color.value.copy(m.userData.orig.color);
+        u.opacity.value = m.userData.orig.opacity;
+        m.material.blending = THREE.NormalBlending;
+        m.visible = m.userData.orig.visible;
+      }
+      m.userData.glowing = !!(g && g.a > 0.005);
+    }
+    dirty = true;
+  }
+  /* A light that stays and breathes where it is put (world mm): the medial
+     septum's pacing, the light on the hilus. at null takes it away. */
+  const beacons = {};
+  function beacon(key, at, color, o) {
+    const old = beacons[key];
+    if (old) { G.fx.remove(old.s); old.s.material.dispose(); anims.delete(old.a); delete beacons[key]; dirty = true; }
+    if (!at) return;
+    o = o || {};
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ color: color || '#fff4c2', map: glowTexture(), transparent: true, depthTest: false,
+      opacity: 0.9, blending: THREE.AdditiveBlending }));
+    s.position.set(at[0], at[1], at[2]);
+    s.renderOrder = 81;
+    G.fx.add(s);
+    const t0 = performance.now();
+    const a = (now) => {
+      const reach = S.view === 'slice' ? (ortho.top - ortho.bottom) * 0.9 : camera.position.distanceTo(s.position);
+      const base = Math.max(0.02, reach * 0.034) * (o.size || 1);
+      // hz: a slow breath (a sine); blink: a light switched on and off
+      let k = 1;
+      if (o.blink) k = ((now - t0) / 1000 * o.blink) % 1 < 0.42 ? 1 : 0.08;
+      else if (o.hz) k = 0.5 + 0.5 * Math.sin((now - t0) / 1000 * Math.PI * 2 * o.hz);
+      s.scale.setScalar(base * (0.7 + 0.55 * k));
+      s.material.opacity = (o.alpha || 0.9) * (0.35 + 0.65 * k);
+      return true;
+    };
+    beacons[key] = { s, a };
+    anims.add(a);
+    start();
+  }
+  function clearBeacons() { Object.keys(beacons).forEach((k) => beacon(k, null)); }
+  /* Cells that fade away (lost after seizures): v 1 = as they are, toward 0 = gone. */
+  function fadeCells(keys, v) {
+    for (const k of keys) {
+      const c = byKey.cells[k];
+      if (!c) continue;
+      c.mesh.material.uniforms.dim.value = v;
+      c.mesh.material.depthWrite = v > 0.5;
+    }
+    dirty = true;
   }
   /* Persistent drawn bundles (the medial perforant path, the temporoammonic
      path): ccf polylines drawn as tubes, shown or hidden, pulsed by events. */
@@ -1666,8 +2078,14 @@ export function create(host, opts) {
     const c = byKey.cells[key];
     if (!c) return;
     const u = c.mesh.material.uniforms;
-    let maxL = 0;
-    for (let i = 0; i < c.plen.length; i++) if (c.type[i] === 2 && c.plen[i] > maxL) maxL = c.plen[i];
+    // the axon's length, measured once: scanning a whole tracing on every pulse cost a story's
+    // loop 60 ms a volley, enough to drop the stage to low resolution (11-25)
+    if (c.maxAxon == null) {
+      let m = 0;
+      for (let i = 0; i < c.plen.length; i++) if (c.type[i] === 2 && c.plen[i] > m) m = c.plen[i];
+      c.maxAxon = m;
+    }
+    const maxL = c.maxAxon;
     const dur = ms || 2600, t0 = performance.now();
     if (reduced()) { u.flash.value = 0.6; setTimeout(() => { u.flash.value = 0; dirty = true; }, dur); dirty = true; return; }
     u.pulseW.value = Math.max(60, maxL / 25);
@@ -2287,12 +2705,14 @@ export function create(host, opts) {
   }
 
   return {
-    addBrain, addHpf, addLamina, addCells, setVolumes, setLuts, setHighlights, setSliceMode,
+    addBrain, addHpf, addLamina, addCells, setVolumes, setLuts, setHighlights, setSliceMode, setSmoothSection,
     setLevel, setCut, setView, setSlice, sliceToCcf, ccfToSlicePx,
     focus, glowCells, markArbor, hoverGlow, highlight, setPulse, setPath, pulsePath, screenToSection, setVisible, setStory, setCrowd, showCrowd, explode, setProbe,
+    setCloud, setShape, shapeOpacity,
     flare, flareAt: (c, col, ms) => flare(new THREE.Vector3(c[0], c[1], c[2]), col, ms), volley, pulseCell, fly, frameOn, getCam, setCam, project, cellSomaW, cellBounds, centroid, bounds, camDir,
+    setHeat, glowBrain, beacon, clearBeacons, fadeCells, fadeCrowd, setPulseSide,
     ride, pauseRide, stepRide, setRideAuto, stopRide, settle, reframe, setDark,
-    snapshot, record, theme, dispose,
+    snapshot, record, theme, dispose, prewarm, holdFull,
     pause: stop, resume: () => { dirty = true; start(); },
     has: (k) => Object.keys(byKey[k] || {}).length > 0,
     get level() { return S.level; }, get view() { return S.view; }, get slice() { return S.slice; },

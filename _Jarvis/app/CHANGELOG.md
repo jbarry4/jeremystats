@@ -15,10 +15,117 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.11.30.1 - A day Jarvis was closed at six still gets its error report
+
+Needs a restart. A page reload is not enough: the change is in the server.
+
+- **The end-of-day report loop now looks back a week, not one day.** It
+  used to write only yesterday's and today's reports. A computer where
+  Jarvis was closed before six one evening and stayed closed the whole
+  next day never reported the first day. Rainberry's 11-27 had a Braces
+  fault at 14:00, and nobody's report shows it: Jarvis next started on
+  11-29, and wrote only 11-28 and 11-29. Now any day of the past week
+  that has this computer's own error or activity records is written too,
+  if it is out of date. A day with no records still gets no report.
+- `tools/check_dayreport_backfill.py` runs the loop with the clock two
+  days after such a day. It checks that the missed day is written with
+  its fault, and that a day with no records, or more than a week back, is
+  not. It also checks that a second run writes nothing.
+
+## 2026.11.28.2 - Sextant finds the hilus, starts at once, and plays theta
+
+A page reload is enough for Seahorse; the refit route needs a restart.
+
+- **The hilus is back in the placements.** Most placements put the probe
+  through the dentate's crest, where the two granule layers meet and there
+  is no hilus. The fit only matched the two dentate-spike sinks. It now also
+  reads where the dentate spike's current comes back out between those
+  sinks. Two bands with a quiet stretch between them are the two granule
+  layers, with the hilus between (m60: contacts 38 and 47). One band means
+  the granule layers are close together, as at the crest. The atlas side is
+  the centre of each granule run on the line. All 17 recordings were placed
+  again.
+- **"Place a probe" starts at once.** On a fresh visit, Sextant used to wait
+  4.5 s for every section volume before its first stop moved. The 3D stops
+  now need only the brain, plus a 20 KB grid of the brain's surface
+  (`web/seahorse/sextant/brain_surface.json`, from
+  `tools/sextant/surface.py`). The section's volumes load quietly behind
+  them. The menu also opens from a copy of the recording list fetched in
+  advance.
+- **Theta, played down the shank.** At "The layers on each contact", 4 s of
+  the recording's strongest walking theta play beside the probe at half
+  speed (made by `tools/sextant/theta_clip.py`, 4–12 Hz). Its current is
+  drawn as a raster with one row per contact, with the atlas's layer
+  boundaries dashed across it. The newest moment lights the contacts and
+  spreads into the layers. Playing / Paused sits in the dock.
+- `tools/sextant/ds_side_by_side.py`: one page per recording, with the
+  DS1/DS2 quality check's final optimized separation beside Sextant's probe
+  on its section.
+
+## 2026.11.28.1 - Two writers of the end-of-day report no longer collide
+
+Needs a restart. A page reload is not enough: the change is in the server.
+
+- **The end-of-day report and its stamps file are written through a
+  scratch file of each writer's own.** Every writer used to share one
+  `<file>.tmp`. When two wrote at once, the second one's rename found the
+  scratch file already gone and filed "dayreport.write: [WinError 2] The
+  system cannot find the file specified" (Homebarry, 11-27 18:00:12).
+  Two writers at once is ordinary: a second Jarvis on the same computer,
+  the Errors view's "write it now", or any tool that starts its own Jarvis
+  server, such as the Seahorse film renderer or `tools/ui_shots.py`. Each
+  of those starts its own report loop. Windows also refuses a rename for a
+  moment while another process has the file open, so the rename is now
+  tried again before anything is filed (backend/app.py, `_dayreport_put`).
+- Check: `python tools/check_dayreport_race.py`.
+
+## 2026.11.27.1 - Sextant: where was the probe?
+
+Needs a restart and a reload.
+
+- **Seahorse > Place a probe.** Sextant estimates where a recording's H3 sat
+  in the brain from the recording's own signals:
+  - where it entered (AP and ML from bregma);
+  - how deep each contact was;
+  - its two tilts;
+  - for PTEN mice, how stretched the dentate is.
+
+  It never uses the lab's layer labels. The 8 control and 9 PTEN recordings
+  of the Extraction Room are placed (web/seahorse/sextant/).
+- **Click by click.** Each stop adds one kind of evidence, and the cloud of
+  plausible probes narrows on the section:
+  - the craniotomy;
+  - CA1's cell layer;
+  - the sharp wave;
+  - theta;
+  - dentate spikes;
+  - P-spikes and BTs;
+  - the thalamus below;
+  - both methods together;
+  - the probe in 3D.
+- **Two methods, one answer.**
+  - Landmarks against the atlas (Method A).
+  - Each pathway's current simulated on the atlas layers and matched to the
+    recording's dentate spikes, sharp waves and theta (Method B).
+
+  Every answer says how far it moves when each signal is dropped.
+- **Review.** Choose Yours and drag the probe's tip. Sextant refits around
+  where you put it and says how that compares. **Accept** keeps a placement
+  on the recording's layer sheet (synced).
+- **StrataScope offers Sextant's layers as a proposal**: a "Sextant / Shown"
+  switch in the step row hatches every lane, and "Accept Sextant's layers"
+  writes them.
+- How it works and what it rests on: docs/sextant-literature.md. To make
+  placements: python tools/sextant/run.py --all.
+
 ## 2026.11.24.1 - A pause says so; Doppler runs can be banked by hand; Incisor's list has a search
 
 Needs a restart and a reload.
 
+- **The weekly report counts every computer's curation.** "Last 7 days"
+  counted only the calls this computer had pulled. It now reads the week's
+  calls from the cloud, adds any made here that are not pushed yet, and counts
+  each call once.
 - **A recording that paused shows the pause.** KCNT1 m529 s1 stopped at 6:15
   for 33 minutes. Since 2026.11.20.1 the recording is its full 74:57, but the
   overview strip drew those 33 minutes as a flat line -- each empty bin

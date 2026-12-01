@@ -192,11 +192,19 @@ def _auc(y, p):
     return float(roc_auc_score(y, p)) if 0 < y.sum() < y.size else np.nan
 
 
-def type12_cv(data, view, model, seed=0, cols=None):
+# 2026-11-28 (KCNT1, user): a second event-level question beside DS1 against DS2, DS3 (the events whose sink sits
+# between the DS1 and DS2 layers) against DS1 and DS2 together. Same machinery; "positive" is the first named type.
+PAIRS = {"ds1_vs_ds2": (("ds1",), ("ds2",)), "ds3_vs_ds12": (("ds3",), ("ds1", "ds2"))}
+
+
+def type12_cv(data, view, model, seed=0, cols=None, target="ds1_vs_ds2"):
     tm = _type_masks(data)
-    ev = tm["ds1"] | tm["ds2"]
+    pos_k, neg_k = PAIRS[target]
+    pos = np.any([tm[k] for k in pos_k], axis=0)
+    neg = np.any([tm[k] for k in neg_k], axis=0)
+    ev = pos | neg
     cols = type12_cols(data, view) if cols is None else cols
-    X, y, bag = data.X[ev][:, cols], tm["ds1"][ev].astype(int), data.bag[ev]
+    X, y, bag = data.X[ev][:, cols], pos[ev].astype(int), data.bag[ev]
     mice = [m for m in np.unique(bag) if 0 < y[bag == m].sum() < (bag == m).sum()]
     pred = np.full(y.size, np.nan)
     fits = {}
@@ -205,7 +213,7 @@ def type12_cv(data, view, model, seed=0, cols=None):
         fit = EventFit(X[tr], y[tr], model, seed + f)
         pred[te] = fit.proba(X[te])
         fits[m] = fit
-    return {"X": X, "y": y, "bag": bag, "mice": mice, "pred": pred, "fits": fits, "cols": cols}
+    return {"X": X, "y": y, "bag": bag, "mice": mice, "pred": pred, "fits": fits, "cols": cols, "target": target}
 
 
 def type12_score(res, pred=None):
@@ -226,16 +234,17 @@ def run_type12(spec, Data, log=print):
     t0 = time.time()
     data = Data(spec.get("amber_version"), spec.get("amber_root"))
     view, model = spec["view"], spec["model"]
-    res = type12_cv(data, view, model, seed=int(spec.get("seed", 0)))
+    tgt = spec.get("target", "ds1_vs_ds2")
+    res = type12_cv(data, view, model, seed=int(spec.get("seed", 0)), target=tgt)
     sc = type12_score(res)
     names = [data.efeat[c] for c in res["cols"]]
     fams = [data.efam[c] for c in res["cols"]]
-    out = {"target": "ds1_vs_ds2", "view": view, "model": model, "amber_version": data.man["version"], "task": "binary", "scheme": "loo_events",
+    out = {"target": tgt, "view": view, "model": model, "amber_version": data.man["version"], "task": "binary", "scheme": "loo_events",
            "score": sc, "passes": bool(np.isfinite(sc["main"]) and sc["main"] >= 0.80), "bar": 0.80, "n_folds": len(res["mice"]),
            "per_mouse": [{"lab": data.labs[m], "auc": v, "n_ds1": int(res["y"][res["bag"] == m].sum()),
                           "n_ds2": int((1 - res["y"][res["bag"] == m]).sum())} for m, v in sc["per_mouse"].items()],
            "n_columns": len(names)}
-    log("ds1_vs_ds2 %s %s: mean within-mouse AUC %.3f (pooled %.3f) over %d mice" % (view, model, sc["main"], sc["auc_pooled"], sc["n_mice_scored"]))
+    log("%s %s %s: mean within-mouse AUC %.3f (pooled %.3f) over %d mice" % (tgt, view, model, sc["main"], sc["auc_pooled"], sc["n_mice_scored"]))
     if spec.get("explain", True) and np.isfinite(sc["main"]):
         out["explain"] = explain_type12(data, res, sc["main"], names, fams, model, drop=bool(spec.get("drop", True)), log=log)
     out["seconds"] = round(time.time() - t0, 1)
@@ -294,7 +303,7 @@ def explain_type12(data, res, base, names, fams, model, drop=True, log=print):
         dl = []
         for f in famset:
             keep = np.array([i for i, x in enumerate(fams) if x != f])
-            r2 = type12_cv(data, None, model, cols=res["cols"][keep])
+            r2 = type12_cv(data, None, model, cols=res["cols"][keep], target=res.get("target", "ds1_vs_ds2"))
             dl.append({"item": f, "drop": float(base - type12_score(r2)["main"])})
         out["drop_family"] = sorted(dl, key=lambda d: -d["drop"])
     return out
@@ -309,5 +318,5 @@ def grid_contrast(targets, models, views=CONTRAST_VIEWS, setnets=("deepsets", "a
     return [{"target": t, "view": "contrast:%s" % v, "model": m} for t in targets for v in views for m in models if m not in setnets]
 
 
-def grid_type12(views=TYPE12_VIEWS, models=TYPE12_MODELS):
-    return [{"target": "ds1_vs_ds2", "view": v, "model": m} for v in views for m in models]
+def grid_type12(views=TYPE12_VIEWS, models=TYPE12_MODELS, target="ds1_vs_ds2"):
+    return [{"target": target, "view": v, "model": m} for v in views for m in models]

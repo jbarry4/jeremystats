@@ -32,8 +32,8 @@
   --sh-r: 14px;
   --sh-r-sm: 9px;
   --sh-pad: 16px;
-  --sh-sink: #d8453a;
-  --sh-source: #3a76d6;
+  --sh-sink: #3a76d6;
+  --sh-source: #d8453a;
   --sh-ease: cubic-bezier(.22, .61, .36, 1);
   --sh-spring: cubic-bezier(.2, 1.2, .4, 1);
 }
@@ -176,6 +176,13 @@
   --on-accent: #0d1217; --warn-soft: rgba(237, 139, 51, 0.18); --ok-soft: rgba(92, 201, 141, 0.16);
   color: var(--text);
 }
+/* On the dark stage the night glass does not blur what is behind it: a ride or a story
+   repaints the stage many times a second, and the blur under the dock has to be redone
+   every time (11-25). Near-solid instead, which on a dark stage looks the same. */
+.sh-stage.night :is(.sh-dock .sh-glass, .sh-inset, .sh-tip) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  --sh-glass: rgba(13, 18, 23, 0.92);
+}
 .sh-dock, .sh-inset { transition: color 0.6s; }
 .sh-tr, .sh-inset { transition: background-color 0.8s var(--sh-ease), border-color 0.8s, box-shadow 0.8s; }
 .sh-schem-full { position: absolute; inset: 0; z-index: 3; display: none; padding: 72px 24px 24px; }
@@ -264,8 +271,15 @@
 .sh-tr-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sh-tr-ctl .grow { flex: 1; }
 .sh-tr-ctl .sep-v { width: 1px; height: 20px; background: var(--sh-glass-line); margin: 0 2px; }
-.sh-btn.sh-ready { animation: sh-ready 1.6s ease-in-out infinite; }
-@keyframes sh-ready { 50% { box-shadow: 0 0 0 5px var(--accent-soft); } }
+/* "ready": a ring that breathes on its own layer (opacity only), so the page is not
+   repainted, and the stage's glass not blurred again, 60 times a second to show it */
+.sh-btn.sh-ready { position: relative; }
+.sh-btn.sh-ready::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 5px var(--accent-soft); opacity: 0; will-change: opacity;
+  animation: sh-ready 1.6s ease-in-out infinite;
+}
+@keyframes sh-ready { 50% { opacity: 1; } }
 .sh-tr-ctl .sh-btn.icon { width: 32px; }
 .sh-tr-play { width: 38px !important; height: 38px; min-height: 38px !important; border-radius: 50% !important; padding: 0 !important; }
 .sh-tr-play .sh-ico { width: 17px; height: 17px; }
@@ -277,6 +291,135 @@
 .sh-legend span::before { content: ''; width: 10px; height: 10px; border-radius: 3px; }
 .sh-legend .sink::before { background: var(--sh-sink); }
 .sh-legend .source::before { background: var(--sh-source); }
+
+/* ------------------------------------------------------------------ the story (seahorse_story.js) */
+/* what kind of claim a stop makes: recorded, our hypothesis, a model, the literature, next */
+.sh-evtag {
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px 0 7px; border-radius: 6px; vertical-align: 1px;
+  font-size: 10.5px; font-weight: 650; letter-spacing: 0.02em; white-space: nowrap; color: var(--text-2); background: var(--sh-ink-2);
+}
+.sh-evtag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sh-evtag.rec { color: light-dark(#b0501a, #ffb06a); background: light-dark(rgba(224, 122, 46, 0.13), rgba(255, 150, 70, 0.17)); }
+.sh-evtag.hyp { color: light-dark(#6a4dc2, #c3b0ff); background: light-dark(rgba(124, 92, 214, 0.12), rgba(170, 145, 255, 0.17)); }
+.sh-evtag.model { color: var(--warn); background: var(--warn-soft); }
+.sh-evtag.next { color: light-dark(#2d6db5, #94c8ff); background: light-dark(rgba(58, 118, 214, 0.12), rgba(120, 180, 255, 0.17)); }
+.sh-kicker .sh-evtag { letter-spacing: 0.02em; text-transform: none; }
+.sh-story-t b { font-variant-numeric: tabular-nums; }
+/* the stops, grouped by act; each one a step you can click back to */
+.sh-story-dots { display: flex; gap: 10px; align-items: center; }
+.sh-story-act { display: flex; gap: 3px; flex: var(--n, 1); min-width: 0; padding: 3px 0; border-radius: 6px; }
+.sh-story-act button {
+  flex: 1; min-width: 6px; height: 5px; padding: 0; border: 0; border-radius: 3px; background: var(--sh-ink-2); cursor: pointer;
+  transition: background-color var(--dur-3, .24s), transform var(--dur-2, .16s) var(--sh-ease);
+}
+.sh-story-act button:hover { background: var(--sh-ink-3); transform: scaleY(1.5); }
+.sh-story-act button.done { background: color-mix(in srgb, var(--accent) 42%, transparent); }
+.sh-story-act button.done.hyp { background: color-mix(in srgb, light-dark(#6a4dc2, #c3b0ff) 48%, transparent); }
+.sh-story-act button.now { background: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent); }
+/* the paint's key: what the ember on the section means */
+.sh-heatkey { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+.sh-heatkey > span:first-child { color: var(--text-2); font-weight: 600; }
+.sh-heatkey i { width: 72px; height: 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sh-glass-line); }
+/* the recorded probe on the section, and words on the 3D stage: the stage is dark for the story */
+.sh-story-over { position: absolute; z-index: 4; pointer-events: none; animation: sh-fade 0.5s var(--sh-ease) both; }
+.sh-story-over svg { position: absolute; inset: 0; overflow: visible; }
+.sh-story-over .shank-halo { stroke: rgba(4, 7, 10, 0.6); stroke-width: 5; stroke-linecap: round; }
+.sh-story-over .shank { stroke: #e9e1cf; stroke-width: 1.6; stroke-linecap: round; opacity: 0.9; }
+.sh-story-over .tip { fill: #e9e1cf; opacity: 0.9; }
+.sh-story-over .zone { stroke: var(--zc); stroke-width: 7; stroke-linecap: round; opacity: 0.85; transition: opacity 0.12s; }
+.sh-story-over .lead { fill: none; stroke: rgba(233, 225, 207, 0.32); stroke-width: 1; }
+.sh-story-over .zdot { fill: var(--zc); stroke: rgba(4, 7, 10, 0.8); stroke-width: 1; }
+.sh-story-over .zlabel, .sh-story-over .ulabel {
+  fill: #ece5d6; font: 600 11px var(--sans); letter-spacing: 0.01em; paint-order: stroke; stroke: rgba(5, 8, 12, 0.88); stroke-width: 3.6px; stroke-linejoin: round;
+}
+.sh-story-over .ulabel { font-size: 10.5px; font-weight: 550; text-anchor: end; fill: #cfd8d4; }
+.sh-story-over .unit { stroke: rgba(255, 255, 255, 0.92); stroke-width: 1.4; transition: r 0.08s; }
+.sh-story-over .unit-halo { stroke: none; }
+/* Sextant: the placed probe, the cloud of probes still plausible, what the recording found */
+.sh-sext-over { position: absolute; z-index: 4; pointer-events: none; animation: sh-fade 0.4s var(--sh-ease) both; }
+.sh-sext-over svg { position: absolute; inset: 0; overflow: visible; }
+.sh-sext-over canvas.sh-sext-theta { position: absolute; left: 0; top: 0; }
+.sh-sext-over .sext-cloud line { stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; transition: opacity 0.3s; }
+.sh-sext-over .shank-halo { stroke: rgba(4, 7, 10, 0.6); stroke-width: 5; stroke-linecap: round; }
+.sh-sext-over .shank { stroke: #f2ead8; stroke-width: 1.8; stroke-linecap: round; }
+.sh-sext-over .sext-ribbon line { stroke-width: 5; stroke-linecap: butt; opacity: 0.94; }
+.sh-sext-over .sext-cno { fill: #ece5d6; font: 600 10px var(--sans); paint-order: stroke; stroke: rgba(5, 8, 12, 0.85); stroke-width: 3px; stroke-linejoin: round; }
+.sh-sext-over .sext-lm { fill: #ece5d6; stroke: rgba(4, 7, 10, 0.85); stroke-width: 1; }
+.sh-sext-over .sext-lm.mine { fill: var(--accent); }
+.sh-sext-over .lead { fill: none; stroke: rgba(233, 225, 207, 0.3); stroke-width: 1; }
+.sh-sext-over .lead.mine { stroke: color-mix(in srgb, var(--accent) 70%, transparent); }
+.sh-sext-over .sext-lmlabel { fill: #ece5d6; font: 600 11px var(--sans); letter-spacing: 0.01em; paint-order: stroke; stroke: rgba(5, 8, 12, 0.88); stroke-width: 3.6px; stroke-linejoin: round; }
+.sh-sext-over .sext-lmlabel.mine { fill: color-mix(in srgb, var(--accent) 55%, #fff); }
+.sh-sext-dots { display: flex; gap: 3px; }
+.sh-sext-dots button { flex: 1; height: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--sh-ink-2); cursor: pointer; transition: background-color var(--dur-3, .24s); }
+.sh-sext-dots button.done { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.sh-sext-dots button.now { background: var(--accent); }
+.sh-sext-dots button:focus-visible { outline: var(--focus-ring, 2px solid var(--accent-line)); outline-offset: 1px; }
+.sh-sext-cv { display: block; width: 100%; border-radius: 10px; }
+.sh-sext-word { flex: none; font-size: 10.5px; font-weight: 650; padding: 1px 7px; border-radius: 999px; margin-left: auto; }
+.sh-sext-word.sure { color: var(--ok); background: var(--ok-soft); }
+.sh-sext-word.likely { color: var(--warn); background: var(--warn-soft); }
+.sh-sext-word.guess { color: var(--text-3); background: var(--sh-ink-1); }
+.sh-sext-word.outside { color: var(--warn); background: var(--warn-soft); }
+.sh-sext-word.normal:not(.outside) { color: var(--ok); background: var(--ok-soft); }
+.sh-sext-acc { color: var(--ok); font-weight: 650; }
+.sh-sext-steps { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; line-height: 1.45; }
+.sh-sext-steps .sh-sext-st b { font-size: 13.5px; }
+.sh-sext-l { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
+.sh-sext-l .k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-3); }
+.sh-sext-l.so .k { color: var(--accent); }
+.sh-sext-l.out .k { color: light-dark(#b0501a, #ffb06a); }
+.sh-sext-steps.card { margin: 2px 0 6px; }
+.sh-sext-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 2px 0; }
+.sh-sext-bar { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 6px; font-size: 11px; color: var(--text-2); }
+.sh-sext-bar .track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--sh-ink-1); overflow: hidden; margin-top: 3px; }
+.sh-sext-bar .track i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.sh-sext-bar b { grid-row: 1; grid-column: 2; text-align: right; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.sh-story-words { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.sh-story-words .sh-sword {
+  left: 0; top: 0; color: #f4eee2; font-size: 11.5px;
+  text-shadow: 0 0 2px rgba(4, 7, 10, 0.95), 0 0 4px rgba(4, 7, 10, 0.9), 0 0 10px rgba(4, 7, 10, 0.8);
+}
+.sh-story-words .sh-sword.cool { color: #a6e6ff; }
+/* the card's picture of the probe, the same at every stop (seahorse_story.js draws it):
+   it stays put while the words around it change, so it does not rise in with them */
+.sh-card > .sh-probe { animation: none; }
+.sh-probe { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.sh-probe-head { display: flex; align-items: baseline; gap: 8px; font-size: 11.5px; color: var(--text-3); min-height: 16px; }
+.sh-probe-head b { color: var(--text-2); font-weight: 650; }
+.sh-probe-head .where { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-probe-head .where.on { color: var(--text); }
+.sh-probe-head .grow { flex: 1; }
+.sh-probe-head .key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sh-probe-head .key i { width: 56px; height: 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sh-glass-line); }
+.sh-probe-box { position: relative; }
+.sh-probe-box.live { cursor: ew-resize; }
+.sh-probe-box.drag { cursor: grabbing; }
+.sh-probe-cv { display: block; }
+.sh-probe-plot, .sh-probe-ov { position: absolute; overflow: hidden; pointer-events: none; display: none; }
+.sh-probe-box.live :is(.sh-probe-plot, .sh-probe-ov) { display: block; }
+/* what is still to come: veiled, and drawn back as the clip plays (moved, never repainted) */
+.sh-probe-plot .veil { position: absolute; inset: 0; background: var(--veil); will-change: transform; }
+.sh-probe-plot .cur, .sh-probe-ov .cur { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); will-change: transform; }
+.sh-probe-ov .cur { width: 1px; }
+.sh-probe-cap { font-size: 11.5px; color: var(--text-2); line-height: 1.5; }
+.sh-story-toc { display: flex; flex-direction: column; gap: 10px; }
+.sh-story-tocact { display: flex; flex-direction: column; gap: 1px; }
+.sh-story-tocact .k { font-size: 10.5px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding: 0 8px 3px; }
+.sh-story-tocrow {
+  display: flex; align-items: center; gap: 9px; text-align: left; font: 500 12.5px/1.35 var(--sans); color: var(--text-2);
+  padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: background-color var(--dur-2, .16s), color var(--dur-2, .16s);
+}
+.sh-story-tocrow:hover { background: var(--sh-ink-1); color: var(--text); }
+.sh-story-tocrow.on { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.sh-story-tocrow i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--text-3); }
+.sh-story-tocrow i.rec { background: light-dark(#d06a28, #ffa45c); }
+.sh-story-tocrow i.hyp { background: light-dark(#7b5fd6, #b9a4ff); }
+.sh-story-tocrow i.model { background: var(--warn); }
+.sh-story-tocrow i.next { background: light-dark(#3a7fd0, #8cc4ff); }
+.sh-story-tocrow:focus-visible { outline: var(--focus-ring, 2px solid var(--accent-line)); outline-offset: 1px; }
+/* the map's bands take the same heat */
+.sh-svg .heatrect { pointer-events: none; transition: opacity 0.12s linear, fill 0.12s linear; }
 
 /* words on the stage */
 .sh-labels { position: absolute; inset: 0; pointer-events: none; z-index: 4; transition: opacity 0.14s var(--sh-ease); }
@@ -602,8 +745,8 @@
 .sh-svg .ec-box { fill: color-mix(in srgb, var(--text) 3.5%, transparent); stroke: color-mix(in srgb, var(--text) 9%, transparent); stroke-width: 1; }
 .sh-svg .ec-label { fill: var(--text-3); letter-spacing: 0.16em; font-weight: 650; }
 .sh-svg .sinkrect { pointer-events: none; }
-.sh-svg .sinkrect.sink { fill: var(--sh-sink, #d8453a); opacity: 0.55; animation: sh-sink 1.4s ease-in-out infinite; }
-.sh-svg .sinkrect.source { fill: var(--sh-source, #3a76d6); opacity: 0.32; }
+.sh-svg .sinkrect.sink { fill: var(--sh-sink, #3a76d6); opacity: 0.55; animation: sh-sink 1.4s ease-in-out infinite; }
+.sh-svg .sinkrect.source { fill: var(--sh-source, #d8453a); opacity: 0.32; }
 @keyframes sh-sink { 50% { opacity: 0.22; } }
 .sh-svg .trail { fill: var(--accent); }
 .sh-svg .here-ring { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: sh-ring 2.2s ease-out infinite; }
@@ -660,7 +803,7 @@
 @keyframes sh-rise { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) {
   .sh-load-head svg, .sh-svg .flow, .sh-svg .sinkrect.sink, .sh-load-steps li.now .mark, .sh-pop-in, .sh-fade-in, .sh-svg .here-ring,
-  .sh-pop, .sh-tr, .sh-card > *, .sh-word, .sh-load, .sh-rec-on .sh-ico, .sh-host.sh-swap, .sh-btn.sh-ready { animation: none !important; }
+  .sh-pop, .sh-tr, .sh-card > *, .sh-word, .sh-load, .sh-rec-on .sh-ico, .sh-host.sh-swap, .sh-btn.sh-ready, .sh-btn.sh-ready::after, .sh-story-over, .sh-sext-over { animation: none !important; }
   .sh-svg .flow { stroke-dasharray: none; }
 }
 [data-motion="calm"] #view-seahorse .sh-card > *, [data-motion="calm"] #view-seahorse .sh-word { animation: none; }

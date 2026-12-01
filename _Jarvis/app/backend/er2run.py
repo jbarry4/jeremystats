@@ -182,8 +182,12 @@ def _tar(files):
 
 
 def remote_dir(cfg, rid):
+    """Where a run lives on the cluster. Run ids are numbered per machine, so two machines both have an r006: since
+    2026-11-28 each machine's runs sit under its own folder (er2/<machine>/rNNN), so one machine's run can never land in,
+    or be read back from, another's. Runs made before keep the folder their run.json names (rdir)."""
     root = cfg.get("scratch") or (cfg.get("shared") or {}).get("root") or "."
-    return vacc._remote_path(root, "er2", rid)
+    from . import shards
+    return vacc._remote_path(root, "er2", shards.machine_id(), rid)
 
 
 def submit_script(cfg, rdir, rid, n, indices=None, partition=None, time_limit=None):
@@ -404,6 +408,20 @@ def leaderboard(rid):
     return lb
 
 
+def study_of(run):
+    """Which study a run's leaderboard is filed under (2026-11-28): KCNT1
+    bundles (genotype groups WT / Het / Hom) get their own leaderboard
+    artifact, so a KCNT1 run never becomes a version of the PTEN one."""
+    try:
+        man, _ = AMB.load(run["amber_version"])
+    except Exception:                                     # noqa: BLE001
+        return "ds_pten"
+    if man.get("study"):
+        return man["study"]
+    groups = {m.get("group") for m in man.get("mice") or []}
+    return "ds_kcnt1" if groups & {"WT", "Het", "Hom"} else "ds_pten"
+
+
 def finish(rid, artifacts=None, by=None):
     """The leaderboard, and (when given the store) its versioned artifact."""
     lb = leaderboard(rid)
@@ -413,7 +431,7 @@ def finish(rid, artifacts=None, by=None):
         run = read_run(rid)
         payload = {"rid": rid, "amber_version": run["amber_version"], "amber_fingerprint": run["amber_fingerprint"],
                    "where": run["where"], "rows": lb["rows"], "most_important": lb["most_important"], "bar": lb["bar"]}
-        art = artifacts.put("er2_leaderboard", {"study": "ds_pten"}, payload, params={"n_shuffle": run["n_shuffle"]},
+        art = artifacts.put("er2_leaderboard", {"study": study_of(run)}, payload, params={"n_shuffle": run["n_shuffle"]},
                             by=by, note="run %s" % rid)
         run["artifact"] = {"id": art.get("id"), "version": art.get("version")}
         save_run(run)
