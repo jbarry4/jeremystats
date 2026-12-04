@@ -42,6 +42,46 @@ does not show up in it.
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
 
+## Pass 39: 2026-12-04 (morning, scheduled), 12-03 08:50 to 12-04 08:50
+
+Nothing new. Bluebarry's 12-03 report has 0 faults and 0 actions (build `2026.11.30.1 a926bfda`), and there is no 12-03 shard. HEAD is still `220bad11`, with passes 37 and 38 left uncommitted in this file. `git fetch` left `origin/master` at `ae0c3e17`, which pass 38 read. The cloud, read only, from `2026-12-02T13:50Z` (on `updated_at`) had 0 `errors` rows and 681 `activity` rows, all Blackbarry 12-02 rows that pass 38 read (the last at 22:16Z). Nothing came after that. No code changed.
+
+Next pass: Bluebarry's 12-04 report, then the same list as pass 38 (Blackbarry's 12-02 and later; Rain's 11-27 has still not come; 12-04 was the last day its backfill could write it, so after that it will not come unless Rain ran Jarvis by then). Then `git fetch`, then the cloud from `2026-12-02T22:17Z`. Open items are unchanged.
+
+## Pass 38: 2026-12-03 (morning, scheduled), 12-02 08:50 to 12-03 08:50
+
+Covered: Bluebarry's 12-02 report (0 faults, 0 actions, build `2026.11.30.1 a926bfda`; no 12-02 shard). HEAD is still `220bad11`, and pass 37's section was left uncommitted in this file. `git fetch` moved `origin/master` to `ae0c3e17` (Shahriar on Blackbarry, 12-02 09:35 and 15:33). It brings Blackbarry's 11-25 and 12-01 reports and stamps, plus curation, event-bank, prefs and session files. The rest is `Lab Figures/` work. It brings no shard and no app code. Blackbarry's 11-25 report was written on 12-01 at 16:30 by `2026.11.30.1 4a4aa86f`. That is pass 35's backfill fix at work on a second machine: the 11-25 stamp was missing until then. The cloud, read only, from `2026-12-01T13:50Z` (on `updated_at`) had 0 `errors` rows and 1,102 `activity` rows, all from Blackbarry. 421 were the 12-01 rows that pass 37 read. 681 are new, from 12-02: Angelina to 20:40Z, then Maddie Massad 20:41Z to 22:16Z. No code changed.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-25 | Blackbarry (`lcom549913-e62b`, Angelina Woychosky) | 0 | 151 actions. Build `2026.11.30.1 4a4aa86f`, written 12-01 16:30 (backfill) |
+| 12-01 | Blackbarry | 0 | 422 actions. Build `2026.11.30.1 abd7e377`, written 12-02 09:41. Its 16 "stuck" rows were read in pass 37 |
+| 12-02 | Bluebarry | 0 | 0 actions |
+| 12-02 | Blackbarry (cloud only) | 0 `errors` rows | 46 "stuck" rows (1). No report yet |
+
+1. **"Stuck" rows, Blackbarry, 12-02, now on `2026.11.30.1`.** There are 46 rows: 21 from Angelina (`sd8526842fb00`, pooled `e43d7cc18bbde`) and 25 from Maddie (`s8c91e617fdee`, pooled `e408455888555`) in 95 minutes. Two start-up clusters (14:41Z in Toolkit and 20:39Z to 20:40Z in Sessions and Toolkit: `registry`, `csc/open`, `toolkit/scopes`, `toolkit/bad-channels`, `device`, `curation`, 30 to 35 s) are pass 34's item 1. The rest came in Xplorefinder curation. They arrive in bursts of 4 to 6 rows, about 15 minutes apart. In each burst `session/state`, `csc/window`, `link` (POST), `.../label` and the spinners all hit 30 to 33 s together. The cadence comes from the reporter (`web/js/solid.js` `once()` files each thing at most once per 10 minutes, after 30 s). It does not point to a timer, and the stall is probably close to continuous while someone curates. Across all 62 stuck rows since 12-01, the feed lines inside them show the slow work. "Working on syncstate" took up to 53.3 s (21 lines). "Working on a curation set" took up to 47.3 s (38). "Checking which records have reached the shared database" (`/api/cloud/items`) took up to 45.5 s (49). "Working on this recording" took up to 26.1 s (32). Reading and drawing stayed at 1 to 4 s. `SyncState.answer` (`backend/syncstate.py`) takes only its own lock. So it would take something shared, the store's `_LOCK` (pass 24) or the GIL, to make unrelated curation routes wait together. This is pass 24's lead, firmer now, and it is still not measured. Timing `/api/syncstate`, `/api/cloud/items` and `Store.upsert_session` on Blackbarry while someone curates would settle it. Blackbarry has the most curation and bank files of any machine.
+
+Builds: Bluebarry `2026.11.30.1` (HEAD `220bad11`). Blackbarry is now on `2026.11.30.1` (`abd7e377`). Rain `2026.11.28.2`, Homebarry `2026.11.27.1`, Daphne `2026.11.19.3`.
+
+Next pass: Bluebarry's 12-03 report. Then Blackbarry's 12-02 and later, Rain's 11-27 (due at Rain's first start on `2026.11.30.1` or later, if that is by 12-04) and 11-30 and later, Homebarry's 11-28 and later, Isabella's Mac 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-12-02T13:50Z` (on `updated_at`). Open: item 1 above (pass 24's lead), pass 34's item 1, pass 33's items 1 and 2, and pass 29's list. Apart from item 1, all are unchanged.
+
+## Pass 37: 2026-12-02 (morning, scheduled), 12-01 08:50 to 12-02 08:50
+
+Covered: Bluebarry's 12-01 report (0 faults, 0 actions, build `2026.11.30.1 a926bfda`; no 12-01 shard). HEAD is now `220bad11` (maliajaff, 12-01 13:51). Since pass 36's `e35da15b` it brings only Bluebarry's 11-30 report, stamps and TRIAGE.md, with no app code. `git fetch` moved `origin/master` to `4a4aa86f` (Shahriar on Blackbarry, 12-01 11:08 to 13:54). It brings Blackbarry's 11-24 and 11-30 reports and stamps, plus its curation, event-bank, prefs and session files. The rest is `Lab Figures/` work (`PTEN_Manuscript2_handoff`, `_KCNT1 POSTER/code/finalizing_v1`). It brings no shard and no app code. The cloud, read only, from `2026-11-30T13:50Z` (filtered on `updated_at`; the `errors` table has no `created_at`) had 0 `errors` rows and 429 `activity` rows: 8 from Bluebarry (11-30) and 421 from Blackbarry (12-01 16:34Z to 22:38Z). No code changed.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 11-24 | Blackbarry (`lcom549913-e62b`, now Angelina Woychosky) | 0 | 258 actions. Build `2026.11.24.1 39d9e0cf`, written 11-25 11:31 |
+| 11-30 | Blackbarry | 0 | 0 actions. Build `2026.11.24.1 bf278623`, written 12-01 11:16 |
+| 12-01 | Bluebarry | 0 | 0 actions |
+| 12-01 | Blackbarry (cloud only) | 0 `errors` rows | 16 "stuck" rows (1). No report yet |
+
+1. **"Stuck" rows, Blackbarry, 12-01.** Two came at start-up in Sessions (21:29Z: `GET /api/registry` 34.7 s and `POST /api/csc/open` 32.7 s, right after "Ready"). This is pass 34's item 1. The other fourteen came in Xplorefinder between 21:39Z and 22:38Z, while Angelina curated the VACC recording `sd8526842fb00` (pooled set `e43d7cc18bbde`, 2,641 decided, saved at 22:38Z) in 0.8 s windows. They hit `session/state`, `csc/window`, `link`, `curation/.../label` and `.../save`, and a spinner, at 30 to 35 s each. Each sat beside "Checking which records have reached the shared database" (up to 15.7 s) or "Working on syncstate" (up to 15.4 s). This is pass 24's lead again, now on a fourth machine. It is still not measured, and Blackbarry runs `2026.11.24.1`.
+
+Builds: Bluebarry `2026.11.30.1` (HEAD `220bad11`). Blackbarry's tree has not merged since `2026.11.24.1`: `bf278623`'s CHANGELOG still tops out there. Rain `2026.11.28.2`, Homebarry `2026.11.27.1`, Daphne `2026.11.19.3`.
+
+Next pass: Bluebarry's 12-02 report. Then Blackbarry's 12-01 and later, Rain's 11-27 (due at Rain's first start on `2026.11.30.1` or later, if that is by 12-04) and 11-30 and later, Homebarry's 11-28 and later, Isabella's Mac 11-24 and later, Daphne's 11-27 and later, and Samara's and Strawbarry's when git brings them. Then `git fetch`, then the cloud from `2026-12-01T13:50Z` (on `updated_at`). Open: pass 34's item 1, pass 33's items 1 and 2, and pass 29's list. All are unchanged.
+
 ## Pass 36: 2026-12-01 (morning, scheduled), 11-30 08:50 to 12-01 08:50
 
 Covered: Bluebarry's 11-30 report (0 faults, 8 actions, build `2026.11.30.1 a926bfda`, so the backfill fix was running; no 11-29 or 11-30 shard). HEAD is now `e35da15b`, which commits pass 35's `2026.11.30.1` and brought Rain's 11-28 and 11-29 reports (read in pass 35). `git fetch` moved `origin/master` to `c37bf375` (Rain and TheShanri, 11-30 to 16:15). It brings only `Lab Figures/` poster work, with no report, stamp, shard or app code. Rain's stamps on origin still end at 11-29 and lack 11-27, so Rain has not yet started a build with the backfill fix. The cloud was not read. No code changed.
