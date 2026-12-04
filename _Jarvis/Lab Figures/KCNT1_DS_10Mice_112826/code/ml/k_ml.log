@@ -1,0 +1,79 @@
+11-28 00:58 submitted r001 Halo · all events, with the raw event 354 tasks; queue was 0
+11-28 00:58 submitted r002 Strict · all events, with the raw event 354 tasks; queue was 354
+11-28 01:03 r001 Halo · all events, with the raw event: 167/354 answered {'done': 221, 'running': 119, 'queued': 14, 'failed': 0, 'unknown': 0}
+11-28 01:08 r002 Strict · all events, with the raw event: 267/354 answered {'done': 289, 'running': 65, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 01:12 submitted r003 Halo · all events, labels shuffled 1 (yardstick) 354 tasks; queue was 99
+11-28 01:13 submitted r004 Halo · all events, labels shuffled 2 (yardstick) 354 tasks; queue was 452
+11-28 11:16 submitted r005 Halo · all events, labels shuffled 3 (yardstick) 354 tasks; queue was 0
+11-28 11:16 submitted r006 Contact 43 · all events, with the raw event 354 tasks; queue was 354
+11-28 11:17 submitted r007 Contact 43 · all events, labels shuffled 1 (yardstick) 354 tasks; queue was 536
+11-28 11:18 r001 Halo · all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:18 DONE r001 Halo · all events, with the raw event
+11-28 11:19 r002 Strict · all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:19 DONE r002 Strict · all events, with the raw event
+11-28 11:24 r003 Halo · all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:24 DONE r003 Halo · all events, labels shuffled 1 (yardstick)
+11-28 11:30 r004 Halo · all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:30 DONE r004 Halo · all events, labels shuffled 2 (yardstick)
+11-28 11:39 submitted r008 Contact 43 · all events, labels shuffled 2 (yardstick) 354 tasks; queue was 26
+11-28 11:40 submitted r009 Contact 43 · all events, labels shuffled 3 (yardstick) 354 tasks; queue was 380
+11-28 11:40 submitted r010 Contact 43 · DS1 vs DS2 35 tasks; queue was 706
+11-28 11:40 submitted r011 Contact 43 · DS1 minus DS2 per mouse 180 tasks; queue was 565
+11-28 11:40 retry r001 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r005 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r006 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r007 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r008 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r009 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r010 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:40 retry r011 _runner.<locals>.<lambda>() got an unexpected keyword argument 'binary'
+11-28 11:44 submitted r012 Contact 43 · one DS type at a time 882 tasks; queue was 37
+11-28 11:44 DONE r001 Halo · all events, with the raw event
+11-28 11:44 r005 Halo · all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:44 DONE r005 Halo · all events, labels shuffled 3 (yardstick)
+11-28 11:44 r006 Contact 43 · all events, with the raw event: 334/354 answered {'done': 344, 'running': 10, 'queued': 0, 'failed': 0, 'unknown': 0} (10 foreign answers left on the cluster)
+11-28 11:44 r007 Contact 43 · all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:44 DONE r007 Contact 43 · all events, labels shuffled 1 (yardstick)
+11-28 11:44 r008 Contact 43 · all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:44 DONE r008 Contact 43 · all events, labels shuffled 2 (yardstick)
+11-28 11:44 r009 Contact 43 · all events, labels shuffled 3 (yardstick): 352/354 answered {'done': 352, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:44 r010 Contact 43 · DS1 vs DS2: 24/35 answered {'done': 24, 'running': 11, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:45 r011 Contact 43 · DS1 minus DS2 per mouse: 88/180 answered {'done': 88, 'running': 2, 'queued': 0, 'failed': 90, 'unknown': 0}
+11-28 11:45 r012 Contact 43 · one DS type at a time: 198/882 answered {'done': 210, 'running': 120, 'queued': 342, 'failed': 210, 'unknown': 0}
+11-28 11:49 submitted r013 Contact 43 · random twins (yardstick) 882 tasks; queue was 58
+11-28 11:49 r006 Contact 43 · all events, with the raw event: 336/354 answered {'done': 344, 'running': 10, 'queued': 0, 'failed': 0, 'unknown': 0} (8 foreign answers left on the cluster)
+11-28 11:49 r009 Contact 43 · all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:49 DONE r009 Contact 43 · all events, labels shuffled 3 (yardstick)
+11-28 11:49 r010 Contact 43 · DS1 vs DS2: 28/35 answered {'done': 28, 'running': 7, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:49 r011 Contact 43 · DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}
+11-28 11:49 resubmitted 90 tasks of r011
+11-28 11:49 r012 Contact 43 · one DS type at a time: 546/882 answered {'done': 548, 'running': 19, 'queued': 0, 'failed': 315, 'unknown': 0}
+11-28 11:50 r013 Contact 43 · random twins (yardstick): 375/882 answered {'done': 406, 'running': 115, 'queued': 47, 'failed': 314, 'unknown': 0}
+11-28 11:54 r010 Contact 43 · DS1 vs DS2: 29/35 answered {'done': 29, 'running': 6, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:54 DONE WITH GAPS r011 Contact 43 · DS1 minus DS2 per mouse missing 90
+11-28 11:54 r012 Contact 43 · one DS type at a time: 566/882 answered {'done': 566, 'running': 1, 'queued': 0, 'failed': 315, 'unknown': 0}
+11-28 11:54 r013 Contact 43 · random twins (yardstick): 567/882 answered {'done': 567, 'running': 0, 'queued': 0, 'failed': 315, 'unknown': 0}
+11-28 11:54 resubmitted 315 tasks of r013
+11-28 11:58 r006 Contact 43 · all events, with the raw event: 338/354 answered {'done': 346, 'running': 8, 'queued': 0, 'failed': 0, 'unknown': 0} (8 foreign answers left on the cluster)
+11-28 11:58 r010 Contact 43 · DS1 vs DS2: 30/35 answered {'done': 30, 'running': 5, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 11:58 r012 Contact 43 · one DS type at a time: 567/882 answered {'done': 567, 'running': 0, 'queued': 0, 'failed': 315, 'unknown': 0}
+11-28 11:58 resubmitted 315 tasks of r012
+11-28 11:58 DONE WITH GAPS r013 Contact 43 · random twins (yardstick) missing 315
+11-28 12:02 r006 Contact 43 · all events, with the raw event: 341/354 answered {'done': 346, 'running': 8, 'queued': 0, 'failed': 0, 'unknown': 0} (5 foreign answers left on the cluster)
+11-28 12:02 r010 Contact 43 · DS1 vs DS2: 31/35 answered {'done': 31, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:02 DONE WITH GAPS r012 Contact 43 · one DS type at a time missing 315
+11-28 12:07 r010 Contact 43 · DS1 vs DS2: 32/35 answered {'done': 32, 'running': 3, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:11 r006 Contact 43 · all events, with the raw event: 344/354 answered {'done': 348, 'running': 6, 'queued': 0, 'failed': 0, 'unknown': 0} (4 foreign answers left on the cluster)
+11-28 12:15 r006 Contact 43 · all events, with the raw event: 346/354 answered {'done': 348, 'running': 6, 'queued': 0, 'failed': 0, 'unknown': 0} (2 foreign answers left on the cluster)
+11-28 12:15 r010 Contact 43 · DS1 vs DS2: 33/35 answered {'done': 33, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:20 r010 Contact 43 · DS1 vs DS2: 34/35 answered {'done': 34, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:32 r006 Contact 43 · all events, with the raw event: 347/354 answered {'done': 349, 'running': 5, 'queued': 0, 'failed': 0, 'unknown': 0} (2 foreign answers left on the cluster)
+11-28 12:36 r006 Contact 43 · all events, with the raw event: 350/354 answered {'done': 350, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:40 r006 Contact 43 · all events, with the raw event: 351/354 answered {'done': 351, 'running': 3, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:48 r010 Contact 43 · DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 12:48 DONE r010 Contact 43 · DS1 vs DS2
+11-28 12:56 r006 Contact 43 · all events, with the raw event: 352/354 answered {'done': 352, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 13:13 r006 Contact 43 · all events, with the raw event: 352/354 answered {'done': 353, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 13:17 r006 Contact 43 · all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 13:17 DONE r006 Contact 43 · all events, with the raw event
+11-28 13:17 ALL RUNS DONE

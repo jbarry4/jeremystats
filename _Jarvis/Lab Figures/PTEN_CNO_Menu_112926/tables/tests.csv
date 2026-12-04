@@ -1,0 +1,587 @@
+measure,comparison,contrast,n,P,test,"effect (Hedges g, rho or paired dz)"
+IED events per minute (halo set),"baseline to CNO, paired",CTL,7,0.067889,Wilcoxon,0.413539
+IED events per minute (halo set),"baseline to CNO, paired",IED-,2,,,
+IED events per minute (halo set),"baseline to CNO, paired",IED+,4,0.164291,paired t,0.916154
+IED events per minute (halo set),"baseline to CNO, paired",PTEN,6,0.137884,paired t,0.720441
+IED events per minute (halo set),"baseline to CNO, paired",all,13,0.038152,Wilcoxon,0.534993
+IED events per minute (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.066888,Student t,1.193951
+IED events per minute (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.066888,Student t,1.193951
+IED events per minute (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.159376,Student t,0.781158
+IED events per minute (halo set),the change (CNO minus baseline),KO_dose_all,13,0.015678,Pearson,0.390672
+IED events per minute (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.196509,Pearson,0.6
+IED events per minute (halo set),baseline,IEDpos_vs_CTL,7,0.002043,Student t,2.454103
+IED events per minute (halo set),baseline,highKO_vs_CTL,7,0.002043,Student t,2.454103
+IED events per minute (halo set),baseline,PTEN_vs_CTL,7,0.031427,Student t,1.27546
+IED events per minute (halo set),baseline,KO_dose_all,13,0.003906,Spearman,0.738934
+IED events per minute (halo set),baseline,KO_dose_PTEN,6,0.354164,Spearman,0.463817
+IED events per minute (halo set),CNO,IEDpos_vs_CTL,7,0.001489,Student t,2.578724
+IED events per minute (halo set),CNO,highKO_vs_CTL,7,0.001489,Student t,2.578724
+IED events per minute (halo set),CNO,PTEN_vs_CTL,7,0.030761,Student t,1.281702
+IED events per minute (halo set),CNO,KO_dose_all,13,0.000375,Pearson,0.717747
+IED events per minute (halo set),CNO,KO_dose_PTEN,6,0.071711,Pearson,0.771429
+IED log2 rate ratio (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.791901,Welch t,-0.135721
+IED log2 rate ratio (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.791901,Welch t,-0.135721
+IED log2 rate ratio (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.937398,Welch t,-0.040521
+IED log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_all,13,0.841248,Kendall,0.059732
+IED log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.961256,Pearson,0.028571
+BT events per minute (halo set),"baseline to CNO, paired",CTL,7,0.027708,Wilcoxon,0.475136
+BT events per minute (halo set),"baseline to CNO, paired",IED-,2,,,
+BT events per minute (halo set),"baseline to CNO, paired",IED+,4,0.180763,paired t,0.868556
+BT events per minute (halo set),"baseline to CNO, paired",PTEN,6,0.077451,paired t,0.904957
+BT events per minute (halo set),"baseline to CNO, paired",all,13,0.015022,Wilcoxon,0.686126
+BT events per minute (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.514075,Student t,0.389243
+BT events per minute (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.514075,Student t,0.389243
+BT events per minute (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.442404,Student t,0.412391
+BT events per minute (halo set),the change (CNO minus baseline),KO_dose_all,13,0.531618,Spearman,0.191141
+BT events per minute (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.998753,Pearson,0.028571
+BT events per minute (halo set),baseline,IEDpos_vs_CTL,7,0.001261,Student t,2.645456
+BT events per minute (halo set),baseline,highKO_vs_CTL,7,0.001261,Student t,2.645456
+BT events per minute (halo set),baseline,PTEN_vs_CTL,7,0.027582,Student t,1.313458
+BT events per minute (halo set),baseline,KO_dose_all,13,0.004766,Pearson,0.648092
+BT events per minute (halo set),baseline,KO_dose_PTEN,6,0.300803,Pearson,0.428571
+BT events per minute (halo set),CNO,IEDpos_vs_CTL,7,0.042424,Mann-Whitney,1.267399
+BT events per minute (halo set),CNO,highKO_vs_CTL,7,0.042424,Mann-Whitney,1.267399
+BT events per minute (halo set),CNO,PTEN_vs_CTL,7,0.088779,Welch t,0.965279
+BT events per minute (halo set),CNO,KO_dose_all,13,0.082207,Pearson,0.469538
+BT events per minute (halo set),CNO,KO_dose_PTEN,6,0.537749,Pearson,0.085714
+BT log2 rate ratio (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.25326,Welch t,-0.561809
+BT log2 rate ratio (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.25326,Welch t,-0.561809
+BT log2 rate ratio (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.618452,Student t,-0.265223
+BT log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_all,13,0.45083,Pearson,-0.077651
+BT log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.633486,Pearson,-0.028571
+DS events per minute (halo set),"baseline to CNO, paired",CTL,7,0.03125,Wilcoxon,0.950889
+DS events per minute (halo set),"baseline to CNO, paired",IED-,2,,,
+DS events per minute (halo set),"baseline to CNO, paired",IED+,4,0.04177,paired t,-1.711194
+DS events per minute (halo set),"baseline to CNO, paired",PTEN,6,0.501635,paired t,0.295482
+DS events per minute (halo set),"baseline to CNO, paired",all,13,0.047179,paired t,0.613276
+DS events per minute (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.012121,Mann-Whitney,-1.421332
+DS events per minute (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.012121,Mann-Whitney,-1.421332
+DS events per minute (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.180653,Mann-Whitney,-0.486516
+DS events per minute (halo set),the change (CNO minus baseline),KO_dose_all,13,0.040134,Pearson,-0.561477
+DS events per minute (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.051495,Pearson,-0.6
+DS events per minute (halo set),baseline,IEDpos_vs_CTL,7,0.148251,Welch t,0.83733
+DS events per minute (halo set),baseline,highKO_vs_CTL,7,0.148251,Welch t,0.83733
+DS events per minute (halo set),baseline,PTEN_vs_CTL,7,0.127386,Welch t,0.832122
+DS events per minute (halo set),baseline,KO_dose_all,13,0.160892,Kendall,0.394228
+DS events per minute (halo set),baseline,KO_dose_PTEN,6,0.734097,Pearson,0.085714
+DS events per minute (halo set),CNO,IEDpos_vs_CTL,7,0.006061,Mann-Whitney,-1.265372
+DS events per minute (halo set),CNO,highKO_vs_CTL,7,0.006061,Mann-Whitney,-1.265372
+DS events per minute (halo set),CNO,PTEN_vs_CTL,7,0.234266,Mann-Whitney,-0.193397
+DS events per minute (halo set),CNO,KO_dose_all,13,0.048729,Spearman,-0.555504
+DS events per minute (halo set),CNO,KO_dose_PTEN,6,0.107851,Pearson,-0.542857
+DS log2 rate ratio (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.006061,Mann-Whitney,-1.663679
+DS log2 rate ratio (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.006061,Mann-Whitney,-1.663679
+DS log2 rate ratio (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.051282,Mann-Whitney,-1.025568
+DS log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_all,13,0.0104,Spearman,-0.68094
+DS log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.029475,Pearson,-0.485714
+far events per minute (halo set),"baseline to CNO, paired",CTL,7,0.169423,paired t,0.590202
+far events per minute (halo set),"baseline to CNO, paired",IED-,2,,,
+far events per minute (halo set),"baseline to CNO, paired",IED+,4,0.430115,paired t,0.454778
+far events per minute (halo set),"baseline to CNO, paired",PTEN,6,0.411346,paired t,0.36576
+far events per minute (halo set),"baseline to CNO, paired",all,13,0.363274,paired t,0.26211
+far events per minute (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.251034,Student t,0.70301
+far events per minute (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.251034,Student t,0.70301
+far events per minute (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.367532,Student t,0.486344
+far events per minute (halo set),the change (CNO minus baseline),KO_dose_all,13,0.328295,Pearson,-0.089597
+far events per minute (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.798692,Pearson,0.085714
+far events per minute (halo set),baseline,IEDpos_vs_CTL,7,0.02582,Student t,1.527384
+far events per minute (halo set),baseline,highKO_vs_CTL,7,0.02582,Student t,1.527384
+far events per minute (halo set),baseline,PTEN_vs_CTL,7,0.044368,Student t,1.174398
+far events per minute (halo set),baseline,KO_dose_all,13,0.017153,Pearson,0.588612
+far events per minute (halo set),baseline,KO_dose_PTEN,6,0.378798,Pearson,0.371429
+far events per minute (halo set),CNO,IEDpos_vs_CTL,7,0.163636,Mann-Whitney,0.86563
+far events per minute (halo set),CNO,highKO_vs_CTL,7,0.163636,Mann-Whitney,0.86563
+far events per minute (halo set),CNO,PTEN_vs_CTL,7,0.265246,Student t,0.607504
+far events per minute (halo set),CNO,KO_dose_all,13,0.084404,Spearman,0.496454
+far events per minute (halo set),CNO,KO_dose_PTEN,6,0.102778,Spearman (exact),0.771429
+far log2 rate ratio (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.787879,Mann-Whitney,-0.110932
+far log2 rate ratio (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.787879,Mann-Whitney,-0.110932
+far log2 rate ratio (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.365967,Mann-Whitney,-0.383522
+far log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_all,13,0.462691,Kendall,-0.185168
+far log2 rate ratio (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.497222,Spearman (exact),0.371429
+BT+IED events per minute (halo set),"baseline to CNO, paired",CTL,7,0.027708,Wilcoxon,0.459269
+BT+IED events per minute (halo set),"baseline to CNO, paired",IED-,2,,,
+BT+IED events per minute (halo set),"baseline to CNO, paired",IED+,4,0.148369,paired t,0.967734
+BT+IED events per minute (halo set),"baseline to CNO, paired",PTEN,6,0.073998,paired t,0.919784
+BT+IED events per minute (halo set),"baseline to CNO, paired",all,13,0.018603,Wilcoxon,0.686027
+BT+IED events per minute (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.17901,Student t,0.835145
+BT+IED events per minute (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.17901,Student t,0.835145
+BT+IED events per minute (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.225856,Student t,0.66401
+BT+IED events per minute (halo set),the change (CNO minus baseline),KO_dose_all,13,0.11101,Pearson,0.304631
+BT+IED events per minute (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.444399,Pearson,0.257143
+IED share of events (halo set),"baseline to CNO, paired",CTL,7,0.144127,Wilcoxon,0.442306
+IED share of events (halo set),"baseline to CNO, paired",IED-,2,,,
+IED share of events (halo set),"baseline to CNO, paired",IED+,4,0.092187,paired t,1.221901
+IED share of events (halo set),"baseline to CNO, paired",PTEN,6,0.043114,Wilcoxon,0.838821
+IED share of events (halo set),"baseline to CNO, paired",all,13,0.015156,Wilcoxon,0.55101
+IED share of events (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.012139,Student t,1.793164
+IED share of events (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.012139,Student t,1.793164
+IED share of events (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.066896,Student t,1.052185
+IED share of events (halo set),the change (CNO minus baseline),KO_dose_all,13,0.001127,Pearson,0.626893
+IED share of events (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.091356,Pearson,0.657143
+BT+IED share of events (halo set),"baseline to CNO, paired",CTL,7,0.027708,Wilcoxon,0.537812
+BT+IED share of events (halo set),"baseline to CNO, paired",IED-,2,,,
+BT+IED share of events (halo set),"baseline to CNO, paired",IED+,4,0.058791,paired t,1.487935
+BT+IED share of events (halo set),"baseline to CNO, paired",PTEN,6,0.051377,paired t,1.04031
+BT+IED share of events (halo set),"baseline to CNO, paired",all,13,0.003702,Wilcoxon,0.702031
+BT+IED share of events (halo set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.009837,Student t,1.868238
+BT+IED share of events (halo set),the change (CNO minus baseline),highKO_vs_CTL,7,0.009837,Student t,1.868238
+BT+IED share of events (halo set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.053085,Student t,1.121319
+BT+IED share of events (halo set),the change (CNO minus baseline),KO_dose_all,13,0.002064,Pearson,0.573423
+BT+IED share of events (halo set),the change (CNO minus baseline),KO_dose_PTEN,6,0.121871,Pearson,0.6
+IED events per minute (strict set),"baseline to CNO, paired",CTL,7,0.138011,Wilcoxon,0.415621
+IED events per minute (strict set),"baseline to CNO, paired",IED-,2,,,
+IED events per minute (strict set),"baseline to CNO, paired",IED+,4,0.204325,paired t,0.808446
+IED events per minute (strict set),"baseline to CNO, paired",PTEN,6,0.138011,Wilcoxon,0.685641
+IED events per minute (strict set),"baseline to CNO, paired",all,13,0.046853,Wilcoxon,0.564708
+IED events per minute (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.310947,Student t,0.615229
+IED events per minute (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.310947,Student t,0.615229
+IED events per minute (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.445221,Mann-Whitney,0.380605
+IED events per minute (strict set),the change (CNO minus baseline),KO_dose_all,13,0.118821,Pearson,0.372387
+IED events per minute (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.136111,Spearman (exact),0.714286
+IED events per minute (strict set),baseline,IEDpos_vs_CTL,7,0.001246,Student t,2.650141
+IED events per minute (strict set),baseline,highKO_vs_CTL,7,0.001246,Student t,2.650141
+IED events per minute (strict set),baseline,PTEN_vs_CTL,7,0.027415,Student t,1.315222
+IED events per minute (strict set),baseline,KO_dose_all,13,0.006316,Pearson,0.618861
+IED events per minute (strict set),baseline,KO_dose_PTEN,6,0.339185,Pearson,0.40584
+IED events per minute (strict set),CNO,IEDpos_vs_CTL,7,0.006378,Student t,2.024964
+IED events per minute (strict set),CNO,highKO_vs_CTL,7,0.006378,Student t,2.024964
+IED events per minute (strict set),CNO,PTEN_vs_CTL,7,0.068014,Student t,1.047195
+IED events per minute (strict set),CNO,KO_dose_all,13,0.001816,Pearson,0.626893
+IED events per minute (strict set),CNO,KO_dose_PTEN,6,0.021191,Pearson,0.771429
+IED log2 rate ratio (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.585228,Welch t,-0.261159
+IED log2 rate ratio (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.585228,Welch t,-0.261159
+IED log2 rate ratio (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.823911,Welch t,-0.113689
+IED log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_all,13,0.725881,Pearson,0.029866
+IED log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.721063,Pearson,0.028571
+BT events per minute (strict set),"baseline to CNO, paired",CTL,7,0.067889,Wilcoxon,0.521057
+BT events per minute (strict set),"baseline to CNO, paired",IED-,2,,,
+BT events per minute (strict set),"baseline to CNO, paired",IED+,4,0.034189,paired t,-1.851875
+BT events per minute (strict set),"baseline to CNO, paired",PTEN,6,0.079616,Wilcoxon,-0.795906
+BT events per minute (strict set),"baseline to CNO, paired",all,13,0.473407,paired t,0.205297
+BT events per minute (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.006061,Mann-Whitney,-1.014646
+BT events per minute (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.006061,Mann-Whitney,-1.014646
+BT events per minute (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.022145,Mann-Whitney,-0.922139
+BT events per minute (strict set),the change (CNO minus baseline),KO_dose_all,13,0.002255,Spearman,-0.766202
+BT events per minute (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.185439,Pearson,-0.542857
+BT events per minute (strict set),baseline,IEDpos_vs_CTL,7,9.2e-05,Student t,3.819927
+BT events per minute (strict set),baseline,highKO_vs_CTL,7,9.2e-05,Student t,3.819927
+BT events per minute (strict set),baseline,PTEN_vs_CTL,7,0.016188,Student t,1.467888
+BT events per minute (strict set),baseline,KO_dose_all,13,0.000503,Pearson,0.738934
+BT events per minute (strict set),baseline,KO_dose_PTEN,6,0.141141,Pearson,0.463817
+BT events per minute (strict set),CNO,IEDpos_vs_CTL,7,0.412121,Mann-Whitney,-0.228573
+BT events per minute (strict set),CNO,highKO_vs_CTL,7,0.412121,Mann-Whitney,-0.228573
+BT events per minute (strict set),CNO,PTEN_vs_CTL,7,0.485927,Welch t,-0.353571
+BT events per minute (strict set),CNO,KO_dose_all,13,0.497839,Kendall,0.202907
+BT events per minute (strict set),CNO,KO_dose_PTEN,6,0.168726,Pearson,0.542857
+BT log2 rate ratio (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.005932,Welch t,-1.69862
+BT log2 rate ratio (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.005932,Welch t,-1.69862
+BT log2 rate ratio (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.022145,Mann-Whitney,-1.34553
+BT log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_all,13,0.003367,Spearman,-0.746645
+BT log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.079576,Pearson,-0.6
+DS events per minute (strict set),"baseline to CNO, paired",CTL,7,0.03125,Wilcoxon,0.85773
+DS events per minute (strict set),"baseline to CNO, paired",IED-,2,,,
+DS events per minute (strict set),"baseline to CNO, paired",IED+,4,0.030261,paired t,-1.941528
+DS events per minute (strict set),"baseline to CNO, paired",PTEN,6,0.62892,paired t,0.209987
+DS events per minute (strict set),"baseline to CNO, paired",all,13,0.072136,paired t,0.546868
+DS events per minute (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.012121,Mann-Whitney,-1.367115
+DS events per minute (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.012121,Mann-Whitney,-1.367115
+DS events per minute (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.180653,Mann-Whitney,-0.586337
+DS events per minute (strict set),the change (CNO minus baseline),KO_dose_all,13,0.034514,Pearson,-0.561477
+DS events per minute (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.039571,Pearson,-0.6
+DS events per minute (strict set),baseline,IEDpos_vs_CTL,7,0.230303,Mann-Whitney,0.663562
+DS events per minute (strict set),baseline,highKO_vs_CTL,7,0.230303,Mann-Whitney,0.663562
+DS events per minute (strict set),baseline,PTEN_vs_CTL,7,0.221866,Welch t,0.654182
+DS events per minute (strict set),baseline,KO_dose_all,13,0.204603,Kendall,0.364363
+DS events per minute (strict set),baseline,KO_dose_PTEN,6,0.764853,Pearson,0.085714
+DS events per minute (strict set),CNO,IEDpos_vs_CTL,7,0.006061,Mann-Whitney,-1.330206
+DS events per minute (strict set),CNO,highKO_vs_CTL,7,0.006061,Mann-Whitney,-1.330206
+DS events per minute (strict set),CNO,PTEN_vs_CTL,7,0.137529,Mann-Whitney,-0.364061
+DS events per minute (strict set),CNO,KO_dose_all,13,0.020182,Spearman,-0.633155
+DS events per minute (strict set),CNO,KO_dose_PTEN,6,0.102612,Pearson,-0.714286
+DS log2 rate ratio (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.004709,Welch t,-1.755005
+DS log2 rate ratio (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.004709,Welch t,-1.755005
+DS log2 rate ratio (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.060387,Welch t,-1.068459
+DS log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_all,13,0.009134,Pearson,-0.66302
+DS log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.03147,Pearson,-0.6
+far events per minute (strict set),"baseline to CNO, paired",CTL,7,0.003109,paired t,1.80111
+far events per minute (strict set),"baseline to CNO, paired",IED-,2,,,
+far events per minute (strict set),"baseline to CNO, paired",IED+,4,0.212608,paired t,0.789147
+far events per minute (strict set),"baseline to CNO, paired",PTEN,6,0.0625,Wilcoxon,0.943885
+far events per minute (strict set),"baseline to CNO, paired",all,13,0.001709,Wilcoxon,0.887699
+far events per minute (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.358997,Student t,0.553921
+far events per minute (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.358997,Student t,0.553921
+far events per minute (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.174055,Student t,0.752153
+far events per minute (strict set),the change (CNO minus baseline),KO_dose_all,13,0.197364,Spearman,0.382282
+far events per minute (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.519815,Pearson,-0.142857
+far events per minute (strict set),baseline,IEDpos_vs_CTL,7,0.002367,Student t,2.396854
+far events per minute (strict set),baseline,highKO_vs_CTL,7,0.002367,Student t,2.396854
+far events per minute (strict set),baseline,PTEN_vs_CTL,7,0.001166,Mann-Whitney,1.904333
+far events per minute (strict set),baseline,KO_dose_all,13,7.9e-05,Spearman,0.878054
+far events per minute (strict set),baseline,KO_dose_PTEN,6,0.241667,Spearman (exact),0.6
+far events per minute (strict set),CNO,IEDpos_vs_CTL,7,0.006061,Mann-Whitney,1.928905
+far events per minute (strict set),CNO,highKO_vs_CTL,7,0.006061,Mann-Whitney,1.928905
+far events per minute (strict set),CNO,PTEN_vs_CTL,7,0.001166,Mann-Whitney,1.658003
+far events per minute (strict set),CNO,KO_dose_all,13,0.001014,Spearman,0.800403
+far events per minute (strict set),CNO,KO_dose_PTEN,6,0.587187,Pearson,-0.142857
+far log2 rate ratio (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.28547,Welch t,-0.646057
+far log2 rate ratio (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.28547,Welch t,-0.646057
+far log2 rate ratio (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.431722,Welch t,-0.420724
+far log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_all,13,0.281069,Pearson,-0.292685
+far log2 rate ratio (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.469444,Kendall,-0.371429
+BT+IED events per minute (strict set),"baseline to CNO, paired",CTL,7,0.043114,Wilcoxon,0.434458
+BT+IED events per minute (strict set),"baseline to CNO, paired",IED-,2,,,
+BT+IED events per minute (strict set),"baseline to CNO, paired",IED+,4,0.233353,paired t,0.744269
+BT+IED events per minute (strict set),"baseline to CNO, paired",PTEN,6,0.138011,Wilcoxon,0.649497
+BT+IED events per minute (strict set),"baseline to CNO, paired",all,13,0.028417,Wilcoxon,0.555838
+BT+IED events per minute (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.477499,Student t,0.424718
+BT+IED events per minute (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.477499,Student t,0.424718
+BT+IED events per minute (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.628205,Mann-Whitney,0.231882
+BT+IED events per minute (strict set),the change (CNO minus baseline),KO_dose_all,13,0.230796,Pearson,0.294306
+BT+IED events per minute (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.136111,Spearman (exact),0.714286
+IED share of events (strict set),"baseline to CNO, paired",CTL,7,0.138011,Wilcoxon,0.439621
+IED share of events (strict set),"baseline to CNO, paired",IED-,2,,,
+IED share of events (strict set),"baseline to CNO, paired",IED+,4,0.11809,paired t,1.086649
+IED share of events (strict set),"baseline to CNO, paired",PTEN,6,0.043114,Wilcoxon,0.794194
+IED share of events (strict set),"baseline to CNO, paired",all,13,0.009344,Wilcoxon,0.593065
+IED share of events (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.042424,Mann-Whitney,1.307075
+IED share of events (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.042424,Mann-Whitney,1.307075
+IED share of events (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.101399,Mann-Whitney,0.793678
+IED share of events (strict set),the change (CNO minus baseline),KO_dose_all,13,0.004307,Pearson,0.612637
+IED share of events (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.065725,Pearson,0.771429
+BT+IED share of events (strict set),"baseline to CNO, paired",CTL,7,0.043114,Wilcoxon,0.494291
+BT+IED share of events (strict set),"baseline to CNO, paired",IED-,2,,,
+BT+IED share of events (strict set),"baseline to CNO, paired",IED+,4,0.125,Wilcoxon,0.957797
+BT+IED share of events (strict set),"baseline to CNO, paired",PTEN,6,0.043114,Wilcoxon,0.731902
+BT+IED share of events (strict set),"baseline to CNO, paired",all,13,0.005062,Wilcoxon,0.590212
+BT+IED share of events (strict set),the change (CNO minus baseline),IEDpos_vs_CTL,7,0.092266,Student t,1.079447
+BT+IED share of events (strict set),the change (CNO minus baseline),highKO_vs_CTL,7,0.092266,Student t,1.079447
+BT+IED share of events (strict set),the change (CNO minus baseline),PTEN_vs_CTL,7,0.228365,Student t,0.660183
+BT+IED share of events (strict set),the change (CNO minus baseline),KO_dose_all,13,0.011874,Pearson,0.474494
+BT+IED share of events (strict set),the change (CNO minus baseline),KO_dose_PTEN,6,0.089893,Pearson,0.771429
+"Root Canal fast power, DS","baseline to CNO, paired",CTL,7,0.431612,paired t,0.318575
+"Root Canal fast power, DS","baseline to CNO, paired",IED-,2,,,
+"Root Canal fast power, DS","baseline to CNO, paired",IED+,4,0.248345,paired t,0.714481
+"Root Canal fast power, DS","baseline to CNO, paired",PTEN,6,0.15625,Wilcoxon,0.67175
+"Root Canal fast power, DS","baseline to CNO, paired",all,13,0.094269,paired t,0.503928
+"Root Canal fast power, DS",the change (CNO minus baseline),IEDpos_vs_CTL,7,0.784629,Welch t,0.142481
+"Root Canal fast power, DS",the change (CNO minus baseline),highKO_vs_CTL,7,0.784629,Welch t,0.142481
+"Root Canal fast power, DS",the change (CNO minus baseline),PTEN_vs_CTL,7,0.439586,Student t,0.415015
+"Root Canal fast power, DS",the change (CNO minus baseline),KO_dose_all,13,0.738509,Kendall,0.101544
+"Root Canal fast power, DS",the change (CNO minus baseline),KO_dose_PTEN,6,0.241667,Spearman (exact),-0.6
+"Root Canal fast power, DS",baseline,IEDpos_vs_CTL,7,8.4e-05,Student t,3.864487
+"Root Canal fast power, DS",baseline,highKO_vs_CTL,7,8.4e-05,Student t,3.864487
+"Root Canal fast power, DS",baseline,PTEN_vs_CTL,7,0.272612,Student t,0.597688
+"Root Canal fast power, DS",baseline,KO_dose_all,13,0.002345,Pearson,0.525638
+"Root Canal fast power, DS",baseline,KO_dose_PTEN,6,0.013925,Pearson,0.828571
+"Root Canal fast power, DS",CNO,IEDpos_vs_CTL,7,0.00383,Welch t,1.811948
+"Root Canal fast power, DS",CNO,highKO_vs_CTL,7,0.00383,Welch t,1.811948
+"Root Canal fast power, DS",CNO,PTEN_vs_CTL,7,0.105258,Student t,0.913489
+"Root Canal fast power, DS",CNO,KO_dose_all,13,0.015334,Pearson,0.543557
+"Root Canal fast power, DS",CNO,KO_dose_PTEN,6,0.109832,Pearson,0.6
+"Root Canal fast power, BT","baseline to CNO, paired",CTL,0,,,
+"Root Canal fast power, BT","baseline to CNO, paired",IED-,0,,,
+"Root Canal fast power, BT","baseline to CNO, paired",IED+,4,0.125,Wilcoxon,1.003064
+"Root Canal fast power, BT","baseline to CNO, paired",PTEN,4,0.125,Wilcoxon,1.003064
+"Root Canal fast power, BT","baseline to CNO, paired",all,4,0.125,Wilcoxon,1.003064
+"Root Canal fast power, IED","baseline to CNO, paired",CTL,0,,,
+"Root Canal fast power, IED","baseline to CNO, paired",IED-,0,,,
+"Root Canal fast power, IED","baseline to CNO, paired",IED+,4,0.125,Wilcoxon,1.04219
+"Root Canal fast power, IED","baseline to CNO, paired",PTEN,4,0.125,Wilcoxon,1.04219
+"Root Canal fast power, IED","baseline to CNO, paired",all,4,0.125,Wilcoxon,1.04219
+DS sink at its peak (baseline control average = 1),"baseline to CNO, paired",CTL,6,0.4375,Wilcoxon,0.023662
+DS sink at its peak (baseline control average = 1),"baseline to CNO, paired",IED-,2,,,
+DS sink at its peak (baseline control average = 1),"baseline to CNO, paired",IED+,4,0.653194,paired t,0.248608
+DS sink at its peak (baseline control average = 1),"baseline to CNO, paired",PTEN,6,0.367018,paired t,0.404732
+DS sink at its peak (baseline control average = 1),"baseline to CNO, paired",all,12,0.266113,Wilcoxon,0.191301
+DS sink at its peak (baseline control average = 1),the change (CNO minus baseline),IEDpos_vs_CTL,6,0.745973,Welch t,0.193888
+DS sink at its peak (baseline control average = 1),the change (CNO minus baseline),highKO_vs_CTL,6,0.745973,Welch t,0.193888
+DS sink at its peak (baseline control average = 1),the change (CNO minus baseline),PTEN_vs_CTL,6,0.588745,Mann-Whitney,0.292346
+DS sink at its peak (baseline control average = 1),the change (CNO minus baseline),KO_dose_all,12,0.668648,Spearman,0.138096
+DS sink at its peak (baseline control average = 1),the change (CNO minus baseline),KO_dose_PTEN,6,0.611759,Pearson,-0.2
+DS sink at its peak (baseline control average = 1),baseline,IEDpos_vs_CTL,7,0.226008,Student t,0.7448
+DS sink at its peak (baseline control average = 1),baseline,highKO_vs_CTL,7,0.226008,Student t,0.7448
+DS sink at its peak (baseline control average = 1),baseline,PTEN_vs_CTL,7,0.682371,Student t,0.217511
+DS sink at its peak (baseline control average = 1),baseline,KO_dose_all,13,0.304168,Pearson,0.137383
+DS sink at its peak (baseline control average = 1),baseline,KO_dose_PTEN,6,0.407879,Pearson,0.428571
+DS sink at its peak (baseline control average = 1),CNO,IEDpos_vs_CTL,6,0.169588,Student t,0.880134
+DS sink at its peak (baseline control average = 1),CNO,highKO_vs_CTL,6,0.169588,Student t,0.880134
+DS sink at its peak (baseline control average = 1),CNO,PTEN_vs_CTL,6,0.498014,Student t,0.374729
+DS sink at its peak (baseline control average = 1),CNO,KO_dose_all,12,0.281646,Pearson,0.194081
+DS sink at its peak (baseline control average = 1),CNO,KO_dose_PTEN,6,0.532226,Pearson,0.2
+10-90% rise slope of the main sink (baseline control average sink = 1),"baseline to CNO, paired",CTL,6,0.5625,Wilcoxon,-0.246893
+10-90% rise slope of the main sink (baseline control average sink = 1),"baseline to CNO, paired",IED-,2,,,
+10-90% rise slope of the main sink (baseline control average sink = 1),"baseline to CNO, paired",IED+,4,0.696535,paired t,-0.214753
+10-90% rise slope of the main sink (baseline control average sink = 1),"baseline to CNO, paired",PTEN,6,0.6875,Wilcoxon,0.001027
+10-90% rise slope of the main sink (baseline control average sink = 1),"baseline to CNO, paired",all,12,0.624667,paired t,-0.145295
+10-90% rise slope of the main sink (baseline control average sink = 1),the change (CNO minus baseline),IEDpos_vs_CTL,6,0.761905,Mann-Whitney,0.063742
+10-90% rise slope of the main sink (baseline control average sink = 1),the change (CNO minus baseline),highKO_vs_CTL,6,0.761905,Mann-Whitney,0.063742
+10-90% rise slope of the main sink (baseline control average sink = 1),the change (CNO minus baseline),PTEN_vs_CTL,6,0.484848,Mann-Whitney,0.260377
+10-90% rise slope of the main sink (baseline control average sink = 1),the change (CNO minus baseline),KO_dose_all,12,0.606148,Kendall,0.164223
+10-90% rise slope of the main sink (baseline control average sink = 1),the change (CNO minus baseline),KO_dose_PTEN,6,0.353153,Pearson,-0.257143
+10-90% rise slope of the main sink (baseline control average sink = 1),baseline,IEDpos_vs_CTL,7,0.315152,Mann-Whitney,0.584835
+10-90% rise slope of the main sink (baseline control average sink = 1),baseline,highKO_vs_CTL,7,0.315152,Mann-Whitney,0.584835
+10-90% rise slope of the main sink (baseline control average sink = 1),baseline,PTEN_vs_CTL,7,0.976905,Student t,0.015327
+10-90% rise slope of the main sink (baseline control average sink = 1),baseline,KO_dose_all,13,0.386492,Pearson,0.107517
+10-90% rise slope of the main sink (baseline control average sink = 1),baseline,KO_dose_PTEN,6,0.249332,Pearson,0.371429
+10-90% rise slope of the main sink (baseline control average sink = 1),CNO,IEDpos_vs_CTL,6,0.38078,Student t,0.540782
+10-90% rise slope of the main sink (baseline control average sink = 1),CNO,highKO_vs_CTL,6,0.38078,Student t,0.540782
+10-90% rise slope of the main sink (baseline control average sink = 1),CNO,PTEN_vs_CTL,6,0.769469,Student t,0.160494
+10-90% rise slope of the main sink (baseline control average sink = 1),CNO,KO_dose_all,12,0.510089,Pearson,0.097041
+10-90% rise slope of the main sink (baseline control average sink = 1),CNO,KO_dose_PTEN,6,0.589731,Pearson,0.2
+fast power for a standard sink (dB),"baseline to CNO, paired",CTL,6,0.361344,paired t,0.409993
+fast power for a standard sink (dB),"baseline to CNO, paired",IED-,2,,,
+fast power for a standard sink (dB),"baseline to CNO, paired",IED+,4,0.81703,paired t,0.126205
+fast power for a standard sink (dB),"baseline to CNO, paired",PTEN,6,0.514364,paired t,0.286333
+fast power for a standard sink (dB),"baseline to CNO, paired",all,12,0.23758,paired t,0.360564
+fast power for a standard sink (dB),the change (CNO minus baseline),IEDpos_vs_CTL,6,0.609524,Mann-Whitney,-0.266982
+fast power for a standard sink (dB),the change (CNO minus baseline),highKO_vs_CTL,6,0.609524,Mann-Whitney,-0.266982
+fast power for a standard sink (dB),the change (CNO minus baseline),PTEN_vs_CTL,6,0.588745,Mann-Whitney,-0.077956
+fast power for a standard sink (dB),the change (CNO minus baseline),KO_dose_all,12,0.26924,Kendall,-0.309783
+fast power for a standard sink (dB),the change (CNO minus baseline),KO_dose_PTEN,6,0.241667,Spearman (exact),-0.6
+fast power for a standard sink (dB),baseline,IEDpos_vs_CTL,7,0.002772,Student t,2.336117
+fast power for a standard sink (dB),baseline,highKO_vs_CTL,7,0.002772,Student t,2.336117
+fast power for a standard sink (dB),baseline,PTEN_vs_CTL,7,0.051282,Mann-Whitney,1.034893
+fast power for a standard sink (dB),baseline,KO_dose_all,13,0.002218,Pearson,0.746645
+fast power for a standard sink (dB),baseline,KO_dose_PTEN,6,0.016667,Spearman (exact),0.942857
+fast power for a standard sink (dB),CNO,IEDpos_vs_CTL,6,0.042032,Welch t,1.326918
+fast power for a standard sink (dB),CNO,highKO_vs_CTL,6,0.042032,Welch t,1.326918
+fast power for a standard sink (dB),CNO,PTEN_vs_CTL,6,0.116133,Student t,0.916768
+fast power for a standard sink (dB),CNO,KO_dose_all,12,0.02247,Pearson,0.522526
+fast power for a standard sink (dB),CNO,KO_dose_PTEN,6,0.088714,Pearson,0.485714
+dB per doubling of the sink,"baseline to CNO, paired",CTL,6,0.593771,paired t,-0.232417
+dB per doubling of the sink,"baseline to CNO, paired",IED-,2,,,
+dB per doubling of the sink,"baseline to CNO, paired",IED+,4,0.25,Wilcoxon,0.647137
+dB per doubling of the sink,"baseline to CNO, paired",PTEN,6,0.557806,paired t,0.256219
+dB per doubling of the sink,"baseline to CNO, paired",all,12,0.683891,paired t,0.120707
+dB per doubling of the sink,the change (CNO minus baseline),IEDpos_vs_CTL,6,0.131129,Student t,0.980487
+dB per doubling of the sink,the change (CNO minus baseline),highKO_vs_CTL,6,0.131129,Student t,0.980487
+dB per doubling of the sink,the change (CNO minus baseline),PTEN_vs_CTL,6,0.454789,Student t,0.414431
+dB per doubling of the sink,the change (CNO minus baseline),KO_dose_all,12,0.031929,Pearson,0.339642
+dB per doubling of the sink,the change (CNO minus baseline),KO_dose_PTEN,6,0.087195,Pearson,0.771429
+dB per doubling of the sink,baseline,IEDpos_vs_CTL,7,0.655616,Student t,0.26428
+dB per doubling of the sink,baseline,highKO_vs_CTL,7,0.655616,Student t,0.26428
+dB per doubling of the sink,baseline,PTEN_vs_CTL,7,0.617266,Student t,0.26613
+dB per doubling of the sink,baseline,KO_dose_all,13,0.428598,Pearson,0.185168
+dB per doubling of the sink,baseline,KO_dose_PTEN,6,0.563889,Spearman (exact),0.314286
+dB per doubling of the sink,CNO,IEDpos_vs_CTL,6,0.118829,Student t,1.018375
+dB per doubling of the sink,CNO,highKO_vs_CTL,6,0.118829,Student t,1.018375
+dB per doubling of the sink,CNO,PTEN_vs_CTL,6,0.34464,Student t,0.528622
+dB per doubling of the sink,CNO,KO_dose_all,12,0.010504,Pearson,0.294854
+dB per doubling of the sink,CNO,KO_dose_PTEN,6,0.055556,Kendall,0.828571
+"fast power for a standard sink, DS1 (dB)","baseline to CNO, paired",CTL,5,0.19523,paired t,0.694817
+"fast power for a standard sink, DS1 (dB)","baseline to CNO, paired",IED-,2,,,
+"fast power for a standard sink, DS1 (dB)","baseline to CNO, paired",IED+,3,0.93462,paired t,-0.053497
+"fast power for a standard sink, DS1 (dB)","baseline to CNO, paired",PTEN,5,0.718746,paired t,-0.172887
+"fast power for a standard sink, DS1 (dB)","baseline to CNO, paired",all,10,0.492188,Wilcoxon,0.187383
+"fast power for a standard sink, DS1 (dB)",the change (CNO minus baseline),IEDpos_vs_CTL,5,0.455732,Student t,-0.506235
+"fast power for a standard sink, DS1 (dB)",the change (CNO minus baseline),highKO_vs_CTL,5,0.455732,Student t,-0.506235
+"fast power for a standard sink, DS1 (dB)",the change (CNO minus baseline),PTEN_vs_CTL,5,0.252879,Student t,-0.703863
+"fast power for a standard sink, DS1 (dB)",the change (CNO minus baseline),KO_dose_all,10,0.248363,Pearson,-0.316789
+"fast power for a standard sink, DS1 (dB)",baseline,IEDpos_vs_CTL,6,0.049765,Welch t,1.344477
+"fast power for a standard sink, DS1 (dB)",baseline,highKO_vs_CTL,6,0.049765,Welch t,1.344477
+"fast power for a standard sink, DS1 (dB)",baseline,PTEN_vs_CTL,6,0.143219,Student t,0.846663
+"fast power for a standard sink, DS1 (dB)",baseline,KO_dose_all,12,0.009455,Pearson,0.567314
+"fast power for a standard sink, DS1 (dB)",baseline,KO_dose_PTEN,6,0.01626,Pearson,0.942857
+"fast power for a standard sink, DS1 (dB)",CNO,IEDpos_vs_CTL,6,0.68004,Student t,0.270347
+"fast power for a standard sink, DS1 (dB)",CNO,highKO_vs_CTL,6,0.68004,Student t,0.270347
+"fast power for a standard sink, DS1 (dB)",CNO,PTEN_vs_CTL,6,0.429491,Student t,-0.45798
+"fast power for a standard sink, DS1 (dB)",CNO,KO_dose_all,11,0.732231,Kendall,-0.089223
+"fast power for a standard sink, DS2 (dB)","baseline to CNO, paired",CTL,4,0.828094,paired t,0.118376
+"fast power for a standard sink, DS2 (dB)","baseline to CNO, paired",IED-,2,,,
+"fast power for a standard sink, DS2 (dB)","baseline to CNO, paired",IED+,3,0.665627,paired t,-0.289689
+"fast power for a standard sink, DS2 (dB)","baseline to CNO, paired",PTEN,5,0.711263,paired t,0.177791
+"fast power for a standard sink, DS2 (dB)","baseline to CNO, paired",all,9,0.639147,paired t,0.162419
+"fast power for a standard sink, DS2 (dB)",the change (CNO minus baseline),IEDpos_vs_CTL,4,0.603247,Student t,-0.356512
+"fast power for a standard sink, DS2 (dB)",the change (CNO minus baseline),highKO_vs_CTL,4,0.603247,Student t,-0.356512
+"fast power for a standard sink, DS2 (dB)",the change (CNO minus baseline),PTEN_vs_CTL,4,0.833819,Welch t,0.121625
+"fast power for a standard sink, DS2 (dB)",the change (CNO minus baseline),KO_dose_all,9,0.709135,Pearson,-0.130558
+"fast power for a standard sink, DS2 (dB)",baseline,IEDpos_vs_CTL,5,0.004898,Welch t,2.332314
+"fast power for a standard sink, DS2 (dB)",baseline,highKO_vs_CTL,5,0.004898,Welch t,2.332314
+"fast power for a standard sink, DS2 (dB)",baseline,PTEN_vs_CTL,5,0.074168,Welch t,1.079314
+"fast power for a standard sink, DS2 (dB)",baseline,KO_dose_all,11,0.006328,Spearman,0.76277
+"fast power for a standard sink, DS2 (dB)",baseline,KO_dose_PTEN,6,0.102458,Pearson,0.771429
+"fast power for a standard sink, DS2 (dB)",CNO,IEDpos_vs_CTL,6,0.103594,Student t,1.175714
+"fast power for a standard sink, DS2 (dB)",CNO,highKO_vs_CTL,6,0.103594,Student t,1.175714
+"fast power for a standard sink, DS2 (dB)",CNO,PTEN_vs_CTL,6,0.080501,Student t,1.089967
+"fast power for a standard sink, DS2 (dB)",CNO,KO_dose_all,11,0.059853,Kendall,0.579947
+"upper blade MML, fast-power center (Hz)","baseline to CNO, paired",CTL,6,0.17425,paired t,-0.646293
+"upper blade MML, fast-power center (Hz)","baseline to CNO, paired",IED-,2,,,
+"upper blade MML, fast-power center (Hz)","baseline to CNO, paired",IED+,4,0.434515,paired t,0.44993
+"upper blade MML, fast-power center (Hz)","baseline to CNO, paired",PTEN,6,0.46535,paired t,0.322498
+"upper blade MML, fast-power center (Hz)","baseline to CNO, paired",all,12,0.569336,Wilcoxon,-0.063219
+"upper blade MML, fast-power center (Hz)",the change (CNO minus baseline),IEDpos_vs_CTL,6,0.133969,Student t,0.97221
+"upper blade MML, fast-power center (Hz)",the change (CNO minus baseline),highKO_vs_CTL,6,0.133969,Student t,0.97221
+"upper blade MML, fast-power center (Hz)",the change (CNO minus baseline),PTEN_vs_CTL,6,0.154315,Student t,0.821318
+"upper blade MML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_all,12,0.288418,Pearson,0.302319
+"upper blade MML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_PTEN,6,0.658333,Spearman (exact),-0.257143
+"upper blade MML, fast-power center (Hz)",baseline,IEDpos_vs_CTL,7,0.338864,Student t,0.578806
+"upper blade MML, fast-power center (Hz)",baseline,highKO_vs_CTL,7,0.338864,Student t,0.578806
+"upper blade MML, fast-power center (Hz)",baseline,PTEN_vs_CTL,7,0.531526,Student t,0.334326
+"upper blade MML, fast-power center (Hz)",baseline,KO_dose_all,13,0.142067,Pearson,0.304631
+"upper blade MML, fast-power center (Hz)",baseline,KO_dose_PTEN,6,0.136111,Spearman (exact),0.714286
+"upper blade MML, fast-power center (Hz)",CNO,IEDpos_vs_CTL,6,0.017266,Student t,1.74475
+"upper blade MML, fast-power center (Hz)",CNO,highKO_vs_CTL,6,0.017266,Student t,1.74475
+"upper blade MML, fast-power center (Hz)",CNO,PTEN_vs_CTL,6,0.066335,Student t,1.098104
+"upper blade MML, fast-power center (Hz)",CNO,KO_dose_all,12,0.019541,Pearson,0.623299
+"upper blade MML, fast-power center (Hz)",CNO,KO_dose_PTEN,6,0.241667,Spearman (exact),0.6
+"upper blade MML, fast-power gain (dB)","baseline to CNO, paired",CTL,6,0.022794,paired t,-1.325212
+"upper blade MML, fast-power gain (dB)","baseline to CNO, paired",IED-,2,,,
+"upper blade MML, fast-power gain (dB)","baseline to CNO, paired",IED+,4,0.833615,paired t,-0.114484
+"upper blade MML, fast-power gain (dB)","baseline to CNO, paired",PTEN,6,0.84375,Wilcoxon,0.0427
+"upper blade MML, fast-power gain (dB)","baseline to CNO, paired",all,12,0.850098,Wilcoxon,-0.02972
+"upper blade MML, fast-power gain (dB)",the change (CNO minus baseline),IEDpos_vs_CTL,6,0.907846,Student t,-0.069656
+"upper blade MML, fast-power gain (dB)",the change (CNO minus baseline),highKO_vs_CTL,6,0.907846,Student t,-0.069656
+"upper blade MML, fast-power gain (dB)",the change (CNO minus baseline),PTEN_vs_CTL,6,0.393939,Mann-Whitney,0.163826
+"upper blade MML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_all,12,0.355235,Pearson,0.033591
+"upper blade MML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_PTEN,6,0.219585,Pearson,-0.428571
+"upper blade MML, fast-power gain (dB)",baseline,IEDpos_vs_CTL,7,0.128985,Welch t,0.957443
+"upper blade MML, fast-power gain (dB)",baseline,highKO_vs_CTL,7,0.128985,Welch t,0.957443
+"upper blade MML, fast-power gain (dB)",baseline,PTEN_vs_CTL,7,0.5338,Mann-Whitney,0.329521
+"upper blade MML, fast-power gain (dB)",baseline,KO_dose_all,13,0.058514,Pearson,0.376309
+"upper blade MML, fast-power gain (dB)",baseline,KO_dose_PTEN,6,0.039946,Pearson,0.714286
+"upper blade MML, fast-power gain (dB)",CNO,IEDpos_vs_CTL,6,0.211761,Welch t,0.769162
+"upper blade MML, fast-power gain (dB)",CNO,highKO_vs_CTL,6,0.211761,Welch t,0.769162
+"upper blade MML, fast-power gain (dB)",CNO,PTEN_vs_CTL,6,0.309524,Mann-Whitney,0.458568
+"upper blade MML, fast-power gain (dB)",CNO,KO_dose_all,12,0.33345,Pearson,0.283657
+"upper blade MML, fast-power gain (dB)",CNO,KO_dose_PTEN,6,0.652718,Pearson,-0.085714
+"upper blade OML, fast-power center (Hz)","baseline to CNO, paired",CTL,6,0.21875,Wilcoxon,0.446735
+"upper blade OML, fast-power center (Hz)","baseline to CNO, paired",IED-,2,,,
+"upper blade OML, fast-power center (Hz)","baseline to CNO, paired",IED+,4,0.875,Wilcoxon,-0.074318
+"upper blade OML, fast-power center (Hz)","baseline to CNO, paired",PTEN,6,0.5625,Wilcoxon,-0.14064
+"upper blade OML, fast-power center (Hz)","baseline to CNO, paired",all,12,0.816177,paired t,0.068735
+"upper blade OML, fast-power center (Hz)",the change (CNO minus baseline),IEDpos_vs_CTL,6,0.546541,Student t,-0.367049
+"upper blade OML, fast-power center (Hz)",the change (CNO minus baseline),highKO_vs_CTL,6,0.546541,Student t,-0.367049
+"upper blade OML, fast-power center (Hz)",the change (CNO minus baseline),PTEN_vs_CTL,6,0.422815,Student t,-0.445404
+"upper blade OML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_all,12,0.692192,Pearson,-0.033591
+"upper blade OML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_PTEN,6,0.355556,Spearman (exact),0.485714
+"upper blade OML, fast-power center (Hz)",baseline,IEDpos_vs_CTL,7,0.013635,Welch t,1.575417
+"upper blade OML, fast-power center (Hz)",baseline,highKO_vs_CTL,7,0.013635,Welch t,1.575417
+"upper blade OML, fast-power center (Hz)",baseline,PTEN_vs_CTL,7,0.039319,Welch t,1.190497
+"upper blade OML, fast-power center (Hz)",baseline,KO_dose_all,13,0.02141,Pearson,0.597316
+"upper blade OML, fast-power center (Hz)",baseline,KO_dose_PTEN,6,0.216259,Pearson,0.542857
+"upper blade OML, fast-power center (Hz)",CNO,IEDpos_vs_CTL,6,0.049968,Student t,1.344708
+"upper blade OML, fast-power center (Hz)",CNO,highKO_vs_CTL,6,0.049968,Student t,1.344708
+"upper blade OML, fast-power center (Hz)",CNO,PTEN_vs_CTL,6,0.127475,Student t,0.885793
+"upper blade OML, fast-power center (Hz)",CNO,KO_dose_all,12,0.030858,Pearson,0.462809
+"upper blade OML, fast-power center (Hz)",CNO,KO_dose_PTEN,6,0.136111,Kendall,0.657143
+"upper blade OML, fast-power gain (dB)","baseline to CNO, paired",CTL,6,0.60415,paired t,-0.225714
+"upper blade OML, fast-power gain (dB)","baseline to CNO, paired",IED-,2,,,
+"upper blade OML, fast-power gain (dB)","baseline to CNO, paired",IED+,4,0.513857,paired t,-0.369138
+"upper blade OML, fast-power gain (dB)","baseline to CNO, paired",PTEN,6,0.583652,paired t,-0.239021
+"upper blade OML, fast-power gain (dB)","baseline to CNO, paired",all,12,0.422136,paired t,-0.240695
+"upper blade OML, fast-power gain (dB)",the change (CNO minus baseline),IEDpos_vs_CTL,6,0.636219,Student t,-0.286606
+"upper blade OML, fast-power gain (dB)",the change (CNO minus baseline),highKO_vs_CTL,6,0.636219,Student t,-0.286606
+"upper blade OML, fast-power gain (dB)",the change (CNO minus baseline),PTEN_vs_CTL,6,0.870985,Student t,-0.088801
+"upper blade OML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_all,12,0.341386,Pearson,-0.209011
+"upper blade OML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_PTEN,6,0.136111,Spearman (exact),-0.714286
+"upper blade OML, fast-power gain (dB)",baseline,IEDpos_vs_CTL,7,0.072727,Mann-Whitney,1.108594
+"upper blade OML, fast-power gain (dB)",baseline,highKO_vs_CTL,7,0.072727,Mann-Whitney,1.108594
+"upper blade OML, fast-power gain (dB)",baseline,PTEN_vs_CTL,7,0.294872,Mann-Whitney,0.501695
+"upper blade OML, fast-power gain (dB)",baseline,KO_dose_all,13,0.072661,Pearson,0.442014
+"upper blade OML, fast-power gain (dB)",baseline,KO_dose_PTEN,6,0.138455,Pearson,0.542857
+"upper blade OML, fast-power gain (dB)",CNO,IEDpos_vs_CTL,6,0.293205,Student t,0.655912
+"upper blade OML, fast-power gain (dB)",CNO,highKO_vs_CTL,6,0.293205,Student t,0.655912
+"upper blade OML, fast-power gain (dB)",CNO,PTEN_vs_CTL,6,0.494857,Student t,0.377553
+"upper blade OML, fast-power gain (dB)",CNO,KO_dose_all,12,0.440731,Pearson,0.134364
+"upper blade OML, fast-power gain (dB)",CNO,KO_dose_PTEN,6,0.719444,Kendall,-0.142857
+"lower blade MML, fast-power center (Hz)","baseline to CNO, paired",CTL,6,0.852746,paired t,-0.079786
+"lower blade MML, fast-power center (Hz)","baseline to CNO, paired",IED-,2,,,
+"lower blade MML, fast-power center (Hz)","baseline to CNO, paired",IED+,4,0.775652,paired t,0.155867
+"lower blade MML, fast-power center (Hz)","baseline to CNO, paired",PTEN,6,0.5625,Wilcoxon,-0.187691
+"lower blade MML, fast-power center (Hz)","baseline to CNO, paired",all,12,0.62207,Wilcoxon,-0.135065
+"lower blade MML, fast-power center (Hz)",the change (CNO minus baseline),IEDpos_vs_CTL,6,0.728645,Welch t,0.203159
+"lower blade MML, fast-power center (Hz)",the change (CNO minus baseline),highKO_vs_CTL,6,0.728645,Welch t,0.203159
+"lower blade MML, fast-power center (Hz)",the change (CNO minus baseline),PTEN_vs_CTL,6,0.884744,Student t,-0.079249
+"lower blade MML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_all,12,0.800909,Pearson,0.0
+"lower blade MML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_PTEN,6,0.577594,Pearson,0.257143
+"lower blade MML, fast-power center (Hz)",baseline,IEDpos_vs_CTL,7,0.01492,Student t,1.72004
+"lower blade MML, fast-power center (Hz)",baseline,highKO_vs_CTL,7,0.01492,Student t,1.72004
+"lower blade MML, fast-power center (Hz)",baseline,PTEN_vs_CTL,7,0.034493,Student t,1.248282
+"lower blade MML, fast-power center (Hz)",baseline,KO_dose_all,13,0.003,Pearson,0.657047
+"lower blade MML, fast-power center (Hz)",baseline,KO_dose_PTEN,6,0.026726,Pearson,0.885714
+"lower blade MML, fast-power center (Hz)",CNO,IEDpos_vs_CTL,6,0.000409,Welch t,3.037433
+"lower blade MML, fast-power center (Hz)",CNO,highKO_vs_CTL,6,0.000409,Welch t,3.037433
+"lower blade MML, fast-power center (Hz)",CNO,PTEN_vs_CTL,6,0.047087,Student t,1.206314
+"lower blade MML, fast-power center (Hz)",CNO,KO_dose_all,12,0.000156,Pearson,0.690481
+"lower blade MML, fast-power center (Hz)",CNO,KO_dose_PTEN,6,0.000845,Pearson,0.942857
+"lower blade MML, fast-power gain (dB)","baseline to CNO, paired",CTL,6,0.386212,paired t,0.387416
+"lower blade MML, fast-power gain (dB)","baseline to CNO, paired",IED-,2,,,
+"lower blade MML, fast-power gain (dB)","baseline to CNO, paired",IED+,4,0.855346,paired t,-0.099249
+"lower blade MML, fast-power gain (dB)","baseline to CNO, paired",PTEN,6,0.84375,Wilcoxon,0.022619
+"lower blade MML, fast-power gain (dB)","baseline to CNO, paired",all,12,0.469727,Wilcoxon,0.203004
+"lower blade MML, fast-power gain (dB)",the change (CNO minus baseline),IEDpos_vs_CTL,6,0.501583,Student t,-0.410279
+"lower blade MML, fast-power gain (dB)",the change (CNO minus baseline),highKO_vs_CTL,6,0.501583,Student t,-0.410279
+"lower blade MML, fast-power gain (dB)",the change (CNO minus baseline),PTEN_vs_CTL,6,0.561304,Student t,-0.320222
+"lower blade MML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_all,12,0.228452,Pearson,-0.190349
+"lower blade MML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_PTEN,6,0.305329,Pearson,-0.371429
+"lower blade MML, fast-power gain (dB)",baseline,IEDpos_vs_CTL,7,0.03582,Welch t,1.249422
+"lower blade MML, fast-power gain (dB)",baseline,highKO_vs_CTL,7,0.03582,Welch t,1.249422
+"lower blade MML, fast-power gain (dB)",baseline,PTEN_vs_CTL,7,0.379931,Student t,0.473421
+"lower blade MML, fast-power gain (dB)",baseline,KO_dose_all,13,0.045049,Pearson,0.424094
+"lower blade MML, fast-power gain (dB)",baseline,KO_dose_PTEN,6,0.033333,Spearman (exact),0.885714
+"lower blade MML, fast-power gain (dB)",CNO,IEDpos_vs_CTL,6,0.210971,Welch t,0.671035
+"lower blade MML, fast-power gain (dB)",CNO,highKO_vs_CTL,6,0.210971,Welch t,0.671035
+"lower blade MML, fast-power gain (dB)",CNO,PTEN_vs_CTL,6,0.679651,Student t,0.226639
+"lower blade MML, fast-power gain (dB)",CNO,KO_dose_all,12,0.277169,Pearson,0.149293
+"lower blade MML, fast-power gain (dB)",CNO,KO_dose_PTEN,6,0.192056,Pearson,0.428571
+"lower blade OML, fast-power center (Hz)","baseline to CNO, paired",CTL,5,0.3125,Wilcoxon,0.353267
+"lower blade OML, fast-power center (Hz)","baseline to CNO, paired",IED-,2,,,
+"lower blade OML, fast-power center (Hz)","baseline to CNO, paired",IED+,4,0.07075,paired t,1.374937
+"lower blade OML, fast-power center (Hz)","baseline to CNO, paired",PTEN,6,0.140642,paired t,0.714165
+"lower blade OML, fast-power center (Hz)","baseline to CNO, paired",all,11,0.083008,Wilcoxon,0.577552
+"lower blade OML, fast-power center (Hz)",the change (CNO minus baseline),IEDpos_vs_CTL,5,0.111111,Mann-Whitney,1.004947
+"lower blade OML, fast-power center (Hz)",the change (CNO minus baseline),highKO_vs_CTL,5,0.111111,Mann-Whitney,1.004947
+"lower blade OML, fast-power center (Hz)",the change (CNO minus baseline),PTEN_vs_CTL,5,0.400214,Welch t,0.473859
+"lower blade OML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_all,11,0.155926,Pearson,0.409989
+"lower blade OML, fast-power center (Hz)",the change (CNO minus baseline),KO_dose_PTEN,6,0.339186,Pearson,0.428571
+"lower blade OML, fast-power center (Hz)",baseline,IEDpos_vs_CTL,7,0.002502,Welch t,1.964569
+"lower blade OML, fast-power center (Hz)",baseline,highKO_vs_CTL,7,0.002502,Welch t,1.964569
+"lower blade OML, fast-power center (Hz)",baseline,PTEN_vs_CTL,7,0.021989,Welch t,1.361383
+"lower blade OML, fast-power center (Hz)",baseline,KO_dose_all,13,0.002954,Pearson,0.722752
+"lower blade OML, fast-power center (Hz)",baseline,KO_dose_PTEN,6,0.018039,Pearson,0.885714
+"lower blade OML, fast-power center (Hz)",CNO,IEDpos_vs_CTL,5,0.001711,Welch t,2.851642
+"lower blade OML, fast-power center (Hz)",CNO,highKO_vs_CTL,5,0.001711,Welch t,2.851642
+"lower blade OML, fast-power center (Hz)",CNO,PTEN_vs_CTL,5,0.051948,Mann-Whitney,1.1078
+"lower blade OML, fast-power center (Hz)",CNO,KO_dose_all,11,0.002778,Pearson,0.753235
+"lower blade OML, fast-power center (Hz)",CNO,KO_dose_PTEN,6,0.056889,Pearson,0.714286
+"lower blade OML, fast-power gain (dB)","baseline to CNO, paired",CTL,5,0.510728,paired t,-0.322498
+"lower blade OML, fast-power gain (dB)","baseline to CNO, paired",IED-,2,,,
+"lower blade OML, fast-power gain (dB)","baseline to CNO, paired",IED+,4,0.728783,paired t,-0.190351
+"lower blade OML, fast-power gain (dB)","baseline to CNO, paired",PTEN,6,0.6875,Wilcoxon,-0.015107
+"lower blade OML, fast-power gain (dB)","baseline to CNO, paired",all,11,0.61013,paired t,-0.158696
+"lower blade OML, fast-power gain (dB)",the change (CNO minus baseline),IEDpos_vs_CTL,5,0.90564,Student t,0.073284
+"lower blade OML, fast-power gain (dB)",the change (CNO minus baseline),highKO_vs_CTL,5,0.90564,Student t,0.073284
+"lower blade OML, fast-power gain (dB)",the change (CNO minus baseline),PTEN_vs_CTL,5,0.629192,Welch t,0.27622
+"lower blade OML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_all,11,0.650221,Pearson,-0.104881
+"lower blade OML, fast-power gain (dB)",the change (CNO minus baseline),KO_dose_PTEN,6,0.136111,Spearman (exact),-0.714286
+"lower blade OML, fast-power gain (dB)",baseline,IEDpos_vs_CTL,7,0.221234,Student t,0.753206
+"lower blade OML, fast-power gain (dB)",baseline,highKO_vs_CTL,7,0.221234,Student t,0.753206
+"lower blade OML, fast-power gain (dB)",baseline,PTEN_vs_CTL,7,0.720967,Student t,0.189659
+"lower blade OML, fast-power gain (dB)",baseline,KO_dose_all,13,0.085909,Pearson,0.304631
+"lower blade OML, fast-power gain (dB)",baseline,KO_dose_PTEN,6,0.01325,Pearson,0.942857
+"lower blade OML, fast-power gain (dB)",CNO,IEDpos_vs_CTL,5,0.165432,Welch t,0.872134
+"lower blade OML, fast-power gain (dB)",CNO,highKO_vs_CTL,5,0.165432,Welch t,0.872134
+"lower blade OML, fast-power gain (dB)",CNO,PTEN_vs_CTL,5,0.589157,Welch t,0.308197
+"lower blade OML, fast-power gain (dB)",CNO,KO_dose_all,11,0.218526,Pearson,0.238366
+"lower blade OML, fast-power gain (dB)",CNO,KO_dose_PTEN,6,0.267218,Pearson,0.142857
+deepest DS sink from the 2 kHz reads (baseline control average = 1),"baseline to CNO, paired",CTL,6,0.5625,Wilcoxon,0.026685
+deepest DS sink from the 2 kHz reads (baseline control average = 1),"baseline to CNO, paired",IED-,2,,,
+deepest DS sink from the 2 kHz reads (baseline control average = 1),"baseline to CNO, paired",IED+,4,0.563316,paired t,0.323861
+deepest DS sink from the 2 kHz reads (baseline control average = 1),"baseline to CNO, paired",PTEN,6,0.21875,Wilcoxon,0.480337
+deepest DS sink from the 2 kHz reads (baseline control average = 1),"baseline to CNO, paired",all,12,0.17627,Wilcoxon,0.221464
+deepest DS sink from the 2 kHz reads (baseline control average = 1),the change (CNO minus baseline),IEDpos_vs_CTL,6,0.47619,Mann-Whitney,0.238732
+deepest DS sink from the 2 kHz reads (baseline control average = 1),the change (CNO minus baseline),highKO_vs_CTL,6,0.47619,Mann-Whitney,0.238732
+deepest DS sink from the 2 kHz reads (baseline control average = 1),the change (CNO minus baseline),PTEN_vs_CTL,6,0.484848,Mann-Whitney,0.34147
+deepest DS sink from the 2 kHz reads (baseline control average = 1),the change (CNO minus baseline),KO_dose_all,12,0.59366,Spearman,0.171687
+deepest DS sink from the 2 kHz reads (baseline control average = 1),the change (CNO minus baseline),KO_dose_PTEN,6,0.457259,Pearson,-0.314286
+deepest DS sink from the 2 kHz reads (baseline control average = 1),baseline,IEDpos_vs_CTL,7,0.232243,Student t,0.734042
+deepest DS sink from the 2 kHz reads (baseline control average = 1),baseline,highKO_vs_CTL,7,0.232243,Student t,0.734042
+deepest DS sink from the 2 kHz reads (baseline control average = 1),baseline,PTEN_vs_CTL,7,0.758965,Student t,0.162807
+deepest DS sink from the 2 kHz reads (baseline control average = 1),baseline,KO_dose_all,13,0.320172,Pearson,0.077651
+deepest DS sink from the 2 kHz reads (baseline control average = 1),baseline,KO_dose_PTEN,6,0.367452,Pearson,0.371429
+deepest DS sink from the 2 kHz reads (baseline control average = 1),CNO,IEDpos_vs_CTL,6,0.234652,Student t,0.749358
+deepest DS sink from the 2 kHz reads (baseline control average = 1),CNO,highKO_vs_CTL,6,0.234652,Student t,0.749358
+deepest DS sink from the 2 kHz reads (baseline control average = 1),CNO,PTEN_vs_CTL,6,0.582518,Student t,0.302745
+deepest DS sink from the 2 kHz reads (baseline control average = 1),CNO,KO_dose_all,12,0.377259,Pearson,0.156758
+deepest DS sink from the 2 kHz reads (baseline control average = 1),CNO,KO_dose_PTEN,6,0.607946,Pearson,-0.085714

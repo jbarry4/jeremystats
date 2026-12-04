@@ -1,0 +1,106 @@
+11-28 23:53 submitted r023 Halo · all events, with the raw event 354 tasks; queue was 1
+11-28 23:53 submitted r024 Strict · all events, with the raw event 354 tasks; queue was 355
+11-28 23:53 r023 Halo · all events, with the raw event: 7/354 answered {'done': 20, 'running': 117, 'queued': 217, 'failed': 0, 'unknown': 0}
+11-28 23:53 r024 Strict · all events, with the raw event: 6/354 answered {'done': 28, 'running': 120, 'queued': 206, 'failed': 0, 'unknown': 0}
+11-28 23:57 submitted r025 Halo · all events, labels shuffled 1 (yardstick) 354 tasks; queue was 179
+11-28 23:57 submitted r026 Halo · all events, labels shuffled 2 (yardstick) 354 tasks; queue was 525
+11-28 23:57 r023 Halo · all events, with the raw event: 269/354 answered {'done': 271, 'running': 83, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 23:57 r024 Strict · all events, with the raw event: 286/354 answered {'done': 286, 'running': 68, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 23:58 r025 Halo · all events, labels shuffled 1 (yardstick): 282/354 answered {'done': 287, 'running': 67, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-28 23:58 r026 Halo · all events, labels shuffled 2 (yardstick): 113/354 answered {'done': 147, 'running': 118, 'queued': 89, 'failed': 0, 'unknown': 0}
+11-29 00:02 submitted r027 Halo · all events, labels shuffled 3 (yardstick) 354 tasks; queue was 82
+11-29 00:02 submitted r028 Halo · DS1 vs DS2 35 tasks; queue was 435
+11-29 00:02 submitted r029 Halo · DS3 vs DS1 and DS2 35 tasks; queue was 405
+11-29 00:02 submitted r030 Halo · DS1 minus DS2 per mouse 180 tasks; queue was 186
+11-29 00:03 r023 Halo · all events, with the raw event: 313/354 answered {'done': 313, 'running': 41, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 r024 Strict · all events, with the raw event: 323/354 answered {'done': 323, 'running': 31, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 r025 Halo · all events, labels shuffled 1 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 DONE r025 Halo · all events, labels shuffled 1 (yardstick)
+11-29 00:03 r026 Halo · all events, labels shuffled 2 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 DONE r026 Halo · all events, labels shuffled 2 (yardstick)
+11-29 00:03 r027 Halo · all events, labels shuffled 3 (yardstick): 331/354 answered {'done': 331, 'running': 23, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 r028 Halo · DS1 vs DS2: 16/35 answered {'done': 16, 'running': 19, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 r029 Halo · DS3 vs DS1 and DS2: 15/35 answered {'done': 15, 'running': 20, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:03 r030 Halo · DS1 minus DS2 per mouse: 65/180 answered {'done': 66, 'running': 24, 'queued': 0, 'failed': 90, 'unknown': 0}
+11-29 00:07 submitted r031 Halo · one DS type at a time 882 tasks; queue was 62
+11-29 00:08 r023 Halo · all events, with the raw event: 329/354 answered {'done': 329, 'running': 25, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:08 r024 Strict · all events, with the raw event: 333/354 answered {'done': 333, 'running': 21, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:08 r027 Halo · all events, labels shuffled 3 (yardstick): 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:08 DONE r027 Halo · all events, labels shuffled 3 (yardstick)
+11-29 00:08 r028 Halo · DS1 vs DS2: 29/35 answered {'done': 29, 'running': 6, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:08 r029 Halo · DS3 vs DS1 and DS2: 28/35 answered {'done': 28, 'running': 7, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:08 r030 Halo · DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}
+11-29 00:08 resubmitted 90 tasks of r030
+11-29 00:08 r031 Halo · one DS type at a time: 137/882 answered {'done': 176, 'running': 118, 'queued': 350, 'failed': 238, 'unknown': 0}
+11-29 00:12 submitted r032 Halo · random twins (yardstick) 882 tasks; queue was 55
+11-29 00:12 r023 Halo · all events, with the raw event: 334/354 answered {'done': 334, 'running': 20, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:12 r024 Strict · all events, with the raw event: 335/354 answered {'done': 335, 'running': 19, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:12 r028 Halo · DS1 vs DS2: 30/35 answered {'done': 30, 'running': 5, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:12 r029 Halo · DS3 vs DS1 and DS2: 31/35 answered {'done': 31, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:12 DONE WITH GAPS r030 Halo · DS1 minus DS2 per mouse missing 90
+11-29 00:12 r031 Halo · one DS type at a time: 521/882 answered {'done': 522, 'running': 3, 'queued': 0, 'failed': 357, 'unknown': 0}
+11-29 00:13 r032 Halo · random twins (yardstick): 404/882 answered {'done': 494, 'running': 113, 'queued': 66, 'failed': 209, 'unknown': 0}
+11-29 00:17 submitted r033 Strict · DS1 vs DS2 35 tasks; queue was 33
+11-29 00:17 submitted r034 Strict · DS3 vs DS1 and DS2 35 tasks; queue was 67
+11-29 00:18 submitted r035 Strict · DS1 minus DS2 per mouse 180 tasks; queue was 89
+11-29 00:18 r023 Halo · all events, with the raw event: 344/354 answered {'done': 344, 'running': 10, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:18 r024 Strict · all events, with the raw event: 339/354 answered {'done': 339, 'running': 15, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:18 r028 Halo · DS1 vs DS2: 32/35 answered {'done': 32, 'running': 3, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:18 r029 Halo · DS3 vs DS1 and DS2: 32/35 answered {'done': 32, 'running': 3, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:18 r031 Halo · one DS type at a time: 525/882 answered {'done': 525, 'running': 0, 'queued': 0, 'failed': 357, 'unknown': 0}
+11-29 00:18 resubmitted 357 tasks of r031
+11-29 00:18 r032 Halo · random twins (yardstick): 672/882 answered {'done': 672, 'running': 0, 'queued': 0, 'failed': 210, 'unknown': 0}
+11-29 00:18 resubmitted 210 tasks of r032
+11-29 00:18 r033 Strict · DS1 vs DS2: 17/35 answered {'done': 17, 'running': 18, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:18 r034 Strict · DS3 vs DS1 and DS2: 16/35 answered {'done': 16, 'running': 19, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:18 r035 Strict · DS1 minus DS2 per mouse: 67/180 answered {'done': 68, 'running': 22, 'queued': 0, 'failed': 90, 'unknown': 0}
+11-29 00:22 submitted r036 Strict · one DS type at a time 882 tasks; queue was 39
+11-29 00:22 r023 Halo · all events, with the raw event: 345/354 answered {'done': 345, 'running': 9, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:22 r024 Strict · all events, with the raw event: 340/354 answered {'done': 340, 'running': 14, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:22 r028 Halo · DS1 vs DS2: 34/35 answered {'done': 34, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:22 r029 Halo · DS3 vs DS1 and DS2: 33/35 answered {'done': 33, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:23 DONE WITH GAPS r031 Halo · one DS type at a time missing 357
+11-29 00:23 DONE WITH GAPS r032 Halo · random twins (yardstick) missing 210
+11-29 00:23 r033 Strict · DS1 vs DS2: 28/35 answered {'done': 28, 'running': 7, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:23 r034 Strict · DS3 vs DS1 and DS2: 29/35 answered {'done': 29, 'running': 6, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:23 r035 Strict · DS1 minus DS2 per mouse: 90/180 answered {'done': 90, 'running': 0, 'queued': 0, 'failed': 90, 'unknown': 0}
+11-29 00:23 resubmitted 90 tasks of r035
+11-29 00:23 r036 Strict · one DS type at a time: 271/882 answered {'done': 284, 'running': 120, 'queued': 147, 'failed': 331, 'unknown': 0}
+11-29 00:27 submitted r037 Strict · random twins (yardstick) 882 tasks; queue was 33
+11-29 00:27 r023 Halo · all events, with the raw event: 347/354 answered {'done': 347, 'running': 7, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:27 r024 Strict · all events, with the raw event: 342/354 answered {'done': 342, 'running': 12, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:27 r029 Halo · DS3 vs DS1 and DS2: 34/35 answered {'done': 34, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:28 r033 Strict · DS1 vs DS2: 31/35 answered {'done': 31, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:28 r034 Strict · DS3 vs DS1 and DS2: 31/35 answered {'done': 31, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:28 DONE WITH GAPS r035 Strict · DS1 minus DS2 per mouse missing 90
+11-29 00:28 r036 Strict · one DS type at a time: 524/882 answered {'done': 524, 'running': 1, 'queued': 0, 'failed': 357, 'unknown': 0}
+11-29 00:28 r037 Strict · random twins (yardstick): 572/882 answered {'done': 606, 'running': 66, 'queued': 0, 'failed': 210, 'unknown': 0}
+11-29 00:32 r023 Halo · all events, with the raw event: 352/354 answered {'done': 352, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:32 r024 Strict · all events, with the raw event: 350/354 answered {'done': 350, 'running': 4, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:32 r033 Strict · DS1 vs DS2: 32/35 answered {'done': 32, 'running': 3, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:32 r034 Strict · DS3 vs DS1 and DS2: 34/35 answered {'done': 34, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:32 r036 Strict · one DS type at a time: 525/882 answered {'done': 525, 'running': 0, 'queued': 0, 'failed': 357, 'unknown': 0}
+11-29 00:32 resubmitted 357 tasks of r036
+11-29 00:32 r037 Strict · random twins (yardstick): 672/882 answered {'done': 672, 'running': 0, 'queued': 0, 'failed': 210, 'unknown': 0}
+11-29 00:32 resubmitted 210 tasks of r037
+11-29 00:36 r024 Strict · all events, with the raw event: 351/354 answered {'done': 351, 'running': 3, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:36 r028 Halo · DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:36 DONE r028 Halo · DS1 vs DS2
+11-29 00:37 DONE WITH GAPS r036 Strict · one DS type at a time missing 357
+11-29 00:37 DONE WITH GAPS r037 Strict · random twins (yardstick) missing 210
+11-29 00:41 r024 Strict · all events, with the raw event: 352/354 answered {'done': 352, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:41 r033 Strict · DS1 vs DS2: 33/35 answered {'done': 33, 'running': 2, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:45 r024 Strict · all events, with the raw event: 353/354 answered {'done': 353, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:49 r029 Halo · DS3 vs DS1 and DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:49 DONE r029 Halo · DS3 vs DS1 and DS2
+11-29 00:49 r033 Strict · DS1 vs DS2: 34/35 answered {'done': 34, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:53 r023 Halo · all events, with the raw event: 353/354 answered {'done': 353, 'running': 1, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:57 r024 Strict · all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:58 DONE r024 Strict · all events, with the raw event
+11-29 00:58 r034 Strict · DS3 vs DS1 and DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 00:58 DONE r034 Strict · DS3 vs DS1 and DS2
+11-29 01:02 r023 Halo · all events, with the raw event: 354/354 answered {'done': 354, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 01:02 DONE r023 Halo · all events, with the raw event
+11-29 01:14 r033 Strict · DS1 vs DS2: 35/35 answered {'done': 35, 'running': 0, 'queued': 0, 'failed': 0, 'unknown': 0}
+11-29 01:14 DONE r033 Strict · DS1 vs DS2
+11-29 01:14 ALL RUNS DONE
