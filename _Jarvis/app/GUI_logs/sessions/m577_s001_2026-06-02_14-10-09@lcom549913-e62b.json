@@ -19,8 +19,8 @@
     "schema": "2026-09-03T00:08:56.944687+00:00",
     "session": "2026-09-03T00:08:56.944687+00:00",
     "start": "2026-09-03T00:08:56.944687+00:00",
-    "updated": "2026-12-02T15:31:52.075044+00:00",
-    "view_state": "2026-12-02T15:31:52.075044+00:00"
+    "updated": "2026-12-07T16:54:41.911346+00:00",
+    "view_state": "2026-12-07T16:54:41.911346+00:00"
   },
   "_keys": {
     "paths": {
@@ -53,7 +53,7 @@
     }
   },
   "_shard": {
-    "at": "2026-12-02T15:31:52.075044+00:00",
+    "at": "2026-12-07T16:54:41.911346+00:00",
     "machine": "lcom549913-e62b",
     "schema": 1
   },
@@ -122,8 +122,8 @@
   "start": "2026-06-02T14:10:09",
   "updated": {
     "app_version": "2026.11.30.1",
-    "at": "2026-12-02T10:31:52-05:00",
-    "commit": "abd7e377",
+    "at": "2026-12-07T11:54:41-05:00",
+    "commit": "8e2acc63",
     "email": "awoychos@uvm.edu",
     "host": "LCOM549913",
     "machine": "Blackbarry",
@@ -169,18 +169,18 @@
     "fdefault": null,
     "flock": true,
     "gain": 2.5,
-    "hp": 0,
+    "hp": 1,
     "invert": true,
-    "lp": 0,
+    "lp": 70,
     "marks_fade": null,
     "marks_view": "show",
     "normalize": "shared",
-    "notch": 0,
+    "notch": 60,
     "probe": "h3",
     "spacing": 50,
-    "span": 0.976,
+    "span": 0.8,
     "stft_mode": null,
-    "t0": 87.1020646153846,
+    "t0": 1010.11396,
     "ylim": null
   }
 }
