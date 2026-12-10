@@ -133,8 +133,14 @@ BARRY.curKit = (function () {
   /* What a save came to, in one sentence. */
   function savedWords(r, noun) {
     const what = noun || 'decided';
-    const tail = r.notes ? ', ' + num(r.notes) + ' note'
-                           + (r.notes === 1 ? '' : 's') : '';
+    /* Prospector's flags are still to do (curation.progress), so they are
+       not in `decided` and are said apart: "Safe to leave" on a pool with
+       a thousand of them read as finished (2026-12-10). */
+    const tail = (r.notes ? ', ' + num(r.notes) + ' note'
+                            + (r.notes === 1 ? '' : 's') : '')
+      + (r.ai_flags ? ', ' + num(r.ai_flags) + ' of Prospector’s flag'
+                      + (r.ai_flags === 1 ? '' : 's') + ' still to look at'
+                    : '');
     if (r.nothing_here) {
       return 'Nothing to upload from this computer: everything in it is '
            + 'already somebody else’s, and theirs to send.';

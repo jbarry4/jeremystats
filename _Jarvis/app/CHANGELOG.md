@@ -15,6 +15,26 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.12.10.1 - Save no longer counts Prospector's flags as decided
+
+Needs a restart. A page reload is not enough: the count is worked out in
+the server. (The new wording in the Save message needs only a reload, but
+it has nothing to show until the server is restarted.)
+
+- **The Save message in curation counts Prospector's flags as still to
+  do.** Panning's bar and the set's own count already treat Prospector's
+  "likely spike" and "likely garbage" flags as work left for a person.
+  The Save button counted them as decided. On Blackbarry on 12-07 and
+  12-09, the KCNT1 m577 s1 pool had 1,043 flags nobody had looked at,
+  and it still saved as "1,717 of 1,717 decided ... Safe to leave". Now
+  it says "674 of 1,717 decided, 1,043 of Prospector's flags still to
+  look at". The shared database is asked the same question, so a save
+  still reads as confirmed when it matches. Nothing about the set itself
+  changes: no label is touched.
+- `tools/check_save_counts_flags.py` saves a small set against a stand-in
+  database and checks the two counts and the confirmation.
+  `web/_dev/curkit.html` checks the wording.
+
 ## 2026.11.30.1 - A day Jarvis was closed at six still gets its error report
 
 Needs a restart. A page reload is not enough: the change is in the server.
