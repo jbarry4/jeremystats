@@ -1,0 +1,233 @@
+{
+  "_at": {
+    "added": "2026-12-11T19:25:00.918213+00:00",
+    "by_label": "2026-12-11T19:25:00.918213+00:00",
+    "curation_label": "2026-12-11T19:25:00.918213+00:00",
+    "duration_s": "2026-12-11T19:25:00.918213+00:00",
+    "events": "2026-12-11T19:25:00.918213+00:00",
+    "gid": "2026-12-11T19:25:00.918213+00:00",
+    "id": "2026-12-11T19:25:00.918213+00:00",
+    "label_names": "2026-12-11T19:25:00.918213+00:00",
+    "mouse": "2026-12-11T19:25:00.918213+00:00",
+    "n": "2026-12-11T19:25:00.918213+00:00",
+    "name": "2026-12-11T19:25:00.918213+00:00",
+    "note": "2026-12-11T19:25:00.918213+00:00",
+    "parent": "2026-12-11T19:25:00.918213+00:00",
+    "project": "2026-12-11T19:25:00.918213+00:00",
+    "recording_start": "2026-12-11T19:25:00.918213+00:00",
+    "schema": "2026-12-11T19:25:00.918213+00:00",
+    "session": "2026-12-11T19:25:00.918213+00:00",
+    "session_key": "2026-12-11T19:25:00.918213+00:00",
+    "session_label": "2026-12-11T19:25:00.918213+00:00",
+    "session_loose_key": "2026-12-11T19:25:00.918213+00:00",
+    "session_path": "2026-12-11T19:25:00.918213+00:00",
+    "source": "2026-12-11T19:25:00.918213+00:00",
+    "specified": "2026-12-11T19:25:00.918213+00:00",
+    "type": "2026-12-11T19:25:00.918213+00:00",
+    "type_name": "2026-12-11T19:25:00.918213+00:00",
+    "units": "2026-12-11T19:25:00.918213+00:00",
+    "version": "2026-12-11T19:25:00.918213+00:00"
+  },
+  "_keys": {
+    "versions": {
+      "3c0c6e266558": [
+        "set",
+        "2026-12-11T19:25:00.918213+00:00"
+      ],
+      "47e207da249a": [
+        "set",
+        "2026-12-11T19:25:06.319261+00:00"
+      ],
+      "c6da13b14cac": [
+        "set",
+        "2026-12-11T19:25:06.319261+00:00"
+      ]
+    }
+  },
+  "_shard": {
+    "at": "2026-12-11T19:25:06.319261+00:00",
+    "machine": "lcom549913-e62b",
+    "schema": 1
+  },
+  "added": {
+    "at": "2026-12-11T14:25:00-05:00",
+    "by": "Maddie Massad",
+    "machine": "LCOM549913"
+  },
+  "by_label": {
+    "unspecified": 1
+  },
+  "curation_label": null,
+  "duration_s": 5433.008,
+  "events": [
+    {
+      "amplitude": 2819.172,
+      "channel": 22,
+      "end": 39.461,
+      "start": 39.38
+    }
+  ],
+  "gid": "s7372c6692c8f",
+  "id": "73257c996de0",
+  "label_names": {},
+  "mouse": 9,
+  "n": 1,
+  "name": "DEWEY m9 s2 Precon2 SPC 2026-08-13  \u00b7  Doppler 10\u2013300 Hz",
+  "note": "Detected by Doppler on the VACC, Storm line length (validated on the PTEN hand-sorts). Validated on the PTEN hand-sorts (every confirmed P-spike caught). Decimated to 2000 Hz, common-average referenced per probe bank, detected on even channels, kept when 6 or more took part. Band-passed 10\u2013300 Hz after a 60 Hz notch. Line-length window 20 ms, threshold at the 99.9th percentile of the line-length values pooled over the 16 channels that were read. Each stamp is the largest deflection inside the detector\u2019s window, measured only on the channels that took part. Times are seconds from the start of the recording, converted from the joined signal through this recording\u2019s gap map. Detected on the 16 even channels: CSC2, CSC4, CSC6, CSC8, CSC10, CSC12, CSC14, CSC16, CSC18, CSC20, CSC22, CSC24, CSC26, CSC28, CSC30, CSC32. Read for the common reference only (16): CSC1, CSC3, CSC5, CSC7, CSC9, CSC11, CSC13, CSC15, CSC17, CSC19, CSC21, CSC23, CSC25, CSC27, CSC29, CSC31.",
+  "parent": null,
+  "project": "DEWEY",
+  "recording_start": "2026-08-13T15:47:31+00:00",
+  "schema": 1,
+  "session": 2,
+  "session_key": "r009_s002_2026-08-13_11-47-31",
+  "session_label": "DEWEY m9 s2 Precon2 SPC 2026-08-13",
+  "session_loose_key": null,
+  "session_path": null,
+  "source": {
+    "detector": "LLspikedetector",
+    "file": null,
+    "parameters": {
+      "bad_channels": [],
+      "band": [
+        10.0,
+        300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "915f3ff1080a6e6e",
+      "left_out": [],
+      "llw_s": 0.02,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 6,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "run_key": "e57b1f21959cb752",
+      "stamp": "peak",
+      "threshold": 2497.49894
+    },
+    "pipeline": "Doppler (line length)",
+    "run_id": null
+  },
+  "specified": false,
+  "type": "ied",
+  "type_name": "P-spike",
+  "units": "seconds relative to the start of the recording",
+  "version": 0,
+  "versions": [
+    {
+      "at": "2026-12-11T11:33:23-05:00",
+      "by": "Maddie Massad",
+      "by_label": {
+        "unspecified": 1
+      },
+      "id": "47e207da249a",
+      "imported": true,
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1,
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-12-11T11:35:49-05:00",
+      "by": "Maddie Massad",
+      "by_label": {
+        "unspecified": 1
+      },
+      "id": "c6da13b14cac",
+      "imported": true,
+      "machine": "BarryLab",
+      "n": 1,
+      "note": "Imported from Doppler (line length). 1 candidates, none decided yet.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-12-11T14:25:00-05:00",
+      "by": "Maddie Massad",
+      "by_label": {
+        "unspecified": 1
+      },
+      "changed": 0,
+      "from_id": null,
+      "from_v": null,
+      "gained": 0,
+      "id": "3c0c6e266558",
+      "imported": true,
+      "lost": 0,
+      "machine": "LCOM549913",
+      "moves": {},
+      "n": 1,
+      "note": "Imported from Doppler (line length). 1 candidates, none decided yet.",
+      "snap": [
+        [
+          39.38,
+          null
+        ]
+      ],
+      "v": 0
+    }
+  ]
+}
