@@ -42,6 +42,12 @@ does not show up in it.
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
 
+## Pass 46: 2026-12-11 (morning, scheduled), 12-10 08:50 to 12-11 08:50
+
+Covered: Bluebarry's 12-10 report (0 faults, 270 actions, build `2026.11.30.1 c91a2b02`; the 270 are about all pass 45's item 3 harness rows) and, from `origin/master` (`3257d72f`, Shahriar, 12-10 16:20), Blackbarry's 12-07 (0 faults, 311 actions, Angelina) and 12-08 (0 faults, 0 actions), both build `2026.11.30.1 2be22a86`. No new error shard. Local HEAD is `b29a6acb` (maliajaff, 12-10 10:50), which commits pass 45's fix `2026.12.10.1`; it is not on `origin/master` yet, so `git diff HEAD origin/master` shows the fix as removed there. That is an unpushed commit, not a revert. No code changed this pass; no harness was run; the cloud was not read.
+
+Still open: 8733 (pid 17456) and 8734 (pid 21628) both still listen on Bluebarry (pass 43's item 1). Next pass: Bluebarry's 12-11 report, Blackbarry's 12-09 and 12-10 when git brings them, whether `b29a6acb` reaches origin, then the cloud from `2026-12-09T19:16Z`. Open items as in pass 45.
+
 ## Pass 45: 2026-12-10 (morning, scheduled), 12-09 08:50 to 12-10 08:50
 
 Covered: Bluebarry's 12-09 report (0 faults, 285 actions, build `2026.11.30.1 c91a2b02`, person Maddie Massad; no 12-09 error shard) and its activity shard. HEAD moved to `c91a2b02` (maliajaff, 12-09 12:24, a pull and merge done on Bluebarry, not by this pass). It merges `2be22a86` (Shahriar on Blackbarry, 12-09 10:07: curation, prefs and session files only), and `0fca1097` commits Bluebarry's 12-04 to 12-08 reports, passes 40 to 43 of this file, and the `s8c91e617fdee` curation file that pass 43 found unsynced. `git fetch` left `origin/master` at `c91a2b02`. No app code came, and no shard. Blackbarry's stamps still stop at 12-06, so its 12-07 and 12-09 reports have not come. The cloud, read only, from `2026-12-07T19:06Z` (on `updated_at`): 0 `errors` rows; 306 `activity` rows, all Blackbarry 12-09 15:08Z to 16:08Z (git user Maddie Massad, curating `s5998495eac8b` as Angelina); 507 `curation_reviews` rows on three sets. One fix (item 1).

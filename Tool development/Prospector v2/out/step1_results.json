@@ -1,0 +1,2504 @@
+{
+ "sets": {
+  "A": {
+   "total": {
+    "n": 10899,
+    "n_spike": 6659,
+    "n_garbage": 4240,
+    "auc_pooled": 0.901,
+    "auc_median_session": 0.902,
+    "t1.0": {
+     "spike_called": 609,
+     "spikes_caught": 608,
+     "garbage_through": 1,
+     "recall": 0.0913,
+     "purity": 0.9984,
+     "recall_median_session": 0.0412,
+     "sessions_with_garbage_through": 1
+    },
+    "t0.99": {
+     "spike_called": 3613,
+     "spikes_caught": 3568,
+     "garbage_through": 45,
+     "recall": 0.5358,
+     "purity": 0.9875,
+     "recall_median_session": 0.5554,
+     "sessions_with_garbage_through": 9
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 441,
+     "n_spike": 380,
+     "n_garbage": 61,
+     "auc": 0.8993,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 47,
+      "spikes_caught": 47,
+      "garbage_through": 0,
+      "recall": 0.1237
+     },
+     "t0.99": {
+      "bar": 0.8545,
+      "spike_called": 214,
+      "spikes_caught": 213,
+      "garbage_through": 1,
+      "recall": 0.5605
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1227,
+     "n_spike": 917,
+     "n_garbage": 310,
+     "auc": 0.9047,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 24,
+      "spikes_caught": 24,
+      "garbage_through": 0,
+      "recall": 0.0262
+     },
+     "t0.99": {
+      "bar": 0.8391,
+      "spike_called": 554,
+      "spikes_caught": 545,
+      "garbage_through": 9,
+      "recall": 0.5943
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 1029,
+     "n_spike": 921,
+     "n_garbage": 108,
+     "auc": 0.8613,
+     "t1.0": {
+      "bar": 0.9776,
+      "spike_called": 211,
+      "spikes_caught": 210,
+      "garbage_through": 1,
+      "recall": 0.228
+     },
+     "t0.99": {
+      "bar": 0.8527,
+      "spike_called": 378,
+      "spikes_caught": 376,
+      "garbage_through": 2,
+      "recall": 0.4083
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 860,
+     "n_spike": 814,
+     "n_garbage": 46,
+     "auc": 0.9801,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 219,
+      "spikes_caught": 219,
+      "garbage_through": 0,
+      "recall": 0.269
+     },
+     "t0.99": {
+      "bar": 0.856,
+      "spike_called": 656,
+      "spikes_caught": 656,
+      "garbage_through": 0,
+      "recall": 0.8059
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 1015,
+     "n_spike": 634,
+     "n_garbage": 381,
+     "auc": 0.8938,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 43,
+      "spikes_caught": 43,
+      "garbage_through": 0,
+      "recall": 0.0678
+     },
+     "t0.99": {
+      "bar": 0.8549,
+      "spike_called": 285,
+      "spikes_caught": 281,
+      "garbage_through": 4,
+      "recall": 0.4432
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1452,
+     "n_spike": 538,
+     "n_garbage": 914,
+     "auc": 0.9146,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 3,
+      "spikes_caught": 3,
+      "garbage_through": 0,
+      "recall": 0.0056
+     },
+     "t0.99": {
+      "bar": 0.8451,
+      "spike_called": 334,
+      "spikes_caught": 322,
+      "garbage_through": 12,
+      "recall": 0.5985
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1353,
+     "n_spike": 802,
+     "n_garbage": 551,
+     "auc": 0.9272,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 32,
+      "spikes_caught": 32,
+      "garbage_through": 0,
+      "recall": 0.0399
+     },
+     "t0.99": {
+      "bar": 0.8586,
+      "spike_called": 428,
+      "spikes_caught": 426,
+      "garbage_through": 2,
+      "recall": 0.5312
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1315,
+     "n_spike": 657,
+     "n_garbage": 658,
+     "auc": 0.9342,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 28,
+      "spikes_caught": 28,
+      "garbage_through": 0,
+      "recall": 0.0426
+     },
+     "t0.99": {
+      "bar": 0.8545,
+      "spike_called": 406,
+      "spikes_caught": 399,
+      "garbage_through": 7,
+      "recall": 0.6073
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 847,
+     "n_spike": 458,
+     "n_garbage": 389,
+     "auc": 0.7867,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.857,
+      "spike_called": 55,
+      "spikes_caught": 54,
+      "garbage_through": 1,
+      "recall": 0.1179
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1360,
+     "n_spike": 538,
+     "n_garbage": 822,
+     "auc": 0.899,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 2,
+      "spikes_caught": 2,
+      "garbage_through": 0,
+      "recall": 0.0037
+     },
+     "t0.99": {
+      "bar": 0.856,
+      "spike_called": 303,
+      "spikes_caught": 296,
+      "garbage_through": 7,
+      "recall": 0.5502
+     }
+    }
+   ]
+  },
+  "B": {
+   "total": {
+    "n": 10899,
+    "n_spike": 6659,
+    "n_garbage": 4240,
+    "auc_pooled": 0.8811,
+    "auc_median_session": 0.9032,
+    "t1.0": {
+     "spike_called": 361,
+     "spikes_caught": 361,
+     "garbage_through": 0,
+     "recall": 0.0542,
+     "purity": 1.0,
+     "recall_median_session": 0.0015,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 2962,
+     "spikes_caught": 2938,
+     "garbage_through": 24,
+     "recall": 0.4412,
+     "purity": 0.9919,
+     "recall_median_session": 0.4615,
+     "sessions_with_garbage_through": 6
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 441,
+     "n_spike": 380,
+     "n_garbage": 61,
+     "auc": 0.87,
+     "t1.0": {
+      "bar": 0.9979,
+      "spike_called": 22,
+      "spikes_caught": 22,
+      "garbage_through": 0,
+      "recall": 0.0579
+     },
+     "t0.99": {
+      "bar": 0.9762,
+      "spike_called": 163,
+      "spikes_caught": 163,
+      "garbage_through": 0,
+      "recall": 0.4289
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1227,
+     "n_spike": 917,
+     "n_garbage": 310,
+     "auc": 0.9085,
+     "t1.0": {
+      "bar": 0.999,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9799,
+      "spike_called": 418,
+      "spikes_caught": 415,
+      "garbage_through": 3,
+      "recall": 0.4526
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 1029,
+     "n_spike": 921,
+     "n_garbage": 108,
+     "auc": 0.8902,
+     "t1.0": {
+      "bar": 0.9994,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9794,
+      "spike_called": 305,
+      "spikes_caught": 304,
+      "garbage_through": 1,
+      "recall": 0.3301
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 860,
+     "n_spike": 814,
+     "n_garbage": 46,
+     "auc": 0.9728,
+     "t1.0": {
+      "bar": 0.9979,
+      "spike_called": 187,
+      "spikes_caught": 187,
+      "garbage_through": 0,
+      "recall": 0.2297
+     },
+     "t0.99": {
+      "bar": 0.9788,
+      "spike_called": 552,
+      "spikes_caught": 552,
+      "garbage_through": 0,
+      "recall": 0.6781
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 1015,
+     "n_spike": 634,
+     "n_garbage": 381,
+     "auc": 0.8979,
+     "t1.0": {
+      "bar": 0.9984,
+      "spike_called": 35,
+      "spikes_caught": 35,
+      "garbage_through": 0,
+      "recall": 0.0552
+     },
+     "t0.99": {
+      "bar": 0.9861,
+      "spike_called": 214,
+      "spikes_caught": 214,
+      "garbage_through": 0,
+      "recall": 0.3375
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1452,
+     "n_spike": 538,
+     "n_garbage": 914,
+     "auc": 0.9187,
+     "t1.0": {
+      "bar": 0.998,
+      "spike_called": 1,
+      "spikes_caught": 1,
+      "garbage_through": 0,
+      "recall": 0.0019
+     },
+     "t0.99": {
+      "bar": 0.9714,
+      "spike_called": 263,
+      "spikes_caught": 253,
+      "garbage_through": 10,
+      "recall": 0.4703
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1353,
+     "n_spike": 802,
+     "n_garbage": 551,
+     "auc": 0.9204,
+     "t1.0": {
+      "bar": 0.9993,
+      "spike_called": 1,
+      "spikes_caught": 1,
+      "garbage_through": 0,
+      "recall": 0.0012
+     },
+     "t0.99": {
+      "bar": 0.9727,
+      "spike_called": 398,
+      "spikes_caught": 397,
+      "garbage_through": 1,
+      "recall": 0.495
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1315,
+     "n_spike": 657,
+     "n_garbage": 658,
+     "auc": 0.9406,
+     "t1.0": {
+      "bar": 0.9968,
+      "spike_called": 115,
+      "spikes_caught": 115,
+      "garbage_through": 0,
+      "recall": 0.175
+     },
+     "t0.99": {
+      "bar": 0.9753,
+      "spike_called": 379,
+      "spikes_caught": 375,
+      "garbage_through": 4,
+      "recall": 0.5708
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 847,
+     "n_spike": 458,
+     "n_garbage": 389,
+     "auc": 0.7576,
+     "t1.0": {
+      "bar": 0.999,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9798,
+      "spike_called": 4,
+      "spikes_caught": 4,
+      "garbage_through": 0,
+      "recall": 0.0087
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1360,
+     "n_spike": 538,
+     "n_garbage": 822,
+     "auc": 0.896,
+     "t1.0": {
+      "bar": 0.9993,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9836,
+      "spike_called": 266,
+      "spikes_caught": 261,
+      "garbage_through": 5,
+      "recall": 0.4851
+     }
+    }
+   ]
+  },
+  "C": {
+   "total": {
+    "n": 10899,
+    "n_spike": 6659,
+    "n_garbage": 4240,
+    "auc_pooled": 0.8862,
+    "auc_median_session": 0.9055,
+    "t1.0": {
+     "spike_called": 843,
+     "spikes_caught": 843,
+     "garbage_through": 0,
+     "recall": 0.1266,
+     "purity": 1.0,
+     "recall_median_session": 0.0953,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 3319,
+     "spikes_caught": 3282,
+     "garbage_through": 37,
+     "recall": 0.4929,
+     "purity": 0.9889,
+     "recall_median_session": 0.4959,
+     "sessions_with_garbage_through": 7
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 441,
+     "n_spike": 380,
+     "n_garbage": 61,
+     "auc": 0.8942,
+     "t1.0": {
+      "bar": 0.9908,
+      "spike_called": 89,
+      "spikes_caught": 89,
+      "garbage_through": 0,
+      "recall": 0.2342
+     },
+     "t0.99": {
+      "bar": 0.8905,
+      "spike_called": 192,
+      "spikes_caught": 192,
+      "garbage_through": 0,
+      "recall": 0.5053
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1227,
+     "n_spike": 917,
+     "n_garbage": 310,
+     "auc": 0.9084,
+     "t1.0": {
+      "bar": 0.9944,
+      "spike_called": 37,
+      "spikes_caught": 37,
+      "garbage_through": 0,
+      "recall": 0.0403
+     },
+     "t0.99": {
+      "bar": 0.9042,
+      "spike_called": 452,
+      "spikes_caught": 446,
+      "garbage_through": 6,
+      "recall": 0.4864
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 1029,
+     "n_spike": 921,
+     "n_garbage": 108,
+     "auc": 0.8986,
+     "t1.0": {
+      "bar": 0.9925,
+      "spike_called": 75,
+      "spikes_caught": 75,
+      "garbage_through": 0,
+      "recall": 0.0814
+     },
+     "t0.99": {
+      "bar": 0.9298,
+      "spike_called": 338,
+      "spikes_caught": 337,
+      "garbage_through": 1,
+      "recall": 0.3659
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 860,
+     "n_spike": 814,
+     "n_garbage": 46,
+     "auc": 0.981,
+     "t1.0": {
+      "bar": 0.9927,
+      "spike_called": 355,
+      "spikes_caught": 355,
+      "garbage_through": 0,
+      "recall": 0.4361
+     },
+     "t0.99": {
+      "bar": 0.923,
+      "spike_called": 638,
+      "spikes_caught": 638,
+      "garbage_through": 0,
+      "recall": 0.7838
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 1015,
+     "n_spike": 634,
+     "n_garbage": 381,
+     "auc": 0.8951,
+     "t1.0": {
+      "bar": 0.9966,
+      "spike_called": 52,
+      "spikes_caught": 52,
+      "garbage_through": 0,
+      "recall": 0.082
+     },
+     "t0.99": {
+      "bar": 0.9339,
+      "spike_called": 251,
+      "spikes_caught": 251,
+      "garbage_through": 0,
+      "recall": 0.3959
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1452,
+     "n_spike": 538,
+     "n_garbage": 914,
+     "auc": 0.9136,
+     "t1.0": {
+      "bar": 0.9968,
+      "spike_called": 3,
+      "spikes_caught": 3,
+      "garbage_through": 0,
+      "recall": 0.0056
+     },
+     "t0.99": {
+      "bar": 0.9336,
+      "spike_called": 260,
+      "spikes_caught": 251,
+      "garbage_through": 9,
+      "recall": 0.4665
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1353,
+     "n_spike": 802,
+     "n_garbage": 551,
+     "auc": 0.9269,
+     "t1.0": {
+      "bar": 0.995,
+      "spike_called": 87,
+      "spikes_caught": 87,
+      "garbage_through": 0,
+      "recall": 0.1085
+     },
+     "t0.99": {
+      "bar": 0.9298,
+      "spike_called": 410,
+      "spikes_caught": 408,
+      "garbage_through": 2,
+      "recall": 0.5087
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1315,
+     "n_spike": 657,
+     "n_garbage": 658,
+     "auc": 0.942,
+     "t1.0": {
+      "bar": 0.9951,
+      "spike_called": 72,
+      "spikes_caught": 72,
+      "garbage_through": 0,
+      "recall": 0.1096
+     },
+     "t0.99": {
+      "bar": 0.9017,
+      "spike_called": 444,
+      "spikes_caught": 434,
+      "garbage_through": 10,
+      "recall": 0.6606
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 847,
+     "n_spike": 458,
+     "n_garbage": 389,
+     "auc": 0.7939,
+     "t1.0": {
+      "bar": 0.9878,
+      "spike_called": 7,
+      "spikes_caught": 7,
+      "garbage_through": 0,
+      "recall": 0.0153
+     },
+     "t0.99": {
+      "bar": 0.9263,
+      "spike_called": 33,
+      "spikes_caught": 32,
+      "garbage_through": 1,
+      "recall": 0.0699
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1360,
+     "n_spike": 538,
+     "n_garbage": 822,
+     "auc": 0.9027,
+     "t1.0": {
+      "bar": 0.9937,
+      "spike_called": 66,
+      "spikes_caught": 66,
+      "garbage_through": 0,
+      "recall": 0.1227
+     },
+     "t0.99": {
+      "bar": 0.9184,
+      "spike_called": 301,
+      "spikes_caught": 293,
+      "garbage_through": 8,
+      "recall": 0.5446
+     }
+    }
+   ]
+  },
+  "D": {
+   "total": {
+    "n": 10899,
+    "n_spike": 6659,
+    "n_garbage": 4240,
+    "auc_pooled": 0.8075,
+    "auc_median_session": 0.8835,
+    "t1.0": {
+     "spike_called": 751,
+     "spikes_caught": 751,
+     "garbage_through": 0,
+     "recall": 0.1128,
+     "purity": 1.0,
+     "recall_median_session": 0.0082,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 2848,
+     "spikes_caught": 2786,
+     "garbage_through": 62,
+     "recall": 0.4184,
+     "purity": 0.9782,
+     "recall_median_session": 0.49,
+     "sessions_with_garbage_through": 7
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 441,
+     "n_spike": 380,
+     "n_garbage": 61,
+     "auc": 0.8623,
+     "t1.0": {
+      "bar": 0.981,
+      "spike_called": 105,
+      "spikes_caught": 105,
+      "garbage_through": 0,
+      "recall": 0.2763
+     },
+     "t0.99": {
+      "bar": 0.6995,
+      "spike_called": 219,
+      "spikes_caught": 219,
+      "garbage_through": 0,
+      "recall": 0.5763
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1227,
+     "n_spike": 917,
+     "n_garbage": 310,
+     "auc": 0.8892,
+     "t1.0": {
+      "bar": 0.9965,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8616,
+      "spike_called": 126,
+      "spikes_caught": 125,
+      "garbage_through": 1,
+      "recall": 0.1363
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 1029,
+     "n_spike": 921,
+     "n_garbage": 108,
+     "auc": 0.8798,
+     "t1.0": {
+      "bar": 0.9982,
+      "spike_called": 2,
+      "spikes_caught": 2,
+      "garbage_through": 0,
+      "recall": 0.0022
+     },
+     "t0.99": {
+      "bar": 0.9275,
+      "spike_called": 262,
+      "spikes_caught": 261,
+      "garbage_through": 1,
+      "recall": 0.2834
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 860,
+     "n_spike": 814,
+     "n_garbage": 46,
+     "auc": 0.9596,
+     "t1.0": {
+      "bar": 0.973,
+      "spike_called": 385,
+      "spikes_caught": 385,
+      "garbage_through": 0,
+      "recall": 0.473
+     },
+     "t0.99": {
+      "bar": 0.83,
+      "spike_called": 594,
+      "spikes_caught": 594,
+      "garbage_through": 0,
+      "recall": 0.7297
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 1015,
+     "n_spike": 634,
+     "n_garbage": 381,
+     "auc": 0.8368,
+     "t1.0": {
+      "bar": 0.9962,
+      "spike_called": 9,
+      "spikes_caught": 9,
+      "garbage_through": 0,
+      "recall": 0.0142
+     },
+     "t0.99": {
+      "bar": 0.9203,
+      "spike_called": 260,
+      "spikes_caught": 256,
+      "garbage_through": 4,
+      "recall": 0.4038
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1452,
+     "n_spike": 538,
+     "n_garbage": 914,
+     "auc": 0.856,
+     "t1.0": {
+      "bar": 0.9981,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.95,
+      "spike_called": 81,
+      "spikes_caught": 79,
+      "garbage_through": 2,
+      "recall": 0.1468
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1353,
+     "n_spike": 802,
+     "n_garbage": 551,
+     "auc": 0.9116,
+     "t1.0": {
+      "bar": 0.9913,
+      "spike_called": 237,
+      "spikes_caught": 237,
+      "garbage_through": 0,
+      "recall": 0.2955
+     },
+     "t0.99": {
+      "bar": 0.9065,
+      "spike_called": 483,
+      "spikes_caught": 474,
+      "garbage_through": 9,
+      "recall": 0.591
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1315,
+     "n_spike": 657,
+     "n_garbage": 658,
+     "auc": 0.9405,
+     "t1.0": {
+      "bar": 0.9988,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9407,
+      "spike_called": 426,
+      "spikes_caught": 420,
+      "garbage_through": 6,
+      "recall": 0.6393
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 847,
+     "n_spike": 458,
+     "n_garbage": 389,
+     "auc": 0.6503,
+     "t1.0": {
+      "bar": 0.9876,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.726,
+      "spike_called": 3,
+      "spikes_caught": 3,
+      "garbage_through": 0,
+      "recall": 0.0066
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1360,
+     "n_spike": 538,
+     "n_garbage": 822,
+     "auc": 0.8872,
+     "t1.0": {
+      "bar": 0.9984,
+      "spike_called": 13,
+      "spikes_caught": 13,
+      "garbage_through": 0,
+      "recall": 0.0242
+     },
+     "t0.99": {
+      "bar": 0.8813,
+      "spike_called": 394,
+      "spikes_caught": 355,
+      "garbage_through": 39,
+      "recall": 0.6599
+     }
+    }
+   ]
+  },
+  "E": {
+   "total": {
+    "n": 10899,
+    "n_spike": 6659,
+    "n_garbage": 4240,
+    "auc_pooled": 0.8857,
+    "auc_median_session": 0.9063,
+    "t1.0": {
+     "spike_called": 971,
+     "spikes_caught": 970,
+     "garbage_through": 1,
+     "recall": 0.1457,
+     "purity": 0.999,
+     "recall_median_session": 0.1162,
+     "sessions_with_garbage_through": 1
+    },
+    "t0.99": {
+     "spike_called": 3309,
+     "spikes_caught": 3274,
+     "garbage_through": 35,
+     "recall": 0.4917,
+     "purity": 0.9894,
+     "recall_median_session": 0.5065,
+     "sessions_with_garbage_through": 8
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 441,
+     "n_spike": 380,
+     "n_garbage": 61,
+     "auc": 0.8928,
+     "t1.0": {
+      "bar": 0.9912,
+      "spike_called": 96,
+      "spikes_caught": 96,
+      "garbage_through": 0,
+      "recall": 0.2526
+     },
+     "t0.99": {
+      "bar": 0.9026,
+      "spike_called": 198,
+      "spikes_caught": 198,
+      "garbage_through": 0,
+      "recall": 0.5211
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1227,
+     "n_spike": 917,
+     "n_garbage": 310,
+     "auc": 0.9072,
+     "t1.0": {
+      "bar": 0.9935,
+      "spike_called": 61,
+      "spikes_caught": 61,
+      "garbage_through": 0,
+      "recall": 0.0665
+     },
+     "t0.99": {
+      "bar": 0.9089,
+      "spike_called": 447,
+      "spikes_caught": 440,
+      "garbage_through": 7,
+      "recall": 0.4798
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 1029,
+     "n_spike": 921,
+     "n_garbage": 108,
+     "auc": 0.8992,
+     "t1.0": {
+      "bar": 0.9932,
+      "spike_called": 60,
+      "spikes_caught": 59,
+      "garbage_through": 1,
+      "recall": 0.0641
+     },
+     "t0.99": {
+      "bar": 0.9378,
+      "spike_called": 332,
+      "spikes_caught": 331,
+      "garbage_through": 1,
+      "recall": 0.3594
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 860,
+     "n_spike": 814,
+     "n_garbage": 46,
+     "auc": 0.9775,
+     "t1.0": {
+      "bar": 0.9939,
+      "spike_called": 316,
+      "spikes_caught": 316,
+      "garbage_through": 0,
+      "recall": 0.3882
+     },
+     "t0.99": {
+      "bar": 0.9162,
+      "spike_called": 633,
+      "spikes_caught": 633,
+      "garbage_through": 0,
+      "recall": 0.7776
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 1015,
+     "n_spike": 634,
+     "n_garbage": 381,
+     "auc": 0.8949,
+     "t1.0": {
+      "bar": 0.9921,
+      "spike_called": 96,
+      "spikes_caught": 96,
+      "garbage_through": 0,
+      "recall": 0.1514
+     },
+     "t0.99": {
+      "bar": 0.9392,
+      "spike_called": 246,
+      "spikes_caught": 245,
+      "garbage_through": 1,
+      "recall": 0.3864
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1452,
+     "n_spike": 538,
+     "n_garbage": 914,
+     "auc": 0.9095,
+     "t1.0": {
+      "bar": 0.9943,
+      "spike_called": 8,
+      "spikes_caught": 8,
+      "garbage_through": 0,
+      "recall": 0.0149
+     },
+     "t0.99": {
+      "bar": 0.9126,
+      "spike_called": 282,
+      "spikes_caught": 272,
+      "garbage_through": 10,
+      "recall": 0.5056
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1353,
+     "n_spike": 802,
+     "n_garbage": 551,
+     "auc": 0.9292,
+     "t1.0": {
+      "bar": 0.9959,
+      "spike_called": 65,
+      "spikes_caught": 65,
+      "garbage_through": 0,
+      "recall": 0.081
+     },
+     "t0.99": {
+      "bar": 0.9269,
+      "spike_called": 419,
+      "spikes_caught": 418,
+      "garbage_through": 1,
+      "recall": 0.5212
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1315,
+     "n_spike": 657,
+     "n_garbage": 658,
+     "auc": 0.9421,
+     "t1.0": {
+      "bar": 0.9917,
+      "spike_called": 174,
+      "spikes_caught": 174,
+      "garbage_through": 0,
+      "recall": 0.2648
+     },
+     "t0.99": {
+      "bar": 0.9267,
+      "spike_called": 443,
+      "spikes_caught": 434,
+      "garbage_through": 9,
+      "recall": 0.6606
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 847,
+     "n_spike": 458,
+     "n_garbage": 389,
+     "auc": 0.7916,
+     "t1.0": {
+      "bar": 0.9959,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9183,
+      "spike_called": 31,
+      "spikes_caught": 30,
+      "garbage_through": 1,
+      "recall": 0.0655
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1360,
+     "n_spike": 538,
+     "n_garbage": 822,
+     "auc": 0.9054,
+     "t1.0": {
+      "bar": 0.9886,
+      "spike_called": 95,
+      "spikes_caught": 95,
+      "garbage_through": 0,
+      "recall": 0.1766
+     },
+     "t0.99": {
+      "bar": 0.9298,
+      "spike_called": 278,
+      "spikes_caught": 273,
+      "garbage_through": 5,
+      "recall": 0.5074
+     }
+    }
+   ]
+  }
+ },
+ "unprimed": {
+  "A": {
+   "total": {
+    "n": 9001,
+    "n_spike": 4762,
+    "n_garbage": 4239,
+    "auc_pooled": 0.8619,
+    "auc_median_session": 0.868,
+    "t1.0": {
+     "spike_called": 30,
+     "spikes_caught": 30,
+     "garbage_through": 0,
+     "recall": 0.0063,
+     "purity": 1.0,
+     "recall_median_session": 0.0,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 1715,
+     "spikes_caught": 1671,
+     "garbage_through": 44,
+     "recall": 0.3509,
+     "purity": 0.9743,
+     "recall_median_session": 0.3671,
+     "sessions_with_garbage_through": 9
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 298,
+     "n_spike": 237,
+     "n_garbage": 61,
+     "auc": 0.8385,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8545,
+      "spike_called": 71,
+      "spikes_caught": 70,
+      "garbage_through": 1,
+      "recall": 0.2954
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1017,
+     "n_spike": 707,
+     "n_garbage": 310,
+     "auc": 0.8764,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8391,
+      "spike_called": 344,
+      "spikes_caught": 335,
+      "garbage_through": 9,
+      "recall": 0.4738
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 839,
+     "n_spike": 732,
+     "n_garbage": 107,
+     "auc": 0.8355,
+     "t1.0": {
+      "bar": 0.9776,
+      "spike_called": 30,
+      "spikes_caught": 30,
+      "garbage_through": 0,
+      "recall": 0.041
+     },
+     "t0.99": {
+      "bar": 0.8527,
+      "spike_called": 188,
+      "spikes_caught": 187,
+      "garbage_through": 1,
+      "recall": 0.2555
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 372,
+     "n_spike": 326,
+     "n_garbage": 46,
+     "auc": 0.9503,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.856,
+      "spike_called": 168,
+      "spikes_caught": 168,
+      "garbage_through": 0,
+      "recall": 0.5153
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 847,
+     "n_spike": 466,
+     "n_garbage": 381,
+     "auc": 0.8555,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8549,
+      "spike_called": 117,
+      "spikes_caught": 113,
+      "garbage_through": 4,
+      "recall": 0.2425
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1328,
+     "n_spike": 414,
+     "n_garbage": 914,
+     "auc": 0.889,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8451,
+      "spike_called": 210,
+      "spikes_caught": 198,
+      "garbage_through": 12,
+      "recall": 0.4783
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1138,
+     "n_spike": 587,
+     "n_garbage": 551,
+     "auc": 0.9006,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8586,
+      "spike_called": 213,
+      "spikes_caught": 211,
+      "garbage_through": 2,
+      "recall": 0.3595
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1116,
+     "n_spike": 458,
+     "n_garbage": 658,
+     "auc": 0.9057,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8545,
+      "spike_called": 207,
+      "spikes_caught": 200,
+      "garbage_through": 7,
+      "recall": 0.4367
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 837,
+     "n_spike": 448,
+     "n_garbage": 389,
+     "auc": 0.7819,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.857,
+      "spike_called": 45,
+      "spikes_caught": 44,
+      "garbage_through": 1,
+      "recall": 0.0982
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1209,
+     "n_spike": 387,
+     "n_garbage": 822,
+     "auc": 0.8596,
+     "t1.0": {
+      "bar": 0.9974,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.856,
+      "spike_called": 152,
+      "spikes_caught": 145,
+      "garbage_through": 7,
+      "recall": 0.3747
+     }
+    }
+   ]
+  },
+  "B": {
+   "total": {
+    "n": 9001,
+    "n_spike": 4762,
+    "n_garbage": 4239,
+    "auc_pooled": 0.8341,
+    "auc_median_session": 0.8766,
+    "t1.0": {
+     "spike_called": 7,
+     "spikes_caught": 7,
+     "garbage_through": 0,
+     "recall": 0.0015,
+     "purity": 1.0,
+     "recall_median_session": 0.0,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 1111,
+     "spikes_caught": 1088,
+     "garbage_through": 23,
+     "recall": 0.2285,
+     "purity": 0.9793,
+     "recall_median_session": 0.2602,
+     "sessions_with_garbage_through": 5
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 298,
+     "n_spike": 237,
+     "n_garbage": 61,
+     "auc": 0.7916,
+     "t1.0": {
+      "bar": 0.9979,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9762,
+      "spike_called": 22,
+      "spikes_caught": 22,
+      "garbage_through": 0,
+      "recall": 0.0928
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1017,
+     "n_spike": 707,
+     "n_garbage": 310,
+     "auc": 0.8823,
+     "t1.0": {
+      "bar": 0.999,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9799,
+      "spike_called": 212,
+      "spikes_caught": 209,
+      "garbage_through": 3,
+      "recall": 0.2956
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 839,
+     "n_spike": 732,
+     "n_garbage": 107,
+     "auc": 0.8709,
+     "t1.0": {
+      "bar": 0.9994,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9794,
+      "spike_called": 125,
+      "spikes_caught": 125,
+      "garbage_through": 0,
+      "recall": 0.1708
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 372,
+     "n_spike": 326,
+     "n_garbage": 46,
+     "auc": 0.9324,
+     "t1.0": {
+      "bar": 0.9979,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9788,
+      "spike_called": 77,
+      "spikes_caught": 77,
+      "garbage_through": 0,
+      "recall": 0.2362
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 847,
+     "n_spike": 466,
+     "n_garbage": 381,
+     "auc": 0.8611,
+     "t1.0": {
+      "bar": 0.9984,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9861,
+      "spike_called": 51,
+      "spikes_caught": 51,
+      "garbage_through": 0,
+      "recall": 0.1094
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1328,
+     "n_spike": 414,
+     "n_garbage": 914,
+     "auc": 0.8946,
+     "t1.0": {
+      "bar": 0.998,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9714,
+      "spike_called": 141,
+      "spikes_caught": 131,
+      "garbage_through": 10,
+      "recall": 0.3164
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1138,
+     "n_spike": 587,
+     "n_garbage": 551,
+     "auc": 0.8912,
+     "t1.0": {
+      "bar": 0.9993,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9727,
+      "spike_called": 183,
+      "spikes_caught": 182,
+      "garbage_through": 1,
+      "recall": 0.3101
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1116,
+     "n_spike": 458,
+     "n_garbage": 658,
+     "auc": 0.9149,
+     "t1.0": {
+      "bar": 0.9968,
+      "spike_called": 7,
+      "spikes_caught": 7,
+      "garbage_through": 0,
+      "recall": 0.0153
+     },
+     "t0.99": {
+      "bar": 0.9753,
+      "spike_called": 184,
+      "spikes_caught": 180,
+      "garbage_through": 4,
+      "recall": 0.393
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 837,
+     "n_spike": 448,
+     "n_garbage": 389,
+     "auc": 0.7522,
+     "t1.0": {
+      "bar": 0.999,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9798,
+      "spike_called": 1,
+      "spikes_caught": 1,
+      "garbage_through": 0,
+      "recall": 0.0022
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1209,
+     "n_spike": 387,
+     "n_garbage": 822,
+     "auc": 0.8556,
+     "t1.0": {
+      "bar": 0.9993,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9836,
+      "spike_called": 115,
+      "spikes_caught": 110,
+      "garbage_through": 5,
+      "recall": 0.2842
+     }
+    }
+   ]
+  },
+  "C": {
+   "total": {
+    "n": 9001,
+    "n_spike": 4762,
+    "n_garbage": 4239,
+    "auc_pooled": 0.8412,
+    "auc_median_session": 0.8816,
+    "t1.0": {
+     "spike_called": 6,
+     "spikes_caught": 6,
+     "garbage_through": 0,
+     "recall": 0.0013,
+     "purity": 1.0,
+     "recall_median_session": 0.0,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 1421,
+     "spikes_caught": 1385,
+     "garbage_through": 36,
+     "recall": 0.2908,
+     "purity": 0.9747,
+     "recall_median_session": 0.3178,
+     "sessions_with_garbage_through": 6
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 298,
+     "n_spike": 237,
+     "n_garbage": 61,
+     "auc": 0.8304,
+     "t1.0": {
+      "bar": 0.9908,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8905,
+      "spike_called": 49,
+      "spikes_caught": 49,
+      "garbage_through": 0,
+      "recall": 0.2068
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1017,
+     "n_spike": 707,
+     "n_garbage": 310,
+     "auc": 0.8815,
+     "t1.0": {
+      "bar": 0.9944,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9042,
+      "spike_called": 242,
+      "spikes_caught": 236,
+      "garbage_through": 6,
+      "recall": 0.3338
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 839,
+     "n_spike": 732,
+     "n_garbage": 107,
+     "auc": 0.8817,
+     "t1.0": {
+      "bar": 0.9925,
+      "spike_called": 1,
+      "spikes_caught": 1,
+      "garbage_through": 0,
+      "recall": 0.0014
+     },
+     "t0.99": {
+      "bar": 0.9298,
+      "spike_called": 148,
+      "spikes_caught": 148,
+      "garbage_through": 0,
+      "recall": 0.2022
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 372,
+     "n_spike": 326,
+     "n_garbage": 46,
+     "auc": 0.9527,
+     "t1.0": {
+      "bar": 0.9927,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.923,
+      "spike_called": 150,
+      "spikes_caught": 150,
+      "garbage_through": 0,
+      "recall": 0.4601
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 847,
+     "n_spike": 466,
+     "n_garbage": 381,
+     "auc": 0.8573,
+     "t1.0": {
+      "bar": 0.9966,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9339,
+      "spike_called": 83,
+      "spikes_caught": 83,
+      "garbage_through": 0,
+      "recall": 0.1781
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1328,
+     "n_spike": 414,
+     "n_garbage": 914,
+     "auc": 0.8878,
+     "t1.0": {
+      "bar": 0.9968,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9336,
+      "spike_called": 136,
+      "spikes_caught": 127,
+      "garbage_through": 9,
+      "recall": 0.3068
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1138,
+     "n_spike": 587,
+     "n_garbage": 551,
+     "auc": 0.9001,
+     "t1.0": {
+      "bar": 0.995,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9298,
+      "spike_called": 195,
+      "spikes_caught": 193,
+      "garbage_through": 2,
+      "recall": 0.3288
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1116,
+     "n_spike": 458,
+     "n_garbage": 658,
+     "auc": 0.9168,
+     "t1.0": {
+      "bar": 0.9951,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9017,
+      "spike_called": 245,
+      "spikes_caught": 235,
+      "garbage_through": 10,
+      "recall": 0.5131
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 837,
+     "n_spike": 448,
+     "n_garbage": 389,
+     "auc": 0.7893,
+     "t1.0": {
+      "bar": 0.9878,
+      "spike_called": 1,
+      "spikes_caught": 1,
+      "garbage_through": 0,
+      "recall": 0.0022
+     },
+     "t0.99": {
+      "bar": 0.9263,
+      "spike_called": 23,
+      "spikes_caught": 22,
+      "garbage_through": 1,
+      "recall": 0.0491
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1209,
+     "n_spike": 387,
+     "n_garbage": 822,
+     "auc": 0.8648,
+     "t1.0": {
+      "bar": 0.9937,
+      "spike_called": 4,
+      "spikes_caught": 4,
+      "garbage_through": 0,
+      "recall": 0.0103
+     },
+     "t0.99": {
+      "bar": 0.9184,
+      "spike_called": 150,
+      "spikes_caught": 142,
+      "garbage_through": 8,
+      "recall": 0.3669
+     }
+    }
+   ]
+  },
+  "D": {
+   "total": {
+    "n": 9001,
+    "n_spike": 4762,
+    "n_garbage": 4239,
+    "auc_pooled": 0.7342,
+    "auc_median_session": 0.8509,
+    "t1.0": {
+     "spike_called": 66,
+     "spikes_caught": 66,
+     "garbage_through": 0,
+     "recall": 0.0139,
+     "purity": 1.0,
+     "recall_median_session": 0.0,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 1145,
+     "spikes_caught": 1084,
+     "garbage_through": 61,
+     "recall": 0.2276,
+     "purity": 0.9467,
+     "recall_median_session": 0.2547,
+     "sessions_with_garbage_through": 6
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 298,
+     "n_spike": 237,
+     "n_garbage": 61,
+     "auc": 0.7792,
+     "t1.0": {
+      "bar": 0.981,
+      "spike_called": 4,
+      "spikes_caught": 4,
+      "garbage_through": 0,
+      "recall": 0.0169
+     },
+     "t0.99": {
+      "bar": 0.6995,
+      "spike_called": 76,
+      "spikes_caught": 76,
+      "garbage_through": 0,
+      "recall": 0.3207
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1017,
+     "n_spike": 707,
+     "n_garbage": 310,
+     "auc": 0.8584,
+     "t1.0": {
+      "bar": 0.9965,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8616,
+      "spike_called": 11,
+      "spikes_caught": 10,
+      "garbage_through": 1,
+      "recall": 0.0141
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 839,
+     "n_spike": 732,
+     "n_garbage": 107,
+     "auc": 0.8585,
+     "t1.0": {
+      "bar": 0.9982,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9275,
+      "spike_called": 87,
+      "spikes_caught": 87,
+      "garbage_through": 0,
+      "recall": 0.1189
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 372,
+     "n_spike": 326,
+     "n_garbage": 46,
+     "auc": 0.9001,
+     "t1.0": {
+      "bar": 0.973,
+      "spike_called": 13,
+      "spikes_caught": 13,
+      "garbage_through": 0,
+      "recall": 0.0399
+     },
+     "t0.99": {
+      "bar": 0.83,
+      "spike_called": 114,
+      "spikes_caught": 114,
+      "garbage_through": 0,
+      "recall": 0.3497
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 847,
+     "n_spike": 466,
+     "n_garbage": 381,
+     "auc": 0.7781,
+     "t1.0": {
+      "bar": 0.9962,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9203,
+      "spike_called": 92,
+      "spikes_caught": 88,
+      "garbage_through": 4,
+      "recall": 0.1888
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1328,
+     "n_spike": 414,
+     "n_garbage": 914,
+     "auc": 0.8168,
+     "t1.0": {
+      "bar": 0.9981,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.95,
+      "spike_called": 23,
+      "spikes_caught": 21,
+      "garbage_through": 2,
+      "recall": 0.0507
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1138,
+     "n_spike": 587,
+     "n_garbage": 551,
+     "auc": 0.8793,
+     "t1.0": {
+      "bar": 0.9913,
+      "spike_called": 49,
+      "spikes_caught": 49,
+      "garbage_through": 0,
+      "recall": 0.0835
+     },
+     "t0.99": {
+      "bar": 0.9065,
+      "spike_called": 269,
+      "spikes_caught": 260,
+      "garbage_through": 9,
+      "recall": 0.4429
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1116,
+     "n_spike": 458,
+     "n_garbage": 658,
+     "auc": 0.9152,
+     "t1.0": {
+      "bar": 0.9988,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9407,
+      "spike_called": 229,
+      "spikes_caught": 223,
+      "garbage_through": 6,
+      "recall": 0.4869
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 837,
+     "n_spike": 448,
+     "n_garbage": 389,
+     "auc": 0.6426,
+     "t1.0": {
+      "bar": 0.9876,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.726,
+      "spike_called": 1,
+      "spikes_caught": 1,
+      "garbage_through": 0,
+      "recall": 0.0022
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1209,
+     "n_spike": 387,
+     "n_garbage": 822,
+     "auc": 0.8433,
+     "t1.0": {
+      "bar": 0.9984,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.8813,
+      "spike_called": 243,
+      "spikes_caught": 204,
+      "garbage_through": 39,
+      "recall": 0.5271
+     }
+    }
+   ]
+  },
+  "E": {
+   "total": {
+    "n": 9001,
+    "n_spike": 4762,
+    "n_garbage": 4239,
+    "auc_pooled": 0.8405,
+    "auc_median_session": 0.8811,
+    "t1.0": {
+     "spike_called": 19,
+     "spikes_caught": 19,
+     "garbage_through": 0,
+     "recall": 0.004,
+     "purity": 1.0,
+     "recall_median_session": 0.0,
+     "sessions_with_garbage_through": 0
+    },
+    "t0.99": {
+     "spike_called": 1411,
+     "spikes_caught": 1377,
+     "garbage_through": 34,
+     "recall": 0.2892,
+     "purity": 0.9759,
+     "recall_median_session": 0.3202,
+     "sessions_with_garbage_through": 7
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "n": 298,
+     "n_spike": 237,
+     "n_garbage": 61,
+     "auc": 0.8281,
+     "t1.0": {
+      "bar": 0.9912,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9026,
+      "spike_called": 55,
+      "spikes_caught": 55,
+      "garbage_through": 0,
+      "recall": 0.2321
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "n": 1017,
+     "n_spike": 707,
+     "n_garbage": 310,
+     "auc": 0.8799,
+     "t1.0": {
+      "bar": 0.9935,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9089,
+      "spike_called": 237,
+      "spikes_caught": 230,
+      "garbage_through": 7,
+      "recall": 0.3253
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "n": 839,
+     "n_spike": 732,
+     "n_garbage": 107,
+     "auc": 0.8832,
+     "t1.0": {
+      "bar": 0.9932,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9378,
+      "spike_called": 142,
+      "spikes_caught": 142,
+      "garbage_through": 0,
+      "recall": 0.194
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "n": 372,
+     "n_spike": 326,
+     "n_garbage": 46,
+     "auc": 0.9439,
+     "t1.0": {
+      "bar": 0.9939,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9162,
+      "spike_called": 145,
+      "spikes_caught": 145,
+      "garbage_through": 0,
+      "recall": 0.4448
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "n": 847,
+     "n_spike": 466,
+     "n_garbage": 381,
+     "auc": 0.857,
+     "t1.0": {
+      "bar": 0.9921,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9392,
+      "spike_called": 78,
+      "spikes_caught": 77,
+      "garbage_through": 1,
+      "recall": 0.1652
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "n": 1328,
+     "n_spike": 414,
+     "n_garbage": 914,
+     "auc": 0.8824,
+     "t1.0": {
+      "bar": 0.9943,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9126,
+      "spike_called": 158,
+      "spikes_caught": 148,
+      "garbage_through": 10,
+      "recall": 0.3575
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "n": 1138,
+     "n_spike": 587,
+     "n_garbage": 551,
+     "auc": 0.9033,
+     "t1.0": {
+      "bar": 0.9959,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9269,
+      "spike_called": 204,
+      "spikes_caught": 203,
+      "garbage_through": 1,
+      "recall": 0.3458
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "n": 1116,
+     "n_spike": 458,
+     "n_garbage": 658,
+     "auc": 0.9169,
+     "t1.0": {
+      "bar": 0.9917,
+      "spike_called": 12,
+      "spikes_caught": 12,
+      "garbage_through": 0,
+      "recall": 0.0262
+     },
+     "t0.99": {
+      "bar": 0.9267,
+      "spike_called": 244,
+      "spikes_caught": 235,
+      "garbage_through": 9,
+      "recall": 0.5131
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "n": 837,
+     "n_spike": 448,
+     "n_garbage": 389,
+     "auc": 0.7869,
+     "t1.0": {
+      "bar": 0.9959,
+      "spike_called": 0,
+      "spikes_caught": 0,
+      "garbage_through": 0,
+      "recall": 0.0
+     },
+     "t0.99": {
+      "bar": 0.9183,
+      "spike_called": 21,
+      "spikes_caught": 20,
+      "garbage_through": 1,
+      "recall": 0.0446
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "n": 1209,
+     "n_spike": 387,
+     "n_garbage": 822,
+     "auc": 0.8684,
+     "t1.0": {
+      "bar": 0.9886,
+      "spike_called": 7,
+      "spikes_caught": 7,
+      "garbage_through": 0,
+      "recall": 0.0181
+     },
+     "t0.99": {
+      "bar": 0.9298,
+      "spike_called": 127,
+      "spikes_caught": 122,
+      "garbage_through": 5,
+      "recall": 0.3152
+     }
+    }
+   ]
+  }
+ },
+ "facts": {
+  "kcnt1_sessions": [
+   "KCNT1 m1603 s2 2026-06-24",
+   "KCNT1 m1604 s2 2026-06-29",
+   "KCNT1 m1606 s1 2026-08-04",
+   "KCNT1 m1609 s1 2026-07-15",
+   "KCNT1 m1619 s1 2026-08-18",
+   "KCNT1 m306 s1 2026-02-24",
+   "KCNT1 m526 s1 2026-03-26",
+   "KCNT1 m530 s1 2026-04-07",
+   "KCNT1 m531 s1 2026-07-22",
+   "KCNT1 m576 s1 2026-07-23"
+  ],
+  "kcnt1_events": 10899,
+  "kcnt1_spike": 6659,
+  "kcnt1_garbage": 4240,
+  "label_left_as_prospector": 1680,
+  "shown_spike_call": 1898,
+  "shown_spike_call_then_garbage": 1,
+  "pten_recordings": 40,
+  "pten_events": 24390,
+  "pten_spike": 15849,
+  "pten_garbage": 8541,
+  "n_features": 712,
+  "minutes": 68.8
+ },
+ "shipped": [
+  {
+   "session": "KCNT1 m1603 s2 2026-06-24",
+   "spike_called": 143,
+   "spikes_caught": 143,
+   "garbage_through": 0,
+   "recall": 0.3763,
+   "auc": 0.8973
+  },
+  {
+   "session": "KCNT1 m1604 s2 2026-06-29",
+   "spike_called": 210,
+   "spikes_caught": 210,
+   "garbage_through": 0,
+   "recall": 0.229,
+   "auc": 0.9052
+  },
+  {
+   "session": "KCNT1 m1606 s1 2026-08-04",
+   "spike_called": 190,
+   "spikes_caught": 189,
+   "garbage_through": 1,
+   "recall": 0.2052,
+   "auc": 0.8822
+  },
+  {
+   "session": "KCNT1 m1609 s1 2026-07-15",
+   "spike_called": 488,
+   "spikes_caught": 488,
+   "garbage_through": 0,
+   "recall": 0.5995,
+   "auc": 0.9831
+  },
+  {
+   "session": "KCNT1 m1619 s1 2026-08-18",
+   "spike_called": 168,
+   "spikes_caught": 168,
+   "garbage_through": 0,
+   "recall": 0.265,
+   "auc": 0.8994
+  },
+  {
+   "session": "KCNT1 m306 s1 2026-02-24",
+   "spike_called": 124,
+   "spikes_caught": 124,
+   "garbage_through": 0,
+   "recall": 0.2305,
+   "auc": 0.9162
+  },
+  {
+   "session": "KCNT1 m526 s1 2026-03-26",
+   "spike_called": 215,
+   "spikes_caught": 215,
+   "garbage_through": 0,
+   "recall": 0.2681,
+   "auc": 0.9274
+  },
+  {
+   "session": "KCNT1 m530 s1 2026-04-07",
+   "spike_called": 199,
+   "spikes_caught": 199,
+   "garbage_through": 0,
+   "recall": 0.3029,
+   "auc": 0.938
+  },
+  {
+   "session": "KCNT1 m531 s1 2026-07-22",
+   "spike_called": 10,
+   "spikes_caught": 10,
+   "garbage_through": 0,
+   "recall": 0.0218,
+   "auc": 0.7923
+  },
+  {
+   "session": "KCNT1 m576 s1 2026-07-23",
+   "spike_called": 151,
+   "spikes_caught": 151,
+   "garbage_through": 0,
+   "recall": 0.2807,
+   "auc": 0.9018
+  }
+ ]
+}
