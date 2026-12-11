@@ -35004,6 +35004,54 @@ threading.Thread(target=_resume_later, daemon=True,
                  name="barry-vacc-resume").start()
 
 
+def _doppler_bank_backlog():
+    """Bank every Doppler run that landed here but was never banked
+    (2026-12-11). A VACC array of 16 KCNT1 Urethane recordings ran on 10-14,
+    five days before runs banked themselves, so 14 of them sat in the vault
+    and never reached Spotter. Same rules as a run landing now: once per run
+    (by its key, or by what it computed for older hand-banked runs), only
+    with its full answer on disk, and not while auto-banking is switched off.
+    """
+    time.sleep(45)          # after start-up settles; the bank is warm by then
+    if not _doppler_autobank_on():
+        return
+    # Only the runs this computer made. Every computer runs this, and the
+    # bank syncs, so each run is banked once, by the machine that holds its
+    # full answer, and reaches everyone else the usual way. Two machines
+    # banking the same run would make it twice (a bank entry's id is minted
+    # where it is added).
+    me = str((STORE.provenance() or {}).get("host") or "").lower()
+    seen, n = set(), 0
+    for rec in DOPPLER_VAULT.all():
+        gid, key = rec.get("gid"), rec.get("params_hash")
+        if not gid or not key or (gid, key) in seen:
+            continue
+        made = str((rec.get("computed") or {}).get("host") or "").lower()
+        if not me or made != me:
+            continue
+        seen.add((gid, key))
+        try:
+            if _doppler_banked_for(gid, key, run=rec):
+                continue
+            path = DOPPLER_VAULT.cached_path(gid, key, ".json")
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                out = json.load(fh)
+            if _doppler_autobank(gid, key, out, label=rec.get("session_label")):
+                n += 1
+        except Exception as exc:                         # noqa: BLE001
+            STORE.record_error("doppler.backlog", exc, None,
+                               {"gid": gid, "key": key})
+    if n:
+        STORE.record_activity([{"action": "doppler.backlog",
+                                "detail": {"banked": n}}])
+
+
+threading.Thread(target=_doppler_bank_backlog, daemon=True,
+                 name="barry-doppler-backlog").start()
+
+
 # ==========================================================================
 # WHAT WAS DELETED STAYS DELETED (2026-10-20)
 #

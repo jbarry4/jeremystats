@@ -1,6 +1,6 @@
 {
   "_at": {
-    "bad_channels": "2026-11-20T17:31:28.835133+00:00",
+    "bad_channels": "2026-11-27T23:02:50.880480+00:00",
     "created": "2026-09-18T15:32:37.338392+00:00",
     "duration_s": "2026-09-18T15:32:37.338392+00:00",
     "event_classes": "2026-11-21T22:18:50.698941+00:00",
@@ -25,7 +25,7 @@
     "session": "2026-09-18T15:41:11.158524+00:00",
     "spike_labels": "2026-09-21T16:46:58.241459+00:00",
     "start": "2026-09-18T15:41:11.158524+00:00",
-    "updated": "2026-11-21T22:26:32.204172+00:00",
+    "updated": "2026-12-10T14:13:01.898157+00:00",
     "view_state": "2026-11-20T22:34:44.142780+00:00"
   },
   "_keys": {
@@ -60,12 +60,12 @@
     "seen": {
       "desktop-4h65ai7-d565": [
         "set",
-        "2026-11-21T22:26:32.204172+00:00"
+        "2026-12-10T14:10:25.800144+00:00"
       ]
     }
   },
   "_shard": {
-    "at": "2026-11-21T22:26:32.204172+00:00",
+    "at": "2026-12-10T14:13:01.898157+00:00",
     "machine": "desktop-4h65ai7-d565",
     "schema": 1
   },
@@ -153,8 +153,8 @@
   "schema": 1,
   "seen": {
     "desktop-4h65ai7-d565": {
-      "at": "2026-11-21T17:26:32-05:00",
-      "by": "Shahriar Tafti",
+      "at": "2026-12-10T09:10:25-05:00",
+      "by": "Maddie Massad",
       "machine": "Bluebarry",
       "path": "D:\\KCNT1\\urethane\\hom\\KCNTM2_homRQ\\KCNTM2_S1_03182022\\2022-03-18_15-22-43",
       "root": null,
@@ -167,14 +167,14 @@
   },
   "start": "2022-03-18T19:22:43+00:00",
   "updated": {
-    "app_version": "2026.11.21.1",
-    "at": "2026-11-21T17:26:32-05:00",
-    "commit": "d1ab8e63",
-    "email": "sakhava1@uvm.edu",
+    "app_version": "2026.11.30.1",
+    "at": "2026-12-10T09:13:01-05:00",
+    "commit": "c91a2b02",
+    "email": "mmassad@uvm.edu",
     "host": "DESKTOP-4H65AI7",
     "machine": "Bluebarry",
     "os": "Windows",
-    "user": "Shahriar Tafti"
+    "user": "Maddie Massad"
   },
   "view_state": {
     "channels": [

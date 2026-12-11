@@ -31,7 +31,7 @@ import time
 
 from datetime import datetime
 
-from . import cloud, eventbank, shards
+from . import cloud, curation, eventbank, shards
 from . import tombs as tombsmod
 # Words for the Output dock while a slow status is being answered
 # (backend/feed.py). Says nothing outside a request; asks nothing remote.
@@ -981,13 +981,26 @@ class Sync:
         if not rows:
             raise ValueError("That set is not one that syncs (a demo).")
         set_id = rows["curation_sets"][0]["id"]
+        # Prospector's flags are still to do, not decided -- the rule
+        # curation.progress and Panning's bar already keep (2026-11-05).
+        # Counted as decided here, a pool with 1,043 flags nobody had looked
+        # at saved as "1,717 of 1,717 decided ... Safe to leave" (Blackbarry,
+        # 2026-12-07 and 12-09).
+        not_decided = {"unspecified"} | set(curation.AI_LABELS) | {
+            l.get("id") for l in (rec.get("labels")
+                                  or rec.get("vocabulary") or [])
+            if isinstance(l, dict) and l.get("ai") and l.get("id")}
         local_total = len(rows["curation_events"])
         local_decided = sum(1 for e in rows["curation_events"]
-                            if e.get("label") not in (None, "unspecified"))
+                            if e.get("label")
+                            and e.get("label") not in not_decided)
+        local_flags = sum(1 for e in rows["curation_events"]
+                          if e.get("label") in not_decided
+                          and e.get("label") != "unspecified")
         local_notes = sum(1 for e in rows["curation_events"] if e.get("note"))
         out = {"set_id": set_id, "total": local_total,
-               "decided": local_decided, "notes": local_notes,
-               "at": cloud.now()}
+               "decided": local_decided, "ai_flags": local_flags,
+               "notes": local_notes, "at": cloud.now()}
         if shards.safe_on():
             # The practice layer (pisafe.py): looks done, sends nothing.
             return dict(out, sent=0, confirmed=True,
@@ -1005,8 +1018,9 @@ class Sync:
                     table, batch, on_conflict=self.ON_CONFLICT.get(table))
         q = "set_id=eq.%s" % set_id     # Cloud._safe_query encodes it
         cloud_total = self.cloud.count("curation_events", q)
-        cloud_decided = self.cloud.count("curation_events",
-                                         q + "&label=neq.unspecified")
+        cloud_decided = self.cloud.count(
+            "curation_events",
+            q + "&label=not.in.(%s)" % ",".join(sorted(not_decided)))
         return dict(out, sent=sent, cloud_total=cloud_total,
                     cloud_decided=cloud_decided,
                     confirmed=(cloud_total is not None
