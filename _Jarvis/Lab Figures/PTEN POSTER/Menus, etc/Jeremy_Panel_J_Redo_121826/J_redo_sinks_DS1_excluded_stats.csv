@@ -1,0 +1,11 @@
+panel,comparison,test,P_DS1_in,P_DS1_excluded,P_DS1_excluded_DS2_denominator,changed,changed_DS2_denominator
+Supra MML,Ctl vs DS,exact Mann-Whitney,0.07323232323232323,0.07323232323232323,0.07323232323232323,False,False
+Supra MML,Ctl vs BT,exact Mann-Whitney,0.7550505050505051,0.5303030303030304,0.7550505050505051,False,False
+Supra MML,Ctl vs IED,exact Mann-Whitney,0.20202020202020204,0.20202020202020204,0.20202020202020204,False,False
+Supra MML,DS vs BT,exact sign-flip permutation,0.0625,0.0625,0.0625,False,False
+Supra MML,DS vs IED,exact sign-flip permutation,0.0625,0.0625,0.0625,False,False
+Infra MML,Ctl vs DS,exact Mann-Whitney,0.638888888888889,0.638888888888889,0.638888888888889,False,False
+Infra MML,Ctl vs BT,exact Mann-Whitney,0.20202020202020204,0.20202020202020204,0.20202020202020204,False,False
+Infra MML,Ctl vs IED,exact Mann-Whitney,0.26767676767676774,0.3434343434343435,0.26767676767676774,False,False
+Infra MML,DS vs BT,exact sign-flip permutation,0.125,0.125,0.125,False,False
+Infra MML,DS vs IED,exact sign-flip permutation,0.25,0.25,0.25,False,False
