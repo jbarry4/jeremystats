@@ -11,7 +11,7 @@
     "figure_profile": "2026-10-23T19:05:47.379192+00:00",
     "gobble": "2026-11-23T22:17:08.146226+00:00",
     "lock_hold": "2026-10-28T18:42:51.201738+00:00",
-    "lock_trace_band": "2026-10-29T13:02:43.123053+00:00",
+    "lock_trace_band": "2026-11-25T23:14:56.999261+00:00",
     "panning_at": "2026-11-24T22:50:23.531752+00:00",
     "panning_span": "2026-11-23T01:26:15.075032+00:00",
     "radio": "2026-11-03T17:14:34.233062+00:00",
@@ -19,10 +19,10 @@
     "spotter_at": "2026-11-20T23:11:42.678447+00:00",
     "spotter_light": "2026-10-16T17:21:44.827873+00:00",
     "support_panels_lab": "2026-11-19T22:36:55.108889+00:00",
-    "updated": "2026-11-25T01:44:01.438416+00:00",
+    "updated": "2026-11-25T23:14:56.999261+00:00",
     "xf_simplify_curate": "2026-10-21T21:43:37.927942+00:00",
     "xf_simplify_lock": "2026-10-29T12:30:13.790961+00:00",
-    "xf_simplify_panning": "2026-11-24T14:49:56.343119+00:00",
+    "xf_simplify_panning": "2026-11-24T20:31:02.844733+00:00",
     "xf_simplify_spotter": "2026-10-21T14:46:13.790670+00:00"
   },
   "_keys": {
@@ -1242,7 +1242,7 @@
     }
   },
   "_shard": {
-    "at": "2026-11-25T01:44:01.438416+00:00",
+    "at": "2026-11-25T23:14:56.999261+00:00",
     "machine": "isabellas-macbook-air.lo-c6a7",
     "schema": 1
   },
@@ -3666,7 +3666,7 @@
     "ip0af5d200.int.uvm.edu": "thanksgiving",
     "samarasahagia": "slate"
   },
-  "updated": "2026-11-24T19:44:01-06:00",
+  "updated": "2026-11-25T17:14:56-06:00",
   "vacc": {
     "BarryLab": true,
     "DESKTOP-4H65AI7": true,
@@ -3681,6 +3681,6 @@
   },
   "xf_simplify_curate": false,
   "xf_simplify_lock": false,
-  "xf_simplify_panning": true,
+  "xf_simplify_panning": false,
   "xf_simplify_spotter": false
 }

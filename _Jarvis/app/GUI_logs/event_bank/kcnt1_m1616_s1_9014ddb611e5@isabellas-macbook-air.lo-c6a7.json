@@ -34,14 +34,22 @@
         "set",
         "2026-11-25T00:37:57.222259+00:00"
       ],
+      "42bd26e43a5f": [
+        "set",
+        "2026-11-25T17:55:32.758188+00:00"
+      ],
       "4bf120147af8": [
         "set",
         "2026-11-25T00:37:59.975809+00:00"
+      ],
+      "a72f9c67b57e": [
+        "set",
+        "2026-11-25T17:55:32.758188+00:00"
       ]
     }
   },
   "_shard": {
-    "at": "2026-11-25T00:37:59.975809+00:00",
+    "at": "2026-11-25T17:55:32.758188+00:00",
     "machine": "isabellas-macbook-air.lo-c6a7",
     "schema": 1
   },
@@ -2555,6 +2563,34 @@
           null
         ]
       ],
+      "v": 0
+    },
+    {
+      "at": "2026-11-24T20:12:42-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "unspecified": 230
+      },
+      "id": "42bd26e43a5f",
+      "imported": true,
+      "machine": "DESKTOP-NR2H5O7",
+      "n": 230,
+      "note": "Imported from Doppler (line length). 230 candidates, none decided yet.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-11-25T11:33:15-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "unspecified": 230
+      },
+      "id": "a72f9c67b57e",
+      "imported": true,
+      "machine": "LCOM549913",
+      "n": 230,
+      "note": "Imported from Doppler (line length). 230 candidates, none decided yet.",
+      "snap_elsewhere": true,
       "v": 0
     }
   ]
