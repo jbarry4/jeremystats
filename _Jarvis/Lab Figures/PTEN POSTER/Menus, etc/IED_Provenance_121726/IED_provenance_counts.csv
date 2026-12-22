@@ -1,0 +1,115 @@
+scope,group,group_word,n,pct_of_scope,n_DS,n_BT,n_IED,n_far,pct_of_scope_IED,IED_rate_within_group,median_amp,median_hw,median_hf
+ALL,incisor_origin,Incisor origin (found by Incisor),3564,69.92,3285,139,120,20,77.92,3.37,829.58,10.175,15.028
+ALL,doppler_origin,Doppler origin (found by Doppler),2840,55.72,2531,160,137,12,88.96,4.82,740.19,8.745,14.832
+ALL,incisor,  of which Incisor only,2257,44.28,2202,25,17,13,11.04,0.75,753.64,10.789,14.099
+ALL,both,  of which both detectors,1307,25.64,1083,114,103,7,66.88,7.88,1042.5,9.247,17.169
+ALL,doppler,  of which Doppler only,1533,30.08,1448,46,34,5,22.08,2.22,546.49,8.286,13.223
+ALL,TOTAL,every event,5097,100.0,4733,185,154,25,100.0,3.02,745.66,9.587,14.459
+m1,incisor_origin,Incisor origin (found by Incisor),83,43.46,81,1,1,0,100.0,1.2,398.18,10.654,10.985
+m1,doppler_origin,Doppler origin (found by Doppler),152,79.58,149,2,1,0,100.0,0.66,458.61,9.027,10.203
+m1,incisor,  of which Incisor only,39,20.42,39,0,0,0,0.0,0.0,321.33,11.533,9.535
+m1,both,  of which both detectors,44,23.04,42,1,1,0,100.0,2.27,541.38,10.275,13.046
+m1,doppler,  of which Doppler only,108,56.54,107,1,0,0,0.0,0.0,425.39,8.499,9.256
+m1,TOTAL,every event,191,100.0,188,2,1,0,100.0,0.52,411.83,9.362,10.084
+m13,incisor_origin,Incisor origin (found by Incisor),431,91.51,325,55,47,4,85.45,10.9,1269.76,9.337,18.046
+m13,doppler_origin,Doppler origin (found by Doppler),208,44.16,112,51,45,0,81.82,21.63,1400.645,8.24,23.106
+m13,incisor,  of which Incisor only,263,55.84,241,8,10,4,18.18,3.8,1114.38,9.882,15.837
+m13,both,  of which both detectors,168,35.67,84,47,37,0,67.27,22.02,1433.335,8.264,24.019
+m13,doppler,  of which Doppler only,40,8.49,28,4,8,0,14.55,20.0,1209.43,8.106,19.535
+m13,TOTAL,every event,471,100.0,353,59,55,4,100.0,11.68,1265.02,9.227,18.381
+m2,incisor_origin,Incisor origin (found by Incisor),51,45.95,51,0,0,0,0.0,0.0,801.43,10.936,12.622
+m2,doppler_origin,Doppler origin (found by Doppler),74,66.67,73,1,0,0,0.0,0.0,1022.405,10.117,14.429
+m2,incisor,  of which Incisor only,37,33.33,37,0,0,0,0.0,0.0,761.96,10.936,12.754
+m2,both,  of which both detectors,14,12.61,14,0,0,0,0.0,0.0,984.17,11.192,12.573
+m2,doppler,  of which Doppler only,60,54.05,59,1,0,0,0.0,0.0,1022.405,9.838,14.944
+m2,TOTAL,every event,111,100.0,110,1,0,0,0.0,0.0,954.21,10.358,13.829
+m21,incisor_origin,Incisor origin (found by Incisor),19,27.14,19,0,0,0,0.0,0.0,446.39,12.925,15.101
+m21,doppler_origin,Doppler origin (found by Doppler),63,90.0,63,0,0,0,0.0,0.0,398.86,9.606,12.702
+m21,incisor,  of which Incisor only,7,10.0,7,0,0,0,0.0,0.0,418.12,15.497,16.368
+m21,both,  of which both detectors,12,17.14,12,0,0,0,0.0,0.0,451.77,12.849,13.876
+m21,doppler,  of which Doppler only,51,72.86,51,0,0,0,0.0,0.0,376.61,9.149,12.356
+m21,TOTAL,every event,70,100.0,70,0,0,0,0.0,0.0,400.415,9.768,12.966
+m22,incisor_origin,Incisor origin (found by Incisor),155,67.98,153,1,0,1,0.0,0.0,363.37,11.091,12.273
+m22,doppler_origin,Doppler origin (found by Doppler),152,66.67,152,0,0,0,0.0,0.0,365.335,9.362,12.419
+m22,incisor,  of which Incisor only,76,33.33,74,1,0,1,0.0,0.0,323.665,11.852,12.063
+m22,both,  of which both detectors,79,34.65,79,0,0,0,0.0,0.0,398.45,10.261,12.704
+m22,doppler,  of which Doppler only,73,32.02,73,0,0,0,0.0,0.0,314.82,8.286,12.326
+m22,TOTAL,every event,228,100.0,226,1,0,1,0.0,0.0,352.18,10.269,12.311
+m26,incisor_origin,Incisor origin (found by Incisor),73,26.55,71,0,1,1,100.0,1.37,594.24,12.111,14.502
+m26,doppler_origin,Doppler origin (found by Doppler),232,84.36,231,0,1,0,100.0,0.43,566.53,8.136,13.251
+m26,incisor,  of which Incisor only,43,15.64,42,0,0,1,0.0,0.0,538.89,13.006,13.113
+m26,both,  of which both detectors,30,10.91,29,0,1,0,100.0,3.33,703.795,9.397,15.533
+m26,doppler,  of which Doppler only,202,73.45,202,0,0,0,0.0,0.0,551.64,7.949,12.956
+m26,TOTAL,every event,275,100.0,273,0,1,1,100.0,0.36,562.35,8.665,13.234
+m28,incisor_origin,Incisor origin (found by Incisor),269,61.28,210,21,34,4,60.71,12.64,840.69,8.785,19.567
+m28,doppler_origin,Doppler origin (found by Doppler),277,63.1,180,40,54,3,96.43,19.49,1062.0,7.599,22.64
+m28,incisor,  of which Incisor only,162,36.9,155,4,2,1,3.57,1.23,652.695,9.921,16.47
+m28,both,  of which both detectors,107,24.37,55,17,32,3,57.14,29.91,1136.96,7.322,25.046
+m28,doppler,  of which Doppler only,170,38.72,125,23,22,0,39.29,12.94,1018.56,7.846,21.859
+m28,TOTAL,every event,439,100.0,335,44,56,4,100.0,12.76,946.92,8.324,20.397
+m3,incisor_origin,Incisor origin (found by Incisor),60,33.15,47,9,4,0,57.14,6.67,283.3,8.873,18.276
+m3,doppler_origin,Doppler origin (found by Doppler),149,82.32,119,22,7,1,100.0,4.7,313.0,7.015,18.69
+m3,incisor,  of which Incisor only,32,17.68,32,0,0,0,0.0,0.0,244.105,9.419,13.707
+m3,both,  of which both detectors,28,15.47,15,9,4,0,57.14,14.29,376.8,6.489,22.904
+m3,doppler,  of which Doppler only,121,66.85,104,13,3,1,42.86,2.48,301.04,7.022,17.709
+m3,TOTAL,every event,181,100.0,151,22,7,1,100.0,3.87,294.18,7.233,17.709
+m33,incisor_origin,Incisor origin (found by Incisor),128,58.18,127,0,0,1,0.0,0.0,305.175,11.143,10.78
+m33,doppler_origin,Doppler origin (found by Doppler),143,65.0,140,1,0,2,0.0,0.0,276.17,8.914,10.828
+m33,incisor,  of which Incisor only,77,35.0,77,0,0,0,0.0,0.0,273.96,11.343,11.308
+m33,both,  of which both detectors,51,23.18,50,0,0,1,0.0,0.0,339.68,11.081,10.55
+m33,doppler,  of which Doppler only,92,41.82,90,1,0,1,0.0,0.0,247.72,8.041,11.139
+m33,TOTAL,every event,220,100.0,217,1,0,2,0.0,0.0,276.16,9.546,11.047
+m34,incisor_origin,Incisor origin (found by Incisor),147,70.33,125,9,10,3,90.91,6.8,660.51,9.748,17.15
+m34,doppler_origin,Doppler origin (found by Doppler),117,55.98,94,10,10,3,90.91,8.55,722.89,8.539,20.09
+m34,incisor,  of which Incisor only,92,44.02,88,2,1,1,9.09,1.09,604.18,10.515,15.668
+m34,both,  of which both detectors,55,26.32,37,7,9,2,81.82,16.36,899.14,8.811,21.423
+m34,doppler,  of which Doppler only,62,29.67,57,3,1,1,9.09,1.61,643.355,8.141,19.171
+m34,TOTAL,every event,209,100.0,182,12,11,4,100.0,5.26,655.3,9.436,17.763
+m5,incisor_origin,Incisor origin (found by Incisor),731,97.6,671,37,22,1,100.0,3.01,932.25,10.92,17.223
+m5,doppler_origin,Doppler origin (found by Doppler),211,28.17,163,28,19,1,86.36,9.0,1271.39,9.523,20.652
+m5,incisor,  of which Incisor only,538,71.83,526,9,3,0,13.64,0.56,852.385,11.784,16.355
+m5,both,  of which both detectors,193,25.77,145,28,19,1,86.36,9.84,1295.91,9.574,21.238
+m5,doppler,  of which Doppler only,18,2.4,18,0,0,0,0.0,0.0,844.94,8.884,19.86
+m5,TOTAL,every event,749,100.0,689,37,22,1,100.0,2.94,932.13,10.848,17.245
+m51,incisor_origin,Incisor origin (found by Incisor),4,80.0,4,0,0,0,0.0,0.0,249.49,9.232,11.665
+m51,doppler_origin,Doppler origin (found by Doppler),3,60.0,3,0,0,0,0.0,0.0,370.41,9.22,15.87
+m51,incisor,  of which Incisor only,2,40.0,2,0,0,0,0.0,0.0,212.44,11.125,9.142
+m51,both,  of which both detectors,2,40.0,2,0,0,0,0.0,0.0,306.895,7.415,15.187
+m51,doppler,  of which Doppler only,1,20.0,1,0,0,0,0.0,0.0,664.11,14.334,15.87
+m51,TOTAL,every event,5,100.0,5,0,0,0,0.0,0.0,255.6,9.245,14.146
+m59,incisor_origin,Incisor origin (found by Incisor),363,72.89,358,2,0,3,0.0,0.0,799.35,11.159,14.458
+m59,doppler_origin,Doppler origin (found by Doppler),301,60.44,298,2,0,1,0.0,0.0,864.44,10.123,14.302
+m59,incisor,  of which Incisor only,197,39.56,194,0,0,3,0.0,0.0,696.66,11.597,13.969
+m59,both,  of which both detectors,166,33.33,164,2,0,0,0.0,0.0,978.41,10.741,15.014
+m59,doppler,  of which Doppler only,135,27.11,134,0,0,1,0.0,0.0,745.62,9.042,13.295
+m59,TOTAL,every event,498,100.0,492,2,0,4,0.0,0.0,784.085,10.658,14.153
+m6,incisor_origin,Incisor origin (found by Incisor),169,82.44,167,1,1,0,100.0,0.59,837.51,8.131,12.954
+m6,doppler_origin,Doppler origin (found by Doppler),95,46.34,95,0,0,0,0.0,0.0,880.54,7.156,14.461
+m6,incisor,  of which Incisor only,110,53.66,108,1,1,0,100.0,0.91,768.69,8.898,12.049
+m6,both,  of which both detectors,59,28.78,59,0,0,0,0.0,0.0,1143.43,6.805,17.038
+m6,doppler,  of which Doppler only,36,17.56,36,0,0,0,0.0,0.0,694.735,7.234,12.327
+m6,TOTAL,every event,205,100.0,203,1,1,0,100.0,0.49,812.51,8.011,12.889
+m60,incisor_origin,Incisor origin (found by Incisor),489,86.55,486,3,0,0,0.0,0.0,1015.0,9.665,14.392
+m60,doppler_origin,Doppler origin (found by Doppler),270,47.79,267,3,0,0,0.0,0.0,1080.55,8.633,15.092
+m60,incisor,  of which Incisor only,295,52.21,295,0,0,0,0.0,0.0,940.17,10.197,13.829
+m60,both,  of which both detectors,194,34.34,191,3,0,0,0.0,0.0,1174.075,8.995,15.571
+m60,doppler,  of which Doppler only,76,13.45,76,0,0,0,0.0,0.0,861.875,7.415,14.306
+m60,TOTAL,every event,565,100.0,562,3,0,0,0.0,0.0,996.83,9.244,14.382
+m61,incisor_origin,Incisor origin (found by Incisor),113,59.16,111,0,0,2,0.0,0.0,568.83,9.053,11.891
+m61,doppler_origin,Doppler origin (found by Doppler),110,57.59,110,0,0,0,0.0,0.0,521.88,9.241,12.631
+m61,incisor,  of which Incisor only,81,42.41,79,0,0,2,0.0,0.0,519.41,9.841,11.192
+m61,both,  of which both detectors,32,16.75,32,0,0,0,0.0,0.0,687.27,7.297,15.473
+m61,doppler,  of which Doppler only,78,40.84,78,0,0,0,0.0,0.0,438.17,9.737,12.265
+m61,TOTAL,every event,191,100.0,189,0,0,2,0.0,0.0,519.41,9.607,11.932
+m7,incisor_origin,Incisor origin (found by Incisor),61,48.8,61,0,0,0,0.0,0.0,394.74,13.603,5.136
+m7,doppler_origin,Doppler origin (found by Doppler),90,72.0,90,0,0,0,0.0,0.0,419.13,10.186,5.603
+m7,incisor,  of which Incisor only,35,28.0,35,0,0,0,0.0,0.0,371.25,14.762,4.3
+m7,both,  of which both detectors,26,20.8,26,0,0,0,0.0,0.0,478.825,12.514,6.415
+m7,doppler,  of which Doppler only,64,51.2,64,0,0,0,0.0,0.0,416.31,9.41,5.533
+m7,TOTAL,every event,125,100.0,125,0,0,0,0.0,0.0,407.81,11.646,5.413
+m8,incisor_origin,Incisor origin (found by Incisor),218,59.89,218,0,0,0,0.0,0.0,665.425,9.874,10.138
+m8,doppler_origin,Doppler origin (found by Doppler),193,53.02,192,0,0,1,0.0,0.0,569.07,8.221,9.382
+m8,incisor,  of which Incisor only,171,46.98,171,0,0,0,0.0,0.0,623.25,10.165,9.895
+m8,both,  of which both detectors,47,12.91,47,0,0,0,0.0,0.0,743.41,9.278,11.235
+m8,doppler,  of which Doppler only,146,40.11,145,0,0,1,0.0,0.0,509.675,8.041,8.832
+m8,TOTAL,every event,364,100.0,363,0,0,1,0.0,0.0,605.56,9.158,9.591

@@ -30,6 +30,14 @@
   },
   "_keys": {
     "versions": {
+      "0e2e5753e19d": [
+        "set",
+        "2026-11-25T17:55:17.970003+00:00"
+      ],
+      "2bee02db7c34": [
+        "set",
+        "2026-11-25T17:55:17.970003+00:00"
+      ],
       "77c776c827f6": [
         "set",
         "2026-11-25T00:38:11.093741+00:00"
@@ -41,7 +49,7 @@
     }
   },
   "_shard": {
-    "at": "2026-11-25T00:38:11.093741+00:00",
+    "at": "2026-11-25T17:55:17.970003+00:00",
     "machine": "isabellas-macbook-air.lo-c6a7",
     "schema": 1
   },
@@ -3284,6 +3292,34 @@
           null
         ]
       ],
+      "v": 0
+    },
+    {
+      "at": "2026-11-24T20:16:58-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "unspecified": 303
+      },
+      "id": "0e2e5753e19d",
+      "imported": true,
+      "machine": "DESKTOP-NR2H5O7",
+      "n": 303,
+      "note": "Imported from Doppler (line length). 303 candidates, none decided yet.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-11-25T11:32:20-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "unspecified": 303
+      },
+      "id": "2bee02db7c34",
+      "imported": true,
+      "machine": "LCOM549913",
+      "n": 303,
+      "note": "Imported from Doppler (line length). 303 candidates, none decided yet.",
+      "snap_elsewhere": true,
       "v": 0
     }
   ]
