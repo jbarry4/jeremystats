@@ -1,0 +1,1105 @@
+{
+  "_at": {
+    "added": "2026-12-11T19:24:00.937185+00:00",
+    "by_label": "2026-12-11T19:24:00.937185+00:00",
+    "curation_label": "2026-12-11T19:24:00.937185+00:00",
+    "duration_s": "2026-12-11T19:24:00.937185+00:00",
+    "events": "2026-12-11T19:24:00.937185+00:00",
+    "gid": "2026-12-11T19:24:00.937185+00:00",
+    "id": "2026-12-11T19:24:00.937185+00:00",
+    "label_names": "2026-12-11T19:24:00.937185+00:00",
+    "mouse": "2026-12-11T19:24:00.937185+00:00",
+    "n": "2026-12-11T19:24:00.937185+00:00",
+    "name": "2026-12-11T19:24:00.937185+00:00",
+    "note": "2026-12-11T19:24:00.937185+00:00",
+    "parent": "2026-12-11T19:24:00.937185+00:00",
+    "project": "2026-12-11T19:24:00.937185+00:00",
+    "recording_start": "2026-12-11T19:24:00.937185+00:00",
+    "schema": "2026-12-11T19:24:00.937185+00:00",
+    "session": "2026-12-11T19:24:00.937185+00:00",
+    "session_key": "2026-12-11T19:24:00.937185+00:00",
+    "session_label": "2026-12-11T19:24:00.937185+00:00",
+    "session_loose_key": "2026-12-11T19:24:00.937185+00:00",
+    "session_path": "2026-12-11T19:24:00.937185+00:00",
+    "source": "2026-12-11T19:24:00.937185+00:00",
+    "specified": "2026-12-11T19:24:00.937185+00:00",
+    "type": "2026-12-11T19:24:00.937185+00:00",
+    "type_name": "2026-12-11T19:24:00.937185+00:00",
+    "units": "2026-12-11T19:24:00.937185+00:00",
+    "version": "2026-12-11T19:24:00.937185+00:00"
+  },
+  "_keys": {
+    "versions": {
+      "45fdb411bb17": [
+        "set",
+        "2026-12-11T19:24:06.535658+00:00"
+      ],
+      "7beaea42dd04": [
+        "set",
+        "2026-12-11T19:24:06.535658+00:00"
+      ],
+      "95e8a6c0fb1b": [
+        "set",
+        "2026-12-11T19:24:00.937185+00:00"
+      ]
+    }
+  },
+  "_shard": {
+    "at": "2026-12-11T19:24:06.535658+00:00",
+    "machine": "lcom549913-e62b",
+    "schema": 1
+  },
+  "added": {
+    "at": "2026-12-11T14:24:00-05:00",
+    "by": "Maddie Massad",
+    "machine": "LCOM549913"
+  },
+  "by_label": {
+    "unspecified": 50
+  },
+  "curation_label": null,
+  "duration_s": 1261.73866666667,
+  "events": [
+    {
+      "amplitude": 49.436,
+      "channel": 10,
+      "end": 28.400989,
+      "start": 28.249989
+    },
+    {
+      "amplitude": 69.045,
+      "channel": 2,
+      "end": 45.446482,
+      "start": 45.055982
+    },
+    {
+      "amplitude": 72.45,
+      "channel": 4,
+      "end": 59.267976,
+      "start": 59.178976
+    },
+    {
+      "amplitude": 52.882,
+      "channel": 6,
+      "end": 67.311973,
+      "start": 67.310473
+    },
+    {
+      "amplitude": 54.988,
+      "channel": 4,
+      "end": 99.90046,
+      "start": 99.76996
+    },
+    {
+      "amplitude": 68.347,
+      "channel": 2,
+      "end": 105.267958,
+      "start": 105.258458
+    },
+    {
+      "amplitude": 65.83,
+      "channel": 2,
+      "end": 119.203452,
+      "start": 119.113952
+    },
+    {
+      "amplitude": 69.941,
+      "channel": 4,
+      "end": 128.047449,
+      "start": 127.855949
+    },
+    {
+      "amplitude": 60.458,
+      "channel": 60,
+      "end": 141.533443,
+      "start": 141.209443
+    },
+    {
+      "amplitude": 94.382,
+      "channel": 2,
+      "end": 150.41244,
+      "start": 150.35794
+    },
+    {
+      "amplitude": 60.941,
+      "channel": 6,
+      "end": 168.927932,
+      "start": 168.882932
+    },
+    {
+      "amplitude": 90.756,
+      "channel": 4,
+      "end": 216.369413,
+      "start": 215.926413
+    },
+    {
+      "amplitude": 53.302,
+      "channel": 6,
+      "end": 236.726905,
+      "start": 236.617905
+    },
+    {
+      "amplitude": 48.538,
+      "channel": 4,
+      "end": 249.7344,
+      "start": 249.6239
+    },
+    {
+      "amplitude": 72.143,
+      "channel": 6,
+      "end": 271.309891,
+      "start": 271.303891
+    },
+    {
+      "amplitude": 64.274,
+      "channel": 4,
+      "end": 327.750868,
+      "start": 327.410368
+    },
+    {
+      "amplitude": 49.59,
+      "channel": 2,
+      "end": 365.463353,
+      "start": 365.336353
+    },
+    {
+      "amplitude": 61.301,
+      "channel": 2,
+      "end": 393.231842,
+      "start": 393.223842
+    },
+    {
+      "amplitude": 52.605,
+      "channel": 6,
+      "end": 413.263334,
+      "start": 412.700834
+    },
+    {
+      "amplitude": 50.434,
+      "channel": 4,
+      "end": 439.629823,
+      "start": 439.623323
+    },
+    {
+      "amplitude": 50.185,
+      "channel": 4,
+      "end": 457.139316,
+      "start": 456.915316
+    },
+    {
+      "amplitude": 130.391,
+      "channel": 2,
+      "end": 460.533315,
+      "start": 459.965815
+    },
+    {
+      "amplitude": 59.614,
+      "channel": 4,
+      "end": 507.051296,
+      "start": 506.893796
+    },
+    {
+      "amplitude": 72.005,
+      "channel": 8,
+      "end": 514.463793,
+      "start": 514.155293
+    },
+    {
+      "amplitude": 50.136,
+      "channel": 4,
+      "end": 629.431247,
+      "start": 629.293247
+    },
+    {
+      "amplitude": 71.27,
+      "channel": 4,
+      "end": 632.929746,
+      "start": 632.806246
+    },
+    {
+      "amplitude": 61.99,
+      "channel": 64,
+      "end": 645.386741,
+      "start": 645.377741
+    },
+    {
+      "amplitude": 72.407,
+      "channel": 4,
+      "end": 646.26324,
+      "start": 646.14874
+    },
+    {
+      "amplitude": 104.729,
+      "channel": 2,
+      "end": 651.005238,
+      "start": 650.379739
+    },
+    {
+      "amplitude": 58.235,
+      "channel": 2,
+      "end": 672.56223,
+      "start": 672.49073
+    },
+    {
+      "amplitude": 71.954,
+      "channel": 10,
+      "end": 737.070704,
+      "start": 737.066704
+    },
+    {
+      "amplitude": 70.873,
+      "channel": 4,
+      "end": 738.565203,
+      "start": 738.203703
+    },
+    {
+      "amplitude": 60.513,
+      "channel": 14,
+      "end": 756.896696,
+      "start": 756.843696
+    },
+    {
+      "amplitude": 72.402,
+      "channel": 4,
+      "end": 855.034656,
+      "start": 854.797657
+    },
+    {
+      "amplitude": 90.467,
+      "channel": 4,
+      "end": 858.439655,
+      "start": 858.107155
+    },
+    {
+      "amplitude": 48.101,
+      "channel": 6,
+      "end": 892.620141,
+      "start": 892.044142
+    },
+    {
+      "amplitude": 54.955,
+      "channel": 4,
+      "end": 906.693136,
+      "start": 906.648136
+    },
+    {
+      "amplitude": 53.447,
+      "channel": 4,
+      "end": 914.772632,
+      "start": 914.764132
+    },
+    {
+      "amplitude": 47.403,
+      "channel": 4,
+      "end": 915.825632,
+      "start": 915.804132
+    },
+    {
+      "amplitude": 52.568,
+      "channel": 4,
+      "end": 936.031624,
+      "start": 935.926624
+    },
+    {
+      "amplitude": 74.676,
+      "channel": 8,
+      "end": 941.058122,
+      "start": 940.965622
+    },
+    {
+      "amplitude": 61.79,
+      "channel": 2,
+      "end": 980.955606,
+      "start": 980.952106
+    },
+    {
+      "amplitude": 94.777,
+      "channel": 4,
+      "end": 993.163101,
+      "start": 992.790601
+    },
+    {
+      "amplitude": 65.736,
+      "channel": 2,
+      "end": 1033.143585,
+      "start": 1032.879585
+    },
+    {
+      "amplitude": 69.382,
+      "channel": 6,
+      "end": 1077.195067,
+      "start": 1076.548567
+    },
+    {
+      "amplitude": 42.893,
+      "channel": 10,
+      "end": 1151.996537,
+      "start": 1151.955537
+    },
+    {
+      "amplitude": 69.46,
+      "channel": 2,
+      "end": 1170.18353,
+      "start": 1169.53653
+    },
+    {
+      "amplitude": 79.169,
+      "channel": 12,
+      "end": 1172.487029,
+      "start": 1172.275029
+    },
+    {
+      "amplitude": 77.3,
+      "channel": 4,
+      "end": 1191.430521,
+      "start": 1191.239021
+    },
+    {
+      "amplitude": 65.157,
+      "channel": 2,
+      "end": 1204.538516,
+      "start": 1204.514016
+    }
+  ],
+  "gid": "s176f61a3c372",
+  "id": "6e469071270d",
+  "label_names": {},
+  "mouse": 11,
+  "n": 50,
+  "name": "KCNT1 m11 s6 2022-08-03  \u00b7  HIP  \u00b7  Doppler 20\u2013300 Hz",
+  "note": "Detected by Doppler on the VACC, Storm line length (validated on the PTEN hand-sorts). Validated on the PTEN hand-sorts (every confirmed P-spike caught). Decimated to 2000 Hz, common-average referenced per probe bank, detected on even channels, kept when 7 or more took part. Band-passed 20\u2013300 Hz after a 60 Hz notch. Line-length window 15 ms, threshold at the 99.9th percentile of the line-length values pooled over the 32 channels that were read (1 marked bad were not read at all, so they neither started events nor took part in the threshold). Each stamp is the largest deflection inside the detector\u2019s window, measured only on the channels that took part. Times are seconds from the start of the recording, converted from the joined signal through this recording\u2019s gap map. Channels CSC1 to CSC64 only (CSC65 to CSC128 not read). Detected on the 32 even channels: CSC2, CSC4, CSC6, CSC8, CSC10, CSC12, CSC14, CSC16, CSC18, CSC20, CSC22, CSC24, CSC26, CSC28, CSC30, CSC32, CSC34, CSC36, CSC38, CSC40, CSC42, CSC44, CSC46, CSC48, CSC50, CSC52, CSC54, CSC56, CSC58, CSC60, CSC62, CSC64. Read for the common reference only (31): CSC1, CSC3, CSC5, CSC7, CSC9, CSC11, CSC13, CSC15, CSC17, CSC19, CSC21, CSC23, CSC25, CSC27, CSC29, CSC31, CSC33, CSC35, CSC37, CSC39, CSC41, CSC43, CSC45, CSC47, CSC49, CSC51, CSC53, CSC55, CSC57, CSC61, CSC63. Marked bad and not read: CSC59.",
+  "parent": null,
+  "project": "KCNT1 Urethane",
+  "recording_start": "2022-08-03T20:45:57+00:00",
+  "schema": 1,
+  "session": 6,
+  "session_key": "m011_s006_2022-08-03_16-45-57",
+  "session_label": "KCNT1 m11 s6 2022-08-03  \u00b7  HIP",
+  "session_loose_key": null,
+  "session_path": "D:\\KCNT1\\urethane\\wt\\KCNTM11_wt\\kcnt1m11s6aug3\\2022-08-03_16-45-57",
+  "source": {
+    "detector": "LLspikedetector",
+    "file": null,
+    "parameters": {
+      "bad_channels": [
+        59
+      ],
+      "band": [
+        20.0,
+        300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": [
+        1,
+        64
+      ],
+      "channels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+        {
+          "index": 58,
+          "label": "CSC59",
+          "number": 59
+        }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "dd7f191c60a05406",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [
+        {
+          "index": 64,
+          "label": "CSC65",
+          "number": 65
+        },
+        {
+          "index": 65,
+          "label": "CSC66",
+          "number": 66
+        },
+        {
+          "index": 66,
+          "label": "CSC67",
+          "number": 67
+        },
+        {
+          "index": 67,
+          "label": "CSC68",
+          "number": 68
+        },
+        {
+          "index": 68,
+          "label": "CSC69",
+          "number": 69
+        },
+        {
+          "index": 69,
+          "label": "CSC70",
+          "number": 70
+        },
+        {
+          "index": 70,
+          "label": "CSC71",
+          "number": 71
+        },
+        {
+          "index": 71,
+          "label": "CSC72",
+          "number": 72
+        },
+        {
+          "index": 72,
+          "label": "CSC73",
+          "number": 73
+        },
+        {
+          "index": 73,
+          "label": "CSC74",
+          "number": 74
+        },
+        {
+          "index": 74,
+          "label": "CSC75",
+          "number": 75
+        },
+        {
+          "index": 75,
+          "label": "CSC76",
+          "number": 76
+        },
+        {
+          "index": 76,
+          "label": "CSC77",
+          "number": 77
+        },
+        {
+          "index": 77,
+          "label": "CSC78",
+          "number": 78
+        },
+        {
+          "index": 78,
+          "label": "CSC79",
+          "number": 79
+        },
+        {
+          "index": 79,
+          "label": "CSC80",
+          "number": 80
+        },
+        {
+          "index": 80,
+          "label": "CSC81",
+          "number": 81
+        },
+        {
+          "index": 81,
+          "label": "CSC82",
+          "number": 82
+        },
+        {
+          "index": 82,
+          "label": "CSC83",
+          "number": 83
+        },
+        {
+          "index": 83,
+          "label": "CSC84",
+          "number": 84
+        },
+        {
+          "index": 84,
+          "label": "CSC85",
+          "number": 85
+        },
+        {
+          "index": 85,
+          "label": "CSC86",
+          "number": 86
+        },
+        {
+          "index": 86,
+          "label": "CSC87",
+          "number": 87
+        },
+        {
+          "index": 87,
+          "label": "CSC88",
+          "number": 88
+        },
+        {
+          "index": 88,
+          "label": "CSC89",
+          "number": 89
+        },
+        {
+          "index": 89,
+          "label": "CSC90",
+          "number": 90
+        },
+        {
+          "index": 90,
+          "label": "CSC91",
+          "number": 91
+        },
+        {
+          "index": 91,
+          "label": "CSC92",
+          "number": 92
+        },
+        {
+          "index": 92,
+          "label": "CSC93",
+          "number": 93
+        },
+        {
+          "index": 93,
+          "label": "CSC94",
+          "number": 94
+        },
+        {
+          "index": 94,
+          "label": "CSC95",
+          "number": 95
+        },
+        {
+          "index": 95,
+          "label": "CSC96",
+          "number": 96
+        },
+        {
+          "index": 96,
+          "label": "CSC97",
+          "number": 97
+        },
+        {
+          "index": 97,
+          "label": "CSC98",
+          "number": 98
+        },
+        {
+          "index": 98,
+          "label": "CSC99",
+          "number": 99
+        },
+        {
+          "index": 99,
+          "label": "CSC100",
+          "number": 100
+        },
+        {
+          "index": 100,
+          "label": "CSC101",
+          "number": 101
+        },
+        {
+          "index": 101,
+          "label": "CSC102",
+          "number": 102
+        },
+        {
+          "index": 102,
+          "label": "CSC103",
+          "number": 103
+        },
+        {
+          "index": 103,
+          "label": "CSC104",
+          "number": 104
+        },
+        {
+          "index": 104,
+          "label": "CSC105",
+          "number": 105
+        },
+        {
+          "index": 105,
+          "label": "CSC106",
+          "number": 106
+        },
+        {
+          "index": 106,
+          "label": "CSC107",
+          "number": 107
+        },
+        {
+          "index": 107,
+          "label": "CSC108",
+          "number": 108
+        },
+        {
+          "index": 108,
+          "label": "CSC109",
+          "number": 109
+        },
+        {
+          "index": 109,
+          "label": "CSC110",
+          "number": 110
+        },
+        {
+          "index": 110,
+          "label": "CSC111",
+          "number": 111
+        },
+        {
+          "index": 111,
+          "label": "CSC112",
+          "number": 112
+        },
+        {
+          "index": 112,
+          "label": "CSC113",
+          "number": 113
+        },
+        {
+          "index": 113,
+          "label": "CSC114",
+          "number": 114
+        },
+        {
+          "index": 114,
+          "label": "CSC115",
+          "number": 115
+        },
+        {
+          "index": 115,
+          "label": "CSC116",
+          "number": 116
+        },
+        {
+          "index": 116,
+          "label": "CSC117",
+          "number": 117
+        },
+        {
+          "index": 117,
+          "label": "CSC118",
+          "number": 118
+        },
+        {
+          "index": 118,
+          "label": "CSC119",
+          "number": 119
+        },
+        {
+          "index": 119,
+          "label": "CSC120",
+          "number": 120
+        },
+        {
+          "index": 120,
+          "label": "CSC121",
+          "number": 121
+        },
+        {
+          "index": 121,
+          "label": "CSC122",
+          "number": 122
+        },
+        {
+          "index": 122,
+          "label": "CSC123",
+          "number": 123
+        },
+        {
+          "index": 123,
+          "label": "CSC124",
+          "number": 124
+        },
+        {
+          "index": 124,
+          "label": "CSC125",
+          "number": 125
+        },
+        {
+          "index": 125,
+          "label": "CSC126",
+          "number": 126
+        },
+        {
+          "index": 126,
+          "label": "CSC127",
+          "number": 127
+        },
+        {
+          "index": 127,
+          "label": "CSC128",
+          "number": 128
+        }
+      ],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "region": "hip",
+      "run_key": "ec1eccc06afed6fb",
+      "stamp": "peak",
+      "threshold": 117.916367
+    },
+    "pipeline": "Doppler (line length)",
+    "run_id": null
+  },
+  "specified": false,
+  "type": "ied",
+  "type_name": "P-spike",
+  "units": "seconds relative to the start of the recording",
+  "version": 0,
+  "versions": [
+    {
+      "at": "2026-12-11T11:32:20-05:00",
+      "by": "Maddie Massad",
+      "by_label": {
+        "unspecified": 50
+      },
+      "id": "45fdb411bb17",
+      "imported": true,
+      "machine": "DESKTOP-4H65AI7",
+      "n": 50,
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-12-11T11:34:26-05:00",
+      "by": "Maddie Massad",
+      "by_label": {
+        "unspecified": 50
+      },
+      "id": "7beaea42dd04",
+      "imported": true,
+      "machine": "BarryLab",
+      "n": 50,
+      "note": "Imported from Doppler (line length). 50 candidates, none decided yet.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-12-11T14:24:00-05:00",
+      "by": "Maddie Massad",
+      "by_label": {
+        "unspecified": 50
+      },
+      "changed": 0,
+      "from_id": null,
+      "from_v": null,
+      "gained": 0,
+      "id": "95e8a6c0fb1b",
+      "imported": true,
+      "lost": 0,
+      "machine": "LCOM549913",
+      "moves": {},
+      "n": 50,
+      "note": "Imported from Doppler (line length). 50 candidates, none decided yet.",
+      "snap": [
+        [
+          28.249989,
+          null
+        ],
+        [
+          45.055982,
+          null
+        ],
+        [
+          59.178976,
+          null
+        ],
+        [
+          67.310473,
+          null
+        ],
+        [
+          99.76996,
+          null
+        ],
+        [
+          105.258458,
+          null
+        ],
+        [
+          119.113952,
+          null
+        ],
+        [
+          127.855949,
+          null
+        ],
+        [
+          141.209443,
+          null
+        ],
+        [
+          150.35794,
+          null
+        ],
+        [
+          168.882932,
+          null
+        ],
+        [
+          215.926413,
+          null
+        ],
+        [
+          236.617905,
+          null
+        ],
+        [
+          249.6239,
+          null
+        ],
+        [
+          271.303891,
+          null
+        ],
+        [
+          327.410368,
+          null
+        ],
+        [
+          365.336353,
+          null
+        ],
+        [
+          393.223842,
+          null
+        ],
+        [
+          412.700834,
+          null
+        ],
+        [
+          439.623323,
+          null
+        ],
+        [
+          456.915316,
+          null
+        ],
+        [
+          459.965815,
+          null
+        ],
+        [
+          506.893796,
+          null
+        ],
+        [
+          514.155293,
+          null
+        ],
+        [
+          629.293247,
+          null
+        ],
+        [
+          632.806246,
+          null
+        ],
+        [
+          645.377741,
+          null
+        ],
+        [
+          646.14874,
+          null
+        ],
+        [
+          650.379739,
+          null
+        ],
+        [
+          672.49073,
+          null
+        ],
+        [
+          737.066704,
+          null
+        ],
+        [
+          738.203703,
+          null
+        ],
+        [
+          756.843696,
+          null
+        ],
+        [
+          854.797657,
+          null
+        ],
+        [
+          858.107155,
+          null
+        ],
+        [
+          892.044142,
+          null
+        ],
+        [
+          906.648136,
+          null
+        ],
+        [
+          914.764132,
+          null
+        ],
+        [
+          915.804132,
+          null
+        ],
+        [
+          935.926624,
+          null
+        ],
+        [
+          940.965622,
+          null
+        ],
+        [
+          980.952106,
+          null
+        ],
+        [
+          992.790601,
+          null
+        ],
+        [
+          1032.879585,
+          null
+        ],
+        [
+          1076.548567,
+          null
+        ],
+        [
+          1151.955537,
+          null
+        ],
+        [
+          1169.53653,
+          null
+        ],
+        [
+          1172.275029,
+          null
+        ],
+        [
+          1191.239021,
+          null
+        ],
+        [
+          1204.514016,
+          null
+        ]
+      ],
+      "v": 0
+    }
+  ]
+}

@@ -1706,7 +1706,7 @@ BARRY.views.sessions = (function () {
         }
         setView('xplore');
         rememberOpen([s.path]);
-        BARRY.views.xplore.open(s.path);
+        BARRY.views.xplore.open(s.path, { browse: true });
       },
     }, [
       /* No selection for a recording that is only on the cluster.
@@ -3077,12 +3077,13 @@ BARRY.views.sessions = (function () {
     // server keeps one session resident at a time, so a burst of concurrent
     // opens just fights itself.
     let opened = 0;
+    const ids = [];
     for (const p of paths) {
-      const sess = await BARRY.views.xplore.open(p);
-      if (sess) opened += 1;
+      const sess = await BARRY.views.xplore.open(p, { browse: true, batch: true });
+      if (sess) { opened += 1; ids.push(sess.id); }
     }
-    // Give every opened recording a pane if the layout can hold them.
-    BARRY.views.xplore.fillPanes();
+    // Side by side if the person says so; tabs otherwise (xplore fillPanes).
+    BARRY.views.xplore.fillPanes(ids);
     renderTree();
     toast('Opened ' + opened + ' of ' + paths.length + ' session(s)',
           opened === paths.length ? 'ok' : 'err');
@@ -3111,13 +3112,15 @@ BARRY.views.sessions = (function () {
   async function restoreLast(paths) {
     const names = paths.map((p) => baseName(p));
     for (const p of paths) {
-      const sess = await BARRY.views.xplore.open(p);
+      const sess = await BARRY.views.xplore.open(p, { browse: true, batch: true });
       if (!sess) {
         toast('Could not reopen ' + baseName(p) + ' — it may be on a drive '
               + 'that is not mounted.', 'err', 8000);
       }
     }
-    if (BARRY.views.xplore.state.order.length > 1) BARRY.views.xplore.fillPanes();
+    /* As tabs, not side by side (2026-12-18). Filling the panes with every
+       recording left open last time was a comparison nobody asked for,
+       arriving in the background. */
     /* Only if they are not already there. Somebody who walked over to
        XploreFinder while this was loading gets the recording they were
        waiting for; somebody who stayed in the pipeline gets a line of text

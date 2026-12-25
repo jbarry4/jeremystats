@@ -324,8 +324,13 @@ function softMouseSyncCore_(importMap, opts) {
         report.matingKept.push(masterMouseId);
       }
 
-      // Update Genotypes dynamically
-      applyGenoData('YH', masterMouseId, yhVals, yhColors, yhStyles, dataIndex, importData.yh);
+      // Update Genotypes dynamically. A mouse SoftMouse has no genotype for
+      // yet (a new pup, not snipped) keeps what the sheet has; and YH is
+      // never written as N/A: every KCNT1 mouse has one, and the YH dropdown
+      // (WT, Het, Hom, Unknown) refuses N/A, which failed the whole sync
+      // on 2026-12-11 for the 1670s pups.
+      if (!importData.yh && !importData.pv && !importData.sst) { report.matched++; continue; }
+      if (importData.yh) applyGenoData('YH', masterMouseId, yhVals, yhColors, yhStyles, dataIndex, importData.yh);
       applyGenoData('PV', masterMouseId, pvVals, pvColors, pvStyles, dataIndex, importData.pv);
       applyGenoData('SST', masterMouseId, sstVals, sstColors, sstStyles, dataIndex, importData.sst);
 

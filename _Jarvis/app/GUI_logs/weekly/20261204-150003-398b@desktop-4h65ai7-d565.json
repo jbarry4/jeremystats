@@ -1,0 +1,209 @@
+{
+ "id": "20261204-150003-398b",
+ "shard": "desktop-4h65ai7-d565",
+ "machine": "Bluebarry",
+ "who": "Maddie Massad",
+ "at": "2026-12-04T15:00:03-05:00",
+ "since": "2026-11-27T15:00:03-05:00",
+ "until": "2026-12-04T15:00:03-05:00",
+ "status": "printed",
+ "numbers": {
+  "versions": 4,
+  "commits": 72,
+  "lines_added": 1378360,
+  "lines_removed": 673029,
+  "files": 2207,
+  "events_banked": 15414,
+  "entries_banked": 4,
+  "bank_versions": 44,
+  "calls_people": 947,
+  "calls_models": 0,
+  "recordings_new": 0,
+  "procedures": 0,
+  "people": 4,
+  "bench_people": 0
+ },
+ "code": {
+  "commits": 72,
+  "authors": {
+   "TheShanri": 21,
+   "SkylerDY": 21,
+   "maliajaff": 14,
+   "Shahriar Akhavan Tafti": 9,
+   "Rain Younger": 7
+  },
+  "areas": {
+   "elsewhere": {
+    "added": 1354786,
+    "removed": 671725,
+    "files": 2067
+   },
+   "the interface": {
+    "added": 8787,
+    "removed": 804,
+    "files": 97
+   },
+   "the scripts": {
+    "added": 9068,
+    "removed": 293,
+    "files": 22
+   },
+   "the server": {
+    "added": 5352,
+    "removed": 207,
+    "files": 19
+   },
+   "the notes and docs": {
+    "added": 367,
+    "removed": 0,
+    "files": 2
+   }
+  },
+  "files": 2207,
+  "added": 1378360,
+  "removed": 673029,
+  "records_changed": 639,
+  "uncommitted": 0
+ },
+ "versions": [
+  {
+   "v": "2026.11.27.1",
+   "day": "2026-11-27",
+   "title": "Sextant: where was the probe?"
+  },
+  {
+   "v": "2026.11.28.1",
+   "day": "2026-11-28",
+   "title": "Two writers of the end-of-day report no longer collide"
+  },
+  {
+   "v": "2026.11.28.2",
+   "day": "2026-11-28",
+   "title": "Sextant finds the hilus, starts at once, and plays theta"
+  },
+  {
+   "v": "2026.11.30.1",
+   "day": "2026-11-30",
+   "title": "A day Jarvis was closed at six still gets its error report"
+  }
+ ],
+ "data": {
+  "bank": {
+   "entries": 4,
+   "events": {
+    "rcbundle": 15414
+   },
+   "versions": 44,
+   "by": {
+    "Shahriar Tafti": 30,
+    "Rain Younger": 12,
+    "Angelina Woychosky": 2
+   }
+  },
+  "calls": {
+   "people": {
+    "Angelina Woychosky": 617,
+    "Maddie Massad": 330
+   },
+   "models": {},
+   "labels": {
+    "spike": 649,
+    "garbage": 228,
+    "flag": 70
+   },
+   "sets": 3,
+   "source": "this computer only"
+  },
+  "recordings": {},
+  "activity": {
+   "people": {
+    "Shahriar Tafti": 38,
+    "Maddie Massad": 10
+   },
+   "areas": {
+    "link": 17,
+    "client": 11,
+    "session": 6,
+    "events": 6,
+    "jarvis": 2,
+    "extraction": 1,
+    "profile": 1,
+    "curation": 1,
+    "mode": 1,
+    "window": 1,
+    "panning": 1
+   },
+   "actions": 48
+  },
+  "floss": {}
+ },
+ "bench": {
+  "events": [],
+  "colony": {
+   "alive": 80,
+   "roles": {
+    "Stock": 76,
+    "Mating": 4
+   }
+  },
+  "procedures": [
+   "Tail Snip #1",
+   "Inject",
+   "Active avoidance",
+   "Active avoidance #2",
+   "Headplate",
+   "H3 probe (L)",
+   "H3 probe (R)",
+   "H10 probe (L)",
+   "H10 probe (R)",
+   "H10 opto (L)",
+   "H10 opto (R)",
+   "Perfuse",
+   "Euthanize",
+   "Tail Snip #2",
+   "Hippocampus Sectioning",
+   "M2 Sectioning"
+  ],
+  "url": "https://docs.google.com/spreadsheets/d/1SDXG1GpRhkjq2aKri3n06nOuR8TGio9QuQsyN656ERo/edit#gid=1444923131",
+  "counts": {},
+  "leads": {}
+ },
+ "note": {
+  "headline": "A productive week: 4 versions of Jarvis shipped, 15,414 events banked, and 947 calls made by people.",
+  "summary": "Work went in on the code all week: 72 commits changed 2,051,389 lines across 2,207 files. The most recent changes: Two writers of the end-of-day report no longer collide; Sextant finds the hilus, starts at once, and plays theta; A day Jarvis was closed at six still gets its error report. The data grew alongside it, and every call in the curation sets is kept with who made it.",
+  "progress": [
+   "Sextant: where was the probe? (v2026.11.27.1).",
+   "Two writers of the end-of-day report no longer collide (v2026.11.28.1).",
+   "Sextant finds the hilus, starts at once, and plays theta (v2026.11.28.2).",
+   "A day Jarvis was closed at six still gets its error report (v2026.11.30.1)."
+  ],
+  "bench": [
+   "No dated procedures on the lab sheet this week.",
+   "The colony stands at 80 live mice."
+  ],
+  "data": [
+   "4 new bank entries, and 44 new versions of entries already banked.",
+   "Calls in the curation sets: 947 by people and 0 by models, across 3 sets."
+  ],
+  "next": [],
+  "watch": []
+ },
+ "writer": "Jarvis",
+ "why_plain": "Hater of AI could not finish: Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator.",
+ "run": {
+  "model": "sonnet",
+  "turns": 1,
+  "cost_usd": 0,
+  "seconds": 2.2
+ },
+ "emailed": [
+  {
+   "at": "2026-12-04T15:00:59-05:00",
+   "list": "lab",
+   "n": 4,
+   "ok": true,
+   "error": null,
+   "by": "Maddie Massad"
+  }
+ ]
+}

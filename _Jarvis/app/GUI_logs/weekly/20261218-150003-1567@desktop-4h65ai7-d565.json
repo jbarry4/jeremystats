@@ -1,0 +1,240 @@
+{
+ "id": "20261218-150003-1567",
+ "shard": "desktop-4h65ai7-d565",
+ "machine": "Bluebarry",
+ "who": "Maddie Massad",
+ "at": "2026-12-18T15:00:03-05:00",
+ "since": "2026-12-11T15:00:03-05:00",
+ "until": "2026-12-18T15:00:03-05:00",
+ "status": "printed",
+ "numbers": {
+  "versions": 8,
+  "commits": 0,
+  "lines_added": 0,
+  "lines_removed": 0,
+  "files": 0,
+  "events_banked": 0,
+  "entries_banked": 0,
+  "bank_versions": 0,
+  "calls_people": 199,
+  "calls_models": 0,
+  "recordings_new": 0,
+  "procedures": 5,
+  "people": 2,
+  "bench_people": 2
+ },
+ "code": {
+  "commits": 0,
+  "authors": {},
+  "areas": {},
+  "files": 0,
+  "added": 0,
+  "removed": 0,
+  "records_changed": 0,
+  "uncommitted": 57
+ },
+ "versions": [
+  {
+   "v": "2026.12.11.1",
+   "day": "2026-12-11",
+   "title": "The weekly report has a sanity check"
+  },
+  {
+   "v": "2026.12.12.1",
+   "day": "2026-12-12",
+   "title": "Save checks only the set's own events; stuck notes quote the server"
+  },
+  {
+   "v": "2026.12.14.1",
+   "day": "2026-12-14",
+   "title": "The colony report is its own email; the reports read the whole schedule"
+  },
+  {
+   "v": "2026.12.15.1",
+   "day": "2026-12-15",
+   "title": "A \"stuck\" note keeps what the server was doing"
+  },
+  {
+   "v": "2026.12.16.1",
+   "day": "2026-12-16",
+   "title": "The end-of-day report counts only real actions"
+  },
+  {
+   "v": "2026.12.18.1",
+   "day": "2026-12-18",
+   "title": "Every activity line reaches the shared database"
+  },
+  {
+   "v": "2026.12.18.2",
+   "day": "2026-12-18",
+   "title": "Xplorefinder: one recording at a time, the even channels first, and video that plays the traces"
+  },
+  {
+   "v": "2026.12.18.3",
+   "day": "2026-12-18",
+   "title": "The Confluence: a pooled spike never loses which detector found it"
+  }
+ ],
+ "data": {
+  "bank": {
+   "entries": 0,
+   "events": {},
+   "versions": 0,
+   "by": {}
+  },
+  "calls": {
+   "people": {
+    "Angelina Woychosky": 199
+   },
+   "models": {},
+   "labels": {
+    "garbage": 90,
+    "spike": 81,
+    "flag": 28
+   },
+   "sets": 1,
+   "source": "every computer (cloud)"
+  },
+  "recordings": {},
+  "activity": {
+   "people": {
+    "Maddie Massad": 297
+   },
+   "areas": {
+    "link": 49,
+    "session": 48,
+    "client": 44,
+    "events": 27,
+    "panes": 18,
+    "panel": 17,
+    "probe": 16,
+    "mode": 13,
+    "window": 10,
+    "channels": 10,
+    "registry": 7,
+    "strata": 6
+   },
+   "actions": 297
+  },
+  "floss": {}
+ },
+ "bench": {
+  "events": [
+   {
+    "day": "2026-12-17",
+    "what": "Perfuse",
+    "mouse": "1606",
+    "cage": "RETIRED",
+    "lead": "Sylvia",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-17",
+    "what": "Perfuse",
+    "mouse": "1609",
+    "cage": "RETIRED",
+    "lead": "Sylvia",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-18",
+    "what": "Active avoidance",
+    "mouse": "1654",
+    "cage": "CC-30817-1",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-18",
+    "what": "Active avoidance",
+    "mouse": "1666",
+    "cage": "CC-30797-3",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-18",
+    "what": "Active avoidance",
+    "mouse": "1672",
+    "cage": "CC-31637-2",
+    "lead": "Angelina",
+    "sessions": ""
+   }
+  ],
+  "colony": {
+   "alive": 86,
+   "roles": {
+    "Stock": 82,
+    "Mating": 4
+   }
+  },
+  "procedures": [
+   "Tail Snip #1",
+   "Inject",
+   "Active avoidance",
+   "Active avoidance #2",
+   "Headplate",
+   "H3 probe (L)",
+   "H3 probe (R)",
+   "H10 probe (L)",
+   "H10 probe (R)",
+   "H10 opto (L)",
+   "H10 opto (R)",
+   "Perfuse",
+   "Euthanize",
+   "Tail Snip #2",
+   "Hippocampus Sectioning",
+   "M2 Sectioning"
+  ],
+  "url": "https://docs.google.com/spreadsheets/d/1SDXG1GpRhkjq2aKri3n06nOuR8TGio9QuQsyN656ERo/edit#gid=1444923131",
+  "counts": {
+   "Active avoidance": 3,
+   "Perfuse": 2
+  },
+  "leads": {
+   "Angelina": 3,
+   "Sylvia": 2
+  }
+ },
+ "note": {
+  "headline": "A productive week: 8 versions of Jarvis shipped, 0 events banked, and 199 calls made by people.",
+  "summary": "Work went in on the code all week: 0 commits changed 0 lines across 0 files. The most recent changes: Every activity line reaches the shared database; Xplorefinder: one recording at a time, the even channels first, and video that plays the traces; The Confluence: a pooled spike never loses which detector found it. The data grew alongside it, and every call in the curation sets is kept with who made it.",
+  "progress": [
+   "The colony report is its own email; the reports read the whole schedule (v2026.12.14.1).",
+   "A \"stuck\" note keeps what the server was doing (v2026.12.15.1).",
+   "The end-of-day report counts only real actions (v2026.12.16.1).",
+   "Every activity line reaches the shared database (v2026.12.18.1).",
+   "Xplorefinder: one recording at a time, the even channels first, and video that plays the traces (v2026.12.18.2).",
+   "The Confluence: a pooled spike never loses which detector found it (v2026.12.18.3)."
+  ],
+  "bench": [
+   "Active avoidance: 3 entries, on 3 mice, led by Angelina.",
+   "Perfuse: 2 entries, on 2 mice, led by Sylvia.",
+   "The colony stands at 86 live mice."
+  ],
+  "data": [
+   "0 new bank entries, and 0 new versions of entries already banked.",
+   "Calls in the curation sets: 199 by people and 0 by models, across 1 sets."
+  ],
+  "next": [],
+  "watch": []
+ },
+ "writer": "Jarvis",
+ "why_plain": "Hater of AI could not finish: Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator.",
+ "run": {
+  "model": "sonnet",
+  "turns": 1,
+  "cost_usd": 0,
+  "seconds": 2.1
+ },
+ "emailed": [
+  {
+   "at": "2026-12-18T15:00:23-05:00",
+   "list": "lab",
+   "n": 6,
+   "ok": true,
+   "error": null,
+   "by": "Maddie Massad"
+  }
+ ]
+}

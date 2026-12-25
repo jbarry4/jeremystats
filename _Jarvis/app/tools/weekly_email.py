@@ -30,7 +30,7 @@ try:
 except Exception:                                        # noqa: BLE001
     pass
 
-from backend import (curation, device as devicemod, eventbank, people,  # noqa: E402
+from backend import (cloud as cloudmod, curation, device as devicemod, eventbank, people,  # noqa: E402
                      profile as profilemod, sessreg, shards, store, weekly)
 from backend.paths import LOGS_DIR  # noqa: E402
 
@@ -57,6 +57,8 @@ def wire():
     reg = sessreg.Registry(st)
     bank = eventbank.EventBank(LOGS_DIR, st)
     cur = curation.Curation(LOGS_DIR, st)
+    # Every computer's curation calls, not only this one's (weekly._calls).
+    cl = cloudmod.Cloud(LOGS_DIR, st)
 
     def machine():
         try:
@@ -66,7 +68,7 @@ def wire():
 
     weekly.HOOKS.update(who=lambda: (prof.effective() or {}).get("user"), machine=machine,
                         shard=shards.machine_id, reg=lambda: reg, bank=lambda: bank,
-                        curate=lambda: cur, is_test=people.is_test_name)
+                        curate=lambda: cur, cloud=lambda: cl, is_test=people.is_test_name)
 
 
 def main():

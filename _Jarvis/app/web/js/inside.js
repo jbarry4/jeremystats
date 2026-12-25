@@ -1752,6 +1752,51 @@
       slip.append(tbl);
       const bench = rep.bench || {};
       if (bench.error) slip.append(h('p', 'in-slip-note', 'The Lab Operations sheet could not be read this time.'));
+      // Updates, then Requires action (2026-12-11): what Jarvis did to the
+      // schedule, then everything a person has to do, in red, each with
+      // what to check (rep.actions, built by weekly.action_groups).
+      const up = (rep.upkeep || {}).jobs || [];
+      if (up.length) {
+        slip.append(h('div', 'in-slip-rule'));
+        slip.append(h('h5', null, 'Updates'));
+        up.forEach((j) => {
+          slip.append(h('div', 'in-slip-ck-title', j.name));
+          const ul = h('ul', 'in-slip-ck');
+          (j.did && j.did.length ? j.did : ['Nothing written this time (see Requires action).'])
+            .forEach((t) => ul.append(h('li', null, t)));
+          slip.append(ul);
+        });
+      }
+      const todo = rep.actions || [];
+      if (todo.length) {
+        const box = h('div', 'in-slip-act');
+        const n = todo.reduce((a, g) => a + g.items.length, 0);
+        const nn = todo.reduce((a, g) => a + g.items.filter((i) => i.new).length, 0);
+        box.append(h('h5', null, 'Requires action · ' + fmt(n) + ', ' + fmt(nn) + ' new'));
+        const src = (rep.checks || {}).sources || {};
+        const said = [src.schedule, src.vos, src.softmouse, src.netfiles].filter(Boolean).join('; ');
+        if (said) box.append(h('p', 'in-slip-note', said));
+        todo.forEach((g) => {
+          box.append(h('div', 'in-slip-ck-title', g.title + ' (' + g.items.length + ')'));
+          if (g.note) box.append(h('p', 'in-slip-note', g.note));
+          if (!g.items.length) { box.append(h('p', 'in-slip-note', 'Nothing to do.')); return; }
+          const ul = h('ul', 'in-slip-ck');
+          g.items.forEach((it) => {
+            const li = h('li');
+            if (it.new) li.append(h('span', 'in-slip-new', 'New'));
+            if (it.mouse) li.append(h('b', null, it.mouse + ' '));
+            li.append(document.createTextNode(it.text));
+            if (it.action) {
+              const d = h('div', 'in-slip-do');
+              d.append(h('b', null, 'Do: '), document.createTextNode(it.action));
+              li.append(d);
+            }
+            ul.append(li);
+          });
+          box.append(ul);
+        });
+        slip.append(h('div', 'in-slip-rule'), box);
+      }
       slip.append(h('div', 'in-slip-rule'));
       // Why Hater of AI did not write it, in the server's plain words for
       // the reader, not the engine's own message.

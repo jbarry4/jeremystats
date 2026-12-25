@@ -1,0 +1,1526 @@
+{
+ "variants": {
+  "base": {
+   "total": {
+    "n_inputs": 712,
+    "auc_pooled": 0.8862,
+    "auc_median_session": 0.9055,
+    "t1.0": {
+     "recall": 0.1266,
+     "garbage_through": 0,
+     "recall_median_session": 0.0953
+    },
+    "t0.99": {
+     "recall": 0.4929,
+     "garbage_through": 37,
+     "recall_median_session": 0.4959
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "auc": 0.8942,
+     "t1.0": {
+      "recall": 0.2342,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5053,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "auc": 0.9084,
+     "t1.0": {
+      "recall": 0.0403,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4864,
+      "garbage_through": 6
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "auc": 0.8986,
+     "t1.0": {
+      "recall": 0.0814,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.3659,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "auc": 0.981,
+     "t1.0": {
+      "recall": 0.4361,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.7838,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "auc": 0.8951,
+     "t1.0": {
+      "recall": 0.082,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.3959,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "auc": 0.9136,
+     "t1.0": {
+      "recall": 0.0056,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4665,
+      "garbage_through": 9
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "auc": 0.9269,
+     "t1.0": {
+      "recall": 0.1085,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5087,
+      "garbage_through": 2
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "auc": 0.942,
+     "t1.0": {
+      "recall": 0.1096,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.6606,
+      "garbage_through": 10
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "auc": 0.7939,
+     "t1.0": {
+      "recall": 0.0153,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0699,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "auc": 0.9027,
+     "t1.0": {
+      "recall": 0.1227,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5446,
+      "garbage_through": 8
+     }
+    }
+   ]
+  },
+  "+entropy": {
+   "total": {
+    "n_inputs": 760,
+    "auc_pooled": 0.8881,
+    "auc_median_session": 0.9061,
+    "t1.0": {
+     "recall": 0.1314,
+     "garbage_through": 1,
+     "recall_median_session": 0.0846
+    },
+    "t0.99": {
+     "recall": 0.4869,
+     "garbage_through": 33,
+     "recall_median_session": 0.4879
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "auc": 0.8986,
+     "t1.0": {
+      "recall": 0.1868,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5211,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "auc": 0.9081,
+     "t1.0": {
+      "recall": 0.0872,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.482,
+      "garbage_through": 6
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "auc": 0.9008,
+     "t1.0": {
+      "recall": 0.1596,
+      "garbage_through": 1
+     },
+     "t0.99": {
+      "recall": 0.3768,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "auc": 0.9831,
+     "t1.0": {
+      "recall": 0.4386,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.7629,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "auc": 0.8972,
+     "t1.0": {
+      "recall": 0.082,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.3864,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "auc": 0.9141,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4349,
+      "garbage_through": 5
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "auc": 0.9273,
+     "t1.0": {
+      "recall": 0.0586,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4938,
+      "garbage_through": 2
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "auc": 0.9429,
+     "t1.0": {
+      "recall": 0.1431,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.6728,
+      "garbage_through": 11
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "auc": 0.7989,
+     "t1.0": {
+      "recall": 0.0022,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0677,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "auc": 0.904,
+     "t1.0": {
+      "recall": 0.0483,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5316,
+      "garbage_through": 7
+     }
+    }
+   ]
+  },
+  "+pac": {
+   "total": {
+    "n_inputs": 720,
+    "auc_pooled": 0.8857,
+    "auc_median_session": 0.9058,
+    "t1.0": {
+     "recall": 0.1343,
+     "garbage_through": 1,
+     "recall_median_session": 0.0772
+    },
+    "t0.99": {
+     "recall": 0.4855,
+     "garbage_through": 40,
+     "recall_median_session": 0.4849
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "auc": 0.903,
+     "t1.0": {
+      "recall": 0.2842,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5053,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "auc": 0.9058,
+     "t1.0": {
+      "recall": 0.0273,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4722,
+      "garbage_through": 7
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "auc": 0.9017,
+     "t1.0": {
+      "recall": 0.0858,
+      "garbage_through": 1
+     },
+     "t0.99": {
+      "recall": 0.3496,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "auc": 0.9793,
+     "t1.0": {
+      "recall": 0.5,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.785,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "auc": 0.8949,
+     "t1.0": {
+      "recall": 0.1262,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.3849,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "auc": 0.9134,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.461,
+      "garbage_through": 8
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "auc": 0.9274,
+     "t1.0": {
+      "recall": 0.0686,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4975,
+      "garbage_through": 2
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "auc": 0.9428,
+     "t1.0": {
+      "recall": 0.1705,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.6606,
+      "garbage_through": 10
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "auc": 0.7904,
+     "t1.0": {
+      "recall": 0.0109,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0655,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "auc": 0.9057,
+     "t1.0": {
+      "recall": 0.0428,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5428,
+      "garbage_through": 10
+     }
+    }
+   ]
+  },
+  "+bandpower": {
+   "total": {
+    "n_inputs": 720,
+    "auc_pooled": 0.8854,
+    "auc_median_session": 0.9046,
+    "t1.0": {
+     "recall": 0.1407,
+     "garbage_through": 1,
+     "recall_median_session": 0.0794
+    },
+    "t0.99": {
+     "recall": 0.49,
+     "garbage_through": 35,
+     "recall_median_session": 0.4888
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "auc": 0.8967,
+     "t1.0": {
+      "recall": 0.2395,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5079,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "auc": 0.9073,
+     "t1.0": {
+      "recall": 0.0927,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4875,
+      "garbage_through": 5
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "auc": 0.9019,
+     "t1.0": {
+      "recall": 0.1216,
+      "garbage_through": 1
+     },
+     "t0.99": {
+      "recall": 0.367,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "auc": 0.9788,
+     "t1.0": {
+      "recall": 0.5086,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.785,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "auc": 0.8987,
+     "t1.0": {
+      "recall": 0.0662,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.388,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "auc": 0.9086,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4684,
+      "garbage_through": 9
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "auc": 0.9286,
+     "t1.0": {
+      "recall": 0.0424,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.49,
+      "garbage_through": 2
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "auc": 0.9415,
+     "t1.0": {
+      "recall": 0.2177,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.6682,
+      "garbage_through": 10
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "auc": 0.7964,
+     "t1.0": {
+      "recall": 0.0087,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0633,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "auc": 0.9001,
+     "t1.0": {
+      "recall": 0.0223,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5335,
+      "garbage_through": 7
+     }
+    }
+   ]
+  },
+  "+all": {
+   "total": {
+    "n_inputs": 776,
+    "auc_pooled": 0.8858,
+    "auc_median_session": 0.9062,
+    "t1.0": {
+     "recall": 0.1297,
+     "garbage_through": 1,
+     "recall_median_session": 0.0773
+    },
+    "t0.99": {
+     "recall": 0.4833,
+     "garbage_through": 30,
+     "recall_median_session": 0.4833
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "auc": 0.8886,
+     "t1.0": {
+      "recall": 0.2289,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5184,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "auc": 0.909,
+     "t1.0": {
+      "recall": 0.0698,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4286,
+      "garbage_through": 3
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "auc": 0.9022,
+     "t1.0": {
+      "recall": 0.0945,
+      "garbage_through": 1
+     },
+     "t0.99": {
+      "recall": 0.3659,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "auc": 0.9809,
+     "t1.0": {
+      "recall": 0.4779,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.7912,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "auc": 0.8981,
+     "t1.0": {
+      "recall": 0.0773,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.3975,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "auc": 0.9143,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4703,
+      "garbage_through": 8
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "auc": 0.9271,
+     "t1.0": {
+      "recall": 0.0773,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.4963,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "auc": 0.9432,
+     "t1.0": {
+      "recall": 0.1629,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.6499,
+      "garbage_through": 9
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "auc": 0.7882,
+     "t1.0": {
+      "recall": 0.0153,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0633,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "auc": 0.9035,
+     "t1.0": {
+      "recall": 0.0223,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.5353,
+      "garbage_through": 7
+     }
+    }
+   ]
+  },
+  "new only": {
+   "total": {
+    "n_inputs": 64,
+    "auc_pooled": 0.7914,
+    "auc_median_session": 0.7996,
+    "t1.0": {
+     "recall": 0.0023,
+     "garbage_through": 0,
+     "recall_median_session": 0.0
+    },
+    "t0.99": {
+     "recall": 0.0943,
+     "garbage_through": 21,
+     "recall_median_session": 0.0841
+    }
+   },
+   "sessions": [
+    {
+     "session": "KCNT1 m1603 s2 2026-06-24",
+     "auc": 0.7179,
+     "t1.0": {
+      "recall": 0.0026,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.1632,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m1604 s2 2026-06-29",
+     "auc": 0.806,
+     "t1.0": {
+      "recall": 0.0011,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.1439,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1606 s1 2026-08-04",
+     "auc": 0.7516,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0554,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1609 s1 2026-07-15",
+     "auc": 0.8474,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.1658,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m1619 s1 2026-08-18",
+     "auc": 0.7151,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0457,
+      "garbage_through": 2
+     }
+    },
+    {
+     "session": "KCNT1 m306 s1 2026-02-24",
+     "auc": 0.8245,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0799,
+      "garbage_through": 8
+     }
+    },
+    {
+     "session": "KCNT1 m526 s1 2026-03-26",
+     "auc": 0.8021,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0436,
+      "garbage_through": 1
+     }
+    },
+    {
+     "session": "KCNT1 m530 s1 2026-04-07",
+     "auc": 0.7995,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0883,
+      "garbage_through": 2
+     }
+    },
+    {
+     "session": "KCNT1 m531 s1 2026-07-22",
+     "auc": 0.6506,
+     "t1.0": {
+      "recall": 0.0,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.0066,
+      "garbage_through": 0
+     }
+    },
+    {
+     "session": "KCNT1 m576 s1 2026-07-23",
+     "auc": 0.7998,
+     "t1.0": {
+      "recall": 0.0242,
+      "garbage_through": 0
+     },
+     "t0.99": {
+      "recall": 0.1487,
+      "garbage_through": 5
+     }
+    }
+   ]
+  }
+ },
+ "seeds": {
+  "base": [
+   {
+    "n_inputs": 712,
+    "auc_pooled": 0.8862,
+    "auc_median_session": 0.9055,
+    "t1.0": {
+     "recall": 0.1266,
+     "garbage_through": 0,
+     "recall_median_session": 0.0953
+    },
+    "t0.99": {
+     "recall": 0.4929,
+     "garbage_through": 37,
+     "recall_median_session": 0.4959
+    }
+   },
+   {
+    "n_inputs": 712,
+    "auc_pooled": 0.8867,
+    "auc_median_session": 0.906,
+    "t1.0": {
+     "recall": 0.1176,
+     "garbage_through": 1,
+     "recall_median_session": 0.1102
+    },
+    "t0.99": {
+     "recall": 0.4858,
+     "garbage_through": 31,
+     "recall_median_session": 0.4881
+    }
+   },
+   {
+    "n_inputs": 712,
+    "auc_pooled": 0.8849,
+    "auc_median_session": 0.9049,
+    "t1.0": {
+     "recall": 0.1221,
+     "garbage_through": 1,
+     "recall_median_session": 0.0872
+    },
+    "t0.99": {
+     "recall": 0.4861,
+     "garbage_through": 29,
+     "recall_median_session": 0.4807
+    }
+   }
+  ],
+  "+entropy": [
+   {
+    "n_inputs": 760,
+    "auc_pooled": 0.8881,
+    "auc_median_session": 0.9061,
+    "t1.0": {
+     "recall": 0.1314,
+     "garbage_through": 1,
+     "recall_median_session": 0.0846
+    },
+    "t0.99": {
+     "recall": 0.4869,
+     "garbage_through": 33,
+     "recall_median_session": 0.4879
+    }
+   },
+   {
+    "n_inputs": 760,
+    "auc_pooled": 0.8833,
+    "auc_median_session": 0.9068,
+    "t1.0": {
+     "recall": 0.1267,
+     "garbage_through": 1,
+     "recall_median_session": 0.0871
+    },
+    "t0.99": {
+     "recall": 0.4816,
+     "garbage_through": 33,
+     "recall_median_session": 0.49
+    }
+   },
+   {
+    "n_inputs": 760,
+    "auc_pooled": 0.8879,
+    "auc_median_session": 0.907,
+    "t1.0": {
+     "recall": 0.1101,
+     "garbage_through": 1,
+     "recall_median_session": 0.0895
+    },
+    "t0.99": {
+     "recall": 0.4804,
+     "garbage_through": 30,
+     "recall_median_session": 0.4739
+    }
+   }
+  ]
+ },
+ "single": [
+  {
+   "family": "entropy",
+   "name": "higuchi_broad",
+   "auc_kcnt1": 0.7242,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5914,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_highgamma_peak",
+   "auc_kcnt1": 0.6964,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.533,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_broad_peak",
+   "auc_kcnt1": 0.6879,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5816,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "sampen_beta",
+   "auc_kcnt1": 0.6479,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.6255,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_highgamma_med",
+   "auc_kcnt1": 0.6427,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5778,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "apen_theta",
+   "auc_kcnt1": 0.6357,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5755,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_theta_med",
+   "auc_kcnt1": 0.6328,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5557,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_beta_peak",
+   "auc_kcnt1": 0.6308,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5225,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_comp_max",
+   "auc_kcnt1": 0.626,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5788,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_theta_peak",
+   "auc_kcnt1": 0.6242,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5595,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_mob_min",
+   "auc_kcnt1": 0.6191,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5709,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_broad_max",
+   "auc_kcnt1": 0.6188,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5061,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "apen_beta",
+   "auc_kcnt1": 0.6137,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5674,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_theta_peak",
+   "auc_kcnt1": 0.6085,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5085,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_theta_max",
+   "auc_kcnt1": 0.6079,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5757,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_broad_min",
+   "auc_kcnt1": 0.6031,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5933,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_highgamma_peak",
+   "auc_kcnt1": 0.6022,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5548,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_comp_med",
+   "auc_kcnt1": 0.5996,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5894,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "specent_min",
+   "auc_kcnt1": 0.5989,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5846,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_beta_med",
+   "auc_kcnt1": 0.5976,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5041,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_comp_peak",
+   "auc_kcnt1": 0.5963,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5897,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_highgamma_min",
+   "auc_kcnt1": 0.5919,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5345,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_highgamma_med",
+   "auc_kcnt1": 0.579,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5379,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "sampen_theta",
+   "auc_kcnt1": 0.5753,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5196,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "specent_peak",
+   "auc_kcnt1": 0.5742,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5308,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_lowgamma_peak",
+   "auc_kcnt1": 0.5731,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5817,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_lowgamma_med",
+   "auc_kcnt1": 0.5663,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5194,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_lowgamma_med",
+   "auc_kcnt1": 0.5663,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5256,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_lowgamma_max",
+   "auc_kcnt1": 0.5629,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5461,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_mob_peak",
+   "auc_kcnt1": 0.5619,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5116,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_mob_max",
+   "auc_kcnt1": 0.5561,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5114,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_beta_min",
+   "auc_kcnt1": 0.5557,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5513,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_theta_med",
+   "auc_kcnt1": 0.5541,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5144,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_highgamma_max",
+   "auc_kcnt1": 0.5506,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5214,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "sampen_lowgamma",
+   "auc_kcnt1": 0.5501,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5799,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "sampen_broad",
+   "auc_kcnt1": 0.5491,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.6469,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_mob_med",
+   "auc_kcnt1": 0.5476,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5186,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "specent_max",
+   "auc_kcnt1": 0.547,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5312,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "sampen_highgamma",
+   "auc_kcnt1": 0.5458,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5765,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_highgamma_peak",
+   "auc_kcnt1": 0.5451,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5917,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_beta_med",
+   "auc_kcnt1": 0.5448,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5089,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "hjorth_comp_min",
+   "auc_kcnt1": 0.5379,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.559,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_vs_surround_highgamma",
+   "auc_kcnt1": 0.5369,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5083,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "apen_broad",
+   "auc_kcnt1": 0.5355,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.634,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_lowgamma_max",
+   "auc_kcnt1": 0.5344,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5396,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_broad_med",
+   "auc_kcnt1": 0.5332,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5561,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "apen_lowgamma",
+   "auc_kcnt1": 0.5319,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5492,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_theta_min",
+   "auc_kcnt1": 0.5317,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.535,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_lowgamma_min",
+   "auc_kcnt1": 0.5294,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5084,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_highgamma_med",
+   "auc_kcnt1": 0.5276,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5651,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_lowgamma_med",
+   "auc_kcnt1": 0.5275,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5303,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_beta_peak",
+   "auc_kcnt1": 0.5244,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5169,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_beta_max",
+   "auc_kcnt1": 0.5229,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5165,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "specent_med",
+   "auc_kcnt1": 0.5208,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5175,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_lowgamma_peak",
+   "auc_kcnt1": 0.5176,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5291,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_highgamma_min",
+   "auc_kcnt1": 0.5175,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5343,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "apen_highgamma",
+   "auc_kcnt1": 0.5166,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5428,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_vs_surround_broad",
+   "auc_kcnt1": 0.5137,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5204,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_vs_surround_theta",
+   "auc_kcnt1": 0.5116,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5052,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_vs_surround_beta",
+   "auc_kcnt1": 0.5092,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5045,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "pac",
+   "name": "pac_theta_highgamma_max",
+   "auc_kcnt1": 0.5027,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5876,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_lowgamma_min",
+   "auc_kcnt1": 0.5021,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5124,
+   "dir_pten": "higher in spikes"
+  },
+  {
+   "family": "bandpower",
+   "name": "relpow_lowgamma_peak",
+   "auc_kcnt1": 0.5013,
+   "dir_kcnt1": "higher in garbage",
+   "auc_pten": 0.5496,
+   "dir_pten": "higher in garbage"
+  },
+  {
+   "family": "entropy",
+   "name": "pe_vs_surround_lowgamma",
+   "auc_kcnt1": 0.5,
+   "dir_kcnt1": "higher in spikes",
+   "auc_pten": 0.5069,
+   "dir_pten": "higher in spikes"
+  }
+ ],
+ "missing": {
+  "kcnt1": 0.0,
+  "pten": 0.0
+ },
+ "names": {
+  "entropy": [
+   "pe_broad_med",
+   "pe_broad_max",
+   "pe_broad_min",
+   "pe_broad_peak",
+   "pe_theta_med",
+   "pe_theta_max",
+   "pe_theta_min",
+   "pe_theta_peak",
+   "pe_beta_med",
+   "pe_beta_max",
+   "pe_beta_min",
+   "pe_beta_peak",
+   "pe_lowgamma_med",
+   "pe_lowgamma_max",
+   "pe_lowgamma_min",
+   "pe_lowgamma_peak",
+   "pe_highgamma_med",
+   "pe_highgamma_max",
+   "pe_highgamma_min",
+   "pe_highgamma_peak",
+   "specent_med",
+   "specent_max",
+   "specent_min",
+   "specent_peak",
+   "hjorth_mob_med",
+   "hjorth_mob_max",
+   "hjorth_mob_min",
+   "hjorth_mob_peak",
+   "hjorth_comp_med",
+   "hjorth_comp_max",
+   "hjorth_comp_min",
+   "hjorth_comp_peak",
+   "sampen_broad",
+   "sampen_theta",
+   "sampen_beta",
+   "sampen_lowgamma",
+   "sampen_highgamma",
+   "apen_broad",
+   "apen_theta",
+   "apen_beta",
+   "apen_lowgamma",
+   "apen_highgamma",
+   "higuchi_broad",
+   "pe_vs_surround_broad",
+   "pe_vs_surround_theta",
+   "pe_vs_surround_beta",
+   "pe_vs_surround_lowgamma",
+   "pe_vs_surround_highgamma"
+  ],
+  "pac": [
+   "pac_theta_lowgamma_med",
+   "pac_theta_lowgamma_max",
+   "pac_theta_lowgamma_min",
+   "pac_theta_lowgamma_peak",
+   "pac_theta_highgamma_med",
+   "pac_theta_highgamma_max",
+   "pac_theta_highgamma_min",
+   "pac_theta_highgamma_peak"
+  ],
+  "bandpower": [
+   "relpow_theta_peak",
+   "relpow_theta_med",
+   "relpow_beta_peak",
+   "relpow_beta_med",
+   "relpow_lowgamma_peak",
+   "relpow_lowgamma_med",
+   "relpow_highgamma_peak",
+   "relpow_highgamma_med"
+  ]
+ },
+ "best": "+entropy",
+ "minutes": 145.2
+}

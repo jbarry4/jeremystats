@@ -1199,6 +1199,16 @@ def record_activity(self, entries):
     if not entries:
         return 0
     prov = self.provenance()
+    # When this server wrote the line, to the microsecond (2026-12-18). The
+    # incremental cloud push (cloudsync.rows_activity) goes by this, not by
+    # `at`. `at` is when the thing happened, and the page stamps it: a
+    # sealed click-trail batch carries its first click, about a minute
+    # before it is written. A push that started inside that minute moved its
+    # cursor past `at`, so the line never went up. On 2026-12-17 one of
+    # Bluebarry's three batches stayed behind. `prov["at"]` is cut to the
+    # second, so it can also fall just behind a push that started earlier
+    # in the same second.
+    written = datetime.now(timezone.utc).isoformat()
     rows = []
     for e in entries:
         rows.append({
@@ -1212,6 +1222,7 @@ def record_activity(self, entries):
             "machine": prov["machine"],
             "shard": shards.machine_id(),
             "os": prov["os"],
+            "written": written,
         })
     # One day per call: a batch that straddles midnight goes to both files.
     total = 0
@@ -1223,8 +1234,13 @@ def record_activity(self, entries):
     return total
 
 
-def list_activity(self, limit=500, day=None, action=None, session_key=None):
+def list_activity(self, limit=500, day=None, action=None, session_key=None,
+                  trail=False):
+    """`trail` keeps the sealed click/keystroke batches (backend/trail.py),
+    which only the cloud push wants: to every reader they are noise."""
     def keep(rec):
+        if not trail and rec.get("action") == "trail.sealed":
+            return False
         if action and rec.get("action") != action:
             return False
         if session_key and (rec.get("session") or {}).get("key") != session_key:

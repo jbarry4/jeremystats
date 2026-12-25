@@ -1,0 +1,62 @@
+[     2 s] loading Jarvis
+[     3 s] inputs: 19 families
+[     4 s]   KCNT1 m1603 s2 2026-06-24        441 events (380 spike, 61 garbage)
+[     6 s]   KCNT1 m1604 s2 2026-06-29       1227 events (917 spike, 310 garbage)
+[     7 s]   KCNT1 m1606 s1 2026-08-04       1029 events (921 spike, 108 garbage)
+[     9 s]   KCNT1 m1609 s1 2026-07-15        860 events (814 spike, 46 garbage)
+[     9 s]   KCNT1 m1619 s1 2026-08-18       1015 events (634 spike, 381 garbage)
+[    10 s]   KCNT1 m306 s1 2026-02-24        1452 events (538 spike, 914 garbage)
+[    10 s]   KCNT1 m526 s1 2026-03-26        1353 events (802 spike, 551 garbage)
+[    11 s]   KCNT1 m530 s1 2026-04-07        1315 events (657 spike, 658 garbage)
+[    12 s]   KCNT1 m531 s1 2026-07-22         847 events (458 spike, 389 garbage)
+[    12 s]   KCNT1 m576 s1 2026-07-23        1360 events (538 spike, 822 garbage)
+[    30 s] 39 of 40 recordings already read
+[   439 s] read 1/1  PTEN m6 s4 2023-09-13            409 s
+[   456 s] PTEN: 40 recordings, 24390 events (15849 spike, 8541 garbage)
+[   456 s] A: one model on all of PTEN
+[   568 s]   held out KCNT1 m1603 s2 2026-06-24    set B  AUC 0.870  (76 s)
+[   697 s]   held out KCNT1 m1603 s2 2026-06-24    set C  AUC 0.894  (129 s)
+[   819 s]   held out KCNT1 m1603 s2 2026-06-24    set D  AUC 0.862  (122 s)
+[  1007 s]   held out KCNT1 m1603 s2 2026-06-24    set E  AUC 0.893  (188 s)
+[  1133 s]   held out KCNT1 m1604 s2 2026-06-29    set B  AUC 0.908  (125 s)
+[  1237 s]   held out KCNT1 m1604 s2 2026-06-29    set C  AUC 0.908  (105 s)
+[  1336 s]   held out KCNT1 m1604 s2 2026-06-29    set D  AUC 0.889  (98 s)
+[  1439 s]   held out KCNT1 m1604 s2 2026-06-29    set E  AUC 0.907  (104 s)
+[  1509 s]   held out KCNT1 m1606 s1 2026-08-04    set B  AUC 0.890  (69 s)
+[  1603 s]   held out KCNT1 m1606 s1 2026-08-04    set C  AUC 0.899  (95 s)
+[  1685 s]   held out KCNT1 m1606 s1 2026-08-04    set D  AUC 0.880  (82 s)
+[  1787 s]   held out KCNT1 m1606 s1 2026-08-04    set E  AUC 0.899  (102 s)
+[  1853 s]   held out KCNT1 m1609 s1 2026-07-15    set B  AUC 0.973  (66 s)
+[  1944 s]   held out KCNT1 m1609 s1 2026-07-15    set C  AUC 0.981  (91 s)
+[  2023 s]   held out KCNT1 m1609 s1 2026-07-15    set D  AUC 0.960  (79 s)
+[  2123 s]   held out KCNT1 m1609 s1 2026-07-15    set E  AUC 0.978  (99 s)
+[  2189 s]   held out KCNT1 m1619 s1 2026-08-18    set B  AUC 0.898  (66 s)
+[  2281 s]   held out KCNT1 m1619 s1 2026-08-18    set C  AUC 0.895  (92 s)
+[  2359 s]   held out KCNT1 m1619 s1 2026-08-18    set D  AUC 0.837  (78 s)
+[  2458 s]   held out KCNT1 m1619 s1 2026-08-18    set E  AUC 0.895  (100 s)
+[  2525 s]   held out KCNT1 m306 s1 2026-02-24     set B  AUC 0.919  (66 s)
+[  2616 s]   held out KCNT1 m306 s1 2026-02-24     set C  AUC 0.914  (91 s)
+[  2693 s]   held out KCNT1 m306 s1 2026-02-24     set D  AUC 0.856  (76 s)
+[  2793 s]   held out KCNT1 m306 s1 2026-02-24     set E  AUC 0.909  (100 s)
+[  2858 s]   held out KCNT1 m526 s1 2026-03-26     set B  AUC 0.920  (65 s)
+[  2950 s]   held out KCNT1 m526 s1 2026-03-26     set C  AUC 0.927  (92 s)
+[  3026 s]   held out KCNT1 m526 s1 2026-03-26     set D  AUC 0.912  (76 s)
+[  3125 s]   held out KCNT1 m526 s1 2026-03-26     set E  AUC 0.929  (99 s)
+[  3192 s]   held out KCNT1 m530 s1 2026-04-07     set B  AUC 0.941  (66 s)
+[  3282 s]   held out KCNT1 m530 s1 2026-04-07     set C  AUC 0.942  (90 s)
+[  3358 s]   held out KCNT1 m530 s1 2026-04-07     set D  AUC 0.941  (77 s)
+[  3458 s]   held out KCNT1 m530 s1 2026-04-07     set E  AUC 0.942  (100 s)
+[  3524 s]   held out KCNT1 m531 s1 2026-07-22     set B  AUC 0.758  (66 s)
+[  3615 s]   held out KCNT1 m531 s1 2026-07-22     set C  AUC 0.794  (92 s)
+[  3693 s]   held out KCNT1 m531 s1 2026-07-22     set D  AUC 0.650  (78 s)
+[  3793 s]   held out KCNT1 m531 s1 2026-07-22     set E  AUC 0.792  (100 s)
+[  3859 s]   held out KCNT1 m576 s1 2026-07-23     set B  AUC 0.896  (66 s)
+[  3951 s]   held out KCNT1 m576 s1 2026-07-23     set C  AUC 0.903  (92 s)
+[  4028 s]   held out KCNT1 m576 s1 2026-07-23     set D  AUC 0.887  (77 s)
+[  4129 s]   held out KCNT1 m576 s1 2026-07-23     set E  AUC 0.905  (101 s)
+[  4130 s] A  AUC 0.901 (median 0.902) | bar 1.0: 9.1% spikes, 1 garbage | bar 0.99: 53.6% spikes, 45 garbage
+[  4130 s] B  AUC 0.881 (median 0.903) | bar 1.0: 5.4% spikes, 0 garbage | bar 0.99: 44.1% spikes, 24 garbage
+[  4130 s] C  AUC 0.886 (median 0.905) | bar 1.0: 12.7% spikes, 0 garbage | bar 0.99: 49.3% spikes, 37 garbage
+[  4130 s] D  AUC 0.807 (median 0.883) | bar 1.0: 11.3% spikes, 0 garbage | bar 0.99: 41.8% spikes, 62 garbage
+[  4130 s] E  AUC 0.886 (median 0.906) | bar 1.0: 14.6% spikes, 1 garbage | bar 0.99: 49.2% spikes, 35 garbage
+[  4130 s] done

@@ -66,6 +66,14 @@ class FakeCloud:
             rows = [r for r in rows if r.get("label") != "unspecified"]
         return len(rows)
 
+    def select_all(self, table, query="", columns=None):
+        """The set's rows, as Save reads them back since 2026.12.12.1."""
+        rows = self.rows.get(table) or []
+        sid = query.split("set_id=eq.")[1].split("&")[0]
+        cols = [c for c in (columns or "").split(",") if c]
+        return [{c: r.get(c) for c in cols} if cols else dict(r)
+                for r in rows if r.get("set_id") == sid]
+
 
 def main():
     from backend import app as A                         # noqa: E402

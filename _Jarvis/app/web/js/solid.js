@@ -800,10 +800,20 @@ BARRY.solid = (function () {
   }
   function stuck(thing, words, ctx) {
     if (!arm.stuck || !once(thing)) return;
-    say(words, { level: 'warn' });
+    say(words, { level: 'warn', kind: 'stuck' });
     try { BARRY.debug.note('warn', 'stuck: ' + words); } catch (e) { /* early */ }
+    /* The feed lines it saw, without this file's own "has been waiting"
+       warnings: each record already is one. On Bluebarry on 12-14 (11:26)
+       the Root Canal tab filed 17 at once, and each took the warnings said
+       before it in place of the server's lines: the last kept 3 server
+       lines of its 20, and ten were cut at 4,000 characters. The page's
+       Stopped and Back lines stay. (2026.12.15.1) */
     let lines = [];
-    try { lines = BARRY.feed ? BARRY.feed.recent(20) : []; } catch (e) { /* none */ }
+    try {
+      lines = (BARRY.feed ? BARRY.feed.recent(60) : [])
+        .filter((l) => !(l.kind === 'stuck' && /^page[:#]/.test(l.key || '')))
+        .slice(-20);
+    } catch (e) { /* none */ }
     const view = BARRY.state.view || null;
     /* What it was (kind, route, ms) before the feed lines: the record is cut
        at 4000 characters, and with the lines first 27 of 268 lost it. */
@@ -864,10 +874,19 @@ BARRY.solid = (function () {
     }
     for (const n of Array.from(spinSince.keys())) if (!seen.has(n)) spinSince.delete(n);
   }
+  /* The server's newest line, for "the server last said". Not the VACC lane,
+     and not the page's own words: BARRY.feed.say keys those 'page:' or
+     'page#', and here they are this file's own stuck, Stopped and Back
+     lines. On Blackbarry on 12-10 (21:49Z) a spinner was filed a second
+     after three "waiting for the server" lines, and it quoted one of them
+     as what the server last said. (2026.12.12.1) */
   function lastLiveLine() {
     try {
       const r = BARRY.feed ? BARRY.feed.recent(20) : [];
-      for (let i = r.length - 1; i >= 0; i--) if (r[i].lane !== 'vacc') return r[i];
+      for (let i = r.length - 1; i >= 0; i--) {
+        if (r[i].lane === 'vacc' || /^page[:#]/.test(r[i].key || '')) continue;
+        return r[i];
+      }
     } catch (e) { /* none */ }
     return null;
   }

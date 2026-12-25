@@ -69,6 +69,17 @@ const getSet = (gid, k) => fetch('/api/curation/' + encodeURIComponent(gid) + '/
   head('the pieces, on their own');
 
   check('curKit is loaded', ev('!!(BARRY.curKit && BARRY.curKit.editNote)'));
+  // Prospector's flags are still to do: the Save sentence says them apart
+  // rather than "N of N decided ... Safe to leave" (2026-12-10).
+  const sw = String(ev('BARRY.curKit.savedWords({ confirmed: true, total: 1717,'
+     + ' decided: 674, ai_flags: 1043, at: new Date().toISOString() })'));
+  check('Save says Prospector’s flags are still to look at',
+        /674 of 1,717 decided, 1,043 of Prospector’s flags still to look at/
+          .test(sw), sw);
+  const sw0 = String(ev('BARRY.curKit.savedWords({ confirmed: true, total: 6,'
+     + ' decided: 6, at: new Date().toISOString() })'));
+  check('and nothing about flags when there are none',
+        !/Prospector/.test(sw0) && /6 of 6 decided/.test(sw0), sw0);
   // leaveAsk with nothing unconfirmed: no question at all.
   const quick = await ev('BARRY.curKit.leaveAsk({ dirty: false })');
   check('leaving with nothing unsaved asks nothing', quick === true && !modalUp());

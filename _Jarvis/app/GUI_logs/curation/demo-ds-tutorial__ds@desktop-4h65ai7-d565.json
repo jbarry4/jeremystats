@@ -15,12 +15,12 @@
     "labels": "2026-09-04T21:16:32.824118+00:00",
     "name": "2026-09-04T21:16:32.824118+00:00",
     "open": "2026-11-21T22:25:35.923893+00:00",
-    "opened_at": "2026-11-21T22:25:35.923893+00:00",
-    "opened_by": "2026-09-08T21:35:15.386841+00:00",
+    "opened_at": "2026-12-18T16:23:29.621328+00:00",
+    "opened_by": "2026-12-18T16:23:29.621328+00:00",
     "schema": "2026-09-04T21:16:32.824118+00:00",
     "session_label": "2026-09-04T21:16:32.824118+00:00",
     "source": "2026-09-04T21:16:32.824118+00:00",
-    "updated": "2026-11-21T22:25:51.932985+00:00"
+    "updated": "2026-12-18T16:23:29.621328+00:00"
   },
   "_keys": {
     "events": {
@@ -123,7 +123,7 @@
     }
   },
   "_shard": {
-    "at": "2026-11-21T22:25:51.932985+00:00",
+    "at": "2026-12-18T16:23:29.621328+00:00",
     "machine": "desktop-4h65ai7-d565",
     "schema": 1
   },
@@ -1339,8 +1339,8 @@
   ],
   "name": "DEMO m1 s1 (dentate spikes) (demo set)",
   "open": true,
-  "opened_at": "2026-11-21T17:25:35-0500",
-  "opened_by": "Shahriar Tafti",
+  "opened_at": "2026-12-18T11:23:29-0500",
+  "opened_by": "Maddie Massad",
   "schema": 1,
   "session_label": "DEMO m1 s1 (dentate spikes)",
   "source": {
@@ -1348,13 +1348,13 @@
     "note": "A made-up recording, so the Guide has something to show on a machine with no data mounted. Nothing here is real."
   },
   "updated": {
-    "app_version": "2026.11.21.1",
-    "at": "2026-11-21T17:25:51-05:00",
-    "commit": "d1ab8e63",
-    "email": "sakhava1@uvm.edu",
+    "app_version": "2026.12.18.1",
+    "at": "2026-12-18T11:23:29-05:00",
+    "commit": "2481aea3",
+    "email": "mmassad@uvm.edu",
     "host": "DESKTOP-4H65AI7",
     "machine": "Bluebarry",
     "os": "Windows",
-    "user": "Shahriar Tafti"
+    "user": "Maddie Massad"
   }
 }

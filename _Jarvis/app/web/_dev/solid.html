@@ -338,6 +338,104 @@ async function until(fn, ms) {
           acts.every((a) => a.url.startsWith('/api/activity')));
 
     say('');
+    say('=== a stuck spinner quotes the server, not the page ===');
+    /* 12-10, Blackbarry 21:49Z: three "waiting for the server" lines were
+       said in the feed, and a spinner filed a second later said "the server
+       last said: The Xplorefinder view has been waiting 32 s for the
+       server...", the page's own words. A server line, then the page's own
+       warning, then a spinner 40 s old: the record must quote the server
+       line. The clock is moved on by standing in for the frame's Date.now
+       for two synchronous scans, and put back at once. */
+    acts.length = 0;
+    const srvText = 'Harness server line ' + Date.now();
+    B.feed._ingest([{ id: 990201, at: Date.now() / 1000, lane: 'jarvis', kind: 'request',
+                      level: 'info', text: srvText, key: 'req:harness-spin',
+                      done: true, ms: null }]);
+    B.feed.say('The harness view has been waiting 32 s for the server (page words).',
+               { level: 'warn' });
+    const spinEl = D().createElement('div');
+    spinEl.id = 'solidHarnessSpin';
+    spinEl.className = 'loader';
+    spinEl.style.cssText = 'position:fixed;left:420px;top:600px;width:20px;height:20px;z-index:50';
+    D().body.appendChild(spinEl);
+    made.push(spinEl);
+    const realNow = FW.Date.now;
+    B.solid._arm({ stuck: true });
+    try {
+      B.solid._scan();
+      FW.Date.now = () => realNow.call(FW.Date) + 40000;
+      B.solid._scan();
+    } finally {
+      FW.Date.now = realNow;
+      B.solid._arm({ stuck: false });
+    }
+    spinEl.remove();
+    const spinRec = acts.map((a) => {
+      try { return JSON.parse(a.body).entries[0].detail; } catch (e) { return null; }
+    }).find((d) => d && d.where === 'stuck' && d.detail.indexOf('solidHarnessSpin') >= 0);
+    check('a spinner 40 s old with nothing behind it is filed', !!spinRec,
+          acts.length + ' activity posts');
+    check('it quotes the server\'s line', !!spinRec
+          && spinRec.message.indexOf('the server last said: ' + srvText) >= 0,
+          spinRec && spinRec.message);
+    check('not the page\'s own warning', !!spinRec
+          && spinRec.message.indexOf('page words') < 0, spinRec && spinRec.message);
+
+    say('');
+    say('=== a stuck record\'s lines are not the page\'s own warnings ===');
+    /* 12-14, Bluebarry 11:26: the Root Canal tab filed 17 records in one
+       scan, and each record's feed lines held the warnings the scan had
+       just said in place of the server's: the last kept 3 server lines of
+       its 20. Three spinners 40 s old in one scan: no record may carry a
+       warning a record was filed for. A server line and the page's own
+       Stopped line must stay. */
+    acts.length = 0;
+    const srv2 = 'Harness server line two ' + Date.now();
+    B.feed._ingest([{ id: 990202, at: Date.now() / 1000, lane: 'jarvis', kind: 'request',
+                      level: 'info', text: srv2, key: 'req:harness-spin2',
+                      done: true, ms: null }]);
+    const stopText = 'Stopped "Harness" after 31 s (page line).';
+    B.feed.say(stopText, { level: 'warn' });
+    const spins3 = ['A', 'B', 'C'].map((s, i) => {
+      const n = D().createElement('div');
+      n.id = 'solidHarnessSpin' + s;
+      n.className = 'loader';
+      n.style.cssText = 'position:fixed;left:' + (420 + 30 * i)
+        + 'px;top:640px;width:20px;height:20px;z-index:50';
+      D().body.appendChild(n);
+      made.push(n);
+      return n;
+    });
+    const realNow2 = FW.Date.now;
+    B.solid._arm({ stuck: true });
+    try {
+      B.solid._scan();
+      FW.Date.now = () => realNow2.call(FW.Date) + 40000;
+      B.solid._scan();
+    } finally {
+      FW.Date.now = realNow2;
+      B.solid._arm({ stuck: false });
+    }
+    spins3.forEach((n) => n.remove());
+    const recs3 = acts.map((a) => {
+      try { return JSON.parse(a.body).entries[0].detail; } catch (e) { return null; }
+    }).filter((d) => d && d.where === 'stuck' && /solidHarnessSpin[ABC]/.test(d.detail));
+    const said3 = new Set(recs3.map((d) => d.message));
+    const lines3 = recs3.map((d) => {
+      try { return JSON.parse(d.detail).lines || []; } catch (e) { return null; }
+    });
+    check('three spinners 40 s old are filed as three records', recs3.length === 3,
+          recs3.length + ' of ' + acts.length + ' activity posts');
+    check('each record\'s detail is whole JSON', lines3.every((ls) => Array.isArray(ls)));
+    const echoes = lines3.map((ls) => (ls || []).filter((l) => said3.has(l.text)).length);
+    check('no record carries a warning a record was filed for',
+          recs3.length === 3 && echoes.every((n) => n === 0), echoes.join(', '));
+    check('each still carries the server\'s line', recs3.length === 3
+          && lines3.every((ls) => (ls || []).some((l) => l.text === srv2)));
+    check('and the page\'s own Stopped line', recs3.length === 3
+          && lines3.every((ls) => (ls || []).some((l) => l.text === stopText)));
+
+    say('');
     say('=== the dock ===');
     /* VACC Mode off first: with it on, the dock opens on the VACC tab, so
        on a machine that keeps VACC Mode on every Activity check below read

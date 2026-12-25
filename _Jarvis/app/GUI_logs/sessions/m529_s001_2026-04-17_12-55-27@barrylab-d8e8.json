@@ -19,25 +19,37 @@
     "schema": "2026-11-05T18:08:40.432724+00:00",
     "session": "2026-11-05T18:08:40.432724+00:00",
     "start": "2026-11-05T18:08:40.432724+00:00",
-    "updated": "2026-11-20T20:27:11.336479+00:00",
-    "view_state": "2026-11-20T19:55:22.399533+00:00"
+    "updated": "2026-12-11T17:31:34.978888+00:00",
+    "view_state": "2026-11-24T23:22:23.605277+00:00"
   },
   "_keys": {
     "paths": {
       "Y:\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27": [
         "set",
         "2026-11-04T20:12:30.680589+00:00"
+      ],
+      "\\\\netfiles03.uvm.edu\\bigdata_jbarry\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27": [
+        "set",
+        "2026-11-27T23:03:43.196030+00:00"
+      ],
+      "vacc:s2fb7f4c1f676": [
+        "set",
+        "2026-11-27T23:03:43.196030+00:00"
       ]
     },
     "seen": {
       "barrylab-d8e8": [
         "set",
-        "2026-11-20T20:27:11.336479+00:00"
+        "2026-12-11T17:31:34.978888+00:00"
+      ],
+      "desktop-4h65ai7-d565": [
+        "set",
+        "2026-11-24T17:52:20.693052+00:00"
       ]
     }
   },
   "_shard": {
-    "at": "2026-11-20T20:27:11.336479+00:00",
+    "at": "2026-12-11T17:31:34.978888+00:00",
     "machine": "barrylab-d8e8",
     "schema": 1
   },
@@ -66,7 +78,9 @@
   "mouse": 529,
   "n_channels": 64,
   "paths": [
-    "Y:\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27"
+    "Y:\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27",
+    "vacc:s2fb7f4c1f676",
+    "\\\\netfiles03.uvm.edu\\bigdata_jbarry\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27"
   ],
   "project": "KCNT1",
   "project_source": "guessed",
@@ -74,8 +88,8 @@
   "schema": 1,
   "seen": {
     "barrylab-d8e8": {
-      "at": "2026-11-20T15:27:07-05:00",
-      "by": "Rain Younger",
+      "at": "2026-12-11T12:31:31-05:00",
+      "by": "Maddie Massad",
       "copies": {
         "Y:\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27": {
           "at": "2026-11-04T14:57:41-05:00",
@@ -88,19 +102,27 @@
       "path": "Y:\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27",
       "root": null,
       "scan": null
+    },
+    "desktop-4h65ai7-d565": {
+      "at": "2026-11-24T12:52:13-05:00",
+      "by": "Shahriar Tafti",
+      "machine": "Bluebarry",
+      "path": "\\\\netfiles03.uvm.edu\\bigdata_jbarry\\Jeremy3\\KCNT1\\Spring'26\\KCNT1_529\\KCNT1_m529_s1_apr17\\2026-04-17_12-55-27",
+      "root": null,
+      "scan": null
     }
   },
   "session": 1,
   "start": "2026-04-17T16:55:27+00:00",
   "updated": {
-    "app_version": "2026.11.19.3",
-    "at": "2026-11-20T15:27:11-05:00",
-    "commit": "d160a81c",
-    "email": "rain.younger@uvm.edu",
+    "app_version": "2026.12.10.1",
+    "at": "2026-12-11T12:31:34-05:00",
+    "commit": "2481aea3",
+    "email": "mmassad@uvm.edu",
     "host": "BarryLab",
     "machine": "Strawbarry",
     "os": "Windows",
-    "user": "Rain Younger"
+    "user": "Maddie Massad"
   },
   "view_state": {
     "channels": [
@@ -150,9 +172,9 @@
     "notch": 60,
     "probe": "h3",
     "spacing": 50,
-    "span": 0.5507068873606161,
+    "span": 1,
     "stft_mode": null,
-    "t0": 374.8334095563197,
+    "t0": 2388.3936814653184,
     "ylim": null
   }
 }

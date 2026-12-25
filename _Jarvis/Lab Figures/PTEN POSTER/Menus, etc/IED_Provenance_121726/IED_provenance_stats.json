@@ -1,0 +1,431 @@
+{
+ "n": {
+  "run": 5100,
+  "classed": 5097,
+  "with_origin": 5100
+ },
+ "detectors": {
+  "incisor": {
+   "n": 3564,
+   "pct_of_all": 69.92,
+   "alone": 2257,
+   "cross": 1307,
+   "by_class": {
+    "DS": 3285,
+    "BT": 139,
+    "IED": 120,
+    "far": 20
+   },
+   "cross_by_class": {
+    "DS": 1083,
+    "BT": 114,
+    "IED": 103,
+    "far": 7
+   }
+  },
+  "doppler": {
+   "n": 2840,
+   "pct_of_all": 55.72,
+   "alone": 1533,
+   "cross": 1307,
+   "by_class": {
+    "DS": 2531,
+    "BT": 160,
+    "IED": 137,
+    "far": 12
+   },
+   "cross_by_class": {
+    "DS": 1083,
+    "BT": 114,
+    "IED": 103,
+    "far": 7
+   }
+  }
+ },
+ "ied_detectability": {
+  "n_ied": 154,
+  "found_by_incisor": 120,
+  "pct": 77.9,
+  "ci95": [
+   70.9,
+   83.9
+  ],
+  "incisor_alone": 17,
+  "both": 103,
+  "doppler_alone": 34,
+  "found_by_doppler": 137,
+  "incisor_recall_of_doppler_ieds": {
+   "k": 103,
+   "n": 137,
+   "pct": 75.2,
+   "ci95": [
+    67.5,
+    81.8
+   ]
+  },
+  "test": "Jeffreys 95% interval on a binomial proportion",
+  "per_mouse": [
+   {
+    "lab": "m28",
+    "n_ied": 56,
+    "found_by_incisor": 34,
+    "pct": 60.7,
+    "lo": 47.6,
+    "hi": 72.7,
+    "incisor_alone": 2,
+    "both": 32,
+    "doppler_alone": 22
+   },
+   {
+    "lab": "m13",
+    "n_ied": 55,
+    "found_by_incisor": 47,
+    "pct": 85.5,
+    "lo": 74.4,
+    "hi": 92.9,
+    "incisor_alone": 10,
+    "both": 37,
+    "doppler_alone": 8
+   },
+   {
+    "lab": "m5",
+    "n_ied": 22,
+    "found_by_incisor": 22,
+    "pct": 100.0,
+    "lo": 89.3,
+    "hi": 100.0,
+    "incisor_alone": 3,
+    "both": 19,
+    "doppler_alone": 0
+   },
+   {
+    "lab": "m34",
+    "n_ied": 11,
+    "found_by_incisor": 10,
+    "pct": 90.9,
+    "lo": 64.7,
+    "hi": 99.0,
+    "incisor_alone": 1,
+    "both": 9,
+    "doppler_alone": 1
+   },
+   {
+    "lab": "m3",
+    "n_ied": 7,
+    "found_by_incisor": 4,
+    "pct": 57.1,
+    "lo": 23.5,
+    "hi": 86.1,
+    "incisor_alone": 0,
+    "both": 4,
+    "doppler_alone": 3
+   },
+   {
+    "lab": "m1",
+    "n_ied": 1,
+    "found_by_incisor": 1,
+    "pct": 100.0,
+    "lo": 14.7,
+    "hi": 100.0,
+    "incisor_alone": 0,
+    "both": 1,
+    "doppler_alone": 0
+   },
+   {
+    "lab": "m26",
+    "n_ied": 1,
+    "found_by_incisor": 1,
+    "pct": 100.0,
+    "lo": 14.7,
+    "hi": 100.0,
+    "incisor_alone": 0,
+    "both": 1,
+    "doppler_alone": 0
+   },
+   {
+    "lab": "m6",
+    "n_ied": 1,
+    "found_by_incisor": 1,
+    "pct": 100.0,
+    "lo": 14.7,
+    "hi": 100.0,
+    "incisor_alone": 1,
+    "both": 0,
+    "doppler_alone": 0
+   }
+  ],
+  "miss_vs_count": {
+   "test": "Spearman, per mouse: IED count vs % Incisor missed",
+   "rho": 0.5978565316465418,
+   "p": 0.1174928006740108,
+   "n_mice": 8
+  }
+ },
+ "missed_ieds": {
+  "amp": {
+   "measure": "Largest amplitude (uV)",
+   "test": "Mann-Whitney, both vs Doppler-only, IED class",
+   "both": {
+    "n": 103,
+    "median": 1369.25,
+    "q1": 1126.365,
+    "q3": 1605.54
+   },
+   "doppler_only": {
+    "n": 34,
+    "median": 1190.12,
+    "q1": 907.735,
+    "q3": 1363.9525
+   },
+   "U": 2301.0,
+   "p": 0.006178177749576813,
+   "rank_biserial": 0.31410622501427765
+  },
+  "hw": {
+   "measure": "Half-width (ms)",
+   "test": "Mann-Whitney, both vs Doppler-only, IED class",
+   "both": {
+    "n": 103,
+    "median": 6.935,
+    "q1": 6.141,
+    "q3": 8.092500000000001
+   },
+   "doppler_only": {
+    "n": 34,
+    "median": 6.9384999999999994,
+    "q1": 6.0329999999999995,
+    "q3": 8.99125
+   },
+   "U": 1694.5,
+   "p": 0.7802066924241807,
+   "rank_biserial": -0.032267275842375764
+  },
+  "hf": {
+   "measure": "Fast power (dB)",
+   "test": "Mann-Whitney, both vs Doppler-only, IED class",
+   "both": {
+    "n": 103,
+    "median": 31.976,
+    "q1": 29.4815,
+    "q3": 35.900499999999994
+   },
+   "doppler_only": {
+    "n": 34,
+    "median": 30.828,
+    "q1": 29.07075,
+    "q3": 31.90875
+   },
+   "U": 2131.0,
+   "p": 0.05861634260877654,
+   "rank_biserial": 0.21701884637350077
+  }
+ },
+ "amp": {
+  "measure": "Largest amplitude (uV)",
+  "test": "Kruskal-Wallis across the three origins; Mann-Whitney for each pair",
+  "kruskal_H": 771.9170601462029,
+  "kruskal_p": 2.4007124558340694e-168,
+  "by_origin": {
+   "incisor": {
+    "n": 2257,
+    "median": 753.64,
+    "q1": 546.95,
+    "q3": 958.3
+   },
+   "both": {
+    "n": 1307,
+    "median": 1042.5,
+    "q1": 708.9200000000001,
+    "q3": 1346.05
+   },
+   "doppler": {
+    "n": 1533,
+    "median": 546.49,
+    "q1": 366.4,
+    "q3": 808.73
+   }
+  },
+  "pairs": {
+   "incisor_vs_both": {
+    "U": 928668.0,
+    "p": 4.9081533925964385e-76,
+    "rank_biserial": -0.3703730195508389
+   },
+   "incisor_vs_doppler": {
+    "U": 2241658.5,
+    "p": 5.0217440214794476e-54,
+    "rank_biserial": 0.2957634738456656
+   },
+   "both_vs_doppler": {
+    "U": 1557083.5,
+    "p": 2.2620681089516144e-143,
+    "rank_biserial": 0.5542617378149968
+   }
+  }
+ },
+ "hw": {
+  "measure": "Half-width (ms)",
+  "test": "Kruskal-Wallis across the three origins; Mann-Whitney for each pair",
+  "kruskal_H": 313.321495193313,
+  "kruskal_p": 9.185478562590815e-69,
+  "by_origin": {
+   "incisor": {
+    "n": 2257,
+    "median": 10.789,
+    "q1": 8.253,
+    "q3": 14.069
+   },
+   "both": {
+    "n": 1307,
+    "median": 9.247,
+    "q1": 7.141,
+    "q3": 11.9955
+   },
+   "doppler": {
+    "n": 1533,
+    "median": 8.286,
+    "q1": 6.734,
+    "q3": 11.316
+   }
+  },
+  "pairs": {
+   "incisor_vs_both": {
+    "U": 1814173.5,
+    "p": 2.1217321049424487e-30,
+    "rank_biserial": 0.22999024712371519
+   },
+   "incisor_vs_doppler": {
+    "U": 2283885.0,
+    "p": 5.345992611346172e-63,
+    "rank_biserial": 0.3201719893837567
+   },
+   "both_vs_doppler": {
+    "U": 1106556.0,
+    "p": 1.5165401639577515e-06,
+    "rank_biserial": 0.10455068822552649
+   }
+  }
+ },
+ "hf": {
+  "measure": "Fast power (dB)",
+  "test": "Kruskal-Wallis across the three origins; Mann-Whitney for each pair",
+  "kruskal_H": 274.67984893699685,
+  "kruskal_p": 2.2595848712950634e-60,
+  "by_origin": {
+   "incisor": {
+    "n": 2257,
+    "median": 14.099,
+    "q1": 10.311,
+    "q3": 17.721
+   },
+   "both": {
+    "n": 1307,
+    "median": 17.169,
+    "q1": 12.543,
+    "q3": 22.313000000000002
+   },
+   "doppler": {
+    "n": 1533,
+    "median": 13.223,
+    "q1": 9.477,
+    "q3": 17.578
+   }
+  },
+  "pairs": {
+   "incisor_vs_both": {
+    "U": 1045188.0,
+    "p": 9.421762007826178e-48,
+    "rank_biserial": -0.2913737046590409
+   },
+   "incisor_vs_doppler": {
+    "U": 1822071.5,
+    "p": 0.005350723962366675,
+    "rank_biserial": 0.05322630384386495
+   },
+   "both_vs_doppler": {
+    "U": 1323825.0,
+    "p": 1.837224028469014e-49,
+    "rank_biserial": 0.32142595118562256
+   }
+  }
+ },
+ "class_mix": {
+  "test": "chi-square of independence, origin x class (4 classes)",
+  "chi2": 299.56375023193914,
+  "dof": 6,
+  "p": 1.0144847757036339e-61,
+  "table": {
+   "incisor": {
+    "BT": 25,
+    "DS": 2202,
+    "IED": 17,
+    "far": 13
+   },
+   "both": {
+    "BT": 114,
+    "DS": 1083,
+    "IED": 103,
+    "far": 7
+   },
+   "doppler": {
+    "BT": 46,
+    "DS": 1448,
+    "IED": 34,
+    "far": 5
+   }
+  }
+ },
+ "ied_vs_rest": {
+  "test": "chi-square, IED class against the rest, by origin",
+  "chi2": 148.33130999880495,
+  "dof": 2,
+  "p": 6.16971761471689e-33
+ },
+ "ied_rate": {
+  "incisor_all": {
+   "k": 120,
+   "n": 3564,
+   "pct": 3.37,
+   "ci95": [
+    2.81,
+    4.0
+   ]
+  },
+  "doppler_all": {
+   "k": 137,
+   "n": 2840,
+   "pct": 4.82,
+   "ci95": [
+    4.08,
+    5.66
+   ]
+  },
+  "incisor_only": {
+   "k": 17,
+   "n": 2257,
+   "pct": 0.75,
+   "ci95": [
+    0.46,
+    1.18
+   ]
+  },
+  "both": {
+   "k": 103,
+   "n": 1307,
+   "pct": 7.88,
+   "ci95": [
+    6.51,
+    9.43
+   ]
+  },
+  "doppler_only": {
+   "k": 34,
+   "n": 1533,
+   "pct": 2.22,
+   "ci95": [
+    1.57,
+    3.05
+   ]
+  }
+ }
+}

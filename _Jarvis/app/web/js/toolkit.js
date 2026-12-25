@@ -1386,7 +1386,15 @@ BARRY.views.toolkit = (function () {
   /* The shelf is open by default (2026-10-20): it is the one way in -- every
      set put down AND every banked dataset with no set yet, searchable. */
   const curQ = { text: '', sort: 'recent', show: 'all', shelf: true,
-                 fresh: true };
+                 fresh: true, group: '' };
+
+  /* The group (project) a set or a banked entry belongs to -- KCNT1,
+     KCNT1 Urethane, PTEN... A stray timestamp in that field is not a group. */
+  function curGroupOf(x) {
+    const g = String((x && (x.project || (x.session && x.session.project))) || '').trim();
+    return /^\d{4}-\d\d-\d\dT/.test(g) ? '' : g;
+  }
+  const curGroupOk = (x) => !curQ.group || curGroupOf(x) === curQ.group;
 
   /* ONE WORKBENCH, THREE DOORS (2026-10-19).
 
@@ -1593,6 +1601,7 @@ BARRY.views.toolkit = (function () {
          and listed apart, under the toggle at the bottom (`arch`), where
          only the search narrows them -- the pills are about live work. */
       if (!!st.archived !== !!arch) return false;
+      if (!curGroupOk(st)) return false;
       const pr = st.progress || {};
       const pill = arch ? 'all' : curQ.show;
       if (pill === 'left' && !(pr.left > 0)) return false;
@@ -2400,7 +2409,7 @@ BARRY.views.toolkit = (function () {
     if (!shelf) return;
     shelf.innerHTML = '';
     const sets = wbSets();
-    const down = sets.filter((s) => !s.open && !s.archived);
+    const down = sets.filter((s) => !s.open && !s.archived && curGroupOk(s));
     const nLeft = down.filter((s) => ((s.progress || {}).left || 0) > 0).length;
     const nFlag = down.filter(
       (s) => (((s.progress || {}).by_label) || {}).flag > 0).length;
@@ -2425,8 +2434,19 @@ BARRY.views.toolkit = (function () {
       onclick: () => { curQ.show = id; paintShelf(); },
     });
 
+    /* Every group anything on the shelf belongs to, sets and banked alike. */
+    const groups = BARRY.ui.natSort(Array.from(new Set(
+      sets.filter((s) => !s.open).concat(freshOf(wb(), true))
+        .map(curGroupOf).filter(Boolean))), (g) => [g]);
+    if (curQ.group && !groups.includes(curQ.group)) curQ.group = '';
     shelf.appendChild(el('div', { class: 'cur-filter' }, [
       search,
+      el('select', {
+        title: 'Group',
+        onchange: (e) => { curQ.group = e.target.value; paintShelf(); },
+      }, [['', 'All groups']].concat(groups.map((g) => [g, g]))
+        .map(([v, t]) => el('option', {
+          value: v, text: t, selected: curQ.group === v ? 'selected' : null }))),
       el('select', {
         title: 'Order',
         onchange: (e) => { curQ.sort = e.target.value; paintShelfList(); },
@@ -2472,7 +2492,8 @@ BARRY.views.toolkit = (function () {
     if (!list) return;
     list.innerHTML = '';
     const rows = curationRows();
-    const total = wbSets().filter((s) => !s.open && !s.archived).length;
+    const total = wbSets().filter((s) => !s.open && !s.archived
+                                         && curGroupOk(s)).length;
     const count = document.getElementById('curCount');
     if (count) {
       count.textContent = rows.length === total
@@ -2514,6 +2535,7 @@ BARRY.views.toolkit = (function () {
     // The pills are about sets in progress; with one on, only sets show.
     if (!arch && curQ.show !== 'all') return [];
     return BARRY.ui.natSort(freshOf(wb(), true).filter((e) => !!e.archived === !!arch
+      && curGroupOk(e)
       && BARRY.ui.searchMatch([e.name, e.session_label, e.project, e.by,
                                e.pipeline, e.gid], q,
                               { mouse: e.mouse, session: e.session })),

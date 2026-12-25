@@ -24,7 +24,12 @@ What is guarded:
   * a set made from the pool, merged in Panning through the route, and
     undone through the route, ends as it began;
   * Root Canal lists a pooled set (once curated) next to the DS sets, with
-    its type.
+    its type;
+  * an alignment keeps every event's origin (it reads from a version, and a
+    version's snapshot holds a time and a label), and where an older one
+    already took them off, they come back from the pool run again on the
+    two sets the entry records -- the same origins, and nothing at all when
+    the rebuild disagrees with the counts the pool recorded (2026-12-18).
 """
 import os
 import shutil
@@ -344,6 +349,85 @@ def main():
         check("and banking it from the set kept every origin",
               sorted(str(e.get("origin")) for e in kept)
               == sorted(str(e.get("origin")) for e in pev), kept)
+
+        # LOCK USED TO DESTROY THE ORIGINS (2026-12-18). An alignment reads
+        # its events from a VERSION, and a version's snapshot holds a time
+        # and a label -- so the version Lock wrote came out with no origin
+        # on it, and the entry's own events were replaced by it. Sixteen of
+        # the eighteen PTEN baseline pools had lost which detector found
+        # each spike that way, and nothing downstream could work it out
+        # again. Both halves of the repair are guarded here.
+        print("\nLock, and the origins")
+        # Its own recording, pooled and never touched by hand: Panning's
+        # merge and unmerge are a person's answer and may legitimately
+        # differ from the pool's, which is what makes a hand-worked set the
+        # wrong thing to measure a rebuild against.
+        ds4 = bank("g4", "ds", [{"start": 1.0}, {"start": 3.0},
+                                {"start": 8.0}], "DS four", "Incisor")
+        ied4 = bank("g4", "ied", [{"start": 1.004}, {"start": 5.0}],
+                    "IED four", "Doppler (line length)")
+        pool4 = cli.post("/api/confluence/merge", json={
+            "gid": "g4", "ds_entry": ds4["id"], "ied_entry": ied4["id"],
+            "window_ms": 20.0}).get_json()["entry"]
+        rec = A.BANK.get(pool4["id"])
+        was = {round(float(e["start"]), 4): e.get("origin")
+               for e in (rec.get("events") or [])}
+        check("the pool to align says where each of its 4 events came from",
+              sorted(was.values()) == ["both", "doppler", "incisor",
+                                       "incisor"], was)
+        vers = sorted(A.BANK.repaired(rec).get("versions") or [],
+                      key=lambda v: v.get("v") or 0)
+        tip = vers[-1]
+        evs, _drop = A.BANK.events_at(rec, tip.get("id"))
+        moves = {0: round(float(evs[0]["start"]) + 0.012, 6)}
+        A.BANK.align(pool4["id"], moves,
+                     {"tool": "jarvis.lock/1", "n_channels": 16,
+                      "window_ms": 200.0, "measure": "csd"},
+                     dry_run=False, from_version=tip.get("id"),
+                     by="confluence-test")
+        now = A.BANK.get(pool4["id"]).get("events") or []
+        check("an aligned version still says where every event came from",
+              bool(now) and all(e.get("origin") for e in now),
+              [{k: e.get(k) for k in ("start", "origin")} for e in now])
+        moved = [e for e in now if e.get("from_t") is not None]
+        check("including the one whose stamp moved",
+              len(moved) == 1
+              and moved[0].get("origin")
+              == was.get(round(float(moved[0]["from_t"]), 4)), moved)
+
+        # And where an older alignment already took them off, the pool is
+        # run again from the two sets the entry records.
+        hurt = dict(A.BANK.get(pool4["id"]))
+        hurt["events"] = [{k: v for k, v in e.items() if k != "origin"}
+                          for e in (hurt.get("events") or [])]
+        check("the damaged copy really has none",
+              not any(e.get("origin") for e in hurt["events"]),
+              hurt["events"])
+        A._POOL_REBUILT.clear()
+        back_org = A._rootcanal_origins(hurt, None)
+
+        def org_of(e):
+            return (back_org.get(A.curation._tkey(e.get("start")))
+                    or back_org.get(A.curation._tkey(e.get("from_t"))))
+        check("and the origins come back, rebuilt from the pool's own inputs",
+              bool(back_org) and all(org_of(e) for e in hurt["events"]),
+              len(back_org))
+        check("each one the same as before it was lost",
+              all(org_of(e) == e.get("origin") for e in now),
+              [(e.get("start"), e.get("origin"), org_of(e)) for e in now])
+        # A rebuild that does not reproduce the pool's own counts is thrown
+        # away rather than believed.
+        A._POOL_REBUILT.clear()
+        liar = dict(hurt)
+        liar["source"] = dict(hurt.get("source") or {})
+        liar["source"]["parameters"] = dict(
+            (liar["source"].get("parameters") or {}),
+            stats={"n": 99, "n_ds": 99, "n_ied": 99, "merged": 99,
+                   "incisor_only": 99, "doppler_only": 99})
+        check("a rebuild that disagrees with the pool's recorded counts is "
+              "thrown away", A._pool_origins_rebuilt(liar) == {},
+              A._pool_origins_rebuilt(liar))
+        A._POOL_REBUILT.clear()
     finally:
         (A.BANK, A.CURATE, A.STORE.record_activity,
          A.mirror_bank_soon, A._session_by_gid) = saved

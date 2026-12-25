@@ -31,6 +31,13 @@ MAX_BEFORE = 30         # nearest lines either side, so a busy minute of
 MAX_AFTER = 15          #   scrolling does not bury the error
 MAX_OCCURRENCES = 3     # contexts printed per fault: first, latest, one between
 EVENING_HOUR = 18       # when today's report is first written
+# The sealed click and keystroke batches (backend/trail.py, `trail.ACTION`).
+# app.py hands `build` the raw activity files, not `list_activity`, so they
+# arrive here: one a minute while someone works, each a ciphertext nobody
+# here can read. Counted, they were "actions"; printed, they filled the
+# lines around a fault with base64 and pushed the real ones out of the
+# window (pass 51, 2026-12-16).
+SEALED_ACTION = "trail.sealed"
 
 
 def _instant(stamp):
@@ -125,6 +132,8 @@ def build(day, errors, activity, signature, machine, user=None, build_id=None,
     """
     acts = []
     for a in activity or []:
+        if a.get("action") == SEALED_ACTION:
+            continue
         a = dict(a)
         a["_t"] = _t(a.get("at"))
         acts.append(a)

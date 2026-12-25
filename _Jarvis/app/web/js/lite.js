@@ -205,6 +205,8 @@
     catch (e) { /* decoration */ }
     try { if (B.thanksgiving && B.thanksgiving.sync) B.thanksgiving.sync(B.state.theme, false); }
     catch (e) { /* decoration */ }
+    try { if (B.christmas && B.christmas.sync) B.christmas.sync(B.state.theme, false); }
+    catch (e) { /* decoration */ }
     // Views kept as they were left (core.js setView) were drawn at the
     // other pixel ratio; each draws again on its next visit.
     try { if (B.viewDirty) B.viewDirty(null, { except: null }); }

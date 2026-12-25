@@ -30,6 +30,10 @@
   },
   "_keys": {
     "versions": {
+      "04897554ed31": [
+        "set",
+        "2026-11-25T17:55:29.593204+00:00"
+      ],
       "4a70a8225770": [
         "set",
         "2026-11-25T00:38:13.820184+00:00"
@@ -42,14 +46,26 @@
         "set",
         "2026-11-25T00:38:16.332102+00:00"
       ],
+      "bd0f67915c58": [
+        "set",
+        "2026-11-25T17:55:29.593204+00:00"
+      ],
+      "v0-0fb58714": [
+        "set",
+        "2026-11-25T17:55:29.593204+00:00"
+      ],
       "v0-1e5c30ff": [
         "set",
         "2026-11-25T00:38:13.820184+00:00"
+      ],
+      "v0-65e395bd": [
+        "set",
+        "2026-11-25T17:55:29.593204+00:00"
       ]
     }
   },
   "_shard": {
-    "at": "2026-11-25T00:38:16.332102+00:00",
+    "at": "2026-11-25T17:55:29.593204+00:00",
     "machine": "isabellas-macbook-air.lo-c6a7",
     "schema": 1
   },
@@ -19222,6 +19238,34 @@
       "v": 0
     },
     {
+      "at": "2026-11-24T20:19:55-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "unspecified": 1717
+      },
+      "id": "v0-0fb58714",
+      "imported": true,
+      "machine": "DESKTOP-NR2H5O7",
+      "n": 1717,
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1717 candidates, none decided yet.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
+      "at": "2026-11-25T11:33:05-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "unspecified": 1717
+      },
+      "id": "v0-65e395bd",
+      "imported": true,
+      "machine": "LCOM549913",
+      "n": 1717,
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1717 candidates, none decided yet.",
+      "snap_elsewhere": true,
+      "v": 0
+    },
+    {
       "at": "2026-11-24T18:15:14-05:00",
       "by": "Prospector (AI)",
       "by_label": {
@@ -26134,6 +26178,40 @@
           "likely_garbage"
         ]
       ],
+      "v": 1
+    },
+    {
+      "at": "2026-11-24T20:19:55-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "Flag \u00b7 likely garbage": 1194,
+        "Flag \u00b7 likely spike": 374,
+        "Spike": 148,
+        "unspecified": 1
+      },
+      "from_v": 0,
+      "id": "04897554ed31",
+      "machine": "DESKTOP-NR2H5O7",
+      "n": 1717,
+      "note": "",
+      "snap_elsewhere": true,
+      "v": 1
+    },
+    {
+      "at": "2026-11-25T11:33:05-05:00",
+      "by": "Rain Younger",
+      "by_label": {
+        "Flag \u00b7 likely garbage": 1194,
+        "Flag \u00b7 likely spike": 374,
+        "Spike": 148,
+        "unspecified": 1
+      },
+      "from_v": 0,
+      "id": "bd0f67915c58",
+      "machine": "LCOM549913",
+      "n": 1717,
+      "note": "",
+      "snap_elsewhere": true,
       "v": 1
     }
   ]
