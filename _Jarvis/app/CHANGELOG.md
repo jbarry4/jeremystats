@@ -15,6 +15,24 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.12.25.2 - Yule and Hanukkah
+Two more winter themes in the theme picker. Like Christmas, you pick them by hand and nothing gets in the way.
+- **Yule**, the midwinter solstice from before Christmas:
+  - colors: a long night, ember, evergreen and returning-sun gold
+  - an aurora and evergreen boughs with holly along the top
+  - a Yule log burning in the corner, sparks rising, mistletoe hung over it
+  - a sun that counts how much daylight has come back since the solstice, worked out for Burlington
+  - five things to find
+- **Hanukkah**:
+  - colors: deep blue, silver and candle gold
+  - blue and silver stars hanging along the top
+  - a menorah lit night by night during Hanukkah, the shamash first (all eight burn the rest of the year, with the date Hanukkah next begins)
+  - a dreidel you can spin: nun, gimel, hei or shin
+  - gelt
+  - five things to find
+- **Fixed: the Christmas theme's tree, presents and count used class names X-ray Many already uses.** The X-ray Many page could have picked up the count's style. Each theme now has its own names.
+- A page reload is enough.
+
 ## 2026.12.25.1 - Christmas
 - **A Christmas theme** in the theme picker: pine, holly red, gold and snow.
 - **The decorations:**

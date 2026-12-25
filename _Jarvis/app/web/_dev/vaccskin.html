@@ -79,7 +79,7 @@ const LIGHT = ['light', 'parchment', 'horizon', 'jirai-shiro'];
   say('=== the layer exists and is inert ===');
   // Twelve since Thanksgiving (2026-11-02, dark). Counted so a theme added
   // without a light/dark decision below is noticed here.
-  check('thirteen themes to check', themes.length === 13, themes.join(' '));
+  check('fifteen themes to check', themes.length === 15, themes.join(' '));
   for (const t of FIRE_TOKENS) {
     check('is declared at :root: ' + t, tok(t) !== '', tok(t) || 'EMPTY');
   }

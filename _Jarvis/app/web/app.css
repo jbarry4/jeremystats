@@ -878,8 +878,99 @@
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
 
   /* The layer's own: the tree. */
-  --xm-pine: #1f7a45;
-  --xm-pine-2: #2a9457;
+  --xc-pine: #1f7a45;
+  --xc-pine-2: #2a9457;
+}
+/* Yule: the midwinter solstice -- a long night, ember, evergreen and the
+   gold of the returning sun. The aurora, boughs, mistletoe and Yule log
+   are a layer at the end of this file (js/yule.js). */
+:root[data-theme="yule"] {
+  --bg:        #0b0f1a;
+  --bg-2:      #111727;
+  --bg-3:      #182034;
+  --bg-hover:  #202a42;
+  --line:      #2e3a58;
+  --line-soft: #1b2438;
+
+  --text:      #efe9dc;
+  --text-2:    #c4c1b6;
+  --text-3:    #8b8fa0;
+
+  --accent:      #f0883e;
+  --accent-soft: rgba(240, 136, 62, 0.16);
+  --accent-line: rgba(240, 136, 62, 0.46);
+  --on-accent:   #1e0d02;
+
+  --ok:      #6fbf73;
+  --ok-soft: rgba(111, 191, 115, 0.15);
+  --warn:      #f6c445;
+  --warn-soft: rgba(246, 197, 69, 0.15);
+  --err:      #ff6b5e;
+  --on-err:   #2a0705;
+  --err-soft: rgba(255, 107, 94, 0.17);
+
+  --accent-2:      #6fbf73;
+  --accent-2-soft: rgba(111, 191, 115, 0.16);
+
+  /* Categorical chart colors -- see --c1 on the default theme. */
+  --c1: #f0883e;
+  --c2: #6fbf73;
+  --c3: #f6c445;
+  --c4: #7fa8ff;
+  --c5: #c79bd8;
+
+  --trace: #efe9dc;
+
+  --trace-2: #7fa8ff;  /* the second band, over the first */
+  --event: #f6c445;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+}
+/* Hanukkah: deep blue night, Hanukkah blue, silver and candle gold. The
+   hanging stars, menorah, dreidel and gelt are a layer at the end of this
+   file (js/hanukkah.js). */
+:root[data-theme="hanukkah"] {
+  --bg:        #0a1124;
+  --bg-2:      #0f1830;
+  --bg-3:      #15213f;
+  --bg-hover:  #1c2b50;
+  --line:      #2a3d6b;
+  --line-soft: #18254a;
+
+  --text:      #eef3ff;
+  --text-2:    #c3cde6;
+  --text-3:    #8794b6;
+
+  --accent:      #4d8dff;
+  --accent-soft: rgba(77, 141, 255, 0.16);
+  --accent-line: rgba(77, 141, 255, 0.48);
+  --on-accent:   #ffffff;
+
+  --ok:      #6fd39a;
+  --ok-soft: rgba(111, 211, 154, 0.15);
+  --warn:      #f4c84a;
+  --warn-soft: rgba(244, 200, 74, 0.15);
+  --err:      #ff6b6b;
+  --on-err:   #2a0705;
+  --err-soft: rgba(255, 107, 107, 0.17);
+
+  --accent-2:      #c8d3ea;
+  --accent-2-soft: rgba(200, 211, 234, 0.16);
+
+  /* Categorical chart colors -- see --c1 on the default theme. */
+  --c1: #4d8dff;
+  --c2: #f4c84a;
+  --c3: #c8d3ea;
+  --c4: #6fd39a;
+  --c5: #b59cff;
+
+  --trace: #eef3ff;
+
+  --trace-2: #f4c84a;  /* the second band, over the first */
+  --event: #f4c84a;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+
+  /* The layer's own. */
+  --hn-silver: #c8d3ea;
 }
 /* Native controls and scrollbars follow whichever family the theme is in. */
 :root[data-theme="parchment"], :root[data-theme="horizon"],
@@ -887,7 +978,8 @@
 :root[data-theme="slate"], :root[data-theme="phosphor"],
 :root[data-theme="horizon-night"], :root[data-theme="jirai"],
 :root[data-theme="jirai-yami"], :root[data-theme="halloween"],
-:root[data-theme="thanksgiving"], :root[data-theme="christmas"] { color-scheme: dark; }
+:root[data-theme="thanksgiving"], :root[data-theme="christmas"],
+:root[data-theme="yule"], :root[data-theme="hanukkah"] { color-scheme: dark; }
 /* ==========================================================================
    Jarvis Light -- a speed setting, not a theme (js/lite.js, 2026-10-21)
 
@@ -995,7 +1087,9 @@
 :root[data-vacc="on"][data-theme="jirai-yami"],
 :root[data-vacc="on"][data-theme="halloween"],
 :root[data-vacc="on"][data-theme="thanksgiving"],
-:root[data-vacc="on"][data-theme="christmas"] {
+:root[data-vacc="on"][data-theme="christmas"],
+:root[data-vacc="on"][data-theme="yule"],
+:root[data-vacc="on"][data-theme="hanukkah"] {
   --fire-glow: color-mix(in srgb, var(--accent) 38%, transparent);
 }
 /* Light family: no headroom, so weight instead of light.
@@ -17359,22 +17453,22 @@ html.gb-on .toast.err::after { content: '  🦃 Pass the gravy and try again.'; 
    Christmas: the layer (js/christmas.js)
    ==========================================================================
    Everything here exists only while `data-theme="christmas"`: christmas.js
-   builds #xmas on the way in, puts `xm-on` on the root, and removes both on
+   builds #xmas on the way in, puts `xc-on` on the root, and removes both on
    the way out. Pointer-events none except what you are meant to poke; under
    every toast (60) and dialog (70); nothing moves for reduced motion. */
 #xmas {
   position: fixed; inset: 0; z-index: 55; pointer-events: none;
   overflow: hidden;
 }
-#xmas .xm-hit { pointer-events: auto; cursor: pointer; }
+#xmas .xc-hit { pointer-events: auto; cursor: pointer; }
 #xmas svg { display: block; overflow: visible; stroke: none; }
-.xm-snow { position: fixed; inset: 0; width: 100%; height: 100%; }
+.xc-snow { position: fixed; inset: 0; width: 100%; height: 100%; }
 
 /* ---- the lights along the top ---- */
-.xm-lights { position: fixed; left: 0; top: 0; }
-.xm-wire { fill: none; stroke: #1b2a20; stroke-width: 1.6; }
-.xm-cap { fill: #3a4a3f; }
-.xm-bulb {
+.xc-lights { position: fixed; left: 0; top: 0; }
+.xc-wire { fill: none; stroke: #1b2a20; stroke-width: 1.6; }
+.xc-cap { fill: #3a4a3f; }
+.xc-bulb {
   filter: drop-shadow(0 0 4px var(--c));
   animation: xmBlink 2.4s ease-in-out infinite; animation-delay: var(--d);
 }
@@ -17384,46 +17478,46 @@ html.gb-on .toast.err::after { content: '  🦃 Pass the gravy and try again.'; 
 }
 
 /* ---- the tree, its presents and the count ---- */
-.xm-tree {
+.xc-tree {
   position: fixed; right: 18px; bottom: 36px; width: 150px;
   display: flex; flex-direction: column; align-items: center;
 }
-.xm-tree > svg { margin: 0; }
-.xm-tinsel { fill: none; stroke: #f5c542; stroke-width: 1.4; stroke-dasharray: 2 3; opacity: .85; }
-.xm-star { fill: #f5c542; transform-origin: 48px 13px; transition: filter .3s; }
-.xm-tree.xm-lit .xm-star { filter: drop-shadow(0 0 8px #ffe27a) drop-shadow(0 0 16px #ffd23f); }
-.xm-orn { transform-box: fill-box; transform-origin: 50% 0; }
-.xm-orn.ring { animation: xmRing .9s ease-out; }
+.xc-tree > svg { margin: 0; }
+.xc-tinsel { fill: none; stroke: #f5c542; stroke-width: 1.4; stroke-dasharray: 2 3; opacity: .85; }
+.xc-star { fill: #f5c542; transform-origin: 48px 13px; transition: filter .3s; }
+.xc-tree.xc-lit .xc-star { filter: drop-shadow(0 0 8px #ffe27a) drop-shadow(0 0 16px #ffd23f); }
+.xc-orn { transform-box: fill-box; transform-origin: 50% 0; }
+.xc-orn.ring { animation: xmRing .9s ease-out; }
 @keyframes xmRing {
   0% { transform: rotate(0); } 20% { transform: rotate(18deg); }
   45% { transform: rotate(-14deg); } 70% { transform: rotate(8deg); } 100% { transform: rotate(0); }
 }
-.xm-tree.xm-all .xm-orn { animation: xmAll 1.2s ease-in-out infinite; animation-delay: var(--d); }
+.xc-tree.xc-all .xc-orn { animation: xmAll 1.2s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes xmAll {
   0%, 100% { fill: #ff4d4d; } 25% { fill: #ffd23f; } 50% { fill: #3ddc84; } 75% { fill: #4da3ff; }
 }
-.xm-gifts { display: flex; gap: 4px; margin: -16px 0 0 20px; align-items: flex-end; }
-.xm-gift {
+.xc-gifts { display: flex; gap: 4px; margin: -16px 0 0 20px; align-items: flex-end; }
+.xc-gift {
   position: relative; width: 20px; height: 16px; border-radius: 2px;
   background:
     linear-gradient(90deg, transparent 8px, var(--ribbon) 8px 12px, transparent 12px),
     var(--box);
 }
-.xm-gift:nth-child(2) { width: 16px; height: 20px; }
-.xm-gift::before {
+.xc-gift:nth-child(2) { width: 16px; height: 20px; }
+.xc-gift::before {
   content: ''; position: absolute; left: -2px; right: -2px; top: -5px; height: 6px;
   border-radius: 2px; background: var(--box);
   background-image: linear-gradient(90deg, transparent 45%, var(--ribbon) 45% 55%, transparent 55%);
   transition: transform .35s cubic-bezier(.2,.8,.3,1.3);
 }
-.xm-gift.open::before { transform: translate(6px, -12px) rotate(24deg); }
-.xm-count {
+.xc-gift.open::before { transform: translate(6px, -12px) rotate(24deg); }
+.xc-count {
   margin-top: 4px; font-size: 11px; color: var(--text-2);
   text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
 }
 
 /* ---- the snowbank ---- */
-.xm-bank {
+.xc-bank {
   position: fixed; left: 0; right: 0; bottom: 0; height: 6px;
   background: linear-gradient(180deg, #ffffff, #dfe9f2);
   border-radius: 10px 14px 0 0 / 6px 8px 0 0;
@@ -17431,37 +17525,191 @@ html.gb-on .toast.err::after { content: '  🦃 Pass the gravy and try again.'; 
 }
 
 /* ---- Santa's sleigh ---- */
-.xm-sleigh { position: fixed; left: 0; }
-.xm-deer { fill: #8a5a34; }
-.xm-rein { stroke: #c9a24a; stroke-width: 1; fill: none; }
-.xm-runner { stroke: #f5c542; stroke-width: 2; fill: none; stroke-linecap: round; }
+.xc-sleigh { position: fixed; left: 0; }
+.xc-deer { fill: #8a5a34; }
+.xc-rein { stroke: #c9a24a; stroke-width: 1; fill: none; }
+.xc-runner { stroke: #f5c542; stroke-width: 2; fill: none; stroke-linecap: round; }
 
 /* ---- what the layer says ---- */
-.xm-say {
+.xc-say {
   position: fixed; width: 260px; padding: 8px 12px; border-radius: 10px;
   background: #fffdf6; color: #1b2a20; font-size: 12.5px; line-height: 1.4;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .45); border: 2px solid #e2423c;
   animation: xmSay .3s ease-out; transition: opacity .45s;
 }
-.xm-say.going { opacity: 0; }
+.xc-say.going { opacity: 0; }
 @keyframes xmSay { from { transform: translateY(6px); opacity: 0; } }
 
 /* ---- a Santa hat on the mark ---- */
-html.xm-on #rail .brand-mark { position: relative; }
-html.xm-on #rail .brand-mark::after {
+html.xc-on #rail .brand-mark { position: relative; }
+html.xc-on #rail .brand-mark::after {
   content: ''; position: absolute; left: -2px; top: -15px; width: 32px; height: 26px;
   transform: rotate(-12deg); pointer-events: none;
   background: no-repeat center / contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'><path d='M3 20C6 8 14 2 22 4c4 1 5 6 4 10l-2-1c-1-4-4-5-6-4-4 2-6 6-7 11z' fill='%23d42a2a'/><rect x='1' y='19' width='15' height='5' rx='2.5' fill='%23fff'/><circle cx='25.5' cy='15' r='3' fill='%23fff'/></svg>");
 }
 
 /* ---- every toast signs off ---- */
-html.xm-on .toast::after { content: '  🎄'; }
-html.xm-on .toast:nth-child(3n+2)::after { content: '  ❄️'; }
-html.xm-on .toast:nth-child(3n)::after { content: '  🎁'; }
+html.xc-on .toast::after { content: '  🎄'; }
+html.xc-on .toast:nth-child(3n+2)::after { content: '  ❄️'; }
+html.xc-on .toast:nth-child(3n)::after { content: '  🎁'; }
 
 @media (prefers-reduced-motion: reduce) {
-  .xm-bulb, .xm-orn.ring, .xm-tree.xm-all .xm-orn, .xm-say { animation: none; }
-  .xm-bank, .xm-gift::before { transition: none; }
+  .xc-bulb, .xc-orn.ring, .xc-tree.xc-all .xc-orn, .xc-say { animation: none; }
+  .xc-bank, .xc-gift::before { transition: none; }
+}
+
+/* ==========================================================================
+   Yule: the layer (js/yule.js)
+   ==========================================================================
+   Only while `data-theme="yule"`; yule.js builds #yule and puts `yu-on` on
+   the root. The same rules as Christmas's. */
+#yule {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  overflow: hidden;
+}
+#yule .yu-hit { pointer-events: auto; cursor: pointer; }
+#yule svg { display: block; overflow: visible; stroke: none; }
+
+.yu-aurora {
+  position: fixed; left: 0; right: 0; top: 0; height: 70px; opacity: .55;
+  background:
+    radial-gradient(60% 100% at 20% 0, rgba(98, 255, 182, .35), transparent 70%),
+    radial-gradient(50% 90% at 60% 0, rgba(120, 160, 255, .30), transparent 70%),
+    radial-gradient(40% 80% at 90% 0, rgba(190, 120, 255, .25), transparent 70%);
+  background-size: 200% 100%;
+  animation: yuAurora 40s ease-in-out infinite alternate;
+}
+@keyframes yuAurora { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.yu-boughs { position: fixed; left: 0; top: 0; }
+.yu-boughs.shake { animation: yuShake .7s ease-out; }
+@keyframes yuShake { 25% { transform: translateY(2px); } 55% { transform: translateY(-2px); } }
+.yu-twine { fill: none; stroke: #6b5332; stroke-width: 1.5; }
+.yu-needle { fill: none; stroke: #2f7a46; stroke-width: 2.4; stroke-linecap: round; }
+.yu-mistletoe {
+  position: absolute; left: 6px; top: -30px; transform-origin: 20px 0;
+  animation: yuSway 6s ease-in-out infinite;
+}
+@keyframes yuSway { 50% { transform: rotate(4deg); } }
+
+.yu-hearth {
+  position: fixed; right: 18px; bottom: 36px; width: 170px; padding-top: 30px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.yu-sun { margin-bottom: 2px; filter: drop-shadow(0 0 8px rgba(246, 196, 69, .7)); }
+.yu-stack { position: relative; width: 120px; height: 70px; }
+.yu-stack > svg { position: absolute; left: 0; bottom: 0; }
+.yu-fire { position: absolute; left: 22px; bottom: 22px; width: 76px; height: 48px; }
+.yu-flame {
+  position: absolute; bottom: 0; left: calc(var(--i) * 14px + 2px);
+  width: 18px; height: 34px; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 75%, #fff3b0 0 18%, #ffb347 40%, #f0603a 70%, transparent 72%);
+  transform-origin: 50% 100%;
+  animation: yuFlick 1.1s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+.yu-flame:nth-child(odd) { height: 26px; }
+@keyframes yuFlick {
+  0% { transform: scaleY(1) skewX(0); opacity: .95; }
+  50% { transform: scaleY(1.12) skewX(3deg); }
+  100% { transform: scaleY(.9) skewX(-3deg); opacity: .85; }
+}
+.yu-hearth.yu-stoked .yu-flame, .yu-hearth.yu-roar .yu-flame { height: 44px; }
+.yu-spark {
+  position: fixed; width: 3px; height: 3px; border-radius: 50%;
+  background: #ffcf6b; box-shadow: 0 0 6px #ff9b3d;
+}
+.yu-count {
+  margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--text-2);
+  text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.yu-say {
+  position: fixed; width: 260px; padding: 8px 12px; border-radius: 10px;
+  background: #fdf6e8; color: #2a1d10; font-size: 12.5px; line-height: 1.4;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45); border: 2px solid #f0883e;
+  animation: xmSay .3s ease-out; transition: opacity .45s;
+}
+.yu-say.going { opacity: 0; }
+html.yu-on .toast::after { content: '  🔥'; }
+html.yu-on .toast:nth-child(3n+2)::after { content: '  🌲'; }
+html.yu-on .toast:nth-child(3n)::after { content: '  ☀️'; }
+
+/* ==========================================================================
+   Hanukkah: the layer (js/hanukkah.js)
+   ==========================================================================
+   Only while `data-theme="hanukkah"`; hanukkah.js builds #hanukkah and puts
+   `hk-on` on the root. The same rules as Christmas's. */
+#hanukkah {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  overflow: hidden;
+}
+#hanukkah .hn-hit { pointer-events: auto; cursor: pointer; }
+#hanukkah svg { display: block; overflow: visible; stroke: none; }
+
+.hn-stars { position: fixed; left: 0; top: 0; }
+.hn-cord { fill: none; stroke: var(--hn-silver); stroke-width: 1; opacity: .6; }
+.hn-thread { stroke: var(--hn-silver); stroke-width: .8; opacity: .7; }
+.hn-hang { animation: hkSwing 5s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes hkSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+.hn-table {
+  position: fixed; right: 18px; bottom: 36px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hn-row { display: flex; align-items: flex-end; gap: 10px; }
+.hn-metal { fill: none; stroke: #d9b45a; stroke-width: 3; stroke-linecap: round; }
+.hn-cup { fill: #d9b45a; }
+.hn-flame { fill: #ffcf4a; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.hn-candle.lit .hn-flame {
+  opacity: 1; filter: drop-shadow(0 0 4px #ffb02e);
+  animation: hkFlick 1.3s ease-in-out infinite alternate;
+}
+.hn-candle:nth-child(3n) .hn-flame { animation-delay: -.4s; }
+.hn-candle:nth-child(3n+1) .hn-flame { animation-delay: -.8s; }
+@keyframes hkFlick { from { transform: scaleY(1); } to { transform: scaleY(1.15) skewX(4deg); } }
+.hn-side { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 4px; }
+.hn-dreidel {
+  position: relative; width: 26px; height: 34px;
+  background: linear-gradient(135deg, #6aa2ff, #2c5fd0);
+  border-radius: 4px 4px 50% 50% / 4px 4px 70% 70%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .4);
+}
+.hn-stem {
+  position: absolute; top: -7px; left: 11px; width: 4px; height: 8px;
+  border-radius: 2px; background: #c8d3ea;
+}
+.hn-face { color: #fff; font-size: 16px; font-weight: 700; line-height: 1; }
+.hn-dreidel.spinning { animation: hkSpin .35s linear infinite; }
+@keyframes hkSpin {
+  0% { transform: rotate(-8deg) scaleX(1); } 50% { transform: rotate(8deg) scaleX(.6); }
+  100% { transform: rotate(-8deg) scaleX(1); }
+}
+.hn-gelt { display: flex; gap: 2px; }
+.hn-coin {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff0a8, #e0b23a 55%, #a8801c);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .5); transition: transform .4s, opacity .4s;
+}
+.hn-coin.taken { transform: translateY(-14px); opacity: 0; pointer-events: none; }
+.hn-count {
+  margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--text-2);
+  text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.hn-say {
+  position: fixed; width: 260px; padding: 8px 12px; border-radius: 10px;
+  background: #f4f7ff; color: #0f1a36; font-size: 12.5px; line-height: 1.4;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45); border: 2px solid #4d8dff;
+  animation: xmSay .3s ease-out; transition: opacity .45s;
+}
+.hn-say.going { opacity: 0; }
+html.hn-on .toast::after { content: '  🕎'; }
+html.hn-on .toast:nth-child(3n+2)::after { content: '  ✨'; }
+html.hn-on .toast:nth-child(3n)::after { content: '  🍩'; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yu-aurora, .yu-mistletoe, .yu-flame, .yu-boughs.shake, .yu-say,
+  .hn-hang, .hn-candle.lit .hn-flame, .hn-dreidel.spinning, .hn-say { animation: none; }
+  .hn-coin { transition: none; }
 }
 
 /* ==========================================================================

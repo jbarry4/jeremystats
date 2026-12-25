@@ -113,7 +113,7 @@ BARRY.christmas = (function () {
   }
   function say(text, x, y, ms) {
     if (!layer) return;
-    const b = div('xm-say', text);
+    const b = div('xc-say', text);
     b.style.left = Math.max(8, Math.min(W() - 280, x - 130)) + 'px';
     b.style.top = Math.max(8, y) + 'px';
     layer.appendChild(b);
@@ -131,7 +131,7 @@ BARRY.christmas = (function () {
     paintCount();
   }
   function finale() {
-    if (tree) tree.classList.add('xm-all');
+    if (tree) tree.classList.add('xc-all');
     if (typeof toast === 'function') {
       toast('You found all ' + N_EGGS + '. Merry Christmas from Jarvis 🎄', null, 9000);
     }
@@ -152,15 +152,15 @@ BARRY.christmas = (function () {
       const [x1, y1] = pts[i];
       d += ' Q' + ((x0 + x1) / 2) + ',' + (y1 + 7) + ' ' + x1 + ',' + y1;
     }
-    const s = svg('svg', { class: 'xm-lights', width: w, height: 30, viewBox: '0 0 ' + w + ' 30' },
-      [svg('path', { d, class: 'xm-wire' })]);
+    const s = svg('svg', { class: 'xc-lights', width: w, height: 30, viewBox: '0 0 ' + w + ' 30' },
+      [svg('path', { d, class: 'xc-wire' })]);
     for (let i = 0; i < n; i++) {
       const x = i * step + step / 2;
       const y = 6 + 5 * Math.sin((i + 0.5) * Math.PI / 3) ** 2 + 6;
       const c = BULBS[i % BULBS.length];
       const g = svg('g', { transform: 'translate(' + x + ',' + y + ')' }, [
-        svg('rect', { x: -2.5, y: -3, width: 5, height: 4, rx: 1, class: 'xm-cap' }),
-        svg('ellipse', { cx: 0, cy: 5, rx: 3.6, ry: 5.4, fill: c, class: 'xm-bulb',
+        svg('rect', { x: -2.5, y: -3, width: 5, height: 4, rx: 1, class: 'xc-cap' }),
+        svg('ellipse', { cx: 0, cy: 5, rx: 3.6, ry: 5.4, fill: c, class: 'xc-bulb',
                          style: '--d:' + ((i * 0.37) % 2.4).toFixed(2) + 's;--c:' + c }),
       ]);
       s.appendChild(g);
@@ -169,22 +169,22 @@ BARRY.christmas = (function () {
     layer.appendChild(s);
   }
 
-  /* The Santa hat on the mark is CSS (app.css, html.xm-on .brand-mark). */
+  /* The Santa hat on the mark is CSS (app.css, html.xc-on .brand-mark). */
 
   /* -------------------------------------------------------- the tree */
   function buildTree() {
-    tree = div('xm-tree');
+    tree = div('xc-tree');
     const s = svg('svg', { width: 96, height: 132, viewBox: '0 0 96 132' }, [
       svg('rect', { x: 42, y: 104, width: 12, height: 14, fill: '#6b4226' }),
-      svg('path', { d: 'M48,14 L82,104 L14,104 Z', fill: 'var(--xm-pine)' }),
-      svg('path', { d: 'M48,14 L72,70 L24,70 Z', fill: 'var(--xm-pine-2)' }),
-      svg('path', { d: 'M48,14 L62,44 L34,44 Z', fill: 'var(--xm-pine)' }),
-      svg('path', { d: 'M24,66 Q48,80 72,62 M20,92 Q48,106 78,88', class: 'xm-tinsel' }),
+      svg('path', { d: 'M48,14 L82,104 L14,104 Z', fill: 'var(--xc-pine)' }),
+      svg('path', { d: 'M48,14 L72,70 L24,70 Z', fill: 'var(--xc-pine-2)' }),
+      svg('path', { d: 'M48,14 L62,44 L34,44 Z', fill: 'var(--xc-pine)' }),
+      svg('path', { d: 'M24,66 Q48,80 72,62 M20,92 Q48,106 78,88', class: 'xc-tinsel' }),
     ]);
     const orn = [[36, 56, '#ff4d4d'], [58, 50, '#ffd23f'], [30, 84, '#4da3ff'],
                  [52, 78, '#ff8adf'], [68, 90, '#3ddc84'], [44, 96, '#ffd23f']];
     orn.forEach(([x, y, c], i) => {
-      const o = svg('circle', { cx: x, cy: y, r: 4.2, fill: c, class: 'xm-orn xm-hit',
+      const o = svg('circle', { cx: x, cy: y, r: 4.2, fill: c, class: 'xc-orn xc-hit',
                                 style: '--d:' + (i * 0.5) + 's' });
       o.addEventListener('click', (e) => {
         o.classList.remove('ring'); void o.getBBox(); o.classList.add('ring');
@@ -194,18 +194,18 @@ BARRY.christmas = (function () {
     });
     const star = svg('path', {
       d: 'M48,2 L51.5,10 L60,10.5 L53.5,16 L55.5,24.5 L48,20 L40.5,24.5 L42.5,16 L36,10.5 L44.5,10 Z',
-      class: 'xm-star xm-hit' });
+      class: 'xc-star xc-hit' });
     star.addEventListener('click', (e) => {
-      tree.classList.toggle('xm-lit');
+      tree.classList.toggle('xc-lit');
       egg('star', e.clientX, e.clientY);
     });
     s.appendChild(star);
     tree.appendChild(s);
 
-    const gifts = div('xm-gifts');
+    const gifts = div('xc-gifts');
     [['gift1', '#c62828', '#ffd23f'], ['gift2', '#2e7d32', '#ff4d4d'], ['gift3', '#e0a91b', '#c62828']]
       .forEach(([k, box, ribbon]) => {
-        const g = div('xm-gift xm-hit');
+        const g = div('xc-gift xc-hit');
         g.style.setProperty('--box', box);
         g.style.setProperty('--ribbon', ribbon);
         g.title = 'A present';
@@ -218,7 +218,7 @@ BARRY.christmas = (function () {
         gifts.appendChild(g);
       });
     tree.appendChild(gifts);
-    tree.appendChild(div('xm-count'));
+    tree.appendChild(div('xc-count'));
     layer.appendChild(tree);
     placeTree();
     paintCount();
@@ -232,7 +232,7 @@ BARRY.christmas = (function () {
     tree.style.bottom = (lift + 6) + 'px';
   }
   function paintCount() {
-    const n = tree && tree.querySelector('.xm-count');
+    const n = tree && tree.querySelector('.xc-count');
     if (!n) return;
     const now = new Date();
     const xmas = new Date(now.getFullYear(), 11, 25);
@@ -248,7 +248,7 @@ BARRY.christmas = (function () {
 
   /* -------------------------------------------------- snow and the bank */
   function buildSnow() {
-    bank = div('xm-bank xm-hit');
+    bank = div('xc-bank xc-hit');
     bank.addEventListener('click', (e) => {
       say('A snowflake. No two alike, like recordings.', e.clientX, e.clientY - 40);
       egg('flake', e.clientX, e.clientY);
@@ -257,7 +257,7 @@ BARRY.christmas = (function () {
     paintBank();
     if (!moving()) return;
     canvas = document.createElement('canvas');
-    canvas.className = 'xm-snow';
+    canvas.className = 'xc-snow';
     layer.insertBefore(canvas, layer.firstChild);
     sizeSnow();
     flakes = [];
@@ -319,13 +319,13 @@ BARRY.christmas = (function () {
   /* -------------------------------------------------------- the sleigh */
   function sleigh() {
     if (!layer || !moving() || document.hidden) { later(sleigh, 60000); return; }
-    const s = svg('svg', { class: 'xm-sleigh xm-hit', width: 190, height: 46, viewBox: '0 0 190 46' }, [
-      svg('path', { d: 'M8,26 q6,-10 14,-8 l8,-6 l2,4 l-6,6 q4,6 -2,10 l-14,0 z', class: 'xm-deer' }),
-      svg('path', { d: 'M48,26 q6,-10 14,-8 l8,-6 l2,4 l-6,6 q4,6 -2,10 l-14,0 z', class: 'xm-deer' }),
+    const s = svg('svg', { class: 'xc-sleigh xc-hit', width: 190, height: 46, viewBox: '0 0 190 46' }, [
+      svg('path', { d: 'M8,26 q6,-10 14,-8 l8,-6 l2,4 l-6,6 q4,6 -2,10 l-14,0 z', class: 'xc-deer' }),
+      svg('path', { d: 'M48,26 q6,-10 14,-8 l8,-6 l2,4 l-6,6 q4,6 -2,10 l-14,0 z', class: 'xc-deer' }),
       svg('circle', { cx: 31, cy: 17, r: 2, fill: '#ff4d4d' }),
-      svg('path', { d: 'M36,26 L130,30', class: 'xm-rein' }),
+      svg('path', { d: 'M36,26 L130,30', class: 'xc-rein' }),
       svg('path', { d: 'M118,22 L168,22 Q176,22 176,30 L176,34 L124,34 Q116,34 118,22 Z', fill: '#c62828' }),
-      svg('path', { d: 'M114,40 L180,40 Q186,40 186,34', class: 'xm-runner' }),
+      svg('path', { d: 'M114,40 L180,40 Q186,40 186,34', class: 'xc-runner' }),
       svg('circle', { cx: 150, cy: 14, r: 7, fill: '#c62828' }),
       svg('circle', { cx: 150, cy: 8, r: 4, fill: '#f3d2b3' }),
       svg('path', { d: 'M146,6 L156,6 L160,0 Z', fill: '#c62828' }),
@@ -373,7 +373,7 @@ BARRY.christmas = (function () {
   function start(byHand) {
     if (on) return;
     on = true;
-    document.documentElement.classList.add('xm-on');
+    document.documentElement.classList.add('xc-on');
     layer = div('');
     layer.id = 'xmas';
     document.body.appendChild(layer);
@@ -400,7 +400,7 @@ BARRY.christmas = (function () {
     if (layer) layer.remove();
     layer = lights = tree = bank = canvas = null;
     flakes = [];
-    document.documentElement.classList.remove('xm-on');
+    document.documentElement.classList.remove('xc-on');
   }
   function sync(theme, chosen) {
     const lite = BARRY.lite && BARRY.lite.on && BARRY.lite.on();

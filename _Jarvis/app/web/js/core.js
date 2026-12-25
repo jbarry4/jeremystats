@@ -3704,6 +3704,14 @@ const THEMES = [
      js/christmas.js. Picked by hand; not a seasonal default. */
   { id: 'christmas', name: 'Christmas',
     swatch: ['#0d1a14', '#e2423c', '#f5c542'] },
+  /* Yule: the midwinter solstice -- an aurora, boughs, mistletoe and the
+     Yule log (js/yule.js). The one non-Christian winter theme. */
+  { id: 'yule', name: 'Yule',
+    swatch: ['#0b0f1a', '#f0883e', '#6fbf73'] },
+  /* Hanukkah: a menorah lit night by night, a dreidel, gelt
+     (js/hanukkah.js). */
+  { id: 'hanukkah', name: 'Hanukkah',
+    swatch: ['#0a1124', '#4d8dff', '#f4c84a'] },
 ];
 
 const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
@@ -3733,6 +3741,12 @@ function applyTheme(theme, remember, byHand) {
   } catch (e) { /* likewise */ }
   try {
     if (BARRY.christmas) BARRY.christmas.sync(theme, !!byHand);
+  } catch (e) { /* likewise */ }
+  try {
+    if (BARRY.yule) BARRY.yule.sync(theme, !!byHand);
+  } catch (e) { /* likewise */ }
+  try {
+    if (BARRY.hanukkah) BARRY.hanukkah.sync(theme, !!byHand);
   } catch (e) { /* likewise */ }
 
   if (remember !== false) {

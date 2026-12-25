@@ -13,7 +13,7 @@ iframe{position:fixed;left:560px;top:0;width:1366px;height:768px;border:0}
 /* Jarvis Light (js/lite.js): the same Jarvis, cheaper to draw, for a slower
    computer. A SPEED setting, never a colour scheme -- the user said so twice
    (2026-10-14) -- so the first thing checked is that no colour token moves,
-   in any of the thirteen themes.
+   in any of the fifteen themes.
 
    Then what it is for: motion stopped (the reduced-motion stops switched on,
    and scripts told), plots at 1x, no glass or elevation, no VACC board, no
@@ -102,7 +102,7 @@ async function frameLite(src) {
     say('');
     say('=== it changes no colour, in any theme ===');
     const themes = ev('THEMES').map((t) => t.id);
-    check('thirteen themes to check', themes.length === 13, themes.join(' '));
+    check('fifteen themes to check', themes.length === 15, themes.join(' '));
     const moved = [];
     for (const id of themes) {
       ev("applyTheme('" + id + "', false)");
