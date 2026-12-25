@@ -338,7 +338,11 @@ if __name__ == "__main__":
     GWP = DEPTH_P * (bbP[2] - bbP[0]) / abs(endP - somaP)
     for j, fr in enumerate((0.27, 0.47, 0.67, 0.85)):
         s0 = fr * ARCp[-1] - GWP / 2
-        warp_group(ax, "pyr", s0, s0 + GWP, DEPTH_P, z=4, alpha=0.9, flipx=j % 2 == 1, line=SPL)
+        # fv7 (the user: "make sure the CA1 cell's dendrites extend into the point where they are barely touching the granule
+        # cells"): each group's tufts reach the fissure at its own place, plus a hair, so they meet the granule cells' tips
+        ic = int(np.searchsorted(ARCp, fr * ARCp[-1]))
+        d_j = reach(GLp[ic], Np[ic], M["sp"] | M["sr"] | M["slm"]) + 0.012
+        warp_group(ax, "pyr", s0, s0 + GWP * d_j / DEPTH_P, d_j, z=4, alpha=0.9, flipx=j % 2 == 1, line=SPL)
     # CA3's pyramidal cells, smaller, along its own pyramidal layer, dendrites toward lucidum and radiatum
     GL3, ARC3, N3 = C3L
     DEPTH_3 = 0.2
@@ -381,8 +385,12 @@ if __name__ == "__main__":
         up_ = C[idx[(ARC[idx] > 0.12) & (ARC[idx] < s_cr)]]
         lo_ = C[idx[(ARC[idx] > s_cr) & (ARC[idx] < ARC[-1] - 0.05)]]
         entry = C[idx[np.argmin(np.abs(ARC[idx] - s_in))]]
-        for part in (up_[::-1], lo_):                      # from the crest outward along each blade
-            arrow_line(part, color, lw, 5.5)
+        # fv8 (the user: "remove this gap in the EC II pathways"): one unbroken line round the crest, an arrowhead at each end
+        whole = np.vstack([up_, lo_])
+        ax.plot(whole[6:-6, 0], whole[6:-6, 1], c=color, lw=lw, zorder=5.5, solid_capstyle="round", solid_joinstyle="round")
+        for P_ in (whole[:9][::-1], whole[-9:]):
+            ax.add_patch(FancyArrowPatch(tuple(P_[0]), tuple(P_[-1]), arrowstyle="-|>", mutation_scale=9, lw=lw, color=color,
+                                         zorder=5.5, shrinkA=0, shrinkB=0))
         src = np.array([XS[0] + 0.03, y_lab])
         ax.plot([src[0] + 0.2, entry[0]], [src[1], entry[1]], c=color, lw=lw, zorder=5.5, solid_capstyle="round")
         label(src[0], src[1], words, color)
