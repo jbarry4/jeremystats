@@ -102,6 +102,10 @@ KEEPALIVE_S = 30 * 60
 # A run that finds fewer cages than this share of the last good run stops
 # before the sheet: that is what a broken page or a lost filter looks like.
 MIN_SHARE_OF_LAST = 0.75
+# Retirements apply on their own (asked 2026-12-11: syncing is Jarvis's job).
+# Only a batch this big waits for a person: it looks more like a broken read
+# than a week in the colony.
+AUTO_RETIRE_MAX = 15
 
 CHROME_PATHS = (
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -724,15 +728,27 @@ def _post_sheet(payload, mode):
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
                                  headers={"Content-Type": "text/plain;charset=utf-8"})
     # Apps Script answers a POST with a redirect to the result, which urllib
-    # follows as a GET -- exactly what the redirect wants.
-    with urllib.request.urlopen(req, timeout=300) as r:
-        text = r.read().decode("utf-8", "replace")
-    try:
-        out = json.loads(text)
-    except ValueError:
-        raise RuntimeError("the web app did not answer with JSON. Is it deployed "
-                           "with access for Anyone? It said: %s"
-                           % re.sub(r"<[^>]+>", " ", text)[:300])
+    # follows as a GET -- exactly what the redirect wants. Google now and
+    # then answers with a 403 or its own error page instead (seen 2026-12-11,
+    # minutes apart from good answers), so it is asked again before failing.
+    out = None
+    for wait in (0, 20, 60):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                text = r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429, 500, 502, 503) or wait == 60:
+                raise
+            continue
+        try:
+            out = json.loads(text)
+            break
+        except ValueError:
+            if wait == 60:
+                raise RuntimeError("the web app did not answer with JSON, three times. Is it "
+                                   "deployed with access for Anyone? It said: %s"
+                                   % re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))[:300])
     if not out.get("ok"):
         raise RuntimeError("the sheet refused: %s" % out.get("error"))
     return out
@@ -759,7 +775,7 @@ def _sync():
     payload = _payload(got)
     pre = _post_sheet(payload, "preview")
     retire = pre.get("newlyRetired") or []
-    if retire:
+    if len(retire) > AUTO_RETIRE_MAX:
         HOLD.update(preview=_summary(got, pre, False), payload=payload,
                     census=got["census"])
         _status_update(last_fetch=HOLD["preview"])

@@ -1,0 +1,1066 @@
+{
+ "id": "20261211-174643-ee0c",
+ "shard": "desktop-4h65ai7-d565",
+ "machine": "Bluebarry",
+ "who": "Maddie Massad",
+ "at": "2026-12-11T17:46:43-05:00",
+ "since": "2026-12-04T17:46:43-05:00",
+ "until": "2026-12-11T17:46:43-05:00",
+ "status": "printed",
+ "numbers": {
+  "versions": 2,
+  "commits": 12,
+  "lines_added": 284,
+  "lines_removed": 11,
+  "files": 7,
+  "events_banked": 1220,
+  "entries_banked": 16,
+  "bank_versions": 33,
+  "calls_people": 1413,
+  "calls_models": 0,
+  "recordings_new": 0,
+  "procedures": 1,
+  "people": 3,
+  "bench_people": 1
+ },
+ "code": {
+  "commits": 12,
+  "authors": {
+   "maliajaff": 7,
+   "Shahriar Akhavan Tafti": 5
+  },
+  "areas": {
+   "the scripts": {
+    "added": 152,
+    "removed": 0,
+    "files": 1
+   },
+   "the server": {
+    "added": 68,
+    "removed": 6,
+    "files": 2
+   },
+   "the interface": {
+    "added": 33,
+    "removed": 5,
+    "files": 2
+   },
+   "the notes and docs": {
+    "added": 20,
+    "removed": 0,
+    "files": 1
+   },
+   "the checks": {
+    "added": 11,
+    "removed": 0,
+    "files": 1
+   }
+  },
+  "files": 7,
+  "added": 284,
+  "removed": 11,
+  "records_changed": 62,
+  "uncommitted": 6
+ },
+ "versions": [
+  {
+   "v": "2026.12.10.1",
+   "day": "2026-12-10",
+   "title": "Save no longer counts Prospector's flags as decided"
+  },
+  {
+   "v": "2026.12.11.1",
+   "day": "2026-12-11",
+   "title": "The weekly report has a sanity check"
+  }
+ ],
+ "data": {
+  "bank": {
+   "entries": 16,
+   "events": {
+    "ied": 1220
+   },
+   "versions": 33,
+   "by": {
+    "Maddie Massad": 33
+   }
+  },
+  "calls": {
+   "people": {
+    "Angelina Woychosky": 737,
+    "Maddie Massad": 615,
+    "Sylvia Clouse": 61
+   },
+   "models": {},
+   "labels": {
+    "garbage": 586,
+    "spike": 583,
+    "flag": 230,
+    "solid": 14
+   },
+   "sets": 4,
+   "source": "every computer (cloud)"
+  },
+  "recordings": {},
+  "activity": {
+   "people": {
+    "Maddie Massad": 625
+   },
+   "areas": {
+    "window": 254,
+    "curation": 90,
+    "mode": 83,
+    "bank": 36,
+    "panning": 32,
+    "spotter": 27,
+    "session": 19,
+    "events": 19,
+    "link": 17,
+    "doppler": 17,
+    "panes": 10,
+    "client": 7
+   },
+   "actions": 625
+  },
+  "floss": {}
+ },
+ "bench": {
+  "events": [
+   {
+    "day": "2026-12-05",
+    "what": "Perfuse",
+    "mouse": "577",
+    "cage": "CC-23782-9",
+    "lead": "Sylvia",
+    "sessions": ""
+   }
+  ],
+  "colony": {
+   "alive": 80,
+   "roles": {
+    "Stock": 76,
+    "Mating": 4
+   }
+  },
+  "procedures": [
+   "Tail Snip #1",
+   "Inject",
+   "Active avoidance",
+   "Active avoidance #2",
+   "Headplate",
+   "H3 probe (L)",
+   "H3 probe (R)",
+   "H10 probe (L)",
+   "H10 probe (R)",
+   "H10 opto (L)",
+   "H10 opto (R)",
+   "Perfuse",
+   "Euthanize",
+   "Tail Snip #2",
+   "Hippocampus Sectioning",
+   "M2 Sectioning"
+  ],
+  "url": "https://docs.google.com/spreadsheets/d/1SDXG1GpRhkjq2aKri3n06nOuR8TGio9QuQsyN656ERo/edit#gid=1444923131",
+  "counts": {
+   "Perfuse": 1
+  },
+  "leads": {
+   "Sylvia": 1
+  }
+ },
+ "checks": {
+  "groups": [
+   {
+    "key": "vos",
+    "title": "Perfused on the schedule, still in VOS",
+    "items": [
+     {
+      "mouse": "577",
+      "text": "perfused 12/5/26 on the schedule; still on CC-23782-9 in VOS",
+      "action": "Check whether the perfusion happened. If it did, retire the cage card in VOS (it was probably forgotten); if not, fix the date on the schedule.",
+      "new": true
+     },
+     {
+      "mouse": "1609",
+      "text": "perfused 7/29/26 on the schedule; still on CC-29429-2 in VOS",
+      "action": "Check whether the perfusion happened. If it did, retire the cage card in VOS (it was probably forgotten); if not, fix the date on the schedule.",
+      "new": true
+     }
+    ],
+    "note": null
+   },
+   {
+    "key": "genotype",
+    "title": "Genotyping",
+    "items": [
+     {
+      "mouse": "1600",
+      "text": "schedule has a SST result, the card strain has no SST-Cre",
+      "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+      "new": false
+     },
+     {
+      "mouse": "1602",
+      "text": "schedule has a SST result, the card strain has no SST-Cre",
+      "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+      "new": false
+     },
+     {
+      "mouse": "1632",
+      "text": "card strain carries SST-Cre, the schedule has no SST result",
+      "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+      "new": false
+     },
+     {
+      "mouse": "1635",
+      "text": "card strain carries SST-Cre, the schedule has no SST result",
+      "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+      "new": false
+     }
+    ],
+    "note": "Mouse and problem only; genotypes are not printed. The schedule keeps one result per mouse, so a second tail snip cannot be checked against the first."
+   },
+   {
+    "key": "recordings",
+    "title": "Recordings: netfiles and the schedule",
+    "items": [
+     {
+      "mouse": "78",
+      "text": "2 recording folders on netfiles, but no row on the schedule",
+      "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "310",
+      "text": "on the schedule, not on netfiles: H3 probe (L) 3/2/26 s7–s8",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "310",
+      "text": "on netfiles, not on the schedule: s9–s11 (3/11)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "318",
+      "text": "on the schedule, not on netfiles: H3 probe (L) 5/7/26",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "326",
+      "text": "on the schedule, not on netfiles: H3 probe (L) 7/29/26; H10 opto (L) 7/29/26",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "415",
+      "text": "on netfiles, not on the schedule: s1–s2 (6/26 to 7/26)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "416",
+      "text": "on netfiles, not on the schedule: s1 (4/11)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "418",
+      "text": "on netfiles, not on the schedule: s1–s3 (4/8 to 7/2)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "448",
+      "text": "on netfiles, not on the schedule: s3",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "457",
+      "text": "on the schedule, not on netfiles: H3 probe (L) 12/10/24",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "458",
+      "text": "on netfiles, not on the schedule: s2–s4 (12/12)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "460",
+      "text": "on netfiles, not on the schedule: s1–s5 (4/3)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "462",
+      "text": "on netfiles, not on the schedule: s1 (10/30)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "475",
+      "text": "on netfiles, not on the schedule: s1 (10/29)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "486",
+      "text": "on netfiles, not on the schedule: s7 (8/7)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "504",
+      "text": "2 recording folders on netfiles, but no row on the schedule",
+      "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "521",
+      "text": "on the schedule, not on netfiles: H10 opto (L) 7/31/26 s4–s8",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "521",
+      "text": "on netfiles, not on the schedule: s4–s8, s10 (5/5 to 8/6/26)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "523",
+      "text": "on netfiles, not on the schedule: s1 (5/12)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "530",
+      "text": "on the schedule, not on netfiles: H3 probe (L) 4/7/26 s2",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "530",
+      "text": "on netfiles, not on the schedule: s7 (4/7/26)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "576",
+      "text": "on the schedule, not on netfiles: H10 opto (L) 7/23/26",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "577",
+      "text": "on the schedule, not on netfiles: H10 opto (R) 7/1/26 s9",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "578",
+      "text": "on netfiles, not on the schedule: s1 (6/4/26)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "812",
+      "text": "on netfiles, not on the schedule: s1, s3–s7 (11/19)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "813",
+      "text": "on netfiles, not on the schedule: s1 (11/19)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "814",
+      "text": "on netfiles, not on the schedule: s1–s3 (7/22)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "834",
+      "text": "on netfiles, not on the schedule: s3, s5–s7 (12/1)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "835",
+      "text": "on the schedule, not on netfiles: H10 probe (L) 2/16/24; H10 opto (L) 2/16/24",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "835",
+      "text": "on netfiles, not on the schedule: s1–s2 (2/13)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "864",
+      "text": "4 recording folders on netfiles, but no row on the schedule",
+      "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "865",
+      "text": "on netfiles, not on the schedule: s1–s6 (9/22 to 10/2)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "982",
+      "text": "1 recording folder on netfiles, but no row on the schedule",
+      "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "988",
+      "text": "10 recording folders on netfiles, but no row on the schedule",
+      "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "990",
+      "text": "on netfiles, not on the schedule: s1–s10 (11/1 to 11/6)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "1611",
+      "text": "on the schedule, not on netfiles: H3 probe (L) 8/17/26; H3 probe (R) 8/17/26; H10 opto (L) 8/17/26; H10 opto (R) 8/17/26",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "1616",
+      "text": "on the schedule, not on netfiles: H10 opto (R) 10/27/26",
+      "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+      "new": false
+     },
+     {
+      "mouse": "1616",
+      "text": "on netfiles, not on the schedule: s7–s8 (11/2/26)",
+      "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+      "new": false
+     },
+     {
+      "mouse": null,
+      "text": "18 recording folders on netfiles sit outside any mouse folder: Spring'26/2026-06-24_12-49-38, Spring'26/2026-06-24_12-51-12, Spring'26/2026-06-29_13-36-42, Spring'26/2026-07-15_10-50-21, Spring'26/2026-07-21_10-09-09, Spring'26/2026-07-22_12-42-05, Spring'26/2026-07-23_12-11-22, Spring'26/2026-07-27_13-11-13, Spring'26/2026-07-29_12-57-57, Spring'26/2026-08-18_13-08-18, Spring'26/2026-08-18_13-10-29, Spring'26/2026-09-02_14-45-29, Spring'26/2026-09-04_13-12-19, Spring'26/2026-10-07_14-45-45, Spring'26/2026-11-28_21-08-19, Spring'26/2026-12-01_14-11-37, Summer'26/2026-11-02_16-44-04, Summer'26/2026-11-02_16-48-17",
+      "action": "Move these folders into their mouse's folder on netfiles.",
+      "new": false
+     },
+     {
+      "mouse": null,
+      "text": "5 folders under KCNT1 on netfiles name no mouse number, so they cannot be matched to the schedule",
+      "action": "Rename these folders with their mouse number.",
+      "new": false
+     }
+    ],
+    "note": "On the schedule but not on netfiles means Room 010's daily upload did not run, or the recording did not happen and the schedule was not updated. Only days that have passed are checked."
+   },
+   {
+    "key": "old",
+    "title": "Mice over 40 weeks",
+    "items": [
+     {
+      "mouse": "537",
+      "text": "62 weeks old, Stock, CC-24052-6",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "538",
+      "text": "62 weeks old, Stock, CC-24052-6",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "539",
+      "text": "62 weeks old, Stock, CC-28939-2",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "540",
+      "text": "62 weeks old, Stock, CC-24052-6",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "542",
+      "text": "62 weeks old, Stock, CC-24051-6",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "544",
+      "text": "62 weeks old, Stock, CC-24051-6",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "545",
+      "text": "62 weeks old, Stock, CC-24051-6",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "547",
+      "text": "58 weeks old, Stock, CC-24576-4",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "548",
+      "text": "58 weeks old, Stock, CC-24576-4",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "549",
+      "text": "58 weeks old, Stock, CC-24576-4",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "551",
+      "text": "58 weeks old, Stock, CC-24576-4",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "556",
+      "text": "58 weeks old, Stock, CC-24575-7",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "571",
+      "text": "58 weeks old, Stock, CC-24575-7",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "572",
+      "text": "58 weeks old, Stock, CC-24575-7",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "573",
+      "text": "58 weeks old, Stock, CC-24575-7",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     },
+     {
+      "mouse": "577",
+      "text": "64 weeks old, Stock, CC-23782-9",
+      "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+      "new": false
+     }
+    ],
+    "note": null
+   }
+  ],
+  "count": 62,
+  "sources": {
+   "vos": "VOS read fresh",
+   "softmouse": "SoftMouse read fresh",
+   "netfiles": "netfiles listed",
+   "schedule": "235 mice on the schedule"
+  },
+  "took_s": 37.6,
+  "since": "2026-12-11T17:11:28-05:00",
+  "new": 2
+ },
+ "upkeep": {
+  "jobs": [
+   {
+    "name": "VOS to the schedule",
+    "did": [],
+    "waiting": [
+     {
+      "text": "6 mice are off the VOS cards and would be marked RETIRED: 537, 538, 540, 542, 544, 545. Nothing was written.",
+      "action": "Press Sync in Misc > VOS, check the list, and Apply."
+     },
+     {
+      "text": "18 new VOS mice wait with them for a row: 1670, 1671, 1672, 1674, 1675, 1679, 1680, 1681, 1682, 1683, 1684, 1685, 1686, 1687, 1688, 1689, 1690, 1691",
+      "action": "Applying the VOS sync above adds them."
+     }
+    ],
+    "error": null
+   },
+   {
+    "name": "SoftMouse genotypes to the schedule",
+    "did": [
+     "132 mice matched; 0 genotype cells filled from SoftMouse"
+    ],
+    "waiting": [],
+    "error": null
+   }
+  ]
+ },
+ "actions": [
+  {
+   "key": "jarvis",
+   "title": "Jarvis's syncs need a person",
+   "items": [
+    {
+     "mouse": null,
+     "text": "VOS to the schedule: 6 mice are off the VOS cards and would be marked RETIRED: 537, 538, 540, 542, 544, 545. Nothing was written.",
+     "action": "Press Sync in Misc > VOS, check the list, and Apply."
+    },
+    {
+     "mouse": null,
+     "text": "VOS to the schedule: 18 new VOS mice wait with them for a row: 1670, 1671, 1672, 1674, 1675, 1679, 1680, 1681, 1682, 1683, 1684, 1685, 1686, 1687, 1688, 1689, 1690, 1691",
+     "action": "Applying the VOS sync above adds them."
+    }
+   ]
+  },
+  {
+   "key": "vos",
+   "title": "Perfused on the schedule, still in VOS",
+   "items": [
+    {
+     "mouse": "577",
+     "text": "perfused 12/5/26 on the schedule; still on CC-23782-9 in VOS",
+     "action": "Check whether the perfusion happened. If it did, retire the cage card in VOS (it was probably forgotten); if not, fix the date on the schedule.",
+     "new": true
+    },
+    {
+     "mouse": "1609",
+     "text": "perfused 7/29/26 on the schedule; still on CC-29429-2 in VOS",
+     "action": "Check whether the perfusion happened. If it did, retire the cage card in VOS (it was probably forgotten); if not, fix the date on the schedule.",
+     "new": true
+    }
+   ],
+   "note": null
+  },
+  {
+   "key": "genotype",
+   "title": "Genotyping",
+   "items": [
+    {
+     "mouse": "1600",
+     "text": "schedule has a SST result, the card strain has no SST-Cre",
+     "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+     "new": false
+    },
+    {
+     "mouse": "1602",
+     "text": "schedule has a SST result, the card strain has no SST-Cre",
+     "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+     "new": false
+    },
+    {
+     "mouse": "1632",
+     "text": "card strain carries SST-Cre, the schedule has no SST result",
+     "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+     "new": false
+    },
+    {
+     "mouse": "1635",
+     "text": "card strain carries SST-Cre, the schedule has no SST result",
+     "action": "Compare the card's strain in VOS with the genotyping and correct whichever is wrong.",
+     "new": false
+    }
+   ],
+   "note": "Mouse and problem only; genotypes are not printed. The schedule keeps one result per mouse, so a second tail snip cannot be checked against the first."
+  },
+  {
+   "key": "recordings",
+   "title": "Recordings: netfiles and the schedule",
+   "items": [
+    {
+     "mouse": "78",
+     "text": "2 recording folders on netfiles, but no row on the schedule",
+     "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "310",
+     "text": "on the schedule, not on netfiles: H3 probe (L) 3/2/26 s7–s8",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "310",
+     "text": "on netfiles, not on the schedule: s9–s11 (3/11)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "318",
+     "text": "on the schedule, not on netfiles: H3 probe (L) 5/7/26",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "326",
+     "text": "on the schedule, not on netfiles: H3 probe (L) 7/29/26; H10 opto (L) 7/29/26",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "415",
+     "text": "on netfiles, not on the schedule: s1–s2 (6/26 to 7/26)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "416",
+     "text": "on netfiles, not on the schedule: s1 (4/11)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "418",
+     "text": "on netfiles, not on the schedule: s1–s3 (4/8 to 7/2)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "448",
+     "text": "on netfiles, not on the schedule: s3",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "457",
+     "text": "on the schedule, not on netfiles: H3 probe (L) 12/10/24",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "458",
+     "text": "on netfiles, not on the schedule: s2–s4 (12/12)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "460",
+     "text": "on netfiles, not on the schedule: s1–s5 (4/3)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "462",
+     "text": "on netfiles, not on the schedule: s1 (10/30)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "475",
+     "text": "on netfiles, not on the schedule: s1 (10/29)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "486",
+     "text": "on netfiles, not on the schedule: s7 (8/7)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "504",
+     "text": "2 recording folders on netfiles, but no row on the schedule",
+     "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "521",
+     "text": "on the schedule, not on netfiles: H10 opto (L) 7/31/26 s4–s8",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "521",
+     "text": "on netfiles, not on the schedule: s4–s8, s10 (5/5 to 8/6/26)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "523",
+     "text": "on netfiles, not on the schedule: s1 (5/12)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "530",
+     "text": "on the schedule, not on netfiles: H3 probe (L) 4/7/26 s2",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "530",
+     "text": "on netfiles, not on the schedule: s7 (4/7/26)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "576",
+     "text": "on the schedule, not on netfiles: H10 opto (L) 7/23/26",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "577",
+     "text": "on the schedule, not on netfiles: H10 opto (R) 7/1/26 s9",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "578",
+     "text": "on netfiles, not on the schedule: s1 (6/4/26)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "812",
+     "text": "on netfiles, not on the schedule: s1, s3–s7 (11/19)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "813",
+     "text": "on netfiles, not on the schedule: s1 (11/19)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "814",
+     "text": "on netfiles, not on the schedule: s1–s3 (7/22)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "834",
+     "text": "on netfiles, not on the schedule: s3, s5–s7 (12/1)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "835",
+     "text": "on the schedule, not on netfiles: H10 probe (L) 2/16/24; H10 opto (L) 2/16/24",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "835",
+     "text": "on netfiles, not on the schedule: s1–s2 (2/13)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "864",
+     "text": "4 recording folders on netfiles, but no row on the schedule",
+     "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "865",
+     "text": "on netfiles, not on the schedule: s1–s6 (9/22 to 10/2)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "982",
+     "text": "1 recording folder on netfiles, but no row on the schedule",
+     "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "988",
+     "text": "10 recording folders on netfiles, but no row on the schedule",
+     "action": "Find which mouse these recordings belong to and give it a row on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "990",
+     "text": "on netfiles, not on the schedule: s1–s10 (11/1 to 11/6)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "1611",
+     "text": "on the schedule, not on netfiles: H3 probe (L) 8/17/26; H3 probe (R) 8/17/26; H10 opto (L) 8/17/26; H10 opto (R) 8/17/26",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "1616",
+     "text": "on the schedule, not on netfiles: H10 opto (R) 10/27/26",
+     "action": "Check whether the recording actually happened. If it did, check that Room 010's daily upload ran and re-run it; if it did not, update the schedule.",
+     "new": false
+    },
+    {
+     "mouse": "1616",
+     "text": "on netfiles, not on the schedule: s7–s8 (11/2/26)",
+     "action": "Check the session numbers and dates, then add them to the mouse's probe columns on the schedule.",
+     "new": false
+    },
+    {
+     "mouse": null,
+     "text": "18 recording folders on netfiles sit outside any mouse folder: Spring'26/2026-06-24_12-49-38, Spring'26/2026-06-24_12-51-12, Spring'26/2026-06-29_13-36-42, Spring'26/2026-07-15_10-50-21, Spring'26/2026-07-21_10-09-09, Spring'26/2026-07-22_12-42-05, Spring'26/2026-07-23_12-11-22, Spring'26/2026-07-27_13-11-13, Spring'26/2026-07-29_12-57-57, Spring'26/2026-08-18_13-08-18, Spring'26/2026-08-18_13-10-29, Spring'26/2026-09-02_14-45-29, Spring'26/2026-09-04_13-12-19, Spring'26/2026-10-07_14-45-45, Spring'26/2026-11-28_21-08-19, Spring'26/2026-12-01_14-11-37, Summer'26/2026-11-02_16-44-04, Summer'26/2026-11-02_16-48-17",
+     "action": "Move these folders into their mouse's folder on netfiles.",
+     "new": false
+    },
+    {
+     "mouse": null,
+     "text": "5 folders under KCNT1 on netfiles name no mouse number, so they cannot be matched to the schedule",
+     "action": "Rename these folders with their mouse number.",
+     "new": false
+    }
+   ],
+   "note": "On the schedule but not on netfiles means Room 010's daily upload did not run, or the recording did not happen and the schedule was not updated. Only days that have passed are checked."
+  },
+  {
+   "key": "old",
+   "title": "Mice over 40 weeks",
+   "items": [
+    {
+     "mouse": "537",
+     "text": "62 weeks old, Stock, CC-24052-6",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "538",
+     "text": "62 weeks old, Stock, CC-24052-6",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "539",
+     "text": "62 weeks old, Stock, CC-28939-2",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "540",
+     "text": "62 weeks old, Stock, CC-24052-6",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "542",
+     "text": "62 weeks old, Stock, CC-24051-6",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "544",
+     "text": "62 weeks old, Stock, CC-24051-6",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "545",
+     "text": "62 weeks old, Stock, CC-24051-6",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "547",
+     "text": "58 weeks old, Stock, CC-24576-4",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "548",
+     "text": "58 weeks old, Stock, CC-24576-4",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "549",
+     "text": "58 weeks old, Stock, CC-24576-4",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "551",
+     "text": "58 weeks old, Stock, CC-24576-4",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "556",
+     "text": "58 weeks old, Stock, CC-24575-7",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "571",
+     "text": "58 weeks old, Stock, CC-24575-7",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "572",
+     "text": "58 weeks old, Stock, CC-24575-7",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "573",
+     "text": "58 weeks old, Stock, CC-24575-7",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    },
+    {
+     "mouse": "577",
+     "text": "64 weeks old, Stock, CC-23782-9",
+     "action": "Decide whether this mouse is still needed: plan its use, or retire it.",
+     "new": false
+    }
+   ],
+   "note": null
+  }
+ ],
+ "note": {
+  "headline": "A productive week: 2 versions of Jarvis shipped, 1,220 events banked, and 1,413 calls made by people.",
+  "summary": "Work went in on the code all week: 12 commits changed 295 lines across 7 files. The most recent changes: Save no longer counts Prospector's flags as decided; The weekly report has a sanity check. The data grew alongside it, and every call in the curation sets is kept with who made it.",
+  "progress": [
+   "Save no longer counts Prospector's flags as decided (v2026.12.10.1).",
+   "The weekly report has a sanity check (v2026.12.11.1)."
+  ],
+  "bench": [
+   "Perfuse: 1 entry, on 1 mouse, led by Sylvia.",
+   "The colony stands at 80 live mice."
+  ],
+  "data": [
+   "16 new bank entries, and 33 new versions of entries already banked.",
+   "Calls in the curation sets: 1,413 by people and 0 by models, across 4 sets."
+  ],
+  "next": [],
+  "watch": []
+ },
+ "writer": "Jarvis",
+ "why_plain": "Hater of AI could not finish: Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator.",
+ "run": {
+  "model": "sonnet",
+  "turns": 1,
+  "cost_usd": 0,
+  "seconds": 2.2
+ },
+ "emailed": [
+  {
+   "at": "2026-12-11T17:48:37-05:00",
+   "list": "test",
+   "n": 1,
+   "ok": true,
+   "error": null,
+   "by": "Maddie Massad"
+  }
+ ]
+}

@@ -173,7 +173,7 @@ def _shared(cloud, tool, prefixes):
             if time.time() - _CACHE["at"] >= REFRESH_S:
                 since = _iso_before(_CACHE["through"], OVERLAP_S)
                 q = (("at=gt.%s&order=at.desc" % since) if since
-                     else "order=at.desc")
+                     else "order=at.desc") + "&action=neq.trail.sealed"
                 fresh = cloud.select("activity", query=q, limit=500)
                 _CACHE["at"] = time.time()
         except Exception:

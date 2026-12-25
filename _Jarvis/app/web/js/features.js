@@ -235,7 +235,7 @@ BARRY.palette = (function () {
       ['Open a session in Xplorefinder', 'browse for a CSC folder',
        async () => { setView('xplore');
                      const p = await pickPath('folder');
-                     if (p) BARRY.views.xplore.open(p); }],
+                     if (p) BARRY.views.xplore.open(p, { browse: true }); }],
       /* The other way to open one, for a recording that is not on a drive
          this computer has. Listed separately rather than folded into the
          line above: somebody who cannot find a recording anywhere on this

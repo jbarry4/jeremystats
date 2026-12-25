@@ -86,6 +86,9 @@ KEEPALIVE_S = 30 * 60
 # Fewer live mice than this share of the last good list stops before the
 # sheet: a half-read list would write N/A over real genotypes.
 MIN_SHARE_OF_LAST = 0.75
+# A genotype SoftMouse changed is copied on its own (asked 2026-12-11);
+# only more than this many at once waits for a person.
+AUTO_OVERWRITE_MAX = 10
 KNOWN_GENOTYPES = ("wt", "het", "hom")
 
 # The hand export's columns, from the list's own fields. Alt. ID is not in
@@ -508,7 +511,7 @@ def _sync():
     _step("asking the sheet what would change")
     pre = _post(got["payload"], "preview")
     held = overwrites(pre)
-    if held:
+    if len(held) > AUTO_OVERWRITE_MAX:
         HOLD.update(preview=_summary(got, pre, False), payload=got["payload"], record=got)
         _status_update(last_fetch=HOLD["preview"])
         _say("%d genotype(s) the sheet already had would change; waiting for you in Misc"

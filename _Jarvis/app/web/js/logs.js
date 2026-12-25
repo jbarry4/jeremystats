@@ -573,7 +573,7 @@ BARRY.views.history = (function () {
       el('div', { class: 'head-actions' }, [
         sess.path ? el('button', {
           class: 'btn ghost sm', text: 'Open session',
-          onclick: () => { setView('xplore'); BARRY.views.xplore.open(sess.path); },
+          onclick: () => { setView('xplore'); BARRY.views.xplore.open(sess.path, { browse: true }); },
         }) : null,
         replayButton(r),
         el('button', {

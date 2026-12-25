@@ -341,7 +341,7 @@ BARRY.vacc = (function () {
         + 'is — a few seconds. After that each window is one round trip.'));
     }
     try {
-      const opened = await BARRY.views.xplore.open(path);
+      const opened = await BARRY.views.xplore.open(path, { browse: true });
       if (opened) {
         setView('xplore');
         BARRY.activity.log('vacc.open', { gid: path.slice(5),

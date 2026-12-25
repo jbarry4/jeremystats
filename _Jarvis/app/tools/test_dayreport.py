@@ -69,6 +69,23 @@ ok("no ellipsis anywhere", "..." not in text and "…" not in text)
 empty = D.build(DAY, [], activity, extras.signature, machine="m")
 ok("an empty day says so", "No errors on this computer today." in empty)
 
+# The sealed click trail (backend/trail.py) is in the raw activity files the
+# report is fed. Not an action, and its ciphertext is not context (pass 51).
+sealed = [{"at": T("09:58:%02d" % s), "action": "trail.sealed",
+           "view": "toolkit", "detail": {"v": 1, "n": 11, "key": "UnsGetIQ",
+                                         "ct": "SEALEDCIPHERTEXT" * 40}}
+          for s in (0, 20, 40)]
+with_trail = D.build(DAY, errors, activity + sealed, extras.signature,
+                     machine="m", generated="fixed")
+plain = D.build(DAY, errors, activity, extras.signature, machine="m",
+                generated="fixed")
+ok("sealed trail batches are not counted as actions",
+   "4 action(s) logged" in with_trail,
+   [l for l in with_trail.split("\n") if "action(s)" in l])
+ok("sealed trail batches are not printed around a fault",
+   "trail.sealed" not in with_trail and "SEALEDCIPHERTEXT" not in with_trail)
+ok("a report with the trail reads as one without it", with_trail == plain)
+
 ok("due: not today before six", not D.due(DAY, DAY, 17, None, "1|x"))
 ok("due: today after six", D.due(DAY, DAY, 18, None, "1|x"))
 ok("due: not when unchanged", not D.due(DAY, DAY, 20, "1|x", "1|x"))

@@ -1017,14 +1017,27 @@ class Sync:
                 sent += self.cloud.upsert(
                     table, batch, on_conflict=self.ON_CONFLICT.get(table))
         q = "set_id=eq.%s" % set_id     # Cloud._safe_query encodes it
-        cloud_total = self.cloud.count("curation_events", q)
-        cloud_decided = self.cloud.count(
-            "curation_events",
-            q + "&label=not.in.(%s)" % ",".join(sorted(not_decided)))
+        # Read back only the events this set holds now (2026-12-12). The
+        # database keeps the rows of events an earlier version of a set
+        # had. On 12-11 Strawbarry saved IED set s45965a6b13d3 (170 events,
+        # 61 decided); the database held 245 with 72 decided -- 70 rows from
+        # 09-25 to 10-09 and 5 from 10-14, 11 of them decided by Shahriar --
+        # so the save said "not 61 -- a colleague may be working in it too"
+        # with nobody else in it. Two columns, one request per thousand rows:
+        # no more than the two counts this replaces for a set under 2,000.
+        # Ordered, so the pages of a big pool neither skip nor repeat a row.
+        mine = {e.get("event_id") for e in rows["curation_events"]}
+        held = [r for r in self.cloud.select_all(
+                    "curation_events", q + "&order=event_id",
+                    columns="event_id,label")
+                if r.get("event_id") in mine]
+        cloud_total = len(held)
+        cloud_decided = sum(1 for r in held
+                            if r.get("label")
+                            and r.get("label") not in not_decided)
         return dict(out, sent=sent, cloud_total=cloud_total,
                     cloud_decided=cloud_decided,
-                    confirmed=(cloud_total is not None
-                               and cloud_total >= local_total
+                    confirmed=(cloud_total >= local_total
                                and cloud_decided == local_decided))
 
     def _curation_rows(self, rec):
@@ -1335,7 +1348,7 @@ class Sync:
 
     def rows_activity(self, limit=200000):
         out = []
-        for a in self.store.list_activity(limit=limit):
+        for a in self.store.list_activity(limit=limit, trail=True):
             sess = a.get("session") or {}
             out.append({
                 "id": a.get("id"),
@@ -1347,7 +1360,11 @@ class Sync:
                 "view": a.get("view"),
                 "git_user": a.get("user"),
                 "machine": a.get("machine") or a.get("shard"),
-                "updated_at": cloud.ts(a.get("at")) or cloud.now(),
+                # When the line was written, on this server's clock, which
+                # is the clock the push cursor is on (store.record_activity,
+                # 2026-12-18). Lines from before then have only `at`.
+                "updated_at": (cloud.ts(a.get("written"))
+                               or cloud.ts(a.get("at")) or cloud.now()),
             })
         return {"activity": [r for r in out if r["id"]]}
 

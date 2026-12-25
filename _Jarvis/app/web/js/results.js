@@ -923,7 +923,7 @@ BARRY.views.results = (function () {
         r.session_path ? el('button', {
           class: 'mini', text: 'Session',
           title: 'Open the recording this came from',
-          onclick: () => { setView('xplore'); BARRY.views.xplore.open(r.session_path); },
+          onclick: () => { setView('xplore'); BARRY.views.xplore.open(r.session_path, { browse: true }); },
         }) : null,
         r.run_id ? el('button', {
           class: 'mini', text: 'Run',
@@ -1204,7 +1204,7 @@ BARRY.views.results = (function () {
     if (r.session_label) {
       add('Recording', r.session_label, r.session_path
         ? () => { closeModal(); setView('xplore');
-                  BARRY.views.xplore.open(r.session_path); }
+                  BARRY.views.xplore.open(r.session_path, { browse: true }); }
         : null);
     }
     if (r.project || r.mouse != null) {

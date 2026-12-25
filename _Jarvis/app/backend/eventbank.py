@@ -1490,6 +1490,55 @@ class EventBank:
                           for k in e if k not in self.SNAP_FIELDS})
         return out, dropped
 
+    #: What a snapshot cannot hold but an event must not lose on the way
+    #: back out of one: which detector found a pooled spike, where the other
+    #: one put it, whose stamp its time is, and what the detector measured.
+    CARRY_FIELDS = ("origin", "pair_t", "stamp", "channel", "amplitude")
+
+    def carry_facts(self, rec, events):
+        """Put CARRY_FIELDS back on events read out of a version, from the
+        entry's own events, matched by time. Returns (events, restored).
+
+        WHY (2026-12-18). A snapshot is a time and a label (SNAP_FIELDS), so
+        events read back from a version come without the rest, and
+        `events_at` says so rather than pretending otherwise. For a channel
+        that is merely a loss. For `origin` it was destructive: an alignment
+        reads from a version, so Lock wrote its new events with no origin on
+        them, and once the entry's own events were replaced there was
+        nothing left to read it back from. Sixteen of the eighteen PTEN
+        baseline pools had lost which detector found each spike that way --
+        the one fact in a Confluence that no later step can work out again
+        from the events themselves.
+
+        Matched on the live event's time AND on where an alignment moved it
+        from, because a stamp that has moved is the same event at a new
+        time. Never overwrites a field the event already carries.
+        """
+        live = {}
+        for e in (rec.get("events") or []):
+            got = {k: e[k] for k in self.CARRY_FIELDS if e.get(k) is not None}
+            if not got:
+                continue
+            for t in (e.get("start"), e.get("from_t")):
+                try:
+                    key = round(float(t), self.DUP_DP)
+                except (TypeError, ValueError):
+                    continue
+                live.setdefault(key, got)
+        if not live:
+            return events, []
+        restored = set()
+        for ev in events:
+            try:
+                got = live.get(round(float(ev.get("start")), self.DUP_DP))
+            except (TypeError, ValueError):
+                continue
+            for k, v in (got or {}).items():
+                if ev.get(k) is None:
+                    ev[k] = v
+                    restored.add(k)
+        return events, sorted(restored)
+
     def retime_versions(self, entry_id, target):
         """Every version, and whether the correction can be run from it.
 
@@ -1862,6 +1911,12 @@ class EventBank:
             events = rec.get("events") or []
         else:
             events, dropped = self.events_at(rec, from_version)
+            # WHAT A SNAPSHOT CANNOT HOLD, PUT BACK (2026-12-18). See
+            # `carry_facts`: without this, aligning from a version wrote a
+            # version of its own with no `origin` on it, and which detector
+            # found each pooled spike was gone for good.
+            events, back = self.carry_facts(rec, events)
+            dropped = [k for k in dropped if k not in back]
 
         flags = flags or {}
         out, shifts, dropped_lbl = [], [], {}

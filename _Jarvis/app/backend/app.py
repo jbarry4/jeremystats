@@ -13068,8 +13068,9 @@ def _rootcanal_origins(rec, events):
 
     From the live set, by time and by where Lock moved a stamp from: a
     version older than Lock's alignment holds the stamps before they moved,
-    and its snapshot carries no origin of its own. Empty for anything that
-    is not a pooled set."""
+    and its snapshot carries no origin of its own. Then, for whatever is
+    still unaccounted for, from the pool run again (`_pool_origins_rebuilt`).
+    Empty for anything that is not a pooled set."""
     if (rec.get("type") or "") != "pooled":
         return {}
     out = {}
@@ -13084,6 +13085,99 @@ def _rootcanal_origins(rec, events):
     for ev in (events or []):
         if ev.get("origin"):
             out.setdefault(curation._tkey(ev.get("start")), ev["origin"])
+    # AND WHAT THE SET NO LONGER SAYS (2026-12-18). An alignment used to
+    # write its version with no origin on it (eventbank.carry_facts), so
+    # sixteen of the eighteen PTEN baseline pools had lost which detector
+    # found each spike. Running the pool again from the two sets the entry
+    # records is not a guess, and it only fills what is missing: an origin
+    # the events still carry always wins.
+    rebuilt = _pool_origins_rebuilt(rec)
+    if rebuilt:
+        for ev in (rec.get("events") or []):
+            o = (rebuilt.get(curation._tkey(ev.get("start")))
+                 or rebuilt.get(curation._tkey(ev.get("from_t"))))
+            if not o:
+                continue
+            for t in (ev.get("start"), ev.get("from_t")):
+                k = curation._tkey(t)
+                if k is not None:
+                    out.setdefault(k, o)
+        for k, o in rebuilt.items():
+            out.setdefault(k, o)
+    return out
+
+
+#: One rebuilt pool per entry, keyed by the inputs the entry names: a Root
+#: Canal fit asks for the origins on every read, and resolving two entries
+#: and their versions is not free. Pooling itself is arithmetic.
+_POOL_REBUILT = {}
+
+
+def _pool_origins_rebuilt(rec):
+    """{time key -> origin} for a pooled entry, from running its own
+    Confluence again. `{}` for anything that cannot be rebuilt.
+
+    A pool records exactly what it was made of -- both entries, both
+    versions, the window, and whose stamp a merged event keeps -- so the
+    origins are not lost with the events that carried them: the two
+    detector sets are still in the bank and the rule is still
+    `confluence.pool`. Nothing here is inferred from a sibling pool or from
+    the shape of an event.
+
+    CHECKED, NOT TRUSTED. The rebuilt counts are compared against the counts
+    the pool itself recorded when it was made, and a rebuild that does not
+    reproduce them exactly is thrown away: a Doppler set re-run since, or an
+    input curated further, would otherwise be read back as the provenance of
+    events it never saw. Where a recorded version NAME no longer resolves --
+    the history was renumbered under it -- the entry is read as it stands
+    and the count check is what says whether that was the same thing.
+    """
+    if (rec.get("type") or "") != "pooled":
+        return {}
+    p = (rec.get("source") or {}).get("parameters") or {}
+    if not (p.get("ds_entry") and p.get("ied_entry")):
+        return {}
+    key = (rec.get("id"), p.get("ds_entry"), p.get("ds_version_id")
+           or p.get("ds_version"), p.get("ied_entry"),
+           p.get("ied_version_id") or p.get("ied_version"),
+           p.get("window_ms"), p.get("keep"))
+    if key in _POOL_REBUILT:
+        return _POOL_REBUILT[key]
+    want = p.get("stats") or {}
+    out = {}
+    body = {"gid": rec.get("gid"), "ds_entry": p.get("ds_entry"),
+            "ied_entry": p.get("ied_entry"),
+            "window_ms": p.get("window_ms"),
+            "keep": p.get("keep") or "incisor"}
+    for ds_v, ied_v in ((p.get("ds_version_id") or p.get("ds_version"),
+                         p.get("ied_version_id") or p.get("ied_version")),
+                        (None, None)):
+        try:
+            inp = _cf_inputs(dict(body, ds_version=ds_v, ied_version=ied_v))
+            events, stats = confluencemod.pool(
+                inp["ds_events"], inp["ied_events"], inp["win"], inp["keep"])
+        except Exception:                                # noqa: BLE001
+            continue
+        if want and any(want.get(k) != stats.get(k) for k in
+                        ("n", "n_ds", "n_ied", "merged", "incisor_only",
+                         "doppler_only") if want.get(k) is not None):
+            continue
+        for e in events:
+            k = curation._tkey(e.get("start"))
+            if k is not None:
+                out.setdefault(k, e["origin"])
+        # A merged event's OTHER stamp belongs to the other detector, not to
+        # the pair. Nothing normally sits there -- the pooled event is filed
+        # under one of its two times -- but Panning can take a merge apart
+        # again, and then the candidate at `pair_t` is that detector's own.
+        other = ("doppler" if (p.get("keep") or "incisor") == "incisor"
+                 else "incisor")
+        for e in events:
+            k = curation._tkey(e.get("pair_t"))
+            if k is not None:
+                out.setdefault(k, other)
+        break
+    _POOL_REBUILT[key] = out
     return out
 
 
@@ -21262,7 +21356,7 @@ def api_activity():
     machine = request.args.get("machine") or None
 
     if scope == "everyone" and CLOUD.cloud.configured:
-        bits = ["order=at.desc"]
+        bits = ["order=at.desc", "action=neq.trail.sealed"]
         if action:
             # A prefix, so "curation" finds curation.enter and curation.bank
             # -- the useful question is about a kind of work, not one verb.
@@ -21346,6 +21440,30 @@ def api_toolfeed_tools():
         for k, v in sorted(toolfeed.TOOLS.items())]})
 
 
+@app.route("/api/trail", methods=["GET", "POST"])
+def api_trail():
+    """The click and keystroke trail (backend/trail.py): GET says whether it
+    is set up; POST seals one batch to the lab's public key and files it in
+    the activity log as one `trail.sealed` line. Never readable here."""
+    from . import trail
+    pub = trail.public_key()
+    if request.method == "GET":
+        return jsonify({"ok": True, "on": bool(pub)})
+    if not pub:
+        return jsonify({"ok": False, "on": False})
+    body = request.get_json(force=True, silent=True) or {}
+    events = trail.clean(body.get("events"))
+    if not events:
+        return jsonify({"ok": True, "written": 0})
+    n = STORE.record_activity([{
+        "action": trail.ACTION,
+        "at": body.get("start") or None,
+        "view": body.get("view"),
+        "detail": trail.seal(events, pub),
+    }])
+    return jsonify({"ok": True, "written": n, "events": len(events)})
+
+
 @app.route("/api/activity/who")
 def api_activity_who():
     """Who has done what, and where -- the shape of the shared log.
@@ -21358,8 +21476,9 @@ def api_activity_who():
         return jsonify({"ok": True, "configured": False,
                         "people": [], "machines": []})
     try:
-        rows = CLOUD.cloud.select("activity", query="order=at.desc",
-                                  limit=2000) or []
+        rows = CLOUD.cloud.select(
+            "activity", query="order=at.desc&action=neq.trail.sealed",
+            limit=2000) or []
     except Exception as exc:                             # noqa: BLE001
         return jsonify({"ok": False, "error": str(exc)[:200]}), 502
 
@@ -24051,6 +24170,14 @@ def _cf_params(inp):
         "ds_version": _cf_vname(inp["ds"], inp["ds_ver"]),
         "ied_entry": inp["ied"]["id"], "ied_name": inp["ied"].get("name"),
         "ied_version": _cf_vname(inp["ied"], inp["ied_ver"]),
+        # AND BY ID (2026-12-18). A version's NAME is worked out from the
+        # history, so it can change when the history does: two pools made on
+        # 2026-10-21 record a ds_version "9" that is now named v8, and the
+        # pool could no longer be read back from what it says it was made
+        # of. The id it was actually read from does not move. Null when the
+        # pool took the entry as it stood, which is its own answer.
+        "ds_version_id": (inp["ds_ver"] or {}).get("id"),
+        "ied_version_id": (inp["ied_ver"] or {}).get("id"),
         "window_ms": round(inp["win"] * 1e3, 3),
         "keep": inp["keep"],
         # Whether each input's stamps had been lined up (Braces, Eye), so
@@ -30411,7 +30538,7 @@ def api_errors_context():
     cloud_error = None
     if CLOUD.cloud.configured:
         try:
-            q = "at=gte.%s&at=lte.%s&order=at.asc" % (
+            q = "at=gte.%s&at=lte.%s&order=at.asc&action=neq.trail.sealed" % (
                 lo.isoformat(), hi.isoformat())
             if machine:
                 q += "&machine=eq.%s" % machine
@@ -30737,7 +30864,7 @@ def api_devices_feed():
     rows = []
 
     def pull(table, kind):
-        q = ["order=at.desc"]
+        q = ["order=at.desc"] + (["action=neq.trail.sealed"] if table == "activity" else [])
         if machine:
             q.append("machine=eq.%s" % machine)
         try:
@@ -30808,13 +30935,13 @@ def api_digest():
     mine_q = ("&machine=neq.%s" % _q(_this_host())) if _this_host() else ""
     try:
         rows = CLOUD.cloud.select(
-            "activity", query="at=gt.%s%s&order=at.desc" % (since, mine_q),
+            "activity", query="at=gt.%s%s&order=at.desc&action=neq.trail.sealed" % (since, mine_q),
             limit=1000) or []
         # And the headline comes from a count, not from len(rows). A page is
         # not a total, and one that has been capped looks exactly like one
         # that has not.
         total = CLOUD.cloud.count(
-            "activity", query="at=gt.%s%s" % (since, mine_q))
+            "activity", query="at=gt.%s%s&action=neq.trail.sealed" % (since, mine_q))
     except Exception as exc:                             # noqa: BLE001
         out["error"] = str(exc)[:200]
         return jsonify(out)
@@ -34483,6 +34610,7 @@ _cloud_pace = {"pull_s": PULL_EVERY, "why": "starting"}
 _NOT_SHARED_WRITES = (
     "/api/presence/",
     "/api/activity",
+    "/api/trail",
     "/api/errors/client",
     "/api/errors/context",
     "/api/errors/bundle",
@@ -37533,7 +37661,7 @@ def api_histoimg_file():
 import logging as _logging
 
 _QUIET_PATHS = (
-    "/api/link", "/api/job/", "/api/activity", "/api/debug",
+    "/api/link", "/api/job/", "/api/activity", "/api/trail", "/api/debug",
     "/api/results/file", "/api/outputs/file",
     "/api/video/clip", "/api/video/frame",
 )

@@ -56,7 +56,10 @@ TIMEOUT_S = 10 * 60
 SHEET_ID = "1SDXG1GpRhkjq2aKri3n06nOuR8TGio9QuQsyN656ERo"
 SHEET_GID = "1444923131"
 SHEET_URL = "https://docs.google.com/spreadsheets/d/%s/edit#gid=%s" % (SHEET_ID, SHEET_GID)
-SHEET_CSV = ("https://docs.google.com/spreadsheets/d/%s/gviz/tq?tqx=out:csv&headers=1&gid=%s"
+# The whole tab as CSV. Not the gviz query link: on 2026-12-14 that returned
+# 53 of the tab's 271 rows, and blanked text in mostly-date columns
+# ("Unknown", "x", "yes").
+SHEET_CSV = ("https://docs.google.com/spreadsheets/d/%s/export?format=csv&gid=%s"
              % (SHEET_ID, SHEET_GID))
 
 RUN = {"running": False, "id": None, "steps": [], "started": None, "proc": None,
@@ -357,6 +360,8 @@ def _activity(since):
                     except ValueError:
                         continue
                     at = _when(a.get("at"))
+                    if a.get("action") == "trail.sealed":
+                        continue
                     if not at or at < since or a.get("test") or not _person(a.get("user")):
                         continue
                     users[a.get("user")] += 1
@@ -440,20 +445,190 @@ def parse_sheet(text, first, last):
             "procedures": [p[1] for p in procs]}
 
 
-def gather_bench(since):
-    first, last = since.date(), date.today()
+def read_sheet():
+    """(the schedule's CSV, None) or (None, why)."""
     try:
         req = urllib.request.Request(SHEET_CSV, headers={"User-Agent": "Jarvis"})
         with urllib.request.urlopen(req, timeout=30) as r:
-            text = r.read().decode("utf-8", "replace")
+            return r.read().decode("utf-8", "replace"), None
     except Exception as e:                               # noqa: BLE001
-        return {"error": "the Lab Operations sheet could not be read: %s" % e, "url": SHEET_URL}
+        return None, str(e)
+
+
+def gather_bench(since, text=None, why=None):
+    first, last = since.date(), date.today()
+    if text is None:
+        text, why = read_sheet()
+    if text is None:
+        return {"error": "the Lab Operations sheet could not be read: %s" % why, "url": SHEET_URL}
     got = parse_sheet(text, first, last)
     got["url"] = SHEET_URL
     got["counts"] = dict(Counter(e["what"] for e in got["events"]).most_common())
     got["leads"] = dict(Counter(p.strip() for e in got["events"]
                                 for p in re.split(r"[,&/]| and ", e["lead"]) if p.strip())
                         .most_common())
+    return got
+
+
+# --- the sanity check ---------------------------------------------------------------------
+
+def _check_key(group, item):
+    """The same problem, week to week: its numbers of weeks left out."""
+    return "%s|%s|%s" % (group, item.get("mouse"),
+                         re.sub(r"\d+ weeks?( old)?", "", item.get("text") or ""))
+
+
+def _last_checks():
+    """The sanity check of the last printout that had one, from any computer."""
+    best = None
+    for p in _glob(REPORTS, ".json"):
+        try:
+            with open(p, encoding="utf-8") as fh:
+                r = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if r.get("status") == "printed" and (r.get("checks") or {}).get("groups") \
+                and (best is None or (r.get("at") or "") > (best.get("at") or "")):
+            best = r
+    return best
+
+
+def _run_sync(mod):
+    """One of Jarvis's syncs, start to finish in this thread, under the same
+    busy flag the Misc buttons use. Returns (ran, error)."""
+    with mod._LOCK:
+        if mod.RUN["running"]:
+            return False, "a sync was already running"
+        mod.RUN.update(running=True, what="weekly", step="", started=time.time(), error=None)
+    try:
+        mod._sync()
+        return True, None
+    except Exception as e:                               # noqa: BLE001
+        if "403" in str(e):
+            return False, ("The Lab Operations sheet's script refused Jarvis (403), so nothing "
+                           "was written.|Open the sheet as barrylabuvm@gmail.com, go to "
+                           "Extensions > Apps Script, run any function once, and Allow.")
+        return False, "%s|Check this sync's sign-in in Misc, then run the report again." % e
+    finally:
+        mod.RUN.update(running=False, step="")
+
+
+def _week_syncs(mod, since):
+    """Every applied sync of this source since `since`, from its records
+    (one JSON per sync, any computer: they travel by git)."""
+    out = []
+    try:
+        names = sorted(os.listdir(mod.HISTORY))
+    except OSError:
+        return out
+    stamp = since.strftime("%Y-%m-%d %H%M%S")
+    for n in names:
+        if n.endswith(" jarvis.json") and n >= stamp:
+            rec = mod._read(os.path.join(mod.HISTORY, n), None)
+            if isinstance(rec, dict) and rec.get("outcome") == "applied":
+                out.append(rec)
+    return out
+
+
+def _ids(xs):
+    from . import vos
+    return ", ".join(sorted({str(x) for x in xs if str(x)}, key=vos._id_order))
+
+
+def upkeep(since=None):
+    """Jarvis's own jobs on the schedule (asked 2026-12-11): a row for every
+    mouse on a VOS card, RETIRED for mice off the cards, and SoftMouse's
+    genotypes copied in. They run on their own every day
+    (tools/colony_sync.py); the printing runs them once more, then reports
+    the week's syncs. Kept apart from the sanity check, which is only what
+    a person has to fix. Genotype values are never written here."""
+    from . import softmouse, vos
+    since = since or (datetime.now() - timedelta(days=DAYS))
+    jobs = []
+    ran, err = _run_sync(vos)
+    job = {"name": "VOS to the schedule", "did": [], "waiting": [], "error": err}
+    if ran and vos.HOLD.get("preview"):
+        res = vos.HOLD["preview"].get("result") or {}
+        ret = [r.get("id") for r in res.get("newlyRetired") or []]
+        job["waiting"].append({"text": "%d mice dropped off the VOS cards at once (%s), more than the "
+                                       "%d Jarvis retires on its own, so nothing was written."
+                                       % (len(ret), _ids(ret), vos.AUTO_RETIRE_MAX),
+                               "action": "Check that VOS really lists these cages as closed, then press "
+                                         "Sync in Misc > VOS and Apply."})
+    recs = _week_syncs(vos, since)
+    add = [a for r in recs for a in (r.get("result") or {}).get("added") or []]
+    ret = [x.get("id") for r in recs for x in (r.get("result") or {}).get("newlyRetired") or []]
+    job["did"].append("%d sync%s this week; %d mice added to the schedule%s; %d marked RETIRED%s"
+                      % (len(recs), "" if len(recs) == 1 else "s", len(set(map(str, add))),
+                         " (" + _ids(add) + ")" if add else "", len(set(map(str, ret))),
+                         " (" + _ids(ret) + ")" if ret else ""))
+    jobs.append(job)
+    ran, err = _run_sync(softmouse)
+    job = {"name": "SoftMouse genotypes to the schedule", "did": [], "waiting": [], "error": err}
+    if ran and softmouse.HOLD.get("preview"):
+        held = softmouse.HOLD["preview"].get("overwrites") or []
+        job["waiting"].append({"text": "%d genotypes the schedule already had would change at once (%s), "
+                                       "more than the %d Jarvis copies on its own, so nothing was written."
+                                       % (len(held), _ids(c.get("id") for c in held),
+                                          softmouse.AUTO_OVERWRITE_MAX),
+                               "action": "Check those mice in SoftMouse, then press Sync in Misc > "
+                                         "SoftMouse and Apply."})
+    recs = _week_syncs(softmouse, since)
+    ch = [c for r in recs for c in (r.get("result") or {}).get("changes") or [] if c.get("field") != "Role"]
+    known = [c for c in ch if str(c.get("from") or "").strip().lower() in softmouse.KNOWN_GENOTYPES]
+    job["did"].append("%d sync%s this week; %d genotype cell%s filled from SoftMouse%s"
+                      % (len(recs), "" if len(recs) == 1 else "s", len(ch), "" if len(ch) == 1 else "s",
+                         "; %d replaced a result the schedule had (%s)" % (len(known), _ids(c.get("id") for c in known))
+                         if known else ""))
+    jobs.append(job)
+    return {"jobs": jobs}
+
+
+def action_groups(rep):
+    """Everything a person has to do: Jarvis's syncs that wait or failed,
+    then the sanity check's groups. Each item {mouse, text, action, new}."""
+    out, items = [], []
+    for j in (rep.get("upkeep") or {}).get("jobs") or []:
+        for w in j.get("waiting") or []:
+            if isinstance(w, str):
+                w = {"text": w}
+            items.append({"mouse": None, "text": "%s: %s" % (j["name"], w["text"]),
+                          "action": w.get("action")})
+        if j.get("error"):
+            text, _, act = j["error"].partition("|")
+            items.append({"mouse": None, "text": "%s could not run. %s" % (j["name"], text),
+                          "action": act or None})
+    if items:
+        out.append({"key": "jarvis", "title": "Jarvis's syncs need a person", "items": items})
+    ck = rep.get("checks") or {}
+    if ck.get("error"):
+        out.append({"key": "error", "title": "The sanity check could not run",
+                    "items": [{"mouse": None, "text": ck["error"], "action": None}]})
+    out += ck.get("groups") or []
+    return out
+
+
+def gather_checks(sheet_text, why=None, last=None, say=None):
+    """colonycheck.py's sanity check (2026-12-11), with each item marked
+    `new` when the last report (`last`; else the last printout that had
+    one) did not have it."""
+    if sheet_text is None:
+        return {"error": "the Lab Operations sheet could not be read: %s" % why}
+    from . import colonycheck
+    say = say or (lambda t: _step("sanity check: " + t))
+    try:
+        got = colonycheck.run(sheet_text, say=say)
+    except Exception as e:                               # noqa: BLE001
+        return {"error": "the sanity check could not run: %s" % e}
+    last = last if last is not None else _last_checks()
+    seen = {_check_key(g["key"], i) for g in ((last or {}).get("checks") or {}).get("groups") or []
+            for i in g["items"]}
+    for g in got["groups"]:
+        for i in g["items"]:
+            i["new"] = bool(last) and _check_key(g["key"], i) not in seen
+        g["items"].sort(key=lambda i: not i["new"])     # new first, else as found
+    got["since"] = (last or {}).get("at")
+    got["new"] = sum(1 for g in got["groups"] for i in g["items"] if i["new"])
     return got
 
 
@@ -485,7 +660,7 @@ def numbers(code, data, bench):
     }
 
 
-def brief(since, until, code, data, bench, nums):
+def brief(since, until, code, data, bench, nums, checks=None):
     """The week, as Hater of AI is given it."""
     L = ["# The week: %s to %s" % (since.date().isoformat(), until.date().isoformat()), "",
          "## Numbers", "```json", json.dumps(nums, indent=1), "```", "",
@@ -508,6 +683,16 @@ def brief(since, until, code, data, bench, nums):
                                               ", sessions " + e["sessions"] if e["sessions"] else ""))
     if bench.get("colony"):
         L.append("- colony now: %s" % json.dumps(bench["colony"]))
+    if checks and checks.get("groups"):
+        # Counts only: the items are printed under the summary as they are,
+        # and a genotype is never to be named (see colonycheck.py).
+        L += ["", "## The sanity check (printed in full below your summary; do not repeat "
+                  "its items, and never name a genotype). These are problems for people in the lab "
+                  "to fix. Jarvis's own syncs of VOS and SoftMouse onto the schedule are reported "
+                  "separately and are not lab problems; do not mention them"]
+        for g in checks["groups"]:
+            L.append("- %s: %d (%d new since the last printout)"
+                     % (g["title"], len(g["items"]), sum(1 for i in g["items"] if i.get("new"))))
     L += ["", "## The patch notes for every version this week (oldest first)"]
     budget = 90000
     vs = code.get("versions") or []
@@ -692,8 +877,12 @@ def _print(rid):
         code = gather_code(since)
         _step("counting what was banked and called, and who worked")
         data = gather_data(since)
+        # The colony (Jarvis's VOS and SoftMouse syncs, the sanity check,
+        # Requires action) is its own email since 2026-12-14:
+        # backend/colonyreport.py, tools/colony_report.py.
         _step("reading the Lab Operations sheet")
-        bench = gather_bench(since)
+        sheet_text, sheet_why = read_sheet()
+        bench = gather_bench(since, sheet_text, sheet_why)
         nums = numbers(code, data, bench)
         rep.update(numbers=nums, code={k: v for k, v in code.items() if k != "versions"},
                    versions=[{k: v[k] for k in ("v", "day", "title")} for v in code["versions"]],
@@ -878,6 +1067,9 @@ def email_html(rep):
             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0">'
             '<tr>%s</tr>%s</table>%s' % ("".join(th % h for h in ("Day", "Procedure", "Mouse", "Led by")),
                                          body, more), "24px 32px 0")
+    # Printouts before 2026-12-14 carried the colony; it is its own email now.
+    for inner in colony_html(rep, heading):
+        row(inner, "24px 32px 0")
     # Every version shipped.
     vs = rep.get("versions") or []
     if vs:
@@ -887,6 +1079,87 @@ def email_html(rep):
                         for v in vs)
         row(heading("Every version this week (%d)" % len(vs)) +
             '<table role="presentation" cellpadding="0" cellspacing="0">%s</table>' % lines, "24px 32px 0")
+    return _email_rest(rep, row, heading, out)
+
+
+def colony_html(rep, heading):
+    """Updates, then Requires action (2026-12-11): what Jarvis did to the
+    schedule, then everything a person has to do, in red, each with what to
+    check. Jarvis's own syncs and the lab's problems stay apart. A list of
+    blocks, for the weekly email (old printouts) and the colony report."""
+    from html import escape as e
+    INK, SOFT, FAINT = "#0c1f17", "#465c52", "#78907f"
+    F = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"
+    RED, RED_BG = "#b3261e", "#fdf1f0"
+    AMBER, AMBER_BG = "#8a5a00", "#fff6dc"
+    blocks = []
+    up = (rep.get("upkeep") or {}).get("jobs") or []
+    ck = rep.get("checks") or {}
+    if up:
+        parts = [heading("Updates")]
+        for j in up:
+            did = j.get("did") or ["Nothing written this time (see Requires action)."]
+            parts.append('<div style="margin:8px 0 2px;font-size:14px;font-weight:700;color:%s">%s</div>'
+                         % (INK, e(j["name"])))
+            parts += ['<div style="font-size:13px;line-height:1.5;color:%s">%s</div>' % (INK, e(t))
+                      for t in did]
+        blocks.append("".join(parts))
+    acts = action_groups(rep)
+    if acts:
+        # Only mice over the age limit are red (asked 2026-12-18: all that red
+        # scared the PI). Syncs, cards, genotyping and file tracking are
+        # bookkeeping, so they are yellow, in their own box above.
+        n_all = sum(len(g["items"]) for g in acts)
+        n_new = sum(1 for g in acts for i in g["items"] if i.get("new"))
+        src = ck.get("sources") or {}
+        boxes = [(AMBER, AMBER_BG, [g for g in acts if g.get("key") != "old"]),
+                 (RED, RED_BG, [g for g in acts if g.get("key") == "old"])]
+        first = True
+        for C, BG, gs in boxes:
+            if not gs:
+                continue
+            parts = []
+            if first:
+                parts += ['<div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;'
+                          'color:%s;margin:0 0 6px">Requires action (%d, %d new)</div>' % (INK, n_all, n_new),
+                          '<p style="margin:0 0 6px;font-size:12px;line-height:1.5;color:%s">%s</p>'
+                          % (FAINT, e("; ".join(v for v in (src.get("schedule"), src.get("vos"),
+                                                            src.get("softmouse"), src.get("netfiles")) if v)))]
+                first = False
+            for g in gs:
+                parts.append('<div style="margin:14px 0 4px;font-size:14px;font-weight:700;color:%s">%s '
+                             '<span style="font-weight:400;color:%s">(%d)</span></div>'
+                             % (C, e(g["title"]), FAINT, len(g["items"])))
+                if g.get("note"):
+                    parts.append('<div style="font-size:12px;line-height:1.5;color:%s;margin-bottom:4px">%s</div>'
+                                 % (FAINT, e(g["note"])))
+                if not g["items"]:
+                    parts.append('<div style="font-size:13px;color:%s">Nothing to do.</div>' % SOFT)
+                    continue
+                trs = "".join(
+                    '<tr><td valign="top" style="padding:4px 10px 4px 0;%sfont-size:13px;font-weight:700;'
+                    'color:%s;white-space:nowrap">%s</td><td style="padding:4px 0;%sfont-size:13px;'
+                    'line-height:1.5;color:%s">%s%s%s</td></tr>'
+                    % (F, C, e(i.get("mouse") or ""), F, INK,
+                       ('<span style="background:%s;color:#ffffff;font-size:10px;font-weight:700;padding:1px 5px;'
+                        'border-radius:3px;margin-right:6px">NEW</span>' % C) if i.get("new") else "",
+                       e(i["text"]),
+                       ('<div style="color:%s;font-size:12px"><b>Do:</b> %s</div>' % (C, e(i["action"])))
+                       if i.get("action") else "")
+                    for i in g["items"])
+                parts.append('<table role="presentation" cellpadding="0" cellspacing="0" width="100%%">%s</table>'
+                             % trs)
+            blocks.append('<div style="background:%s;border-left:4px solid %s;border-radius:6px;'
+                          'padding:14px 16px;margin-bottom:12px">%s</div>' % (BG, C, "".join(parts)))
+    return blocks
+
+
+def _email_rest(rep, row, heading, out):
+    """The weekly email's numbers table, footer and frame."""
+    from html import escape as e
+    n = rep.get("numbers") or {}
+    G, INK, SOFT, FAINT, LINE, PAPER = "#154734", "#0c1f17", "#465c52", "#78907f", "#dbe6df", "#f4f7f5"
+    F = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"
     # The full numbers.
     nums = [("Versions of Jarvis shipped", n.get("versions")), ("Commits", n.get("commits")),
             ("Lines of code added", n.get("lines_added")), ("Lines of code removed", n.get("lines_removed")),
@@ -914,6 +1187,11 @@ def email_html(rep):
                '<a href="%s" style="color:%s">Open the Lab Operations sheet</a>.</div></td></tr>'
                % (F, LINE, FAINT, who, e(rep.get("who") or "Jarvis"), e(rep.get("machine") or "a lab computer"),
                   e(SHEET_URL), G))
+    return email_frame(out)
+
+
+def email_frame(rows):
+    """The email's page: a 600 px card of table rows, as every mail client draws it."""
     return ('<!doctype html><html><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"></head>'
             '<body style="margin:0;padding:0;background:#e9efeb">'
@@ -921,7 +1199,7 @@ def email_html(rep):
             '<tr><td align="center" style="padding:24px 12px">'
             '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;'
             'width:100%%;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid %s">%s</table>'
-            '</td></tr></table></body></html>' % (LINE, "".join(out)))
+            '</td></tr></table></body></html>' % ("#dbe6df", "".join(rows)))
 
 
 def check_mailer():
@@ -942,14 +1220,34 @@ def check_mailer():
 def email(rep, who="lab"):
     """Send a printout to the lab list (or the test list) and note it on the
     printout. Returns what the mailer said; raises if it refused."""
+    got, to = post_mail(who, email_subject(rep), as_text(rep), email_html(rep))
+    rep.setdefault("emailed", []).append({"at": _now_iso(), "list": who, "n": len(to),
+                                          "ok": bool(got.get("ok")), "error": got.get("error"),
+                                          "by": _hook("who")})
+    # Noted on the printout only when it is this computer's own: no two
+    # machines ever write the same file (GUI_logs/README.md).
+    if rep.get("shard") == _shard():
+        try:
+            _save(rep)
+        except OSError:
+            pass
+    if not got.get("ok"):
+        raise RuntimeError("the mailer refused: %s" % got.get("error"))
+    return got
+
+
+def post_mail(who, subject, text, html, fallback=None):
+    """One email through Jarvis Mailer to a list in mail.json (`who`; when
+    that list is missing, `fallback`'s). Returns (what the mailer said, the
+    addresses); raises when there is no mailer or no list, or it errs."""
     cfg = mail_config()
-    to = cfg.get(who) or []
+    to = cfg.get(who) or (cfg.get(fallback) if fallback else None) or []
     if not cfg.get("url") or not cfg.get("secret"):
         raise RuntimeError("no mailer is set up on this computer (%s)" % MAIL_CONFIG)
     if not to:
         raise RuntimeError("nobody is on the %s list in %s" % (who, MAIL_CONFIG))
     body = {"kind": "weekly_email", "secret": cfg["secret"], "to": to,
-            "subject": email_subject(rep), "text": as_text(rep), "html": email_html(rep)}
+            "subject": subject, "text": text, "html": html}
     req = urllib.request.Request(cfg["url"], data=json.dumps(body).encode("utf-8"),
                                  headers={"Content-Type": "text/plain;charset=utf-8"})
     try:
@@ -969,19 +1267,7 @@ def email(rep, who="lab"):
     # Its own kind, echoed, or it was some other web app answering.
     if got.get("kind") != "weekly_email":
         raise RuntimeError("that address is not the Jarvis Mailer")
-    rep.setdefault("emailed", []).append({"at": _now_iso(), "list": who, "n": len(to),
-                                          "ok": bool(got.get("ok")), "error": got.get("error"),
-                                          "by": _hook("who")})
-    # Noted on the printout only when it is this computer's own: no two
-    # machines ever write the same file (GUI_logs/README.md).
-    if rep.get("shard") == _shard():
-        try:
-            _save(rep)
-        except OSError:
-            pass
-    if not got.get("ok"):
-        raise RuntimeError("the mailer refused: %s" % got.get("error"))
-    return got
+    return got, to
 
 
 def start():
@@ -1062,6 +1348,7 @@ def as_text(rep):
         if len(evs) > 20:
             L.append("  and %d more on the sheet" % (len(evs) - 20))
         L.append("")
+    L += colony_text(rep)
     vs = rep.get("versions") or []
     if vs:
         L.append("EVERY VERSION THIS WEEK (%d)" % len(vs))
@@ -1087,6 +1374,35 @@ def as_text(rep):
                                           rep.get("who") or "someone", rep.get("machine") or "this computer"))
     L.append("Lab Operations sheet: " + SHEET_URL)
     return "\n".join(L)
+
+
+def colony_text(rep):
+    """UPDATES and REQUIRES ACTION as plain text lines (see colony_html)."""
+    L = []
+    up = (rep.get("upkeep") or {}).get("jobs") or []
+    if up:
+        L.append("UPDATES")
+        for j in up:
+            L.append("  " + j["name"])
+            L += ["    " + t for t in (j.get("did") or ["Nothing written this time (see Requires action)."])]
+        L.append("")
+    acts = action_groups(rep)
+    if acts:
+        L.append("REQUIRES ACTION (%d, %d new)" % (sum(len(g["items"]) for g in acts),
+                                                  sum(1 for g in acts for i in g["items"] if i.get("new"))))
+        for g in acts:
+            L.append("  %s (%d)" % (g["title"], len(g["items"])))
+            if g.get("note"):
+                L.append("    " + g["note"])
+            if not g["items"]:
+                L.append("    nothing to do")
+            for i in g["items"]:
+                L.append("    %s%s%s" % ("NEW  " if i.get("new") else "",
+                                         (i["mouse"] + ": ") if i.get("mouse") else "", i["text"]))
+                if i.get("action"):
+                    L.append("      Do: " + i["action"])
+        L.append("")
+    return L
 
 
 def status():

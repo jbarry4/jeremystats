@@ -833,13 +833,61 @@
   --gb-bird: #6b4226;
   --gb-plaid: #a3203a;
 }
+/* Christmas: pine, holly red, gold and snow. An ordinary palette; the
+   lights, tree, snow and sleigh are a layer at the end of this file
+   (js/christmas.js). */
+:root[data-theme="christmas"] {
+  --bg:        #0d1a14;
+  --bg-2:      #12241b;
+  --bg-3:      #183024;
+  --bg-hover:  #1f3c2d;
+  --line:      #2f5741;
+  --line-soft: #1d3628;
+
+  --text:      #f4f1e8;
+  --text-2:    #c9d6cc;
+  --text-3:    #8aa596;
+
+  --accent:      #e2423c;
+  --accent-soft: rgba(226, 66, 60, 0.16);
+  --accent-line: rgba(226, 66, 60, 0.46);
+  --on-accent:   #ffffff;
+
+  --ok:      #5ed18a;
+  --ok-soft: rgba(94, 209, 138, 0.15);
+  --warn:      #f5c542;
+  --warn-soft: rgba(245, 197, 66, 0.15);
+  --err:      #ff6b5e;
+  --on-err:   #2a0705;
+  --err-soft: rgba(255, 107, 94, 0.17);
+
+  --accent-2:      #f5c542;
+  --accent-2-soft: rgba(245, 197, 66, 0.16);
+
+  /* Categorical chart colors -- see --c1 on the default theme. */
+  --c1: #e2423c;
+  --c2: #5ed18a;
+  --c3: #f5c542;
+  --c4: #7fb8ff;
+  --c5: #c7a6e8;
+
+  --trace: #f4f1e8;
+
+  --trace-2: #7fb8ff;  /* the second band, over the first */
+  --event: #f5c542;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+
+  /* The layer's own: the tree. */
+  --xm-pine: #1f7a45;
+  --xm-pine-2: #2a9457;
+}
 /* Native controls and scrollbars follow whichever family the theme is in. */
 :root[data-theme="parchment"], :root[data-theme="horizon"],
 :root[data-theme="jirai-shiro"] { color-scheme: light; }
 :root[data-theme="slate"], :root[data-theme="phosphor"],
 :root[data-theme="horizon-night"], :root[data-theme="jirai"],
 :root[data-theme="jirai-yami"], :root[data-theme="halloween"],
-:root[data-theme="thanksgiving"] { color-scheme: dark; }
+:root[data-theme="thanksgiving"], :root[data-theme="christmas"] { color-scheme: dark; }
 /* ==========================================================================
    Jarvis Light -- a speed setting, not a theme (js/lite.js, 2026-10-21)
 
@@ -946,7 +994,8 @@
 :root[data-vacc="on"][data-theme="jirai"],
 :root[data-vacc="on"][data-theme="jirai-yami"],
 :root[data-vacc="on"][data-theme="halloween"],
-:root[data-vacc="on"][data-theme="thanksgiving"] {
+:root[data-vacc="on"][data-theme="thanksgiving"],
+:root[data-vacc="on"][data-theme="christmas"] {
   --fire-glow: color-mix(in srgb, var(--accent) 38%, transparent);
 }
 /* Light family: no headroom, so weight instead of light.
@@ -2885,14 +2934,19 @@ code { font-family: var(--mono); }
 }
 .xf-tabs { display: flex; gap: var(--sp-4); overflow-x: auto; padding-bottom: 2px; min-width: 0; }
 .xf-tab {
-  display: flex; align-items: center; gap: 7px; flex: none;
+  /* Gives way to 150 px, the name going to two lines ("KCNT1 m522 s2 /
+     2026-06-18"), so a tab still fits the header beside the layout
+     buttons. Narrower than that broke a date at its hyphens over four
+     lines; what does not fit at 150 goes to the row under the header
+     (placeTabs). */
+  display: flex; align-items: center; gap: 7px; flex: 0 1 auto; min-width: 150px;
   padding: 5px 9px; border-radius: var(--radius-sm); cursor: pointer;
   border: 1px solid var(--line); background: var(--bg-2);
   color: var(--text-2); font-size: var(--fs-115); max-width: 230px;
 }
 .xf-tab:hover { background: var(--bg-3); color: var(--text); }
 .xf-tab.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
-.xf-tab .nm { overflow-wrap: anywhere; white-space: normal; }
+.xf-tab .nm { overflow-wrap: break-word; white-space: normal; line-height: 1.25; }
 .xf-tab .x { opacity: 0.5; font-size: var(--fs-13); line-height: 1; }
 .xf-tab .x:hover { opacity: 1; color: var(--err); }
 .xf-tab .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -2981,14 +3035,22 @@ code { font-family: var(--mono); }
 .pane { display: flex; flex-direction: column; background: var(--bg); overflow: hidden; min-width: 0; }
 .pane.empty { align-items: center; justify-content: center; color: var(--text-3); font-size: var(--fs-12); }
 .pane-head {
-  display: flex; align-items: center; gap: var(--sp-8); padding: 6px 10px;
+  display: flex; align-items: center; gap: 4px var(--sp-8); padding: 6px 10px;
   border-bottom: 1px solid var(--line-soft); background: var(--bg-2); flex: none;
+  /* Narrow panes: the tools drop to a line of their own rather than
+     squeezing the name a few letters to a line (2026-12-18). */
+  flex-wrap: wrap;
 }
 .pane-head .pane-name {
-  font-size: var(--fs-115); font-weight: 600; overflow-wrap: anywhere; white-space: normal;
+  font-size: var(--fs-115); font-weight: 600; white-space: normal;
+  /* Between words; anywhere only when one word is wider than the pane. */
+  overflow-wrap: break-word; min-width: 0;
 }
-.pane-head .pane-meta { font-family: var(--mono); font-size: var(--fs-95); color: var(--text-3); }
+.pane-head .pane-meta { font-family: var(--mono); font-size: var(--fs-95); color: var(--text-3);
+                        white-space: nowrap; }
 .pane-head .spacer { flex: 1; }
+.pane-head-tools { display: flex; align-items: center; gap: var(--sp-8);
+                   margin-left: auto; flex: none; }
 .pane-head select {
   padding: 3px 6px; border-radius: var(--r-5); border: 1px solid var(--line);
   background: var(--bg); color: var(--text-2); font-size: var(--fs-105);
@@ -8305,6 +8367,117 @@ body.aid-window .xf-tabs { display: none !important; }
   pointer-events: none;
 }
 .vrec-cursor { background: var(--accent); }
+/* Loop window on: the band a loop replays reads as the thing looping. */
+.vrec-band.looping { background: var(--accent); opacity: .45; }
+.vs-loop { flex: none; }
+.vs-loop .mini { white-space: nowrap; }
+
+/* ==========================================================================
+   Xplorefinder, 2026-12-18: playing with the video, the even-channel
+   start, the panel choosers, two recordings asked about
+   ========================================================================== */
+/* The moment the video frame was taken, across every pane of the recording.
+   Moved by a transform (xplore.js drawPlayheads), never by a redraw. */
+.xf-playhead {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 7;
+  border-left: 2px solid var(--accent); pointer-events: none;
+  box-shadow: 0 0 6px var(--accent-soft);
+  will-change: transform;
+}
+.xf-playhead.looping { border-left-style: solid; border-left-color: var(--warn); }
+
+/* The offer of the rest of the channels, under the Ch button. */
+.xf-chantip {
+  /* Under any dialog (the modal backdrop is 70), over the panes. */
+  position: fixed; z-index: 60; width: max-content; max-width: min(340px, calc(100vw - 16px));
+  padding: 9px 11px 11px; border-radius: var(--radius);
+  background: var(--bg-2); border: 1px solid var(--accent-line, var(--accent));
+  box-shadow: var(--shadow); color: var(--text-2);
+  font-size: var(--fs-11); line-height: 1.45;
+  animation: xfTipIn .22s var(--ease-out, ease-out) both;
+  overflow: hidden;
+}
+.xf-chantip::before {
+  content: ''; position: absolute; top: -6px; left: calc(var(--tip-x, 24px) - 6px);
+  width: 10px; height: 10px; transform: rotate(45deg);
+  background: var(--bg-2);
+  border-left: 1px solid var(--accent-line, var(--accent));
+  border-top: 1px solid var(--accent-line, var(--accent));
+}
+.xf-chantip strong { color: var(--text); }
+.xf-chantip-text { overflow-wrap: anywhere; }
+.xf-chantip-row { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+/* How long it has left: a line that drains, so its going is not a surprise.
+   Held while the pointer is on it. */
+.xf-chantip-life {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: var(--accent); transform-origin: left center;
+  animation-name: xfTipLife; animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.xf-chantip.held .xf-chantip-life { animation-play-state: paused; }
+.xf-chantip.going { animation: xfTipOut .2s ease-in both; }
+@keyframes xfTipIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes xfTipOut { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes xfTipLife { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* What a pane shows: one list for the head's chooser and the empty pane. */
+.pane-panel-name { display: inline-flex; align-items: center; gap: 4px; }
+.pane-panel-name.active { border-color: var(--accent-line, var(--accent)); color: var(--text); }
+.xf-shows { display: flex; flex-direction: column; gap: 3px; }
+.xf-shows-item {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+  column-gap: 8px; row-gap: 1px; text-align: left;
+  padding: 5px 9px; border-radius: var(--r-4, 4px);
+  background: none; border: 1px solid transparent; color: var(--text-2);
+  font: inherit; cursor: pointer;
+}
+.xf-shows-item:hover { background: var(--bg-3); color: var(--text); border-color: var(--line-soft); }
+.xf-shows-item.on { background: var(--accent-soft); border-color: var(--accent-line, var(--accent));
+                    color: var(--accent); cursor: default; }
+.xf-shows-name { font-size: var(--fs-115, 12px); font-weight: 600; }
+.xf-shows-line { grid-column: 1 / -1; font-size: var(--fs-10, 10px); color: var(--text-3);
+                 overflow-wrap: anywhere; }
+.xf-shows-item.on .xf-shows-line { color: inherit; opacity: .8; }
+.xf-shows-tag { font-size: var(--fs-95, 9.5px); color: var(--text-3); font-family: var(--mono);
+                white-space: nowrap; }
+.xf-shows-pop { min-width: 260px; }
+
+/* An empty pane: which recording, and what of it. */
+.xf-empty {
+  display: flex; flex-direction: column; gap: 7px; align-items: stretch;
+  width: min(760px, calc(100% - 24px)); max-height: 100%; overflow-y: auto;
+  padding: 14px 4px; text-align: left;
+}
+/* Columns when the pane is wide, so a short pane below two others shows
+   every choice without scrolling; one column in a narrow one. */
+.xf-empty .xf-shows { display: grid; gap: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.xf-empty-title { font-size: var(--fs-12); font-weight: 600; color: var(--text-2); }
+.xf-empty-rec { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+                color: var(--text); font-size: var(--fs-11); }
+.xf-empty-rec select { flex: 1; min-width: 0; }
+.xf-empty-label { font-size: var(--fs-9); text-transform: uppercase; letter-spacing: .06em;
+                  color: var(--text-3); }
+.xf-empty-warn { font-size: var(--fs-105); color: var(--warn); line-height: 1.45; }
+.xf-empty-hint { font-size: var(--fs-105); color: var(--text-3); text-align: center; }
+.xf-empty .xf-shows-item { background: var(--bg-2); border-color: var(--line-soft); }
+.xf-empty .xf-shows-item:hover { border-color: var(--accent-line, var(--accent)); }
+
+/* Two recordings side by side, asked. */
+.xf-beside .xf-beside-note { color: var(--text-3); font-size: var(--fs-11); }
+
+/* The tabs on a row of their own when the header has no room for them all
+   (xplore.js placeTabs): every one visible, wrapping, none cut. */
+.xf-tabrow {
+  display: flex; flex: none; padding: 5px 18px 6px;
+  border-bottom: 1px solid var(--line-soft); background: var(--bg);
+}
+.xf-tabrow[hidden] { display: none; }
+.xf-tabrow .xf-tabs { flex-wrap: wrap; overflow: visible; row-gap: var(--sp-4); min-width: 0; }
+#view-xplore.hide-tabs .xf-tabrow,
+body.aid-window .xf-tabrow,
+#app.in-mode.xf-simple #view-xplore > .xf-tabrow { display: none !important; }
 /* A running server older than the files on disk.
    ------------------------------------------------------------------------
    Stays until Jarvis is restarted, because that is the only thing that fixes
@@ -17180,6 +17353,115 @@ html.gb-on .toast.err::after { content: '  🦃 Pass the gravy and try again.'; 
 @media (prefers-reduced-motion: reduce) {
   .gb-gl, .gb-turkey svg, .gb-turkey .leg, .gb-cran .jiggle, .gb-wish,
   .gb-seconds, .gb-say { animation: none; }
+}
+
+/* ==========================================================================
+   Christmas: the layer (js/christmas.js)
+   ==========================================================================
+   Everything here exists only while `data-theme="christmas"`: christmas.js
+   builds #xmas on the way in, puts `xm-on` on the root, and removes both on
+   the way out. Pointer-events none except what you are meant to poke; under
+   every toast (60) and dialog (70); nothing moves for reduced motion. */
+#xmas {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  overflow: hidden;
+}
+#xmas .xm-hit { pointer-events: auto; cursor: pointer; }
+#xmas svg { display: block; overflow: visible; stroke: none; }
+.xm-snow { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+/* ---- the lights along the top ---- */
+.xm-lights { position: fixed; left: 0; top: 0; }
+.xm-wire { fill: none; stroke: #1b2a20; stroke-width: 1.6; }
+.xm-cap { fill: #3a4a3f; }
+.xm-bulb {
+  filter: drop-shadow(0 0 4px var(--c));
+  animation: xmBlink 2.4s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes xmBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; filter: none; }
+}
+
+/* ---- the tree, its presents and the count ---- */
+.xm-tree {
+  position: fixed; right: 18px; bottom: 36px; width: 150px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.xm-tree > svg { margin: 0; }
+.xm-tinsel { fill: none; stroke: #f5c542; stroke-width: 1.4; stroke-dasharray: 2 3; opacity: .85; }
+.xm-star { fill: #f5c542; transform-origin: 48px 13px; transition: filter .3s; }
+.xm-tree.xm-lit .xm-star { filter: drop-shadow(0 0 8px #ffe27a) drop-shadow(0 0 16px #ffd23f); }
+.xm-orn { transform-box: fill-box; transform-origin: 50% 0; }
+.xm-orn.ring { animation: xmRing .9s ease-out; }
+@keyframes xmRing {
+  0% { transform: rotate(0); } 20% { transform: rotate(18deg); }
+  45% { transform: rotate(-14deg); } 70% { transform: rotate(8deg); } 100% { transform: rotate(0); }
+}
+.xm-tree.xm-all .xm-orn { animation: xmAll 1.2s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes xmAll {
+  0%, 100% { fill: #ff4d4d; } 25% { fill: #ffd23f; } 50% { fill: #3ddc84; } 75% { fill: #4da3ff; }
+}
+.xm-gifts { display: flex; gap: 4px; margin: -16px 0 0 20px; align-items: flex-end; }
+.xm-gift {
+  position: relative; width: 20px; height: 16px; border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent 8px, var(--ribbon) 8px 12px, transparent 12px),
+    var(--box);
+}
+.xm-gift:nth-child(2) { width: 16px; height: 20px; }
+.xm-gift::before {
+  content: ''; position: absolute; left: -2px; right: -2px; top: -5px; height: 6px;
+  border-radius: 2px; background: var(--box);
+  background-image: linear-gradient(90deg, transparent 45%, var(--ribbon) 45% 55%, transparent 55%);
+  transition: transform .35s cubic-bezier(.2,.8,.3,1.3);
+}
+.xm-gift.open::before { transform: translate(6px, -12px) rotate(24deg); }
+.xm-count {
+  margin-top: 4px; font-size: 11px; color: var(--text-2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+
+/* ---- the snowbank ---- */
+.xm-bank {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 6px;
+  background: linear-gradient(180deg, #ffffff, #dfe9f2);
+  border-radius: 10px 14px 0 0 / 6px 8px 0 0;
+  opacity: .9; transition: height 2s ease;
+}
+
+/* ---- Santa's sleigh ---- */
+.xm-sleigh { position: fixed; left: 0; }
+.xm-deer { fill: #8a5a34; }
+.xm-rein { stroke: #c9a24a; stroke-width: 1; fill: none; }
+.xm-runner { stroke: #f5c542; stroke-width: 2; fill: none; stroke-linecap: round; }
+
+/* ---- what the layer says ---- */
+.xm-say {
+  position: fixed; width: 260px; padding: 8px 12px; border-radius: 10px;
+  background: #fffdf6; color: #1b2a20; font-size: 12.5px; line-height: 1.4;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45); border: 2px solid #e2423c;
+  animation: xmSay .3s ease-out; transition: opacity .45s;
+}
+.xm-say.going { opacity: 0; }
+@keyframes xmSay { from { transform: translateY(6px); opacity: 0; } }
+
+/* ---- a Santa hat on the mark ---- */
+html.xm-on #rail .brand-mark { position: relative; }
+html.xm-on #rail .brand-mark::after {
+  content: ''; position: absolute; left: -2px; top: -15px; width: 32px; height: 26px;
+  transform: rotate(-12deg); pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'><path d='M3 20C6 8 14 2 22 4c4 1 5 6 4 10l-2-1c-1-4-4-5-6-4-4 2-6 6-7 11z' fill='%23d42a2a'/><rect x='1' y='19' width='15' height='5' rx='2.5' fill='%23fff'/><circle cx='25.5' cy='15' r='3' fill='%23fff'/></svg>");
+}
+
+/* ---- every toast signs off ---- */
+html.xm-on .toast::after { content: '  🎄'; }
+html.xm-on .toast:nth-child(3n+2)::after { content: '  ❄️'; }
+html.xm-on .toast:nth-child(3n)::after { content: '  🎁'; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-bulb, .xm-orn.ring, .xm-tree.xm-all .xm-orn, .xm-say { animation: none; }
+  .xm-bank, .xm-gift::before { transition: none; }
 }
 
 /* ==========================================================================

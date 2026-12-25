@@ -3700,6 +3700,10 @@ const THEMES = [
      -- a turkey, a parade, Uncle Dave. Everyone's default in November. */
   { id: 'thanksgiving', name: 'Thanksgiving',
     swatch: ['#1b120c', '#e8862a', '#c2416a'] },
+  /* Christmas: the palette, and the lights, tree, snow and sleigh from
+     js/christmas.js. Picked by hand; not a seasonal default. */
+  { id: 'christmas', name: 'Christmas',
+    swatch: ['#0d1a14', '#e2423c', '#f5c542'] },
 ];
 
 const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
@@ -3726,6 +3730,9 @@ function applyTheme(theme, remember, byHand) {
   } catch (e) { /* the palette has already changed; that is what matters */ }
   try {
     if (BARRY.thanksgiving) BARRY.thanksgiving.sync(theme, !!byHand);
+  } catch (e) { /* likewise */ }
+  try {
+    if (BARRY.christmas) BARRY.christmas.sync(theme, !!byHand);
   } catch (e) { /* likewise */ }
 
   if (remember !== false) {
@@ -4679,6 +4686,7 @@ BARRY.init = async function init() {
   if (BARRY.jarvis) BARRY.jarvis.reconcile();
 
   BARRY.activity.init();
+  if (BARRY.trail) BARRY.trail.init();
   // Asked once, here, rather than on a timer: a permanent poller for a
   // cluster nobody is using is what the tool feed's stop() discipline
   // exists to prevent. It also decides whether the rail chip appears.

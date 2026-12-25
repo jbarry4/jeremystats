@@ -15,6 +15,224 @@ This file is the only place the version is written. The app reads it.
 
 ---
 
+## 2026.12.25.1 - Christmas
+- **A Christmas theme** in the theme picker: pine, holly red, gold and snow.
+- **The decorations:**
+  - lights strung along the top that blink
+  - snow falling, and a snowbank that builds along the bottom
+  - a tree in the bottom-right corner with presents under it
+  - a Santa hat on the Jarvis mark
+  - Santa's sleigh crossing the top now and then
+- **Eight things to find**, starting with the star.
+- **It never gets in the way:** nothing covers a button, it sits under every toast and dialog, it stops moving for reduced motion, and Jarvis Light turns it off.
+- **Picked by hand.** It doesn't switch on by itself.
+- A page reload is enough.
+
+## 2026.12.18.3 - The Confluence: a pooled spike never loses which detector found it
+
+Restart Jarvis (backend changes), then reload the page.
+
+- **An alignment no longer takes the origins off.** Lock reads its events
+  from a version, and a version's snapshot holds a time and a label and
+  nothing else — so the version Lock wrote came out with no `origin` on it,
+  and because that version becomes the entry's own events, the only copy
+  was gone. Sixteen of the eighteen PTEN baseline pools had lost which
+  detector found each spike. An alignment now carries `origin`, `pair_t`,
+  `stamp`, the channel and the amplitude back onto the events it reads out
+  of a version, matched on their own time and on where an earlier
+  alignment moved them from. Nothing changes for an entry that still has
+  them.
+- **And where they were already lost, they come back.** A pool records
+  exactly what it was made of — both detector entries, both versions, the
+  merge window, and whose stamp a merged event keeps — so the Confluence is
+  simply run again on those two sets and the origins read off it. Nothing
+  is inferred from a neighbouring pooling or from the shape of an event.
+  The rebuilt counts are checked against the counts the pool itself
+  recorded when it was made, and a rebuild that does not reproduce them
+  exactly is thrown away rather than believed. All eighteen PTEN baseline
+  pools rebuild to the event, so Root Canal, Lock's held groups and the
+  pool counts on the shelf all answer again.
+- **A pool records the version it read, by id.** It recorded the version's
+  NAME, which is worked out from the history and can change when the
+  history does: two pools made on 2026-10-21 name a `ds_version` of "9"
+  that is now called v8, and could no longer be read back from what they
+  say they were made of. New pools carry `ds_version_id` and
+  `ied_version_id` beside the names.
+
+## 2026.12.18.2 - Xplorefinder: one recording at a time, the even channels first, and video that plays the traces
+
+A page reload is enough.
+
+- **A tab shows its recording in every pane.** With traces in one pane and
+  the CSD in another, clicking a second recording's tab used to swap only
+  the pane you had last clicked. That left one recording's CSD beside the
+  other's traces. Now every pane moves to the new recording and keeps what
+  it shows. Opening a recording from Sessions does the same. If two
+  recordings are already side by side, a tab still swaps only the pane you
+  clicked.
+- **Two different recordings side by side are asked about first.** Dropping
+  a tab on a pane, adding one from an empty pane, or opening a recording
+  when a pane is free now asks: side by side, show it instead, or cancel.
+  Picking several in Sessions asks once for the lot. The recordings Jarvis
+  reopens at start-up come back as tabs, not side by side.
+- **A new pane lets you pick what it shows.** Going from 2 panes to 3 used
+  to fill the new pane with the next open recording, or leave a button
+  naming the recording and nothing else. It now offers every view (traces,
+  voltage raster, CSD, theta, spectrogram and the rest, plus video when
+  there is one) for the recording on screen. You can pick another recording
+  there too, and you are asked before it goes beside.
+- **The view name on a pane opens its list in one click.** "Voltage traces"
+  at the top right of a pane used to open More, or turn into a dropdown that
+  needed a second click. Now one click lists every view with a line on
+  each.
+- **A recording opens on its even channels.** With more than 32 channels, it
+  opens on the even ones: 32 of 64, half the reading. A note under the Ch
+  button offers "Show all 64" and goes after a few seconds (it stays while
+  the pointer is on it). A selection you made yourself is still restored.
+  Tools that open a recording (Checkup, Spotter and the others) still get
+  every channel. The even start is saved as every channel, so they never
+  inherit it.
+- **The wheel moves through the recording.** Scrolling on the traces, a
+  raster or the video moves the window earlier or later. It no longer
+  changes the span. Ctrl+wheel still zooms, and Shift+wheel on the traces
+  is still the gain.
+- **Play runs the traces with the video.** Choosing Video for a single pane
+  now puts it beside the traces. Pressing play draws a line across the
+  traces at the frame on screen. At the right edge, the traces turn to the
+  next page. "Loop window" replays the window instead. On an unconverted
+  MPEG, a clip that runs out mid-page is followed by the next clip, and the
+  page stays where it is.
+- **The video opens on the largest file.** m522 s2 has VT1.0001.mpg (434 MB)
+  beside an empty VT1.0002.mpg; the big one is picked whatever the names.
+- **The video keeps playing through a redraw.** Changing a filter or
+  folding a bar used to stop the video. On an MPEG it also transcoded the
+  clip again. The pane now keeps the video it had.
+- **Many tabs fit.** With ten recordings open, nine tabs sat off the end of
+  the header with no scrollbar, including the one on screen. When the
+  header has no room, the tabs move to a row of their own that wraps. Pane
+  headers in narrow panes put their buttons on a second line instead of
+  breaking the recording's name mid-word.
+
+## 2026.12.18.1 - Every activity line reaches the shared database
+
+Jarvis must be restarted. The server writes the lines and sends them up.
+
+- **Activity lines written late no longer stay behind.** Each line in the
+  activity log carries the time the thing happened, as the page saw it.
+  Jarvis sends new lines to the shared database every minute or so, and it
+  sent only the lines whose time was after the last send started. Some
+  lines are written well after the time they carry. A sealed batch
+  (`trail.sealed`) carries its first click and is written about a minute
+  later. If a send started in that minute, the line was never sent. On
+  Bluebarry on 12-17, one of three batches stayed behind. Now each line
+  also records when Jarvis wrote it, to the microsecond, and the sends go
+  by that. Lines written before this version still go by their own time,
+  and the one that stayed behind on 12-17 is still only on Bluebarry.
+
+## 2026.12.16.1 - The end-of-day report counts only real actions
+
+Jarvis must be restarted. The report is written by the server.
+
+- **The end-of-day error report leaves out sealed lines.** The activity log
+  can now hold sealed batches (`trail.sealed`) that nobody can read without
+  the lab's key. The report read the log directly, so it counted each batch
+  as an action. It also printed their unreadable contents among the lines
+  around a fault, where they took the place of what the person was doing.
+  Now the report skips them, as every other reader of the log already does.
+
+## 2026.12.15.1 - A "stuck" note keeps what the server was doing
+
+A page reload is enough.
+
+- **A "stuck" note no longer fills up with Jarvis's own warnings.** When the
+  page waits 30 s or more, it files a note with the last 20 lines of the
+  feed, so the note shows what the server was doing. Those 20 lines also
+  held Jarvis's own "has been waiting" warnings, including the ones just
+  filed. On Bluebarry on 12-14 the Root Canal tab filed 17 notes in the
+  same second. The last of them kept only 3 of the server's lines, and ten
+  were cut off at their size limit. Now the 20 lines leave those warnings
+  out. Jarvis's own "Stopped" and "Back in touch" lines are still kept.
+
+## 2026.12.14.1 - The colony report is its own email; the reports read the whole schedule
+
+No restart needed: the emails run from the command line.
+
+- **The colony report is a separate weekly email.** It used to sit inside
+  "Last 7 days' work". It covers mice alive and cages in use, Jarvis's VOS and
+  SoftMouse syncs ("Updates"), and the red "Requires action" box. NEW marks
+  what was not in the last colony report. "Last 7 days' work" keeps the code,
+  the bank, the curation and the bench.
+  - Send it with `tools/colony_report.py` (`--test`, `--dry`, `--id`).
+  - Make it weekly with `tools/colony_report.ps1 -Register`.
+  - It goes to the "colony" list in mail.json, or to "lab" when there is no
+    "colony" list.
+  - Reports are kept in %LOCALAPPDATA%\Jarvis\colony, not in GUI_logs.
+- **Both reports read the whole Lab Operations schedule.** The link they
+  used returned 53 of the tab's 271 rows. It also blanked text in
+  mostly-date columns ("Unknown", "x", "yes"). They now download the tab as
+  CSV.
+- **Old mice say whether they are untouched.** A mouse with nothing in any
+  procedure column except the tail snips is marked "untouched". Cages whose
+  every live mouse is over 40 weeks and untouched are listed, smallest
+  first, since the lab pays per cage.
+
+## 2026.12.12.1 - Save checks only the set's own events; stuck notes quote the server
+
+Needs a restart for the Save check, which is worked out in the server. The
+stuck note's change needs only a page reload.
+
+- **Save no longer says "a colleague may be working in it" because of
+  old rows.** After a Save, Jarvis asks the shared database what it holds
+  for the set. It counted every row filed under the set, including events
+  that earlier versions of the set had and the set no longer holds. On
+  Strawbarry on 12-11 the IED set for KCNT1 m2 s2 saved 61 of 170 decided.
+  The database also held 75 rows from those earlier versions (70 from
+  09-25 to 10-09 and 5 from 10-14), 11 of them decided, so the message
+  read "the shared database now holds 72 of 245 decided, not 61 — a
+  colleague may be working in it too". Nobody else was. Now only the set's
+  own events are counted, so that save would have read "Saved ... Safe to
+  leave". A colleague's newer call on one of the set's own events still
+  makes the message say so. Nothing in the database is changed.
+- **A "stuck" note no longer quotes Jarvis's own words as the server's.**
+  When a loading spinner has sat for 30 s with nothing behind it, the note
+  ends "the server last said: ...". That could be one of Jarvis's own
+  earlier notes. On Blackbarry on 12-10 it read "the server last said: The
+  Xplorefinder view has been waiting 32 s for the server ...". It now
+  quotes only what the server said.
+
+## 2026.12.11.1 - The weekly report has a sanity check
+
+Needs a restart and a reload.
+
+- **"Last 7 days' work" now ends with a sanity check** that lays VOS,
+  SoftMouse, netfiles and the Lab Operations schedule side by side:
+  - *Perfused on the schedule, still in VOS:* a perfusion or euthanasia
+    on the schedule whose mouse is still on a VOS card. SoftMouse's
+    dead/alive is not asked: the lab does not keep it there.
+  - *Genotyping:* a tail snip with no YH result in SoftMouse three weeks
+    on, a mouse with no genotype in SoftMouse, a card's strain against
+    PV / SST, sex on the card or in SoftMouse against the schedule, and a
+    tag on two SoftMouse mice. Mouse and problem only: no genotype is ever
+    printed.
+  - *Recordings:* every recording folder under netfiles' Jeremy3/KCNT1
+    against the schedule's probe dates and sessions, both ways. On the
+    schedule but not on netfiles means Room 010's daily upload did not run
+    or the recording did not happen; a probe date still ahead is never
+    flagged.
+  - *Mice over 40 weeks* that are still alive.
+- **Before the check, Jarvis does its own upkeep and reports it apart,
+  under "What Jarvis did to the schedule":** the VOS sync (a row for every
+  mouse on a card, RETIRED for mice off the cards) and the SoftMouse sync
+  (genotypes copied onto the schedule). Neither had run since 11-05. As
+  in Misc, anything that would retire a mouse or replace a genotype the
+  schedule already had waits for a person; those are listed as waiting,
+  and a sync that could not run says why. These are Jarvis's jobs, so
+  they are never sanity-check items.
+- Items the last printout did not have are marked **New** and come first.
+- VOS and SoftMouse are read fresh on their saved sign-ins, falling back to
+  the last saved list (and saying how old it is). The check itself writes
+  nothing, and VOS's printed cards are deleted after reading.
+
 ## 2026.12.10.1 - Save no longer counts Prospector's flags as decided
 
 Needs a restart. A page reload is not enough: the count is worked out in

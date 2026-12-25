@@ -1046,7 +1046,7 @@ BARRY.views.housekeeping = (function () {
           }),
           here ? el('button', {
             class: 'mini', text: 'Open',
-            onclick: () => { setView('xplore'); BARRY.views.xplore.open(p); },
+            onclick: () => { setView('xplore'); BARRY.views.xplore.open(p, { browse: true }); },
           }) : null,
           isDemo ? null : el('button', {
             class: 'mini', text: 'Split off',
@@ -1467,7 +1467,7 @@ BARRY.views.housekeeping = (function () {
       : { path: (s.here || [])[0] || null, where: 'here', why: '' };
     if (got.where === 'here') {
       setView('xplore');
-      BARRY.views.xplore.open(got.path);
+      BARRY.views.xplore.open(got.path, { browse: true });
       return;
     }
     if (got.where === 'vacc') {

@@ -100,7 +100,13 @@ BARRY.views.xplore = (function () {
 
     const existing = XF.order.find((id) => XF.sessions[id].path === path);
     if (existing && !opts.duplicate) {
+      /* A tool asking for a recording somebody is browsing gets every
+         channel, as it always did: the even-channel start below is a
+         person's first look, not a choice about what Checkup or Spotter
+         should draw. */
+      const widened = !opts.browse && undoBrowseChannels(XF.sessions[existing]);
       showSession(existing);
+      if (widened) refreshSession(XF.sessions[existing]);
       return XF.sessions[existing];
     }
 
@@ -181,6 +187,12 @@ BARRY.views.xplore = (function () {
     if (Array.isArray(vs.channels) && vs.channels.length) {
       sess.sel = new Set(vs.channels.filter((i) => i < info.channels.length));
     }
+    /* A person opening a recording to look at it starts on the even
+       channels (2026-12-18: "have the default be 32 channels (all even)").
+       Half the channels is half the read, and a CSD wants one line of
+       contacts anyway. A selection somebody saved stands; a saved "all"
+       is what every recording held before this, so it is no choice. */
+    if (opts.browse) browseChannels(sess);
     XF.sessions[id] = sess;
     XF.order.push(id);
     XF.active = id;
@@ -198,8 +210,31 @@ BARRY.views.xplore = (function () {
        into the focused pane first left it beside a column of the old one. */
     const relayout = !rebound.length
       && (probeSplits(sess) || XF.panes.some((p) => p && p.colTag != null));
+    /* Opened by a person, into panes already showing another recording
+       (2026-12-18). It used to drop into a free pane beside that one, or
+       into the focused pane of a CSD-and-traces pair -- the other
+       recording's CSD beside this one's traces, with nothing saying so.
+       Now it becomes what the panes show, and a free pane next to another
+       recording is asked about rather than filled. */
+    const onScreen = liveRecordings(id);
+    let placeBy = null;
+    if (opts.browse && !rebound.length && !relayout && onScreen.size) {
+      const free = XF.panes.findIndex((p, i) => i < XF.nPanes
+        && (!p || !p.sessionId || !XF.sessions[p.sessionId]));
+      // A batch (several picked in Sessions) is asked once, by fillPanes.
+      placeBy = onScreen.size > 1 ? 'show'
+        : (free >= 0 && !opts.batch
+           && (await askBeside(sess, onScreen)) === 'beside')
+          ? free : 'show';
+    }
     if (rebound.length || relayout) {
       /* placed */
+    } else if (placeBy === 'show') {
+      /* showSession, below: the whole view, or the focused pane of a
+         comparison somebody already set up. */
+    } else if (typeof placeBy === 'number') {
+      XF.panes[placeBy] = { sessionId: id, panel: DEFAULT_PANEL };
+      XF.focused = placeBy;
     } else if (!XF.panes.length) {
       XF.panes = [{ sessionId: id, panel: DEFAULT_PANEL }];
     } else {
@@ -234,8 +269,9 @@ BARRY.views.xplore = (function () {
       duration_s: info.duration_s, restored: notes,
     }, sess);
 
-    if (relayout) showSession(id);
+    if (relayout || placeBy === 'show') showSession(id);
     else { render(); refreshAll(); }
+    if (sess.chanDefault) chanPrompt(sess);
     /* If the recording says which probe it is, lay it out that way now.
 
        The control said "Dual array" the moment the recording opened and the
@@ -319,6 +355,34 @@ BARRY.views.xplore = (function () {
       render();
       return;
     }
+    /* The panes are one recording's view -- traces and its CSD, say -- so a
+       tab is a different recording in the same view (2026-12-18). Swapping
+       only the focused pane left one recording's CSD beside another's
+       traces, which is what "with a lot of tabs open things get weird"
+       was. Every pane moves to this recording and keeps what it shows.
+
+       Two exceptions keep the old swap. A comparison somebody set up (two
+       recordings already side by side) keeps its other half. And a mode
+       -- Checkup, Spotter -- arranges its own panes. */
+    const showing = liveRecordings(id);
+    const inMode = !!(BARRY.modes && BARRY.modes.active().length);
+    if (showing.size === 1 && !inMode) {
+      for (let i = 0; i < XF.nPanes; i++) {
+        const p = XF.panes[i];
+        if (!p || !showing.has(p.sessionId)) continue;
+        disposePane(i);
+        XF.panes[i] = paneFor(id, p);
+      }
+      if (XF.panes[XF.focused] == null
+          || XF.panes[XF.focused].sessionId !== id) {
+        XF.focused = Math.max(0, XF.panes.findIndex(
+          (p) => p && p.sessionId === id));
+      }
+      if (XF.zoomed != null) XF.zoomed = XF.focused;
+      render();
+      refreshAll();
+      return;
+    }
     const into = Math.max(0, Math.min(XF.focused || 0, XF.nPanes - 1));
     disposePane(into);
     XF.panes[into] = { sessionId: id, panel: DEFAULT_PANEL };
@@ -336,6 +400,275 @@ BARRY.views.xplore = (function () {
       if (p && sess && p.sessionId === sess.id) out.push(i);
     }
     return out;
+  }
+
+  /* The recordings on screen, other than `exceptId` (and pane `skip`). */
+  function liveRecordings(exceptId, skip) {
+    const out = new Set();
+    for (let i = 0; i < XF.nPanes; i++) {
+      if (i === skip) continue;
+      const p = XF.panes[i];
+      if (p && p.sessionId && XF.sessions[p.sessionId]
+          && p.sessionId !== exceptId) out.add(p.sessionId);
+    }
+    return out;
+  }
+
+  /* Can this recording show this panel. Video and tracking need a file. */
+  function panelAvailable(sess, id) {
+    if (!sess) return false;
+    if (id === 'video') return !!((sess.media || {}).videos || []).length;
+    if (id === 'tracking') return !!((sess.media || {}).tracking || []).length;
+    return true;
+  }
+
+  /* A pane for recording `sid`, carrying over what the pane it replaces
+     was showing and how -- so dropping a second recording into a CSD pane
+     gives its CSD, not traces again. A panel the recording cannot show
+     (a video it has none of) falls back to the traces. */
+  function paneFor(sid, prev, panel) {
+    const s = XF.sessions[sid];
+    let want = panel || (prev && prev.panel) || DEFAULT_PANEL;
+    if (s && !panelAvailable(s, want)) want = DEFAULT_PANEL;
+    const out = { sessionId: sid, panel: want };
+    if (prev) {
+      for (const k of ['cmap', 'fmin', 'fmax', 'tfMode', 'gain']) {
+        if (prev[k] != null) out[k] = prev[k];
+      }
+      if (prev.filt) out.filt = Object.assign({}, prev.filt);
+    }
+    return out;
+  }
+
+  /* Two different recordings side by side, asked first (2026-12-18).
+
+     One recording two ways -- traces and its CSD -- is the usual layout and
+     needs no question. Two recordings is a comparison, and arriving at one
+     by accident (a tab dropped on the wrong pane, a recording opened into a
+     free one) was a screen where one pane's window meant something
+     different from the other's with nothing saying so.
+
+     Resolves 'beside', 'instead' (show the new one in place of the other)
+     or null for neither. A dialog closed from outside -- leaving the view
+     dismisses every modal -- answers null rather than leaving an open
+     waiting for ever. */
+  function askBeside(sess, onScreen) {
+    const name = (s) => (s && ((s.identity && s.identity.label)
+                               || (s.info && s.info.name))) || 'this recording';
+    const othersSaid = Array.from(onScreen || [])
+      .map((id) => name(XF.sessions[id]));
+    const other = { identity: { label: othersSaid.length > 1
+      ? othersSaid.slice(0, -1).join(', ') + ' and ' + othersSaid[othersSaid.length - 1]
+      : othersSaid[0] } };
+    return new Promise((resolve) => {
+      let done = false;
+      let watch = null;
+      const finish = (v) => {
+        if (done) return;
+        done = true;
+        if (watch) watch.disconnect();
+        if (body.isConnected) closeModal();
+        BARRY.activity.log('pane.beside', { answer: v || 'cancel' }, sess);
+        resolve(v);
+      };
+      const body = el('div', { class: 'xf-beside' }, [
+        el('div', { class: 'mh' }, [
+          el('h3', { text: 'Two recordings side by side?' }),
+          el('div', { class: 'spacer' }),
+          el('button', { class: 'close-x', onclick: () => finish(null),
+            html: '<svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>' }),
+        ]),
+        el('div', { class: 'mb' }, [
+          el('p', { class: 'confirm-msg' }, [
+            el('strong', { text: name(sess) }),
+            document.createTextNode(' would sit beside '),
+            el('strong', { text: name(other) }),
+            document.createTextNode('.'),
+          ]),
+          el('p', { class: 'confirm-msg xf-beside-note',
+            text: 'Each keeps its own time window unless Link time is set '
+                + 'to every session. To see one recording two ways, such as '
+                + 'its traces beside its CSD, keep one recording and change '
+                + 'what the pane shows.' }),
+        ]),
+        el('div', { class: 'mf' }, [
+          el('div', { class: 'spacer' }),
+          el('button', { class: 'btn ghost', text: 'Cancel',
+                         onclick: () => finish(null) }),
+          el('button', { class: 'btn ghost', text: 'Show it instead',
+                         title: 'Every pane moves to ' + name(sess)
+                              + ' and keeps what it shows',
+                         onclick: () => finish('instead') }),
+          el('button', { class: 'btn', text: 'Side by side',
+                         onclick: () => finish('beside') }),
+        ]),
+      ]);
+      showModal(body);
+      const box = document.getElementById('bigModalBox');
+      if (box && typeof MutationObserver === 'function') {
+        watch = new MutationObserver(() => {
+          if (!body.isConnected) finish(null);
+        });
+        watch.observe(box, { childList: true });
+      }
+    });
+  }
+
+  /* ---------- the even channels first, and the rest on offer ----------
+
+     2026-12-18: "When a recording is opened... have the default be 32
+     channels (all even) with a transient pop up that asks if we want the
+     whole recording to render... which goes away after a few seconds,
+     near the Ch button."
+
+     Only for a person opening a recording to look at it (`browse`), never
+     for a tool: Checkup, Spotter and the rest draw whatever their own
+     layout asks for, and a tool handed half the channels by a default it
+     never chose would hide the event it opened to show.
+
+     The start is remembered as the list it set, not as a flag: the moment
+     the selection differs from it, somebody chose, and that choice is
+     saved and shared like any other. While it still matches, it is saved
+     as every channel -- so a tool opening the recording later, and the
+     bad-channel report reading the saved count, see what they always saw. */
+  const CHANTIP_MS = 6500;
+  const selKey = (sess) => Array.from(sess.sel).sort((a, b) => a - b).join(',');
+
+  function chanUntouched(sess) {
+    return !!(sess && sess.chanDefault && sess.chanDefault === selKey(sess));
+  }
+
+  function browseChannels(sess) {
+    const all = sess.info.channels || [];
+    // Nothing worth saving below this, and a probe laid out a pane per
+    // column draws each column whole (layoutProbe).
+    if (all.length <= 32 || probeSplits(sess)) return;
+    const even = all.filter((c) => Number(c.number) % 2 === 0)
+      .map((c) => c.index);
+    if (!even.length || even.length === all.length) return;
+    const isAll = all.every((c) => sess.sel.has(c.index));
+    const isEven = sess.sel.size === even.length
+      && even.every((i) => sess.sel.has(i));
+    if (!isAll && !isEven) return;           // somebody's own selection
+    sess.sel = new Set(even);
+    Object.assign(pickState(sess), { parity: 'even', half: null, good: false });
+    sess.chanDefault = selKey(sess);
+  }
+
+  /* Back to every channel, if the even start is still untouched. True when
+     it changed something, so the caller knows to read again. */
+  function undoBrowseChannels(sess) {
+    if (!sess || !sess.chanDefault) return false;
+    const was = chanUntouched(sess);
+    sess.chanDefault = null;
+    if (chanTip && chanTip.sessId === sess.id) closeChanPrompt();
+    if (!was) return false;
+    quickSelect(sess, 'all');
+    return true;
+  }
+
+  function showAllChannels(sess) {
+    if (!sess || !XF.sessions[sess.id]) return;
+    sess.chanDefault = null;
+    quickSelect(sess, 'all');
+    BARRY.activity.log('channels.change',
+      { preset: 'all', via: 'open offer', n: sess.sel.size }, sess);
+    render(); refreshSession(sess);
+    queueSaveState(sess);
+    publishLink(sess.t0, sess.span, sess);
+  }
+
+  let chanTip = null;   // { sessId, node, timer, left, since }
+
+  function closeChanPrompt() {
+    if (!chanTip) return;
+    clearTimeout(chanTip.timer);
+    const node = chanTip.node;
+    chanTip = null;
+    node.classList.add('going');
+    setTimeout(() => node.remove(), 220);
+  }
+
+  /* The offer, against the Ch button of a pane showing this recording. */
+  function chanPrompt(sess) {
+    closeChanPrompt();
+    if (!chanUntouched(sess)) return;
+    if (BARRY.state && BARRY.state.view && BARRY.state.view !== 'xplore') return;
+    const n = (sess.info.channels || []).length;
+    const node = el('div', { class: 'xf-chantip', role: 'status',
+                             'aria-live': 'polite' }, [
+      el('div', { class: 'xf-chantip-text' }, [
+        el('strong', { text: sess.sel.size + ' of ' + n + ' channels' }),
+        document.createTextNode(
+          ' — the even ones, so the recording draws faster. '
+          + 'Draw the whole array?'),
+      ]),
+      el('div', { class: 'xf-chantip-row' }, [
+        el('button', { class: 'btn sm', text: 'Show all ' + n,
+                       onclick: () => { closeChanPrompt(); showAllChannels(sess); } }),
+        el('button', { class: 'btn ghost sm', text: 'Keep ' + sess.sel.size,
+                       onclick: () => closeChanPrompt() }),
+      ]),
+      el('div', { class: 'xf-chantip-life',
+                  style: 'animation-duration:' + CHANTIP_MS + 'ms' }),
+    ]);
+    document.body.appendChild(node);
+    sess._chanOffered = true;
+    const tip = { sessId: sess.id, node, timer: null,
+                  left: CHANTIP_MS, since: Date.now() };
+    chanTip = tip;
+    const arm = () => {
+      clearTimeout(tip.timer);
+      tip.since = Date.now();
+      tip.timer = setTimeout(() => { if (chanTip === tip) closeChanPrompt(); },
+                             tip.left);
+    };
+    // Held while the pointer is on it: reading it should not make it go.
+    node.addEventListener('mouseenter', () => {
+      clearTimeout(tip.timer);
+      tip.left = Math.max(800, tip.left - (Date.now() - tip.since));
+      node.classList.add('held');
+    });
+    node.addEventListener('mouseleave', () => {
+      node.classList.remove('held');
+      arm();
+    });
+    arm();
+    placeChanPrompt();
+  }
+
+  /* Where the offer sits: under the Ch button it is about. Asked again
+     after every rebuild of the panes, because the strip it points at is a
+     new node each time. Gone when its recording is, when somebody has
+     changed the channels, or when nothing on screen can anchor it. */
+  function placeChanPrompt() {
+    if (!chanTip) return;
+    const sess = XF.sessions[chanTip.sessId];
+    if (!sess || !chanUntouched(sess)
+        || (BARRY.state && BARRY.state.view && BARRY.state.view !== 'xplore')) {
+      closeChanPrompt();
+      return;
+    }
+    const node = chanTip.node;
+    let anchor = null;
+    for (const i of panesOf(sess)) {
+      const b = document.querySelector('.ctl-menu[data-menu="Ch"][data-pane="'
+                                       + i + '"]');
+      if (b && b.offsetParent !== null) { anchor = b; break; }
+    }
+    if (!anchor) {
+      const at = panesOf(sess)[0];
+      const box = at == null ? null : paneBox(at);
+      anchor = box && box.querySelector('.pane-head');
+    }
+    if (!anchor) { closeChanPrompt(); return; }
+    const r = anchor.getBoundingClientRect();
+    const w = node.offsetWidth || 300;
+    const left = Math.max(8, Math.min(r.left - 12, window.innerWidth - w - 8));
+    node.style.left = left + 'px';
+    node.style.top = (r.bottom + 9) + 'px';
+    node.style.setProperty('--tip-x',
+      Math.max(12, Math.min(w - 12, r.left + r.width / 2 - left)) + 'px');
   }
 
   /* The samples a trace pane draws.
@@ -477,6 +810,8 @@ BARRY.views.xplore = (function () {
   function closeSession(id) {
     // Its pending view save goes now, not 1.2 s after the tab has gone.
     flushSaves(false);
+    if (chanTip && chanTip.sessId === id) closeChanPrompt();
+    stopPlayback(XF.sessions[id], true);
     delete XF.sessions[id];
     XF.order = XF.order.filter((x) => x !== id);
     // Tear the pane down before dropping the reference, or renderPanes has
@@ -661,6 +996,10 @@ BARRY.views.xplore = (function () {
        pane each is the same in both cases: a CSD is only meaningful down a
        line of contacts, and these templates exist precisely because the
        channel order is not one. */
+    /* A pane per column draws every contact of its column. The even-channel
+       start is for one line of contacts; on an H10-D's interleaved columns
+       it would take a different share out of each. */
+    undoBrowseChannels(sess);
     const cols = probeColumns(sess);
     const def = probeDef(sess.probe);
     if (!cols || !cols.length) {
@@ -1197,17 +1536,29 @@ BARRY.views.xplore = (function () {
   /* ==================================================================
      Pane assignment -- drag a tab onto a pane, or clear a pane
      ================================================================== */
-  function assignPane(index, sessionId, panel) {
+  async function assignPane(index, sessionId, panel) {
+    /* Beside a different recording: asked (askBeside). Already a
+       comparison -- two recordings up -- is somebody who has said yes. */
+    const others = liveRecordings(sessionId, index);
+    if (others.size === 1) {
+      const said = await askBeside(XF.sessions[sessionId], others);
+      if (!said) return;
+      if (said === 'instead') {
+        if (panel && XF.panes[index] && XF.panes[index].sessionId) {
+          XF.panes[index].panel = panel;
+        } else if (panel) {
+          XF.panes[index] = { sessionId: Array.from(others)[0], panel };
+        }
+        showSession(sessionId);
+        return;
+      }
+      if (!XF.sessions[sessionId]) return;      // closed while asking
+    }
     const prev = XF.panes[index];
-    XF.panes[index] = {
-      sessionId,
-      // Keep whatever view the pane was showing, so dropping a second
-      // recording into a CSD pane gives you its CSD, not traces again.
-      panel: panel || (prev && prev.panel) || DEFAULT_PANEL,
-      cmap: prev && prev.cmap,
-      fmin: prev && prev.fmin, fmax: prev && prev.fmax,
-      tfMode: prev && prev.tfMode,
-    };
+    disposePane(index);
+    // Keep whatever view the pane was showing, so dropping a second
+    // recording into a CSD pane gives you its CSD, not traces again.
+    XF.panes[index] = paneFor(sessionId, prev, panel);
     XF.focused = index;
     XF.active = sessionId;
     BARRY.activity.log('pane.assign', {
@@ -1332,6 +1683,29 @@ BARRY.views.xplore = (function () {
         }),
       ]));
     }
+    placeTabs();
+  }
+
+  /* Where the tabs sit (2026-12-18). In the header while they fit there;
+     on a row of their own under it, wrapping, when they do not.
+
+     The header's slot is what the probe, link and layout controls leave --
+     about two tabs at 1600 px -- and the rest sat off the end of a scroller
+     with its scrollbar hidden. Measured with ten open: nine tabs out of
+     sight, the active one among them, and the second cut through its name.
+     Asked in the header every time, so the row goes again when tabs close. */
+  function placeTabs() {
+    const tabs = document.getElementById('xfTabs');
+    const row = document.getElementById('xfTabRow');
+    const head = document.querySelector('#view-xplore .xf-head');
+    if (!tabs || !row || !head) return;
+    if (tabs.parentNode !== head) head.appendChild(tabs);
+    // One tab counts too: the 3-pane shape buttons left a lone tab 10 px.
+    const wide = tabs.children.length > 0
+      && tabs.scrollWidth > tabs.clientWidth + 1;
+    if (wide) row.appendChild(tabs);
+    row.hidden = !wide;
+    document.getElementById('view-xplore').classList.toggle('tabs-wide', wide);
   }
 
   /* Every pane registers its window-level listeners and observers here, and
@@ -1358,7 +1732,7 @@ BARRY.views.xplore = (function () {
     pane._climTimer = null;
     pane._canvas = pane._overlay = pane._readout = null;
     pane._loading = pane._mini = pane._img = pane._grid = null;
-    pane._hud = pane._ghost = pane._inputLine = null;
+    pane._hud = pane._ghost = pane._inputLine = pane._playhead = null;
   }
 
   function onPane(pane, target, type, fn, opts) {
@@ -1486,7 +1860,12 @@ BARRY.views.xplore = (function () {
     // stretched relative to everything positioned in DOM pixels.
     requestAnimationFrame(() => {
       for (let i = 0; i < XF.nPanes; i++) redrawGeometry(i);
+      // The Ch offer points at a strip that is a new node now.
+      placeChanPrompt();
     });
+    // After paintShape: its buttons take room from the header's tab slot.
+    placeTabs();
+    placeChanPrompt();
   }
 
   function buildPane(index) {
@@ -1495,21 +1874,14 @@ BARRY.views.xplore = (function () {
 
     if (!sess) {
       const empty = el('div', { class: 'pane empty',
-                                'data-pane-at': String(index) }, [
-        el('div', { style: 'text-align:center' }, [
-          el('div', { text: XF.order.length ? 'Empty pane — drag a tab here'
-                                            : 'Empty pane' }),
-          el('div', { style: 'margin-top:8px;display:flex;gap:6px;justify-content:center' },
-            (XF.order.length
-              ? XF.order.slice(0, 4).map((sid) => el('button', {
-                  class: 'btn ghost sm',
-                  text: XF.sessions[sid].identity.label || XF.sessions[sid].info.name,
-                  onclick: () => assignPane(index, sid),
-                }))
-              : [el('button', { class: 'btn ghost sm', text: 'Open a session…',
-                                onclick: pickFolder })])),
-        ]),
-      ]);
+                                'data-pane-at': String(index) },
+                       [XF.order.length ? emptyChooser(index)
+                         : el('div', { class: 'xf-empty' }, [
+                             el('div', { text: 'Empty pane' }),
+                             el('button', { class: 'btn ghost sm',
+                                            text: 'Open a session…',
+                                            onclick: pickFolder }),
+                           ])]);
       makeDropTarget(empty, index);
       return empty;
     }
@@ -2087,6 +2459,22 @@ BARRY.views.xplore = (function () {
     const sess = pane && sessionOf(pane);
     if (!pane || !sess || pane.panel === want) return;
     const prev = pane.panel;
+    /* The video goes BESIDE the traces, not over them (2026-12-18: "when
+       we play the video, play the eeg along side it"). Swapping the only
+       pane to video left nothing to play along; with the traces kept on
+       the left, pressing play moves both. One pane already showing a
+       channel panel is the case -- with two or more up, the person has a
+       layout and this pane is the one they chose. */
+    if (want === 'video' && XF.nPanes === 1 && isChannelPanel(prev)
+        && !(sess.probe && sess.probe !== 'h3' && pane.colTag)) {
+      BARRY.activity.log('panel.change', { from: prev, to: want, pane: index,
+                                           beside: true }, sess);
+      BARRY.views.xplore.setPanes([
+        paneFor(sess.id, pane, prev),
+        { sessionId: sess.id, panel: 'video' },
+      ], { col: 0.58, row: 0.5 });
+      return;
+    }
     pane.panel = want;
     /* Whatever the last panel left on the pane is not this panel's:
        its picture, its read in flight, and the scale control built
@@ -2138,15 +2526,103 @@ BARRY.views.xplore = (function () {
     return opts;
   }
 
-  /* A fallback picker when the pane has no strip to open More from. */
-  function panelPicker(index, pane, sess, anchor) {
-    const sel = el('select', {
-      onchange: (e) => { changePanel(index, e.target.value); },
-    }, panelChoices(sess).map((p) => el('option', {
-      value: p.id, text: p.name,
-      selected: pane.panel === p.id ? 'selected' : null })));
-    anchor.replaceWith(sel);
-    sel.focus();
+  /* What each panel is, in a line, for the choosers. The server's notes
+     cite the MATLAB each one copies, which is right for a tooltip and
+     wrong for a button. */
+  const PANEL_LINES = {
+    traces: 'Stacked waveforms, one lane per channel',
+    voltage: 'Channels by time, as a heat map',
+    csd: 'Current source density down the array',
+    theta: 'CSD of the 4–12 Hz band',
+    bandpower: 'Power in narrow bands across theta, one channel',
+    spectrogram: 'Frequency over time, one channel',
+    scalogram: 'Wavelet frequency over time, one channel',
+    video: 'The camera, in step with the recording',
+    tracking: 'Where the animal was, from the tracker',
+  };
+
+  /* The panels as a list of buttons: what a pane can show, with the one it
+     shows marked and the ones already up in another pane said. */
+  function panelChoiceList(sess, current, onPick, skip) {
+    const shownElsewhere = new Set();
+    for (let i = 0; i < XF.nPanes; i++) {
+      const p = XF.panes[i];
+      if (i !== skip && p && p.sessionId === sess.id) shownElsewhere.add(p.panel);
+    }
+    return el('div', { class: 'xf-shows' }, panelChoices(sess).map((o) => {
+      const on = o.id === current;
+      return el('button', {
+        class: 'xf-shows-item' + (on ? ' on' : ''),
+        'data-panel': o.id,
+        'aria-pressed': String(on),
+        title: o.note || '',
+        onclick: (e) => { e.stopPropagation(); if (!on) onPick(o.id); },
+      }, [
+        el('span', { class: 'xf-shows-name', text: o.name }),
+        el('span', { class: 'xf-shows-line', text: PANEL_LINES[o.id] || o.note || '' }),
+        shownElsewhere.has(o.id) && !on
+          ? el('span', { class: 'xf-shows-tag', text: 'in another pane' }) : null,
+      ]);
+    }));
+  }
+
+  /* The pane head's chooser: every panel, one click away. */
+  function panelChooserPop(index, pane, sess) {
+    return popBody([
+      el('div', { class: 'ctl-pop-title', text: 'This pane shows' }),
+      panelChoiceList(sess, pane.panel, (id) => {
+        closeMenu();
+        changePanel(index, id);
+      }, index),
+    ]);
+  }
+
+  /* An empty pane: which recording, and what of it (2026-12-18: "when you
+     add a panel... it shows you what recording to add... have options to
+     select which modality"). The recording starts as the one already on
+     screen, so adding a pane to a traces view is one click: CSD, say. */
+  function emptyChooser(index) {
+    const live = liveRecordings(null, index);
+    const focusedSid = XF.panes[XF.focused] && XF.panes[XF.focused].sessionId;
+    let sid = live.has(focusedSid) ? focusedSid
+      : (live.size ? Array.from(live)[0] : XF.active);
+    if (!XF.sessions[sid]) sid = XF.order[0];
+    const box = el('div', { class: 'xf-empty' });
+    const draw = () => {
+      box.textContent = '';
+      const sess = XF.sessions[sid];
+      const name = (s) => s.identity.label || s.info.name;
+      box.appendChild(el('div', { class: 'xf-empty-title', text: 'Add to this pane' }));
+      if (XF.order.length > 1) {
+        box.appendChild(el('label', { class: 'xf-empty-rec' }, [
+          el('span', { class: 'xf-empty-label', text: 'Recording' }),
+          el('select', {
+            onchange: (e) => { sid = e.target.value; draw(); },
+          }, XF.order.map((id) => el('option', {
+            value: id,
+            text: name(XF.sessions[id]) + (live.has(id) ? '  ·  on screen' : ''),
+            selected: id === sid ? 'selected' : null,
+          }))),
+        ]));
+      } else {
+        box.appendChild(el('div', { class: 'xf-empty-rec' }, [
+          el('span', { class: 'xf-empty-label', text: 'Recording' }),
+          el('strong', { text: name(sess) }),
+        ]));
+      }
+      if (live.size && !live.has(sid)) {
+        box.appendChild(el('div', { class: 'xf-empty-warn',
+          text: 'A different recording from the one on screen. You will be '
+              + 'asked before they go side by side.' }));
+      }
+      box.appendChild(el('span', { class: 'xf-empty-label', text: 'Show' }));
+      box.appendChild(panelChoiceList(sess, null,
+        (panel) => assignPane(index, sid, panel), index));
+      box.appendChild(el('div', { class: 'xf-empty-hint',
+                                  text: 'or drag a tab here' }));
+    };
+    draw();
+    return box;
   }
 
   function paneHead(index, pane, sess) {
@@ -2198,23 +2674,33 @@ BARRY.views.xplore = (function () {
         title: 'This pane has a filter of its own, and the recording\u2019s '
              + 'does not reach it. Filter \u203a Applies to gives it back.',
       }) : null,
-      el('div', { class: 'spacer' }),
+      /* The pane's tools, as one group at the right (2026-12-18). Loose, in a
+         pane a third of the screen wide they squeezed the recording's name
+         to a few letters a line -- "DEM / O m2 / s3 (a / longe / r one)". As
+         a group they drop to a line of their own instead, and the name
+         breaks only between words. */
+      el('div', { class: 'pane-head-tools' }, [
       /* What this pane shows, said -- and changed under More (2026-10-20):
          a picker on every pane's head was four of them with four panes up,
          for a choice made once. */
+      /* One click to the choices (2026-12-18). It opened More, or -- with
+         no strip of its own to find More in -- turned into a dropdown that
+         needed a second click to open. */
       el('button', {
         class: 'pane-panel-name',
-        text: (panelOpts.concat(extras).find((p) => p.id === pane.panel)
-               || {}).name || pane.panel,
-        title: 'What this pane shows \u2014 click to change it (also under '
-             + 'More \u203a Shows)',
+        'data-pane': String(index),
+        'aria-haspopup': 'true',
+        title: 'What this pane shows \u2014 click to change it',
         onclick: (e) => {
           e.stopPropagation();
-          const more = paneBox(index)
-            && paneBox(index).querySelector('.ctl-menu[data-menu="More"]');
-          if (more) more.click(); else panelPicker(index, pane, sess, e.currentTarget);
+          togglePop(e.currentTarget, () => panelChooserPop(index, pane, sess),
+                    'xf-shows-pop');
         },
-      }),
+      }, [
+        el('span', { text: (panelOpts.concat(extras).find((p) => p.id === pane.panel)
+                            || {}).name || pane.panel }),
+        el('span', { class: 'ctl-menu-caret', text: '\u25be' }),
+      ]),
       eventNav(index, pane, sess),
       el('button', {
         class: 'mini' + (XF.measure ? ' active' : ''), text: '\u2194',
@@ -2253,6 +2739,7 @@ BARRY.views.xplore = (function () {
         title: 'Remove this session from the pane (its tab stays open)',
         onclick: (e) => { e.stopPropagation(); clearPane(index); },
       }),
+      ]),
     ]);
   }
 
@@ -3810,43 +4297,51 @@ BARRY.views.xplore = (function () {
      The popover is fixed-positioned and parented to <body>, not to the strip:
      the strip is an overflow:auto scroller, so a child popover would be
      clipped by it and would slide away from its own button. */
+  /* Open `build`'s panel against `btn`, or close it if it is the one open.
+     The strip's menus and the pane head's "what this shows" chip both come
+     through here, so they open, place and close the same way. */
+  function togglePop(btn, build, extraClass) {
+    const wasMine = openMenu && openMenu.button === btn;
+    closeMenu();
+    if (wasMine) return;              // a second click closes it
+
+    const node = el('div', { class: 'ctl-pop' + (extraClass ? ' ' + extraClass : '') },
+                    [build()]);
+    document.body.appendChild(node);
+    btn.classList.add('active');
+
+    const r = btn.getBoundingClientRect();
+    const w = node.offsetWidth;
+    node.style.left = Math.max(8, Math.min(
+      r.left, window.innerWidth - w - 8)) + 'px';
+    // Flip above the button when there is no room below it.
+    const h = node.offsetHeight;
+    node.style.top = (r.bottom + 6 + h > window.innerHeight && r.top > h + 12)
+      ? (r.top - h - 6) + 'px'
+      : (r.bottom + 6) + 'px';
+
+    // The button as it is now: repaintMenu can move the panel onto
+    // the one that replaced it.
+    const away = (ev) => {
+      const b = openMenu && openMenu.button;
+      if (!node.contains(ev.target) && !(b && b.contains(ev.target))) closeMenu();
+    };
+    const esc = (ev) => { if (ev.key === 'Escape') closeMenu(); };
+    openMenu = { node, button: btn, away, esc, build };
+    setTimeout(() => {
+      document.addEventListener('mousedown', away, true);
+      document.addEventListener('keydown', esc, true);
+      window.addEventListener('resize', closeMenu);
+    }, 0);
+  }
+
   function menu(index, name, value, title, build) {
     const btn = el('button', {
       class: 'mini ctl-menu', title: title || '',
       'data-menu': name, 'data-pane': String(index),
       onclick: (e) => {
         e.stopPropagation();
-        const wasMine = openMenu && openMenu.button === btn;
-        closeMenu();
-        if (wasMine) return;              // a second click closes it
-
-        const node = el('div', { class: 'ctl-pop' }, [build()]);
-        document.body.appendChild(node);
-        btn.classList.add('active');
-
-        const r = btn.getBoundingClientRect();
-        const w = node.offsetWidth;
-        node.style.left = Math.max(8, Math.min(
-          r.left, window.innerWidth - w - 8)) + 'px';
-        // Flip above the button when there is no room below it.
-        const h = node.offsetHeight;
-        node.style.top = (r.bottom + 6 + h > window.innerHeight && r.top > h + 12)
-          ? (r.top - h - 6) + 'px'
-          : (r.bottom + 6) + 'px';
-
-        // The button as it is now: repaintMenu can move the panel onto
-        // the one that replaced it.
-        const away = (ev) => {
-          const b = openMenu && openMenu.button;
-          if (!node.contains(ev.target) && !(b && b.contains(ev.target))) closeMenu();
-        };
-        const esc = (ev) => { if (ev.key === 'Escape') closeMenu(); };
-        openMenu = { node, button: btn, away, esc, build };
-        setTimeout(() => {
-          document.addEventListener('mousedown', away, true);
-          document.addEventListener('keydown', esc, true);
-          window.addEventListener('resize', closeMenu);
-        }, 0);
+        togglePop(btn, build);
       },
     }, [
       el('span', { class: 'ctl-menu-label', text: name }),
@@ -9584,6 +10079,9 @@ BARRY.views.xplore = (function () {
           // Which channels are shown is part of the view, so a linked pane in
           // another window should be looking at the same ones.
           channels: Array.from(sess.sel).sort((a, b) => a - b),
+          // Still the even-channel start, so a window following this one
+          // does not save it as somebody's choice either.
+          chan_default: chanUntouched(sess),
           /* The bad list does NOT belong here.
 
              It used to be sent with the view, and this channel is only
@@ -9638,6 +10136,7 @@ BARRY.views.xplore = (function () {
     if (Array.isArray(v.channels)) {
       const n = sess.info.channels.length;
       sess.sel = new Set(v.channels.filter((i) => i >= 0 && i < n));
+      sess.chanDefault = v.chan_default ? selKey(sess) : null;
     }
     /* No bad list from a view update -- see `publishLink`. A view update
        can be minutes old and says nothing about whether a channel is
@@ -9917,7 +10416,11 @@ BARRY.views.xplore = (function () {
           fdefault: sess.fdefault || null,
           flock: sess.flock !== false,
           stft_mode: sess.stftMode || null,
-          channels: Array.from(sess.sel).sort((a, b) => a - b),
+          // The even-channel start is nobody's choice: saved as every
+          // channel, which is what it stands in for (browseChannels).
+          channels: chanUntouched(sess)
+            ? (sess.info.channels || []).map((c) => c.index)
+            : Array.from(sess.sel).sort((a, b) => a - b),
         },
       }, opts);
     } catch (e) { /* non-fatal */ }
@@ -10998,16 +11501,36 @@ BARRY.views.xplore = (function () {
   /* ==================================================================
      Interaction
      ================================================================== */
+  /* The wheel moves through the recording (2026-12-18: "switch the
+     scrolling to always be moving the recording forward or back not
+     changing the span"). Down is later. A notch is an eighth of the
+     window, and a trackpad's small steps move it smoothly. Ctrl+wheel
+     still zooms about the pointer, for when the span is what you mean to
+     change. */
+  function wheelMove(index, e, anchorFrac) {
+    e.preventDefault();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!d) return;
+    if (e.ctrlKey || e.metaKey) {
+      zoom(index, d > 0 ? 1.22 : 1 / 1.22, anchorFrac);
+      return;
+    }
+    const px = e.deltaMode === 1 ? d * 40 : (e.deltaMode === 2 ? d * 800 : d);
+    pan(index, clamp(px / 800, -0.5, 0.5));
+  }
+
   function wireTraceCanvas(index, pane, sess, canvas, readout) {
     canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
       const rect = canvas.getBoundingClientRect();
       const frac = clamp((e.clientX - rect.left - PAD_TRACES_L) /
                          Math.max(1, rect.width - PAD_TRACES_L - PAD.r), 0, 1);
       if (e.shiftKey) {
-        setGain(sess, sess.gain * (e.deltaY < 0 ? 1.18 : 1 / 1.18));
+        e.preventDefault();
+        // Shift turns a wheel sideways in some browsers: read either axis.
+        const d = e.deltaY || e.deltaX;
+        if (d) setGain(sess, sess.gain * (d < 0 ? 1.18 : 1 / 1.18));
       } else {
-        zoom(index, e.deltaY > 0 ? 1.22 : 1 / 1.22, frac);
+        wheelMove(index, e, frac);
       }
     }, { passive: false });
 
@@ -11159,10 +11682,8 @@ BARRY.views.xplore = (function () {
 
   function wireImagePane(index, pane, sess, host) {
     host.addEventListener('wheel', (e) => {
-      e.preventDefault();
       const rect = host.getBoundingClientRect();
-      const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-      zoom(index, e.deltaY > 0 ? 1.22 : 1 / 1.22, frac);
+      wheelMove(index, e, clamp((e.clientX - rect.left) / rect.width, 0, 1));
     }, { passive: false });
 
     let drag = null;
@@ -11215,7 +11736,13 @@ BARRY.views.xplore = (function () {
         text: 'No video file beside this recording.' }));
       return box;
     }
-    if (!sess._video) sess._video = vids[0];
+    /* The biggest file, not the first by name (2026-12-18: "always auto
+       select the largest video file possible"). Cheetah splits a session's
+       video, and the pieces sort ahead of or behind the main one by luck:
+       m522 s2 has VT1.0001.mpg at 434 MB beside a VT1.0002.mpg of nothing. */
+    if (!sess._video) {
+      sess._video = vids.reduce((a, b) => ((b.bytes || 0) > (a.bytes || 0) ? b : a));
+    }
     if (sess._videoOffset === undefined) sess._videoOffset = 0;
 
     // Neuralynx writes MPEG-1, which no browser decodes, so those files have
@@ -11240,32 +11767,27 @@ BARRY.views.xplore = (function () {
        nothing to explain why. Play, seek and position are all below;
        fullscreen and volume are on the right-click menu the browser still
        provides. */
-    const v = el('video', { preload: 'metadata', playsinline: 'playsinline' });
+    /* The same element across rebuilds of the panes (2026-12-18). A new
+       one each time stopped a playing video whenever anything re-rendered
+       -- a filter change, a fold -- and on an MPEG asked ffmpeg for the
+       clip all over again. Moved into the new pane in the same task, it is
+       never out of the document long enough to be paused. */
+    const old = sess._videoEl;
+    const reuse = old && !old.isConnected && old._barrySess === sess.id ? old : null;
+    const v = reuse || el('video', { preload: 'metadata', playsinline: 'playsinline' });
     const status = el('div', { class: 'video-status hidden' });
+    if (reuse && sess._videoStatus) {
+      status.className = sess._videoStatus.className;
+      status.textContent = sess._videoStatus.textContent;
+    }
     sess._videoEl = v;
     sess._videoStatus = status;
-
-    // A failed clip request returns JSON with a 400, which the element reports
-    // only as a generic error. Read the body and show what actually happened,
-    // rather than leaving it loading forever.
-    v.addEventListener('error', async () => {
-      const url = v.currentSrc || v.src;
-      if (!url) return;
-      let msg = 'The browser could not play this clip.';
-      try {
-        const res = await fetch(url);
-        if (!res.ok) {
-          const data = await res.json();
-          msg = data.error || msg;
-        }
-      } catch (e) { /* keep the generic message */ }
-      videoStatus(sess, msg, 'err');
-    });
-    v.addEventListener('loadeddata', () => videoStatus(sess, ''));
+    if (!reuse) wireVideoElement(sess, v);
 
     const bar = el('div', { class: 'vbar' }, [
       el('select', {
         onchange: (e) => {
+          stopPlayback(sess, true);
           sess._video = vids.find((x) => x.path === e.target.value) || vids[0];
           syncVideoNow(sess, true);
         },
@@ -11294,8 +11816,270 @@ BARRY.views.xplore = (function () {
     box.appendChild(recordingBar(sess));
     box.appendChild(bar);
     if (!sess._video.native) box.appendChild(convertRow(sess));
-    syncVideoNow(sess, true);
+    // The wheel moves the recording here too, as it does on the traces.
+    box.addEventListener('wheel', (e) => {
+      if (e.target && /^(SELECT|INPUT)$/.test(e.target.tagName)) return;
+      const i = paneIndexOf(sess);
+      if (i >= 0) wheelMove(i, e, 0.5);
+    }, { passive: false });
+    // A reused element is already where it should be, and a playing one is
+    // the clock: forcing it back to the window's edge would jump it.
+    if (!reuse) syncVideoNow(sess, true);
+    else if (!sess._playing) syncVideoNow(sess, false);
+    paintPlayButtons(sess);
     return box;
+  }
+
+  /* Listeners on the video element, once per element. The bars under it
+     are rebuilt with the pane and register their painters on the session
+     (`_vsPaint`, `_videoPaint`), so these reach whichever bars are current
+     rather than piling up a set per rebuild. */
+  function wireVideoElement(sess, v) {
+    v._barrySess = sess.id;
+    const bars = () => {
+      if (sess._vsPaint) sess._vsPaint();
+      if (sess._videoPaint) sess._videoPaint();
+    };
+    for (const ev of ['timeupdate', 'seeked', 'play', 'pause',
+                      'durationchange', 'loadedmetadata']) {
+      v.addEventListener(ev, bars);
+    }
+    // A failed clip request returns JSON with a 400, which the element reports
+    // only as a generic error. Read the body and show what actually happened,
+    // rather than leaving it loading forever.
+    v.addEventListener('error', async () => {
+      const url = v.currentSrc || v.src;
+      if (!url) return;
+      let msg = 'The browser could not play this clip.';
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          const data = await res.json();
+          msg = data.error || msg;
+        }
+      } catch (e) { /* keep the generic message */ }
+      sess._videoSwapping = false;
+      videoStatus(sess, msg, 'err');
+    });
+    v.addEventListener('loadeddata', () => {
+      videoStatus(sess, '');
+      /* A new clip, arrived while playing: carry on from where the
+         playhead had got to, not from the clip's start. */
+      if (sess._videoSwapping) {
+        sess._videoSwapping = false;
+        if (sess._playing) {
+          seekVideoTo(sess, Math.max(sess.t0, sess._lastPlayT || sess.t0));
+          v.play().catch(() => {});
+        }
+      }
+    });
+    wirePlayback(sess, v);
+  }
+
+  /* ==================================================================
+     Playing the recording with its video (2026-12-18)
+     ==================================================================
+     "When we play the video, play the eeg along side it." The video is the
+     clock: a line runs across every pane of the recording at the moment
+     the frame on screen was taken, and when it reaches the right edge the
+     window turns to the next page -- one read per page, the way an EEG
+     review station pages, rather than a read every frame. With Loop on,
+     the line goes back to the window's left edge instead and the window
+     stays put: the same stretch, again, as many times as it takes. */
+  function videoWhole(sess) {
+    return !!(sess._video && (sess._video.native || sess._video.converted));
+  }
+
+  /* Where the video is, in recording seconds. A whole file's time is
+     recording time bar the camera offset; a clip's is relative to where
+     that clip starts. */
+  function videoRecTime(sess) {
+    const v = sess._videoEl;
+    if (!v || !isFinite(v.currentTime)) return sess.t0;
+    const off = sess._videoOffset || 0;
+    const clip = sess._videoClip;
+    if (!videoWhole(sess) && clip) return clip.start + v.currentTime - off;
+    return v.currentTime - off;
+  }
+
+  /* The video to recording time `t`, if what is loaded reaches it. False
+     when it does not -- a clip that ends before `t`. */
+  function seekVideoTo(sess, t) {
+    const v = sess._videoEl;
+    if (!v) return false;
+    const want = t + (sess._videoOffset || 0);
+    try {
+      if (videoWhole(sess)) { v.currentTime = Math.max(0, want); return true; }
+      const c = sess._videoClip;
+      if (c && sess._video && c.path === sess._video.path
+          && want >= c.start && want <= c.end - 0.15) {
+        v.currentTime = Math.max(0, want - c.start);
+        return true;
+      }
+    } catch (e) { /* not seekable yet */ }
+    return false;
+  }
+
+  function paneIndexOf(sess) {
+    for (let i = 0; i < XF.nPanes; i++) {
+      const p = XF.panes[i];
+      if (p && sess && p.sessionId === sess.id) return i;
+    }
+    return -1;
+  }
+
+  /* The element's own events, so a play or pause from anywhere -- our
+     button, the browser's right-click menu -- drives the traces the same. */
+  function wirePlayback(sess, v) {
+    v.addEventListener('play', () => {
+      if (!sess._playing) { sess._playing = true; playTick(sess); }
+      paintPlayButtons(sess);
+    });
+    v.addEventListener('pause', () => {
+      // A new clip loading under a playing video is not somebody pausing.
+      if (sess._playing && !sess._videoSwapping && !v.ended) stopPlayback(sess);
+      paintPlayButtons(sess);
+    });
+    v.addEventListener('ended', () => {
+      if (!sess._playing) return;
+      if (sess._videoLoop) {
+        if (seekVideoTo(sess, sess.t0)) v.play().catch(() => {});
+        else stopPlayback(sess);
+      } else if (videoWhole(sess)) {
+        stopPlayback(sess);                 // the end of the video
+      } else {
+        /* The clip ran out mid-page. The next one is cut from where the
+           playhead is, and the page stays as it is: turning it here put
+           the page edges at whatever second a clip happened to end. */
+        syncVideoNow(sess, true, videoRecTime(sess));
+      }
+    });
+  }
+
+  function startPlayback(sess) {
+    const v = sess._videoEl;
+    if (!v) return;
+    sess._playing = true;
+    /* From the window's left edge, unless the video is already somewhere
+       inside the window -- paused mid-page, it carries on from there. */
+    const t = videoRecTime(sess);
+    if (!(t >= sess.t0 - 0.05 && t < sess.t0 + sess.span - 0.05)) {
+      seekVideoTo(sess, sess.t0);
+    }
+    v.play().catch(() => {});
+    playTick(sess);
+    BARRY.activity.log('video.play', { t0: round(sess.t0, 3),
+                                       loop: !!sess._videoLoop }, sess);
+  }
+
+  /* `pause` stops the element too; without it this is the element telling
+     us it stopped. The line stays where the frame is, so a pause on
+     something is a pause on its EEG as well. */
+  function stopPlayback(sess, pause) {
+    if (!sess) return;
+    if (sess._playing) sess._pausedAt = { t0: sess.t0, span: sess.span };
+    sess._playing = false;
+    cancelAnimationFrame(sess._playRaf);
+    sess._playRaf = null;
+    const v = sess._videoEl;
+    if (pause && v && !v.paused) { try { v.pause(); } catch (e) { /* gone */ } }
+    paintPlayButtons(sess);
+  }
+
+  function turnPage(sess, t) {
+    const dur = sess.info.duration_s || 0;
+    if (dur && t >= dur - sess.span * 0.02) { stopPlayback(sess, true); return; }
+    const i = paneIndexOf(sess);
+    setWindow(i < 0 ? sess : i, t, sess.span);
+    sess._turnT0 = sess.t0;                 // as clamped: see syncVideoNow
+  }
+
+  function playTick(sess) {
+    cancelAnimationFrame(sess._playRaf);
+    const step = () => {
+      if (!sess._playing || !XF.sessions[sess.id]) return;
+      const v = sess._videoEl;
+      if (!v || !v.isConnected) { stopPlayback(sess); return; }
+      sess._playRaf = requestAnimationFrame(step);
+      const t = videoRecTime(sess);
+      // Still arriving: a clip being transcoded, a seek in flight.
+      if (v.paused || v.seeking || v.readyState < 2 || sess._videoSwapping) return;
+      const end = sess.t0 + sess.span;
+      if (t >= end) {
+        if (sess._videoLoop) {
+          if (!seekVideoTo(sess, sess.t0)) turnPage(sess, sess.t0);
+          drawPlayheads(sess, sess.t0);
+          return;
+        }
+        turnPage(sess, end);
+      } else if (t < sess.t0 - sess.span * 0.5 && !sess._videoLoop) {
+        /* Well behind the window -- it was moved on without the video --
+           so the video goes to it. */
+        seekVideoTo(sess, sess.t0);
+      }
+      drawPlayheads(sess, t);
+    };
+    sess._playRaf = requestAnimationFrame(step);
+  }
+
+  /* The line across each pane of the recording at time `t`. A DOM line
+     moved by a transform, not a redraw of the traces: sixty redraws a
+     second of every lane to move one vertical line is the wrong trade. */
+  function drawPlayheads(sess, t) {
+    sess._lastPlayT = t;
+    for (let i = 0; i < XF.nPanes; i++) {
+      const p = XF.panes[i];
+      if (!p || p.sessionId !== sess.id) continue;
+      const host = p._grabHost;
+      if (!host || !host.isConnected) continue;
+      let line = p._playhead;
+      if (!line || line.parentNode !== host) {
+        line = el('div', { class: 'xf-playhead' });
+        host.appendChild(line);
+        p._playhead = line;
+      }
+      const w = winOf(p, sess);
+      const frac = (t - w.t0) / (w.span || 1);
+      if (!(frac >= 0 && frac <= 1)) { line.style.display = 'none'; continue; }
+      const isTrace = p.panel === 'traces';
+      /* Not over the last page's traces. A page turn keeps them up until
+         the next page has been read, and a line at the left edge of the
+         page that is still showing points at the wrong second. */
+      const got = isTrace ? paneWin(p, sess) : null;
+      if (got && isFinite(got.t0) && Math.abs(got.t0 - w.t0) > w.span * 0.02) {
+        line.style.display = 'none';
+        continue;
+      }
+      const left = isTrace ? PAD_TRACES_L : 0;
+      const right = isTrace ? PAD.r : 0;
+      const x = left + frac * Math.max(1, host.clientWidth - left - right);
+      line.style.display = '';
+      line.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      line.classList.toggle('looping', !!sess._videoLoop);
+    }
+  }
+
+  function hidePlayheads(sess) {
+    for (let i = 0; i < XF.nPanes; i++) {
+      const p = XF.panes[i];
+      if (p && p.sessionId === sess.id && p._playhead) {
+        p._playhead.remove();
+        p._playhead = null;
+      }
+    }
+  }
+
+  /* Every play button for this recording says what pressing it does. */
+  function paintPlayButtons(sess) {
+    const v = sess._videoEl;
+    const on = !!(sess._playing || (v && !v.paused));
+    for (const b of document.querySelectorAll('.vs-play[data-sess="' + sess.id + '"]')) {
+      const g = b.querySelector('span');
+      if (g) g.textContent = on ? '⏸' : '▶';
+      b.title = on ? 'Pause the video and the traces'
+                   : 'Play the video, with the traces following it';
+      b.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    }
   }
 
   /* A scrub bar in recording seconds.
@@ -11329,16 +12113,54 @@ BARRY.views.xplore = (function () {
     track.appendChild(knob);
 
     const play = el('button', {
-      class: 'mini vs-play', title: 'Play or pause',
+      class: 'mini vs-play', 'data-sess': sess.id,
+      title: 'Play the video, with the traces following it',
       onclick: () => {
         const v = sess._videoEl;
         if (!v) return;
-        if (v.paused) v.play().catch(() => {}); else v.pause();
+        if (sess._playing || !v.paused) stopPlayback(sess, true);
+        else startPlayback(sess);
       },
     }, [el('span', { text: '\u25b6' })]);
 
+    /* What happens at the right-hand edge of the window: the traces turn
+       to the next page and play on, or the same window plays again. Two
+       named states, the pressed one being what happens (2026-12-18: "a
+       loop function... play and loop the selected window"). */
+    const loopSeg = el('div', { class: 'ctl-seg vs-loop', role: 'group',
+                                'aria-label': 'At the end of the window' });
+    const paintLoop = () => {
+      loopSeg.textContent = '';
+      for (const [id, name, why] of [
+        ['on', 'Continue', 'At the window\u2019s right edge the traces turn '
+                           + 'to the next page and keep playing'],
+        ['loop', 'Loop window', 'Play the window the traces show, then '
+                                + 'again from its left edge, until you stop it'],
+      ]) {
+        const pressed = (id === 'loop') === !!sess._videoLoop;
+        loopSeg.appendChild(el('button', {
+          class: 'mini' + (pressed ? ' on' : ''), text: name, title: why,
+          'aria-pressed': String(pressed),
+          onclick: () => {
+            if (pressed) return;
+            sess._videoLoop = id === 'loop';
+            BARRY.activity.log('video.loop', { loop: sess._videoLoop }, sess);
+            paintLoop();
+            if (sess._videoPaint) sess._videoPaint();
+            const t = videoRecTime(sess);
+            /* Looping from outside the window starts it at the window. */
+            if (sess._videoLoop && sess._playing
+                && !(t >= sess.t0 && t < sess.t0 + sess.span)) {
+              seekVideoTo(sess, sess.t0);
+            }
+          },
+        }));
+      }
+    };
+    paintLoop();
+
     const row = el('div', { class: 'vs' }, [
-      play, track, time, scope,
+      play, loopSeg, track, time, scope,
     ]);
 
     const paint = () => {
@@ -11381,13 +12203,7 @@ BARRY.views.xplore = (function () {
       window.addEventListener('mouseup', up);
     });
 
-    const v0 = sess._videoEl;
-    if (v0) {
-      for (const ev of ['timeupdate', 'seeked', 'play', 'pause',
-                        'durationchange', 'loadedmetadata']) {
-        v0.addEventListener(ev, paint);
-      }
-    }
+    // Repainted by the element's own events (wireVideoElement).
     sess._vsPaint = paint;
     paint();
     return row;
@@ -11419,28 +12235,18 @@ BARRY.views.xplore = (function () {
     ]);
 
     /* Where the video is, in recording seconds -- the one piece of
-       arithmetic both bars need and the one that was wrong before. A whole
-       file's currentTime is recording time (bar the camera offset); a clip's
-       is relative to wherever that clip starts. */
-    const recTime = () => {
-      const v = sess._videoEl;
-      if (!v || !isFinite(v.currentTime)) return sess.t0;
-      const off = sess._videoOffset || 0;
-      const clip = sess._videoClip;
-      const whole = sess._video && (sess._video.native
-                                    || sess._video.converted);
-      if (!whole && clip) return clip.start + v.currentTime - off;
-      return v.currentTime - off;
-    };
+       arithmetic both bars need (videoRecTime), and the playback too. */
+    const recTime = () => videoRecTime(sess);
 
     const paint = () => {
       if (!(dur > 0)) return;
       const pc = (t) => Math.max(0, Math.min(1, t / dur)) * 100;
-      // The trace window.
+      // The trace window -- the stretch a loop replays, when Loop is on.
       const w0 = pc(sess.t0 || 0);
       const w1 = pc((sess.t0 || 0) + (sess.span || 0));
       band.style.left = w0 + '%';
       band.style.width = Math.max(0.5, w1 - w0) + '%';
+      band.classList.toggle('looping', !!sess._videoLoop);
       // What the video covers.
       const whole = sess._video && (sess._video.native
                                     || sess._video.converted);
@@ -11480,12 +12286,7 @@ BARRY.views.xplore = (function () {
       window.addEventListener('mouseup', up);
     });
 
-    const v0 = sess._videoEl;
-    if (v0) {
-      for (const ev of ['timeupdate', 'seeked', 'loadedmetadata']) {
-        v0.addEventListener(ev, paint);
-      }
-    }
+    // Repainted by the element's own events (wireVideoElement).
     sess._videoPaint = paint;
     paint();
     return row;
@@ -11614,6 +12415,13 @@ BARRY.views.xplore = (function () {
   }
 
   function syncVideo(pane, sess) {
+    /* A pause leaves the line on the frame; a window moved after it takes
+       the video somewhere else, and the line with it. */
+    if (!sess._playing && sess._pausedAt != null
+        && (sess._pausedAt.t0 !== sess.t0 || sess._pausedAt.span !== sess.span)) {
+      sess._pausedAt = null;
+      hidePlayheads(sess);
+    }
     syncVideoNow(sess, false);
     // Both bars show the trace window or the clip's extent, so a move has to
     // repaint them.
@@ -11623,9 +12431,17 @@ BARRY.views.xplore = (function () {
 
   /* Fetching a transcoded clip costs an ffmpeg run, so it is worth only doing
      when it is actually needed. */
-  function syncVideoNow(sess, force) {
+  /* `at`: a clip cut around this recording time rather than the window's
+     left edge -- for a playing video whose clip ran out mid-page. */
+  function syncVideoNow(sess, force, at) {
     const v = sess._videoEl, f = sess._video;
     if (!v || !f) return;
+    const base = (at != null && isFinite(at)) ? at : sess.t0;
+    /* A page the playing video turned itself (turnPage). The video is
+       already there and moving; seeking it back to the page's first frame
+       would stutter it at every turn. */
+    const ownTurn = !force && sess._playing && sess._turnT0 != null
+      && Math.abs(sess._turnT0 - sess.t0) < 1e-6;
 
     /* A converted copy is an ordinary MP4, so it behaves exactly like a file
        that was native to begin with: loaded once, seeked by the browser, no
@@ -11635,6 +12451,7 @@ BARRY.views.xplore = (function () {
         ? '/api/video/converted?path=' + encodeURIComponent(f.path)
         : '/api/video/clip?path=' + encodeURIComponent(f.path);
       if (v.dataset.src !== url) { v.dataset.src = url; v.src = url; }
+      if (ownTurn) return;
       const seek = () => {
         try { v.currentTime = Math.max(0, sess.t0 + sess._videoOffset); }
         catch (e) { /* not seekable yet */ }
@@ -11644,8 +12461,11 @@ BARRY.views.xplore = (function () {
       return;
     }
 
-    const clipLen = Math.min(Math.max(sess.span * 3, 4), 60);
-    const want = sess.t0 + sess._videoOffset;
+    /* Playing, a clip is half a minute: each new one is an ffmpeg run and
+       a pause, and a few seconds' clip paused every few seconds. */
+    const clipLen = sess._playing ? Math.max(30, Math.min(60, sess.span * 3))
+      : Math.min(Math.max(sess.span * 3, 4), 60);
+    const want = base + sess._videoOffset;
 
     // Already covered. Every pan used to change the cache key and start
     // another transcode, so dragging the window queued a pile of multi-second
@@ -11655,6 +12475,7 @@ BARRY.views.xplore = (function () {
     const have = sess._videoClip;
     if (!force && have && have.path === f.path
         && want >= have.start + 0.15 && want <= have.end - 0.15) {
+      if (ownTurn) return;
       try { v.currentTime = Math.max(0, want - have.start); } catch (e) { /* not ready */ }
       return;
     }
@@ -11666,7 +12487,7 @@ BARRY.views.xplore = (function () {
     sess._videoTimer = setTimeout(() => {
       const start = Math.max(0, want - clipLen * 0.25);
       const url = '/api/video/clip?' + new URLSearchParams({
-        path: f.path, t0: (sess.t0 - clipLen * 0.25).toFixed(3),
+        path: f.path, t0: (base - clipLen * 0.25).toFixed(3),
         duration: clipLen.toFixed(1),
         offset: sess._videoOffset, width: 640,
       }).toString();
@@ -11674,7 +12495,9 @@ BARRY.views.xplore = (function () {
       v.dataset.src = url;
       sess._videoClip = { path: f.path, start, end: start + clipLen };
       videoStatus(sess, 'Transcoding ' + clipLen.toFixed(0)
-                        + ' s around ' + fmtTime(sess.t0) + '\u2026');
+                        + ' s around ' + fmtTime(base) + '\u2026');
+      // Playing on into a new clip: its arrival resumes (buildVideo).
+      sess._videoSwapping = !!sess._playing;
       v.src = url;
     }, force ? 0 : 450);
   }
@@ -11810,19 +12633,19 @@ BARRY.views.xplore = (function () {
 
   async function pickFolder() {
     const p = await pickPath('folder', '');
-    if (p) openSession(p);
+    if (p) openSession(p, { browse: true });
   }
 
   /* ==================================================================
      Init
      ================================================================== */
   function init() {
-    wireDropzone($('#xfDrop'), openSession);
+    wireDropzone($('#xfDrop'), (p) => openSession(p, { browse: true }));
     $('#xfPickFolder').addEventListener('click', pickFolder);
     $('#xfAddSession').addEventListener('click', pickFolder);
     $('#xfPickFile').addEventListener('click', async () => {
       const p = await pickPath('file', '');
-      if (p) openSession(p);
+      if (p) openSession(p, { browse: true });
     });
     $('#xfGoSessions').addEventListener('click', () => setView('sessions'));
 
@@ -11928,12 +12751,11 @@ BARRY.views.xplore = (function () {
         XF.panes.forEach(dropColumns);
         XF.nPanes = +b.dataset.panes;
         $$('#xfLayoutSeg button').forEach((x) => x.classList.toggle('active', x === b));
-        // Fill new panes with the sessions already open.
-        for (let i = 0; i < XF.nPanes; i++) {
-          if (!XF.panes[i] && XF.order[i]) {
-            XF.panes[i] = { sessionId: XF.order[i], panel: DEFAULT_PANEL };
-          }
-        }
+        /* New panes open empty, on a chooser of recording and what to show
+           (emptyChooser) -- not on whichever other recordings happened to
+           be open in tab order. That filled a 2-up with a second recording
+           nobody asked to compare, and with many tabs open a 4-up with
+           three (2026-12-18). */
         render();
         refreshAll();
       }));
@@ -11980,6 +12802,8 @@ BARRY.views.xplore = (function () {
 
     window.addEventListener('resize', debounce(() => {
       if (XF.order.length) refreshAll();
+      placeTabs();
+      placeChanPrompt();
     }, 180));
 
     let savedMode = new URLSearchParams(location.search).get('link');
@@ -12138,19 +12962,28 @@ BARRY.views.xplore = (function () {
      Called after a multi-select open, so picking three recordings in the
      Sessions view lands you on a filled 4-up grid instead of one pane and two
      idle tabs. */
-  function fillPanes() {
-    if (XF.order.length > 1 && XF.nPanes === 1) {
-      XF.nPanes = XF.order.length >= 3 ? 4 : 2;
-      $$('#xfLayoutSeg button').forEach((b) =>
-        b.classList.toggle('active', +b.dataset.panes === XF.nPanes));
+  /* Several recordings opened together (a multi-select in Sessions) go
+     side by side only when somebody says so (2026-12-18). Otherwise they
+     are tabs, and the last one opened is what the panes show. `ids` are
+     the recordings that were just opened. */
+  async function fillPanes(ids) {
+    const want = (ids && ids.length ? ids : XF.order)
+      .filter((id) => XF.sessions[id]);
+    if (want.length < 2) { render(); refreshAll(); return; }
+    const said = await askBeside(XF.sessions[want[want.length - 1]],
+                                 new Set(want.slice(0, -1)));
+    if (said !== 'beside') {
+      showSession(want[want.length - 1]);
+      return;
     }
-    for (let i = 0; i < XF.nPanes; i++) {
-      if (!XF.panes[i] && XF.order[i]) {
-        XF.panes[i] = { sessionId: XF.order[i], panel: DEFAULT_PANEL };
-      }
+    const n = Math.min(4, want.length);
+    BARRY.views.xplore.setPanes(want.slice(0, n).map((id) => ({
+      sessionId: id, panel: DEFAULT_PANEL,
+    })), { col: 0.5, row: 0.5 });
+    if (want.length > n) {
+      toast(n + ' side by side; the other ' + (want.length - n)
+            + ' are open as tabs.', null, 6000);
     }
-    render();
-    refreshAll();
   }
 
   /* NOT named `api`. `api()` is the global fetch helper from core.js and
@@ -12448,9 +13281,22 @@ BARRY.views.xplore = (function () {
       render(); refreshAll();
       // Marks made elsewhere while this view was out of sight. See rereadBad.
       rereadBad();
+      /* A recording reopened in the background (Sessions' restore) starts
+         on its even channels too, and was never offered the rest: the
+         offer waits for the view rather than floating over another. */
+      const s = active();
+      if (s && chanUntouched(s) && !s._chanOffered && !chanTip) chanPrompt(s);
     },
     // Leaving saves what is waiting. See flushSaves.
-    onHide: () => flushSaves(false),
+    onHide: () => {
+      flushSaves(false);
+      closeChanPrompt();
+      // A video playing on a view nobody can see is noise and a reader.
+      for (const id of XF.order) stopPlayback(XF.sessions[id], true);
+    },
+    /* The even-channel start and its offer, for a harness. */
+    _chanUntouched: (sess) => chanUntouched(sess || active()),
+    _chanPromptOpen: () => !!chanTip,
   };
 
   /* Published as a real property so another WINDOW can drive this one.
