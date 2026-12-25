@@ -287,8 +287,56 @@ if __name__ == "__main__":
             k_ = int(f * (len(seg) - 1))
             tbar(ax, seg[k_] - nn[k_] * 0.03, -nn[k_], PLEX, size=0.011, lw=1.1)
 
-    # -------------------------------------------------------------------- the entorhinal inputs: LEC in the outer, MEC in the
-    # middle third of both blades, coming in at the crest
+    # -------------------------------------------------------------------- CA1's pyramidal cells (fv6): the lab's group bent along
+    # the pyramidal layer, basal dendrites up into oriens, apical dendrites down through radiatum to their tufts in
+    # lacunosum-moleculare
+    GLp, ARCp, Np = SPL
+    mid_p = int(len(GLp) // 2)
+    DEPTH_P = 0.88 * np.median([reach(GLp[i], Np[i], M["sp"] | M["sr"] | M["slm"]) for i in range(len(GLp) // 4, 3 * len(GLp) // 4)])
+    vP, cP, bbP, somaP, endP = Ce._src("pyr")
+    GWP = DEPTH_P * (bbP[2] - bbP[0]) / abs(endP - somaP)
+    for j, fr in enumerate((0.27, 0.47, 0.67, 0.85)):
+        s0 = fr * ARCp[-1] - GWP / 2
+        # fv7 (the user: "make sure the CA1 cell's dendrites extend into the point where they are barely touching the granule
+        # cells"): each group's tufts reach the fissure at its own place, plus a hair, so they meet the granule cells' tips
+        ic = int(np.searchsorted(ARCp, fr * ARCp[-1]))
+        d_j = reach(GLp[ic], Np[ic], M["sp"] | M["sr"] | M["slm"]) + 0.012
+        warp_group(ax, "pyr", s0, s0 + GWP * d_j / DEPTH_P, d_j, z=4, alpha=0.9, flipx=j % 2 == 1, line=SPL)
+    # CA3's pyramidal cells, smaller, along its own pyramidal layer, dendrites toward lucidum and radiatum
+    GL3, ARC3, N3 = C3L
+    DEPTH_3 = 0.2
+    GW3 = DEPTH_3 * (bbP[2] - bbP[0]) / abs(endP - somaP)
+    C3S = []
+    for j, fr in enumerate((0.3, 0.72)):
+        s0 = fr * ARC3[-1] - GW3 / 2
+        warp_group(ax, "pyr", s0, s0 + GW3, DEPTH_3, z=4, alpha=0.9, flipx=j % 2 == 1, line=C3L)
+        C3S.append(np.array([np.interp(fr * ARC3[-1], ARC3, GL3[:, 0]), np.interp(fr * ARC3[-1], ARC3, GL3[:, 1])]))
+
+    def spline(pts, n=300):
+        pts = np.asarray(pts, float)
+        d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+        tt = np.linspace(0, d[-1], n)
+        return np.column_stack([CubicSpline(d, pts[:, 0])(tt), CubicSpline(d, pts[:, 1])(tt)])
+
+    def arrow_line(P, color, lw, z, head=9, alpha=1.0):
+        ax.plot(P[:-6, 0], P[:-6, 1], c=color, lw=lw, zorder=z, solid_capstyle="round", alpha=alpha)
+        ax.add_patch(FancyArrowPatch(tuple(P[-8]), tuple(P[-1]), arrowstyle="-|>", mutation_scale=head, lw=lw, color=color, zorder=z,
+                                     shrinkA=0, shrinkB=0, alpha=alpha))
+
+    def along(line, x_from, x_to):
+        """the part of a layer line between two x positions, in the order from x_from to x_to."""
+        L = line[0]
+        k = np.flatnonzero((L[:, 0] - min(x_from, x_to)) * (L[:, 0] - max(x_from, x_to)) <= 0)
+        P = L[k.min():k.max() + 1]
+        return P if (P[0, 0] - x_from) ** 2 < (P[-1, 0] - x_from) ** 2 else P[::-1]
+
+    # -------------------------------------------------------------------- the entorhinal inputs (fv6: by layer of origin):
+    # layer II, lateral (LEC II) to the outer and medial (MEC II) to the middle molecular layer of both blades; layer III
+    # (EC III) to CA1's lacunosum-moleculare
+    def label(x, y, words, color):
+        ax.text(x, y, words, ha="left", va="center", fontsize=S.NOTE, fontweight="bold", color=color, zorder=9,
+                bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=color, lw=1.0))
+
     def fiber(C, color, lw, label, y_lab, s_in):
         """an input's fibers along one third of both blades, from where they come in (arc length s_in, near the crest)."""
         ok = np.isfinite(C[:, 0])
@@ -296,9 +344,11 @@ if __name__ == "__main__":
         up_ = C[idx[(ARC[idx] > 0.12) & (ARC[idx] < s_cr)]]
         lo_ = C[idx[(ARC[idx] > s_cr) & (ARC[idx] < ARC[-1] - 0.05)]]
         entry = C[idx[np.argmin(np.abs(ARC[idx] - s_in))]]
-        for part in (up_[::-1], lo_):                      # from the crest outward along each blade
-            ax.plot(part[:-6, 0], part[:-6, 1], c=color, lw=lw, zorder=5.5, solid_capstyle="round")
-            ax.add_patch(FancyArrowPatch(tuple(part[-8]), tuple(part[-1]), arrowstyle="-|>", mutation_scale=9, lw=lw, color=color,
+        # fv8 (the user: "remove this gap in the EC II pathways"): one unbroken line round the crest, an arrowhead at each end
+        whole = np.vstack([up_, lo_])
+        ax.plot(whole[6:-6, 0], whole[6:-6, 1], c=color, lw=lw, zorder=5.5, solid_capstyle="round", solid_joinstyle="round")
+        for P_ in (whole[:9][::-1], whole[-9:]):
+            ax.add_patch(FancyArrowPatch(tuple(P_[0]), tuple(P_[-1]), arrowstyle="-|>", mutation_scale=9, lw=lw, color=color,
                                          zorder=5.5, shrinkA=0, shrinkB=0))
         src = np.array([XS[0] + 0.03, y_lab])
         ax.plot([src[0] + 0.15, entry[0]], [src[1], entry[1]], c=color, lw=lw, zorder=5.5, solid_capstyle="round")

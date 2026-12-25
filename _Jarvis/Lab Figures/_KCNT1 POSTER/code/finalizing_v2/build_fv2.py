@@ -52,7 +52,7 @@ BAND, BAND_S = 0.78, 0.62         # section bands: main cards, the small ones (f
 PAD_TOP, PAD_BOTTOM = 0.22, 0.24
 G_HEAD = 0.12                     # a major heading to its figure
 G_CAP = 0.1                       # a figure to its legend
-G_SECTION = 0.34                  # a legend to the next major heading, inside a card
+G_SECTION = 0.24                  # a legend to the next major heading, inside a card (fv5: 0.34; the room went to Figure 7)
 G_CARD = 0.34                     # card to card
 G_TEXT = 0.2                      # a block of text to the figure under it
 L1, R1 = 0.9, 14.7
@@ -101,9 +101,12 @@ TEXT = {
     24: [[("Recording. ", "b"), ("Awake, head-fixed ", ""), ("Kcnt1", "i"), (" Y777H WT, Het and Hom mice on a treadmill, a "
           "64-contact silicon probe through CA1 and both dentate blades (Figure 2A–C). Current source density (CSD) shows where "
           "current enters cells (sinks, blue) and leaves them (sources, red).", "")],
-         [("Dentate spikes and IEDs. ", "b"), ("Candidate events were detected automatically and sorted by amplitude, fast power "
-           "(240–420" + NB + "Hz) and half-width: dentate spikes (DS) fall within a border around every WT event, IEDs within a "
-           "border around 30 hand-sorted Hom IEDs, and borderline events (BT) between the two (Figure 2D).", "")],
+         runs_of([("Dentate spikes and IEDs. ", "b"), ("Candidate events were detected automatically [7–9] and sorted by amplitude, "
+                  "fast power (240–420" + NB + "Hz) and half-width: dentate spikes (", ""), key("DS"), (") fall within a border "
+                  "around every WT event and interictal discharges (", ""), key("IED"), (") within a border around 30 hand-sorted "
+                  "Hom IEDs (Figure 2D). Events between the two are borderline transients (", ""), key("BT"), ("): outside the range "
+                  "of WT dentate spikes yet short of an IED, a candidate intermediate between physiological and epileptiform "
+                  "activity.", "")]),
          [("Optogenetics. ", "b"), ("SST-Cre × ", ""), ("Kcnt1", "i"), (" Y777H mice received Cre-dependent ChR2 (AAV-PHP.eB "
            "CAG-DIO-ChR2); an optical fiber beside the probe delivered light at 5, 7, 10 and 12" + NB + "Hz (Figure 2E).", "")],
          [("Active place avoidance. ", "b"), ("Mice learn to avoid a shock zone fixed in the room while the floor turns (Figure "
@@ -191,8 +194,25 @@ TEXT[57] = [[("Figure 9. ", "b"), ("One light-driven SST interneuron in a ", "")
              ("B ", "b"), ("Firing rate and ", ""), ("C ", "b"), ("rhythm strength (the autocorrelation's power at the light "
                                                                "frequency) of every run (two runs at 5 and 10" + NB + "Hz). Light "
                                                                "order: rest, 10, rest, 10, 5, 7, 12, 5" + NB + "Hz.", "")]]
+# fv5: the acknowledgments (the template's words), and the lab members who helped without being authors (the user, 11-30: Daphne
+# Lyons ran active place avoidance and curated events, Hunter Holoubek ran active place avoidance, Eshal Anwer helped with
+# surgery and curation; the Lab Operations sheet and Jarvis)
+# fv9: the user's title (option 4 of the brain-dump variants), two balanced lines
+TEXT[6] = [[("When the Gate Fails: Inhibitory Dysregulation Disrupts Corticohippocampal Throughput in KCNT1 Gain-of-Function Epilepsy", "b")]]
+TEXT[72] = [[("Acknowledgments. ", "b"), ("We thank Dr. William Tobin for advice on head fixation and viral injections and for ", ""),
+             ("Kcnt1", "i"),
+             (" Y777H mice, Allyson Turner for help with head-fixation surgery, and Dr. Amy Shore and Dr. Wayne Frankel, in whose "
+              "laboratory the line was developed. We also thank Daphne Lyons, Hunter Holoubek and Eshal Anwer for help with "
+              "behavior, surgery and event curation.", "")]]
+# fv5: the references across the whole of column 2's foot, three to a line
+# fv7: the three detector citations the PTEN poster added in its v12 (the DS waveform classifier, Toothy, the line-length
+# IED detector's paper), cited in the methods
+TEXT[78] = [[("[1] Barcia et al., Nat. Genet. (2012)	[2] Heron et al., Nat. Genet. (2012)	[3] Shore et al., Cell Rep. (2020)", "")],
+            [("[4] Shore et al., eLife (2024)	[5] Bragin et al., J. Neurophysiol. (1995)	[6] Yuan et al., eLife (2017)", "")],
+            [("[7] Santiago et al., Sci. Rep. (2024)	[8] Schott et al., eLife (2025)	[9] Baud et al., Neurosurgery (2018)", "")]]
+REF_TABS = (4.95, 9.9)      # fv8 (the user: "so much wasted space ... use all that space"): three columns across the card
 ST4_HEAD = [[("Borderline events carry more fast power and rise with gene dose", "b")]]
-ST4_LEG = fig_leg(7, "Borderline events (BT) fall between the WT dentate spike border and the IED border.",
+ST4_LEG = fig_leg(7, [("Borderline events (BT) fall between the WT dentate spike border and the IED border.", "")]),
                   ("A", "Every event of the nine mice."),
                   ("B", "Each mouse's BT against its own DS (fast power, mouse medians; IED where a mouse has 3 or more; "
                         "Wilcoxon signed-rank); 2 Het mice had no BT."),
@@ -516,11 +536,27 @@ place(3, 0.6, (HB - LH) / 2, w3, LH)
 place(4, 0.6 + w3 + 0.32, (HB - LH) / 2, w4, LH)
 UW = 6.0
 place(5, 48.0 - 0.6 - UW, (HB - UW * 1.54 / 7.9) / 2, UW, UW * 1.54 / 7.9)
-size(6, 60); size(7, 24); size(8, 15)
-# fv4: Rain Younger second, after Shahriar Tafti (the name run and its superscript move together)
-_ar = el(7).findall(".//a:p", NS)[0].findall("a:r", NS)
-_ri = [k for k, r_ in enumerate(_ar) if "Rain Younger" in (r_.find("a:t", NS).text or "")][0]
-_ar[1].addnext(_ar[_ri + 1]); _ar[1].addnext(_ar[_ri])
+size(6, float(os.environ.get("TITLE_PT", "43"))); size(7, 24); size(8, 17)   # fv9: the title on one line
+# fv5: the authors, in the user's order (fv4: Rain Younger second; on v4 the user moved Dylan H. Marchand third), with the
+# lab members who curated events, ran active place avoidance and did surgery (Jarvis curation counts and the Lab Operations
+# sheet, 2026-11-30), full names from the lab's mail. Each name is a run in the first run's style, its affiliation a
+# superscript run in the second's. One line at 22 pt (24 pt runs past the banner's text block).
+AUTHORS = [("Shahriar Tafti", "1,2"), ("Rain Younger", "1,2"), ("Dylan H. Marchand", "1,2"), ("Angelina Woychosky", "1"),
+           ("Eli Rachimi", "1"), ("Isabella Piatek", "1"), ("Maddie Massad", "1"), ("Aggie Krempasky", "1"),
+           ("Avery Sullenberger", "1"), ("Samara Sahagian", "1"), ("Sylvia Clouse", "1"), ("Matthew C. Weston", "3"),
+           ("Jeremy M. Barry", "1")]
+_ap = el(7).findall(".//a:p", NS)[0]
+_ar = _ap.findall("a:r", NS)
+_rn, _rs = copy.deepcopy(_ar[0]), copy.deepcopy(_ar[1])
+for r_ in _ar:
+    _ap.remove(r_)
+_end = _ap.find("a:endParaRPr", NS)
+for k_, (nm_, aff_) in enumerate(AUTHORS):
+    for tmpl, txt in ((_rn, (", " if k_ else "") + nm_), (_rs, aff_)):
+        r_ = copy.deepcopy(tmpl)
+        r_.find("a:t", NS).text = txt
+        (_end.addprevious(r_) if _end is not None else _ap.append(r_))
+size(7, 22)
 aff = el(8)
 ps = aff.findall(".//a:p", NS)
 spacer = copy.deepcopy(ps[0].findall("a:r", NS)[1]); spacer.find("a:t", NS).text = "      "
@@ -540,11 +576,12 @@ if len(ps) > 2:
 XL_T = 0.6 + w3 + 0.32 + w4 + 0.35
 XR_T = 48.0 - 0.6 - UW - 0.35
 h6, h7, h8 = th(6, 2.0), th(7, 0.4), th(8, 0.26)
-block = h6 + 0.03 + h7 + 0.06 + h8
+G_T1, G_T2 = 0.3, 0.2                                 # fv9: the names and institutions given room
+block = h6 + G_T1 + h7 + G_T2 + h8
 yh = (HB - block) / 2
 place(6, XL_T, yh, XR_T - XL_T, h6)
-place(7, XL_T, yh + h6 + 0.03, XR_T - XL_T, h7)
-place(8, XL_T, yh + h6 + 0.03 + h7 + 0.06, XR_T - XL_T, h8)
+place(7, XL_T, yh + h6 + G_T1, XR_T - XL_T, h7)
+place(8, XL_T, yh + h6 + G_T1 + h7 + G_T2, XR_T - XL_T, h8)
 log.append(("banner / text block", (HB, block)))
 
 # ================================================================== column 1: introduction (Figure 1)
@@ -666,18 +703,30 @@ for k_, yd in enumerate(ys_div):
 
 # ================================================================== column 2: acknowledgments and references
 TOPA = DIS_END + G_CARD
-size(72, 16.5); size(78, 15.5)
-h72, h78 = th(72, 1.1), th(78, 0.9)
-ACK_H = BOTTOM - TOPA
-for (cid, bid, hid, x0) in ((69, 70, 71, 15.5), (75, 76, 77, 23.6)):
-    place(cid, x0, TOPA, 7.7, ACK_H)
-    place(bid, x0, TOPA, 7.7, BAND_S)
-    place(hid, x0 + 0.4, TOPA, 6.9, BAND_S)
-yt = TOPA + BAND_S + (ACK_H - BAND_S - max(h72, h78)) / 2
-place(72, L2, yt, 7.0, h72 + 0.02)
-place(78, 24.0, yt, 7.0, h78 + 0.02)
+size(78, float(os.environ.get("REF_PT", "15.5")))     # fv8: three columns across the column, larger
+for p_ in el(78).findall(".//a:p", NS):
+    pp_ = p_.find("a:pPr", NS)
+    if pp_ is None:
+        pp_ = etree.Element("{%s}pPr" % A)
+        p_.insert(0, pp_)
+    for old in pp_.findall("a:tabLst", NS):
+        pp_.remove(old)
+    tl = etree.Element("{%s}tabLst" % A)
+    for x_ in REF_TABS:
+        etree.SubElement(tl, "{%s}tab" % A, pos=E(x_), algn="l")
+    kids = [c.tag.split("}")[1] for c in pp_]
+    k_ = next((n for n, t_ in enumerate(kids) if t_ in ("defRPr", "extLst")), len(kids))
+    pp_.insert(k_, tl)
+h78 = th(78, 0.6)
+REF_H = BOTTOM - TOPA
+place(75, 15.5, TOPA, 15.8, REF_H)
+RB = 0.5
+place(76, 15.5, TOPA, 15.8, RB)
+place(77, 15.9, TOPA, 15.0, RB)
+place(78, L2, TOPA + RB + (REF_H - RB - h78) / 2, R2 - L2, h78 + 0.02)
 delete(74); delete(73)
-log += [("stories card ends", DIS_END), ("ack/ref cards tall (text)", (ACK_H, max(h72, h78) + BAND_S))]
+delete(69); delete(70); delete(71)
+log += [("stories card ends", DIS_END), ("references card: tall / needs", (REF_H, h78 + RB + 0.2))]
 
 # ================================================================== column 3: seizure (Figure 8)
 y = TOP + BAND + PAD_TOP
@@ -717,19 +766,37 @@ CSZ = float(os.environ.get("CONCL_PT", "22"))
 size(68, CSZ)
 space_after(68, 5)
 h68 = th(68, 2.8)
+size(72, LEG_PT)
+h72 = th(72, 0.8)
+FROW = 0.8
 avail = CON_END - (TOPC + BAND)
-place(68, L3, TOPC + BAND + (avail - h68) / 2, R3 - L3, h68 + 0.02)
-add_shape("Funding strip", 31.7, FY, 15.8, FUND_H, fill=DARK, geom="rect", z_after=68)
-add_shape("Funding heading", L3, FY, 2.6, FUND_H, paras=[[("FUNDING", 22, "FFFFFF", True, False, HEAD)]], algn="l", anchor="ctr")
-lw_p, lw_n = 2.1, 0.95
-with Image.open(P("logo_pten_white.png")) as im_:
-    lh_p = lw_p * im_.height / im_.width
-with Image.open(P("logo_nih_white.png")) as im_:
-    lh_n = lw_n * im_.height / im_.width
-add_picture("PTEN Research logo (white)", P("logo_pten_white.png"), 34.6, FY + (FUND_H - lh_p) / 2, lw_p)
-add_picture("NIH logo (white)", P("logo_nih_white.png"), 37.2, FY + (FUND_H - lh_n) / 2, lw_n)
-add_shape("Grant numbers", 38.6, FY, R3 - 38.6, FUND_H, paras=[[("NIH R21-NS133670-02  ·  NIH R01-MH134787-02", 15, "FFFFFF", False, False)]],
-          algn="l", anchor="ctr")
+spare_c = avail - h68 - h72 - 0.24 - 0.14 - FROW
+s3 = max(0.0, spare_c) / 3.0
+y68 = TOPC + BAND + s3
+place(68, L3, y68, R3 - L3, h68 + 0.02)
+ydv = y68 + h68 + s3 / 2.0 + 0.12
+divider(L3, ydv, R3, ydv, 65, "Divider: conclusions | acknowledgments")
+y72 = ydv + 0.12 + s3 / 2.0
+place(72, L3, y72, R3 - L3, h72 + 0.02)
+yf = y72 + h72 + 0.14
+SOFT_T = "5F6B7A"
+x0 = L3 + 0.3
+add_shape("Funding label", x0, yf, 1.6, FROW, paras=[[("FUNDING", 15, GREEN, True, False, HEAD)]], algn="l", anchor="ctr", z_after=72)
+with Image.open(P("logo_nih_color.png")) as im_:
+    nih_w = 0.46 * im_.width / im_.height
+xg = L3 + 2.0
+add_picture("NIH logo", P("logo_nih_color.png"), xg, yf + (FROW - 0.46) / 2, nih_w, z_after=72)
+add_shape("NIH grants", xg + nih_w + 0.18, yf, 5.0, FROW, paras=[[("National Institutes of Health", LEG_PT, INK, True, False)],
+          [("R21-NS133670-02  ·  R01-MH134787-02", LEG_PT - 1, SOFT_T, False, False)]], algn="l", anchor="ctr", z_after=72)
+with Image.open(P("logo_hope_green.png")) as im_:
+    hope_w = 0.56 * im_.width / im_.height
+xh = L3 + 8.6
+add_picture("Jarvis HOPE Endowment logo", P("logo_hope_green.png"), xh, yf + (FROW - 0.56) / 2, hope_w, z_after=72)
+add_shape("Jarvis HOPE Endowment", xh + hope_w + 0.18, yf, R3 - (xh + hope_w + 0.18), FROW,
+          paras=[[("Jarvis HOPE Endowment", LEG_PT, INK, True, False)], [("for Epilepsy Research", LEG_PT - 1, SOFT_T, False, False)]],
+          algn="l", anchor="ctr", z_after=72)
+add_shape("Funding panel", L3, yf, R3 - L3, FROW, fill="EEF3F0", geom="roundRect", radius=12000, z_after=72)
+log.append(("conclusions + acknowledgments + funding: room / spare", (avail, spare_c)))
 log += [("seizure card ends", SEZ_END), ("opto card ends", OPTO_END), ("conclusions: room / text", (avail, h68))]
 
 t.write(sp, xml_declaration=True, encoding="UTF-8", standalone=True)

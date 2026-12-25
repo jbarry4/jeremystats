@@ -700,3 +700,34 @@ The user left 9 comments on v5 (now in `Poster Version Archive/` with them) and 
 1. **Scan the QR code with a phone** on the printed poster or the PDF. OpenCV reads it; phone scanners are usually more forgiving.
 2. **Figure 1B is smaller per millimetre** (1.85 in/mm, was 2.67) to fit CA1 and CA3 in the same width; the dentate's cells are smaller.
 3. **The HOPE logo is the PTEN template's** small raster (214 × 242 px), about 430 dpi at its size here; a vector original would print sharper.
+
+
+# Finalizing v7 (2026-11-30): detector citations, CA1 dendrites
+
+- **Detector citations**, as the PTEN poster's v12 added them: [7] Santiago et al., Sci. Rep. (2024) (waveform-based DS1/DS2 classification, tortlab/dentate-spikes), [8] Schott et al., eLife (2025) (Toothy, eLife reviewed preprint RP112308), [9] Baud et al., Neurosurgery (2018) (the line-length IED detector, LLspikedetector.m). Cited in the methods ("detected automatically [7–9]"). The references are 14.5 pt in three lines; the gap between stories is 0.24 in.
+- **Figure 1B**: each CA1 group's apical tufts now reach the hippocampal fissure at its own place (plus 12 µm), so they just meet the granule cells' dendrite tips (`fig_gate.py`).
+- **Title**: the user commented "Better title" on v6; three options were given in chat, none chosen yet, so the title is unchanged.
+- v6's .pptx stays at the top until PowerPoint closes it; then move it to the archive.
+
+
+# Finalizing v8 (2026-11-30)
+
+- **References** ("so much wasted space ... use all that space"): a 3 × 3 grid across the whole card (tab stops at 4.95 and 9.9 in, `REF_TABS`), 15.5 pt, under a slimmer 0.5 in band.
+- **Figure 1B** ("remove this gap in the EC II pathways"): LEC II and MEC II are each one unbroken line round the crest, an arrowhead at each end.
+- v6 and v7 are now in the archive. The title is still the v6 one (no pick yet).
+
+
+# Finalizing v9 (2026-11-30)
+
+- **Title** (the user's pick of the variants): "When the Gate Fails: Inhibitory Dysregulation Disrupts Dentate Throughput in KCNT1 Gain-of-Function Epilepsy", on one line at 48 pt (`TEXT[6]`, `TITLE_PT`), so the authors (22 pt) and affiliations (17 pt, was 15) have room: gaps of 0.3 and 0.2 in between the three lines.
+
+
+# Finalizing v10 (2026-11-30)
+
+- **Title**: "...Disrupts Corticohippocampal Throughput..." (was "Dentate"), one line at 43 pt.
+- **Dylan H. Marchand** is an NGP student now: affiliations 1,2.
+
+
+# Finalizing v11 (2026-11-30)
+
+- **Funding** ("make the funding here a bit nicer looking"): a soft rounded panel with FUNDING in green, and two matched groups, each a logo beside a bold name over its detail (National Institutes of Health / the two grants; Jarvis HOPE Endowment / for Epilepsy Research).
