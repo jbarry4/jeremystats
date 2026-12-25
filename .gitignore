@@ -55,3 +55,11 @@ _Jarvis/Activate Jarvis.lnk
 
 # Plain-text sign-ins: never committed (the repo is public). See backend/softmouse_login.py.
 user_pass.txt
+
+# Nobody's work, and every machine rewrites them, so each one was a merge
+# conflict waiting to happen (2026-12-25: a pull stopped on 386 conflicts).
+# Untracked then; tools/merge_helper.py clears a pile like that.
+**/.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
