@@ -1,0 +1,638 @@
+{
+ "arms": [
+  "pns"
+ ],
+ "counts": {
+  "f0:Micro-manipulator": 12,
+  "f1:Micro-manipulator": 22,
+  "f2:Micro-manipulator": 32,
+  "f3:Micro-manipulator": 21,
+  "f4:Micro-manipulator": 16,
+  "ibl:Micro-manipulator": 103
+ },
+ "distance_um": {
+  "nominal": 483.87525337195314,
+  "registered": 361.32114120967714,
+  "scale": 1.056
+ },
+ "frame": "physio",
+ "protocols": {
+  "known_lab_ibl": {
+   "all": {
+    "atlas": {
+     "cell_recall": 51.14,
+     "within1": 68.64,
+     "within40": 74.55
+    },
+    "atlas_s": {
+     "cell_recall": 54.63,
+     "within1": 71.96,
+     "within40": 77.75
+    },
+    "blend30": {
+     "cell_recall": 54.02,
+     "within1": 70.64,
+     "within40": 76.56
+    },
+    "blend45": {
+     "cell_recall": 57.69,
+     "within1": 72.85,
+     "within40": 78.61
+    },
+    "blend55": {
+     "cell_recall": 61.73,
+     "within1": 74.97,
+     "within40": 80.65
+    },
+    "blend70": {
+     "cell_recall": 66.81,
+     "within1": 77.38,
+     "within40": 82.77
+    },
+    "blend85": {
+     "cell_recall": 69.03,
+     "within1": 77.56,
+     "within40": 83.22
+    },
+    "blends30": {
+     "cell_recall": 57.58,
+     "within1": 73.07,
+     "within40": 78.97
+    },
+    "blends45": {
+     "cell_recall": 60.06,
+     "within1": 74.75,
+     "within40": 80.47
+    },
+    "blends55": {
+     "cell_recall": 62.98,
+     "within1": 75.69,
+     "within40": 81.36
+    },
+    "blends70": {
+     "cell_recall": 66.62,
+     "within1": 77.33,
+     "within40": 82.88
+    },
+    "blends85": {
+     "cell_recall": 69.27,
+     "within1": 77.58,
+     "within40": 83.26
+    },
+    "electrical": {
+     "cell_recall": 69.35,
+     "within1": 76.71,
+     "within40": 82.48
+    },
+    "geometry": {
+     "cell_recall": 8.07,
+     "within1": 40.91,
+     "within40": 44.27
+    },
+    "mice": 75,
+    "nominal": {
+     "cell_recall": 21.45,
+     "within1": 35.93,
+     "within40": 39.87
+    },
+    "probes": 103,
+    "prod": {
+     "cell_recall": 63.31,
+     "within1": 75.54,
+     "within40": 81.57
+    },
+    "prods": {
+     "cell_recall": 63.46,
+     "within1": 76.51,
+     "within40": 82.42
+    },
+    "track": {
+     "cell_recall": 51.21,
+     "within1": 68.98,
+     "within40": 74.92
+    },
+    "track_s": {
+     "cell_recall": 56.21,
+     "within1": 72.67,
+     "within40": 78.48
+    }
+   },
+   "report": {
+    "atlas": {
+     "cell_recall": 49.31,
+     "within1": 68.37,
+     "within40": 74.25
+    },
+    "atlas_s": {
+     "cell_recall": 51.64,
+     "within1": 71.1,
+     "within40": 76.82
+    },
+    "blend30": {
+     "cell_recall": 52.36,
+     "within1": 69.69,
+     "within40": 75.63
+    },
+    "blend45": {
+     "cell_recall": 55.39,
+     "within1": 71.63,
+     "within40": 77.28
+    },
+    "blend55": {
+     "cell_recall": 59.39,
+     "within1": 73.43,
+     "within40": 79.0
+    },
+    "blend70": {
+     "cell_recall": 63.82,
+     "within1": 75.64,
+     "within40": 80.93
+    },
+    "blend85": {
+     "cell_recall": 66.43,
+     "within1": 75.86,
+     "within40": 81.45
+    },
+    "blends30": {
+     "cell_recall": 54.6,
+     "within1": 72.06,
+     "within40": 77.89
+    },
+    "blends45": {
+     "cell_recall": 56.71,
+     "within1": 73.42,
+     "within40": 78.99
+    },
+    "blends55": {
+     "cell_recall": 59.84,
+     "within1": 73.97,
+     "within40": 79.49
+    },
+    "blends70": {
+     "cell_recall": 63.58,
+     "within1": 75.58,
+     "within40": 80.96
+    },
+    "blends85": {
+     "cell_recall": 66.67,
+     "within1": 75.88,
+     "within40": 81.42
+    },
+    "electrical": {
+     "cell_recall": 66.74,
+     "within1": 75.0,
+     "within40": 80.73
+    },
+    "geometry": {
+     "cell_recall": 8.01,
+     "within1": 39.78,
+     "within40": 42.92
+    },
+    "mice": 51,
+    "nominal": {
+     "cell_recall": 18.86,
+     "within1": 34.6,
+     "within40": 38.25
+    },
+    "probes": 69,
+    "prod": {
+     "cell_recall": 62.01,
+     "within1": 74.03,
+     "within40": 79.93
+    },
+    "prods": {
+     "cell_recall": 60.78,
+     "within1": 74.68,
+     "within40": 80.47
+    },
+    "track": {
+     "cell_recall": 49.88,
+     "within1": 68.29,
+     "within40": 74.26
+    },
+    "track_s": {
+     "cell_recall": 55.22,
+     "within1": 71.94,
+     "within40": 77.62
+    }
+   },
+   "tune": {
+    "atlas": {
+     "cell_recall": 54.84,
+     "within1": 69.17,
+     "within40": 75.16
+    },
+    "atlas_s": {
+     "cell_recall": 60.71,
+     "within1": 73.71,
+     "within40": 79.64
+    },
+    "blend30": {
+     "cell_recall": 57.38,
+     "within1": 72.57,
+     "within40": 78.44
+    },
+    "blend45": {
+     "cell_recall": 62.36,
+     "within1": 75.31,
+     "within40": 81.33
+    },
+    "blend55": {
+     "cell_recall": 66.49,
+     "within1": 78.09,
+     "within40": 83.98
+    },
+    "blend70": {
+     "cell_recall": 72.88,
+     "within1": 80.9,
+     "within40": 86.51
+    },
+    "blend85": {
+     "cell_recall": 74.3,
+     "within1": 81.02,
+     "within40": 86.81
+    },
+    "blends30": {
+     "cell_recall": 63.63,
+     "within1": 75.12,
+     "within40": 81.17
+    },
+    "blends45": {
+     "cell_recall": 66.87,
+     "within1": 77.44,
+     "within40": 83.48
+    },
+    "blends55": {
+     "cell_recall": 69.34,
+     "within1": 79.18,
+     "within40": 85.15
+    },
+    "blends70": {
+     "cell_recall": 72.8,
+     "within1": 80.9,
+     "within40": 86.78
+    },
+    "blends85": {
+     "cell_recall": 74.55,
+     "within1": 81.04,
+     "within40": 86.99
+    },
+    "electrical": {
+     "cell_recall": 74.64,
+     "within1": 80.18,
+     "within40": 86.03
+    },
+    "geometry": {
+     "cell_recall": 8.19,
+     "within1": 43.21,
+     "within40": 47.0
+    },
+    "mice": 24,
+    "nominal": {
+     "cell_recall": 26.72,
+     "within1": 38.65,
+     "within40": 43.17
+    },
+    "probes": 34,
+    "prod": {
+     "cell_recall": 65.94,
+     "within1": 78.6,
+     "within40": 84.9
+    },
+    "prods": {
+     "cell_recall": 68.91,
+     "within1": 80.21,
+     "within40": 86.37
+    },
+    "track": {
+     "cell_recall": 53.9,
+     "within1": 70.39,
+     "within40": 76.27
+    },
+    "track_s": {
+     "cell_recall": 58.2,
+     "within1": 74.14,
+     "within40": 80.24
+    }
+   }
+  },
+  "new_lab_ibl": {
+   "all": {
+    "atlas": {
+     "cell_recall": 47.49,
+     "within1": 66.11,
+     "within40": 72.03
+    },
+    "atlas_s": {
+     "cell_recall": 49.91,
+     "within1": 68.98,
+     "within40": 74.67
+    },
+    "blend30": {
+     "cell_recall": 51.43,
+     "within1": 67.96,
+     "within40": 73.8
+    },
+    "blend45": {
+     "cell_recall": 53.1,
+     "within1": 70.28,
+     "within40": 76.02
+    },
+    "blend55": {
+     "cell_recall": 57.1,
+     "within1": 72.36,
+     "within40": 78.0
+    },
+    "blend70": {
+     "cell_recall": 63.02,
+     "within1": 74.08,
+     "within40": 79.86
+    },
+    "blend85": {
+     "cell_recall": 65.63,
+     "within1": 73.78,
+     "within40": 79.57
+    },
+    "blends30": {
+     "cell_recall": 53.81,
+     "within1": 70.19,
+     "within40": 76.05
+    },
+    "blends45": {
+     "cell_recall": 56.15,
+     "within1": 71.46,
+     "within40": 77.22
+    },
+    "blends55": {
+     "cell_recall": 59.12,
+     "within1": 72.49,
+     "within40": 78.08
+    },
+    "blends70": {
+     "cell_recall": 63.84,
+     "within1": 73.89,
+     "within40": 79.63
+    },
+    "blends85": {
+     "cell_recall": 65.08,
+     "within1": 73.6,
+     "within40": 79.39
+    },
+    "electrical": {
+     "cell_recall": 66.64,
+     "within1": 72.96,
+     "within40": 78.85
+    },
+    "geometry": {
+     "cell_recall": 8.07,
+     "within1": 40.91,
+     "within40": 44.27
+    },
+    "mice": 75,
+    "nominal": {
+     "cell_recall": 21.45,
+     "within1": 35.93,
+     "within40": 39.87
+    },
+    "probes": 103,
+    "prod": {
+     "cell_recall": 59.07,
+     "within1": 72.65,
+     "within40": 78.7
+    },
+    "prods": {
+     "cell_recall": 60.76,
+     "within1": 72.99,
+     "within40": 78.89
+    },
+    "track": {
+     "cell_recall": 47.04,
+     "within1": 66.03,
+     "within40": 71.98
+    },
+    "track_s": {
+     "cell_recall": 51.61,
+     "within1": 69.82,
+     "within40": 75.67
+    }
+   },
+   "report": {
+    "atlas": {
+     "cell_recall": 46.0,
+     "within1": 65.57,
+     "within40": 71.54
+    },
+    "atlas_s": {
+     "cell_recall": 47.29,
+     "within1": 68.28,
+     "within40": 73.86
+    },
+    "blend30": {
+     "cell_recall": 50.13,
+     "within1": 67.08,
+     "within40": 72.95
+    },
+    "blend45": {
+     "cell_recall": 51.51,
+     "within1": 69.33,
+     "within40": 75.15
+    },
+    "blend55": {
+     "cell_recall": 55.8,
+     "within1": 70.88,
+     "within40": 76.52
+    },
+    "blend70": {
+     "cell_recall": 60.64,
+     "within1": 72.84,
+     "within40": 78.55
+    },
+    "blend85": {
+     "cell_recall": 63.63,
+     "within1": 72.52,
+     "within40": 78.29
+    },
+    "blends30": {
+     "cell_recall": 51.26,
+     "within1": 69.2,
+     "within40": 75.01
+    },
+    "blends45": {
+     "cell_recall": 54.16,
+     "within1": 70.65,
+     "within40": 76.4
+    },
+    "blends55": {
+     "cell_recall": 56.46,
+     "within1": 71.11,
+     "within40": 76.65
+    },
+    "blends70": {
+     "cell_recall": 61.37,
+     "within1": 72.65,
+     "within40": 78.36
+    },
+    "blends85": {
+     "cell_recall": 63.32,
+     "within1": 72.5,
+     "within40": 78.25
+    },
+    "electrical": {
+     "cell_recall": 64.5,
+     "within1": 71.82,
+     "within40": 77.7
+    },
+    "geometry": {
+     "cell_recall": 8.01,
+     "within1": 39.78,
+     "within40": 42.92
+    },
+    "mice": 51,
+    "nominal": {
+     "cell_recall": 18.86,
+     "within1": 34.6,
+     "within40": 38.25
+    },
+    "probes": 69,
+    "prod": {
+     "cell_recall": 57.56,
+     "within1": 71.03,
+     "within40": 77.12
+    },
+    "prods": {
+     "cell_recall": 58.21,
+     "within1": 71.51,
+     "within40": 77.35
+    },
+    "track": {
+     "cell_recall": 44.73,
+     "within1": 64.94,
+     "within40": 70.97
+    },
+    "track_s": {
+     "cell_recall": 49.84,
+     "within1": 68.76,
+     "within40": 74.36
+    }
+   },
+   "tune": {
+    "atlas": {
+     "cell_recall": 50.5,
+     "within1": 67.22,
+     "within40": 73.04
+    },
+    "atlas_s": {
+     "cell_recall": 55.22,
+     "within1": 70.42,
+     "within40": 76.31
+    },
+    "blend30": {
+     "cell_recall": 54.07,
+     "within1": 69.76,
+     "within40": 75.52
+    },
+    "blend45": {
+     "cell_recall": 56.34,
+     "within1": 72.21,
+     "within40": 77.78
+    },
+    "blend55": {
+     "cell_recall": 59.73,
+     "within1": 75.36,
+     "within40": 80.99
+    },
+    "blend70": {
+     "cell_recall": 67.87,
+     "within1": 76.6,
+     "within40": 82.5
+    },
+    "blend85": {
+     "cell_recall": 69.69,
+     "within1": 76.32,
+     "within40": 82.16
+    },
+    "blends30": {
+     "cell_recall": 58.98,
+     "within1": 72.22,
+     "within40": 78.16
+    },
+    "blends45": {
+     "cell_recall": 60.18,
+     "within1": 73.1,
+     "within40": 78.87
+    },
+    "blends55": {
+     "cell_recall": 64.5,
+     "within1": 75.3,
+     "within40": 80.99
+    },
+    "blends70": {
+     "cell_recall": 68.87,
+     "within1": 76.4,
+     "within40": 82.21
+    },
+    "blends85": {
+     "cell_recall": 68.67,
+     "within1": 75.83,
+     "within40": 81.69
+    },
+    "electrical": {
+     "cell_recall": 70.97,
+     "within1": 75.27,
+     "within40": 81.18
+    },
+    "geometry": {
+     "cell_recall": 8.19,
+     "within1": 43.21,
+     "within40": 47.0
+    },
+    "mice": 24,
+    "nominal": {
+     "cell_recall": 26.72,
+     "within1": 38.65,
+     "within40": 43.17
+    },
+    "probes": 34,
+    "prod": {
+     "cell_recall": 62.13,
+     "within1": 75.95,
+     "within40": 81.92
+    },
+    "prods": {
+     "cell_recall": 65.94,
+     "within1": 76.0,
+     "within40": 82.01
+    },
+    "track": {
+     "cell_recall": 51.71,
+     "within1": 68.24,
+     "within40": 74.02
+    },
+    "track_s": {
+     "cell_recall": 55.19,
+     "within1": 71.97,
+     "within40": 78.32
+    }
+   }
+  }
+ },
+ "provenance": [
+  "Micro-manipulator",
+  "Planned"
+ ],
+ "scale_sd": 0.08,
+ "scales": [
+  0.84,
+  0.92,
+  1.0,
+  1.08,
+  1.16
+ ],
+ "weights": [
+  0.3,
+  0.45,
+  0.55,
+  0.7,
+  0.85
+ ]
+}

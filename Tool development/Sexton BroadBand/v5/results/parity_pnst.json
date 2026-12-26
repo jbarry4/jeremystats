@@ -1,0 +1,106 @@
+{
+ "arm": "pns",
+ "frame": "physio",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "splits": [
+  "f0",
+  "f1",
+  "ibl",
+  "allen"
+ ],
+ "summary": {
+  "known_lab all": {
+   "fine": 79,
+   "fine_calls_changed": 4.81,
+   "fine_within1": 78.61,
+   "fine_within1_parity": 79.21,
+   "probes": 276,
+   "within1": 84.25,
+   "within1_parity": 84.42,
+   "within40": 86.02,
+   "within40_parity": 86.18
+  },
+  "known_lab tune": {
+   "fine": 79,
+   "fine_calls_changed": 4.81,
+   "fine_within1": 78.61,
+   "fine_within1_parity": 79.21,
+   "probes": 276,
+   "within1": 84.25,
+   "within1_parity": 84.42,
+   "within40": 86.02,
+   "within40_parity": 86.18
+  },
+  "new_lab_allen all": {
+   "fine": 124,
+   "fine_calls_changed": 10.21,
+   "fine_within1": 62.06,
+   "fine_within1_parity": 64.58,
+   "probes": 714,
+   "within1": 77.52,
+   "within1_parity": 77.96,
+   "within40": 78.76,
+   "within40_parity": 79.16
+  },
+  "new_lab_allen report": {
+   "fine": 79,
+   "fine_calls_changed": 10.42,
+   "fine_within1": 60.51,
+   "fine_within1_parity": 63.09,
+   "probes": 472,
+   "within1": 78.43,
+   "within1_parity": 78.86,
+   "within40": 79.68,
+   "within40_parity": 80.08
+  },
+  "new_lab_allen tune": {
+   "fine": 45,
+   "fine_calls_changed": 9.84,
+   "fine_within1": 64.79,
+   "fine_within1_parity": 67.19,
+   "probes": 242,
+   "within1": 75.74,
+   "within1_parity": 76.18,
+   "within40": 76.98,
+   "within40_parity": 77.37
+  },
+  "new_lab_ibl all": {
+   "fine": 103,
+   "fine_calls_changed": 4.41,
+   "fine_within1": 72.53,
+   "fine_within1_parity": 72.83,
+   "probes": 103,
+   "within1": 72.53,
+   "within1_parity": 72.83,
+   "within40": 78.58,
+   "within40_parity": 78.79
+  },
+  "new_lab_ibl report": {
+   "fine": 69,
+   "fine_calls_changed": 4.82,
+   "fine_within1": 70.96,
+   "fine_within1_parity": 71.3,
+   "probes": 69,
+   "within1": 70.96,
+   "within1_parity": 71.3,
+   "within40": 77.06,
+   "within40_parity": 77.34
+  },
+  "new_lab_ibl tune": {
+   "fine": 34,
+   "fine_calls_changed": 3.58,
+   "fine_within1": 75.71,
+   "fine_within1_parity": 75.93,
+   "probes": 34,
+   "within1": 75.71,
+   "within1_parity": 75.93,
+   "within40": 81.68,
+   "within40_parity": 81.74
+  }
+ },
+ "vcfix": false
+}

@@ -1,0 +1,2371 @@
+{
+ "arms": [
+  "pmr"
+ ],
+ "frame": "physio",
+ "half": "all",
+ "splits": {
+  "allen": {
+   "members": 3,
+   "sources": {
+    "all": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 379,
+       "mad_um": 20.0,
+       "matched": 64,
+       "median_um": 20.0,
+       "unmatched": 315,
+       "within20": 31.2
+      },
+      "ca1slm>ml_up": {
+       "labeled": 706,
+       "mad_um": 40.0,
+       "matched": 659,
+       "median_um": 0.0,
+       "unmatched": 47,
+       "within20": 23.5
+      },
+      "ca1so>ca1sp": {
+       "labeled": 701,
+       "mad_um": 40.0,
+       "matched": 653,
+       "median_um": 0.0,
+       "unmatched": 48,
+       "within20": 30.8
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 710,
+       "mad_um": 40.0,
+       "matched": 668,
+       "median_um": 0.0,
+       "unmatched": 42,
+       "within20": 28.0
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 707,
+       "mad_um": 40.0,
+       "matched": 660,
+       "median_um": 0.0,
+       "unmatched": 47,
+       "within20": 29.1
+      },
+      "ca3>gcl": {
+       "labeled": 162,
+       "mad_um": 40.0,
+       "matched": 15,
+       "median_um": 0.0,
+       "unmatched": 147,
+       "within20": 26.7
+      },
+      "ctx>wm": {
+       "labeled": 710,
+       "mad_um": 40.0,
+       "matched": 703,
+       "median_um": 0.0,
+       "unmatched": 7,
+       "within20": 33.3
+      },
+      "gcl>ca3": {
+       "labeled": 225,
+       "mad_um": 40.0,
+       "matched": 119,
+       "median_um": 40.0,
+       "unmatched": 106,
+       "within20": 19.3
+      },
+      "gcl>hil": {
+       "labeled": 368,
+       "mad_um": 40.0,
+       "matched": 263,
+       "median_um": 40.0,
+       "unmatched": 105,
+       "within20": 21.3
+      },
+      "gcl>ml_lo": {
+       "labeled": 425,
+       "mad_um": 40.0,
+       "matched": 308,
+       "median_um": 40.0,
+       "unmatched": 117,
+       "within20": 22.4
+      },
+      "hil>ca3": {
+       "labeled": 153,
+       "mad_um": 40.0,
+       "matched": 19,
+       "median_um": 80.0,
+       "unmatched": 134,
+       "within20": 10.5
+      },
+      "hil>gcl": {
+       "labeled": 218,
+       "mad_um": 40.0,
+       "matched": 152,
+       "median_um": 0.0,
+       "unmatched": 66,
+       "within20": 28.9
+      },
+      "ml_lo>other": {
+       "labeled": 235,
+       "mad_um": 60.0,
+       "matched": 41,
+       "median_um": 80.0,
+       "unmatched": 194,
+       "within20": 12.2
+      },
+      "ml_lo>wm": {
+       "labeled": 150,
+       "mad_um": 40.0,
+       "matched": 60,
+       "median_um": 40.0,
+       "unmatched": 90,
+       "within20": 15.0
+      },
+      "ml_up>gcl": {
+       "labeled": 707,
+       "mad_um": 40.0,
+       "matched": 599,
+       "median_um": 0.0,
+       "unmatched": 108,
+       "within20": 24.5
+      },
+      "other>th": {
+       "labeled": 167,
+       "mad_um": 110.0,
+       "matched": 12,
+       "median_um": 20.0,
+       "unmatched": 155,
+       "within20": 16.7
+      },
+      "other>wm": {
+       "labeled": 155,
+       "mad_um": 40.0,
+       "matched": 27,
+       "median_um": 120.0,
+       "unmatched": 128,
+       "within20": 3.7
+      },
+      "wm>alv": {
+       "labeled": 379,
+       "mad_um": 20.0,
+       "matched": 66,
+       "median_um": 20.0,
+       "unmatched": 313,
+       "within20": 31.8
+      },
+      "wm>ca1so": {
+       "labeled": 332,
+       "mad_um": 40.0,
+       "matched": 245,
+       "median_um": 0.0,
+       "unmatched": 87,
+       "within20": 42.0
+      },
+      "wm>th": {
+       "labeled": 318,
+       "mad_um": 40.0,
+       "matched": 92,
+       "median_um": 0.0,
+       "unmatched": 226,
+       "within20": 27.2
+      }
+     },
+     "class_within1": {
+      "alv": [
+       536,
+       79.3
+      ],
+      "ca1slm": [
+       2401,
+       71.5
+      ],
+      "ca1so": [
+       2371,
+       65.0
+      ],
+      "ca1sp": [
+       1536,
+       74.9
+      ],
+      "ca1sr": [
+       5307,
+       84.4
+      ],
+      "ca2": [
+       19,
+       21.1
+      ],
+      "ca3": [
+       3648,
+       63.7
+      ],
+      "ctx": [
+       6176,
+       97.3
+      ],
+      "gcl": [
+       3163,
+       69.8
+      ],
+      "hil": [
+       1128,
+       64.7
+      ],
+      "ml_lo": [
+       2191,
+       68.0
+      ],
+      "ml_up": [
+       4572,
+       73.3
+      ],
+      "other": [
+       2054,
+       70.4
+      ],
+      "th": [
+       5748,
+       84.4
+      ],
+      "wm": [
+       4248,
+       64.6
+      ]
+     },
+     "contacts": 45098,
+     "miss_share_by_distance": {
+      "100-200": 7.2,
+      "40-100": 44.9,
+      "<=40": 41.1,
+      ">200": 6.7
+     },
+     "top_misses": [
+      [
+       "wm>ctx",
+       1.13
+      ],
+      [
+       "th>other",
+       0.98
+      ],
+      [
+       "ca3>gcl",
+       0.94
+      ],
+      [
+       "ml_up>gcl",
+       0.92
+      ],
+      [
+       "ca1so>wm",
+       0.89
+      ],
+      [
+       "wm>ml_lo",
+       0.81
+      ],
+      [
+       "ml_up>ca1slm",
+       0.77
+      ],
+      [
+       "gcl>ml_up",
+       0.77
+      ],
+      [
+       "other>th",
+       0.71
+      ],
+      [
+       "ml_lo>gcl",
+       0.71
+      ],
+      [
+       "ca1slm>ca1sr",
+       0.68
+      ],
+      [
+       "ca1slm>ml_up",
+       0.66
+      ],
+      [
+       "ca1sr>ca1slm",
+       0.59
+      ],
+      [
+       "ca1sr>ca1sp",
+       0.58
+      ],
+      [
+       "hil>gcl",
+       0.55
+      ],
+      [
+       "ca3>hil",
+       0.55
+      ],
+      [
+       "ca3>th",
+       0.54
+      ],
+      [
+       "th>ml_lo",
+       0.46
+      ],
+      [
+       "ca1so>ca1sp",
+       0.45
+      ],
+      [
+       "gcl>ca3",
+       0.43
+      ],
+      [
+       "wm>th",
+       0.42
+      ],
+      [
+       "th>wm",
+       0.4
+      ],
+      [
+       "gcl>hil",
+       0.39
+      ],
+      [
+       "ca1sp>ca1sr",
+       0.38
+      ],
+      [
+       "ml_up>ca1sr",
+       0.37
+      ]
+     ],
+     "within1": 76.43
+    },
+    "allen_vbn": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 165,
+       "mad_um": 0.0,
+       "matched": 25,
+       "median_um": 0.0,
+       "unmatched": 140,
+       "within20": 64.0
+      },
+      "ca1slm>ml_up": {
+       "labeled": 383,
+       "mad_um": 40.0,
+       "matched": 358,
+       "median_um": 40.0,
+       "unmatched": 25,
+       "within20": 26.5
+      },
+      "ca1so>ca1sp": {
+       "labeled": 377,
+       "mad_um": 40.0,
+       "matched": 350,
+       "median_um": 0.0,
+       "unmatched": 27,
+       "within20": 34.3
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 380,
+       "mad_um": 40.0,
+       "matched": 358,
+       "median_um": 0.0,
+       "unmatched": 22,
+       "within20": 31.3
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 383,
+       "mad_um": 40.0,
+       "matched": 360,
+       "median_um": 40.0,
+       "unmatched": 23,
+       "within20": 30.8
+      },
+      "ca3>gcl": {
+       "labeled": 106,
+       "mad_um": 40.0,
+       "matched": 13,
+       "median_um": 0.0,
+       "unmatched": 93,
+       "within20": 30.8
+      },
+      "ctx>wm": {
+       "labeled": 383,
+       "mad_um": 40.0,
+       "matched": 379,
+       "median_um": 0.0,
+       "unmatched": 4,
+       "within20": 49.9
+      },
+      "gcl>ca3": {
+       "labeled": 119,
+       "mad_um": 40.0,
+       "matched": 59,
+       "median_um": 80.0,
+       "unmatched": 60,
+       "within20": 20.3
+      },
+      "gcl>hil": {
+       "labeled": 197,
+       "mad_um": 40.0,
+       "matched": 143,
+       "median_um": 40.0,
+       "unmatched": 54,
+       "within20": 19.6
+      },
+      "gcl>ml_lo": {
+       "labeled": 249,
+       "mad_um": 40.0,
+       "matched": 177,
+       "median_um": 40.0,
+       "unmatched": 72,
+       "within20": 24.9
+      },
+      "hil>ca3": {
+       "labeled": 86,
+       "mad_um": 40.0,
+       "matched": 12,
+       "median_um": 120.0,
+       "unmatched": 74,
+       "within20": 0.0
+      },
+      "hil>gcl": {
+       "labeled": 112,
+       "mad_um": 40.0,
+       "matched": 87,
+       "median_um": 0.0,
+       "unmatched": 25,
+       "within20": 32.2
+      },
+      "ml_lo>other": {
+       "labeled": 128,
+       "mad_um": 0.0,
+       "matched": 7,
+       "median_um": 80.0,
+       "unmatched": 121,
+       "within20": 0.0
+      },
+      "ml_lo>wm": {
+       "labeled": 103,
+       "mad_um": 40.0,
+       "matched": 45,
+       "median_um": 40.0,
+       "unmatched": 58,
+       "within20": 15.6
+      },
+      "ml_up>gcl": {
+       "labeled": 383,
+       "mad_um": 40.0,
+       "matched": 316,
+       "median_um": 40.0,
+       "unmatched": 67,
+       "within20": 25.9
+      },
+      "other>th": {
+       "labeled": 100,
+       "mad_um": 120.0,
+       "matched": 2,
+       "median_um": 80.0,
+       "unmatched": 98,
+       "within20": 0.0
+      },
+      "other>wm": {
+       "labeled": 79,
+       "mad_um": 20.0,
+       "matched": 10,
+       "median_um": 80.0,
+       "unmatched": 69,
+       "within20": 10.0
+      },
+      "wm>alv": {
+       "labeled": 165,
+       "mad_um": 0.0,
+       "matched": 25,
+       "median_um": 0.0,
+       "unmatched": 140,
+       "within20": 64.0
+      },
+      "wm>ca1so": {
+       "labeled": 218,
+       "mad_um": 0.0,
+       "matched": 168,
+       "median_um": 0.0,
+       "unmatched": 50,
+       "within20": 55.4
+      },
+      "wm>th": {
+       "labeled": 153,
+       "mad_um": 40.0,
+       "matched": 60,
+       "median_um": 0.0,
+       "unmatched": 93,
+       "within20": 36.7
+      }
+     },
+     "class_within1": {
+      "alv": [
+       213,
+       86.4
+      ],
+      "ca1slm": [
+       1006,
+       81.5
+      ],
+      "ca1so": [
+       1023,
+       83.7
+      ],
+      "ca1sp": [
+       621,
+       90.2
+      ],
+      "ca1sr": [
+       2171,
+       92.2
+      ],
+      "ca3": [
+       1761,
+       63.7
+      ],
+      "ctx": [
+       3074,
+       99.3
+      ],
+      "gcl": [
+       1458,
+       76.1
+      ],
+      "hil": [
+       522,
+       77.2
+      ],
+      "ml_lo": [
+       1055,
+       75.3
+      ],
+      "ml_up": [
+       2045,
+       83.8
+      ],
+      "other": [
+       1074,
+       78.7
+      ],
+      "th": [
+       2814,
+       92.3
+      ],
+      "wm": [
+       1880,
+       81.0
+      ]
+     },
+     "contacts": 20717,
+     "miss_share_by_distance": {
+      "100-200": 5.2,
+      "40-100": 50.1,
+      "<=40": 37.4,
+      ">200": 7.3
+     },
+     "top_misses": [
+      [
+       "ca3>gcl",
+       1.23
+      ],
+      [
+       "gcl>ml_up",
+       0.84
+      ],
+      [
+       "ml_up>ca1slm",
+       0.74
+      ],
+      [
+       "other>th",
+       0.73
+      ],
+      [
+       "ca3>hil",
+       0.72
+      ],
+      [
+       "ca1slm>ca1sr",
+       0.58
+      ],
+      [
+       "ml_lo>ca3",
+       0.47
+      ],
+      [
+       "wm>th",
+       0.45
+      ],
+      [
+       "hil>gcl",
+       0.45
+      ],
+      [
+       "ml_lo>gcl",
+       0.4
+      ],
+      [
+       "th>other",
+       0.39
+      ],
+      [
+       "wm>other",
+       0.36
+      ],
+      [
+       "gcl>ca3",
+       0.35
+      ],
+      [
+       "wm>ml_lo",
+       0.35
+      ],
+      [
+       "ca1sr>ca1sp",
+       0.34
+      ],
+      [
+       "ml_up>ca1sr",
+       0.32
+      ],
+      [
+       "th>ml_lo",
+       0.31
+      ],
+      [
+       "th>wm",
+       0.3
+      ],
+      [
+       "ca3>ctx",
+       0.29
+      ],
+      [
+       "ca3>ca1so",
+       0.28
+      ],
+      [
+       "ca1so>ca1sp",
+       0.24
+      ],
+      [
+       "wm>ctx",
+       0.23
+      ],
+      [
+       "gcl>hil",
+       0.22
+      ],
+      [
+       "ml_up>gcl",
+       0.2
+      ],
+      [
+       "ca1sr>sub",
+       0.19
+      ]
+     ],
+     "within1": 84.86
+    },
+    "allen_vc_raw": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 113,
+       "mad_um": 20.0,
+       "matched": 11,
+       "median_um": 80.0,
+       "unmatched": 102,
+       "within20": 0.0
+      },
+      "ca1slm>ml_up": {
+       "labeled": 124,
+       "mad_um": 60.0,
+       "matched": 117,
+       "median_um": 20.0,
+       "unmatched": 7,
+       "within20": 27.4
+      },
+      "ca1so>ca1sp": {
+       "labeled": 121,
+       "mad_um": 40.0,
+       "matched": 114,
+       "median_um": 20.0,
+       "unmatched": 7,
+       "within20": 35.1
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 126,
+       "mad_um": 40.0,
+       "matched": 119,
+       "median_um": 20.0,
+       "unmatched": 7,
+       "within20": 28.6
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 124,
+       "mad_um": 60.0,
+       "matched": 118,
+       "median_um": 20.0,
+       "unmatched": 6,
+       "within20": 31.4
+      },
+      "ca3>gcl": {
+       "labeled": 18,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": 80.0,
+       "unmatched": 17,
+       "within20": 0.0
+      },
+      "ctx>wm": {
+       "labeled": 124,
+       "mad_um": 40.0,
+       "matched": 123,
+       "median_um": 80.0,
+       "unmatched": 1,
+       "within20": 13.0
+      },
+      "gcl>ca3": {
+       "labeled": 30,
+       "mad_um": 60.0,
+       "matched": 15,
+       "median_um": 20.0,
+       "unmatched": 15,
+       "within20": 26.7
+      },
+      "gcl>hil": {
+       "labeled": 67,
+       "mad_um": 40.0,
+       "matched": 44,
+       "median_um": 0.0,
+       "unmatched": 23,
+       "within20": 38.6
+      },
+      "gcl>ml_lo": {
+       "labeled": 79,
+       "mad_um": 60.0,
+       "matched": 63,
+       "median_um": 80.0,
+       "unmatched": 16,
+       "within20": 9.5
+      },
+      "hil>ca3": {
+       "labeled": 16,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": 0.0,
+       "unmatched": 15,
+       "within20": 100.0
+      },
+      "hil>gcl": {
+       "labeled": 51,
+       "mad_um": 60.0,
+       "matched": 31,
+       "median_um": 0.0,
+       "unmatched": 20,
+       "within20": 29.0
+      },
+      "ml_lo>other": {
+       "labeled": 60,
+       "mad_um": 20.0,
+       "matched": 21,
+       "median_um": 140.0,
+       "unmatched": 39,
+       "within20": 9.5
+      },
+      "ml_lo>wm": {
+       "labeled": 19,
+       "mad_um": 10.0,
+       "matched": 6,
+       "median_um": 140.0,
+       "unmatched": 13,
+       "within20": 0.0
+      },
+      "ml_up>gcl": {
+       "labeled": 124,
+       "mad_um": 60.0,
+       "matched": 107,
+       "median_um": 0.0,
+       "unmatched": 17,
+       "within20": 29.9
+      },
+      "other>th": {
+       "labeled": 29,
+       "mad_um": 20.0,
+       "matched": 3,
+       "median_um": 140.0,
+       "unmatched": 26,
+       "within20": 0.0
+      },
+      "other>wm": {
+       "labeled": 53,
+       "mad_um": 20.0,
+       "matched": 13,
+       "median_um": 160.0,
+       "unmatched": 40,
+       "within20": 0.0
+      },
+      "wm>alv": {
+       "labeled": 113,
+       "mad_um": 20.0,
+       "matched": 11,
+       "median_um": 80.0,
+       "unmatched": 102,
+       "within20": 0.0
+      },
+      "wm>other": {
+       "labeled": 26,
+       "mad_um": 30.0,
+       "matched": 8,
+       "median_um": 120.0,
+       "unmatched": 18,
+       "within20": 25.0
+      },
+      "wm>th": {
+       "labeled": 64,
+       "mad_um": 50.0,
+       "matched": 16,
+       "median_um": 110.0,
+       "unmatched": 48,
+       "within20": 0.0
+      }
+     },
+     "class_within1": {
+      "alv": [
+       165,
+       73.3
+      ],
+      "ca1slm": [
+       742,
+       62.1
+      ],
+      "ca1so": [
+       683,
+       36.5
+      ],
+      "ca1sp": [
+       499,
+       54.3
+      ],
+      "ca1sr": [
+       1746,
+       76.8
+      ],
+      "ca3": [
+       807,
+       65.2
+      ],
+      "ctx": [
+       1175,
+       98.0
+      ],
+      "gcl": [
+       965,
+       61.0
+      ],
+      "hil": [
+       338,
+       45.9
+      ],
+      "ml_lo": [
+       684,
+       55.6
+      ],
+      "ml_up": [
+       1400,
+       61.5
+      ],
+      "other": [
+       762,
+       57.6
+      ],
+      "th": [
+       1356,
+       63.0
+      ],
+      "wm": [
+       1421,
+       42.3
+      ]
+     },
+     "contacts": 12743,
+     "miss_share_by_distance": {
+      "100-200": 9.3,
+      "40-100": 38.0,
+      "<=40": 47.4,
+      ">200": 5.2
+     },
+     "top_misses": [
+      [
+       "wm>ctx",
+       3.15
+      ],
+      [
+       "ca1so>wm",
+       2.62
+      ],
+      [
+       "wm>ml_lo",
+       2.05
+      ],
+      [
+       "th>other",
+       1.88
+      ],
+      [
+       "ml_lo>gcl",
+       1.55
+      ],
+      [
+       "ml_up>gcl",
+       1.51
+      ],
+      [
+       "ca1sr>ca1sp",
+       1.34
+      ],
+      [
+       "ml_up>ca1slm",
+       1.17
+      ],
+      [
+       "other>th",
+       1.15
+      ],
+      [
+       "ca1slm>ca1sr",
+       1.15
+      ],
+      [
+       "gcl>ml_up",
+       1.07
+      ],
+      [
+       "th>ml_lo",
+       0.95
+      ],
+      [
+       "ca1sp>ca1so",
+       0.94
+      ],
+      [
+       "ca1sr>ca1slm",
+       0.92
+      ],
+      [
+       "ca1slm>ml_up",
+       0.89
+      ],
+      [
+       "ca3>gcl",
+       0.79
+      ],
+      [
+       "hil>gcl",
+       0.77
+      ],
+      [
+       "th>wm",
+       0.75
+      ],
+      [
+       "other>ml_lo",
+       0.61
+      ],
+      [
+       "ml_up>ca1sr",
+       0.61
+      ],
+      [
+       "gcl>ca3",
+       0.58
+      ],
+      [
+       "ca3>th",
+       0.58
+      ],
+      [
+       "ca1sp>ca1sr",
+       0.56
+      ],
+      [
+       "ca1sr>ca1so",
+       0.55
+      ],
+      [
+       "ca1so>ca1sp",
+       0.53
+      ]
+     ],
+     "within1": 62.77
+    },
+    "openscope_dandi": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 85,
+       "mad_um": 80.0,
+       "matched": 23,
+       "median_um": 0.0,
+       "unmatched": 62,
+       "within20": 17.4
+      },
+      "alv>wm": {
+       "labeled": 28,
+       "mad_um": 40.0,
+       "matched": 2,
+       "median_um": 0.0,
+       "unmatched": 26,
+       "within20": 0.0
+      },
+      "ca1slm>ml_up": {
+       "labeled": 164,
+       "mad_um": 80.0,
+       "matched": 149,
+       "median_um": -40.0,
+       "unmatched": 15,
+       "within20": 14.8
+      },
+      "ca1so>ca1sp": {
+       "labeled": 167,
+       "mad_um": 40.0,
+       "matched": 153,
+       "median_um": -40.0,
+       "unmatched": 14,
+       "within20": 20.3
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 166,
+       "mad_um": 40.0,
+       "matched": 153,
+       "median_um": -40.0,
+       "unmatched": 13,
+       "within20": 19.0
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 164,
+       "mad_um": 40.0,
+       "matched": 146,
+       "median_um": -40.0,
+       "unmatched": 18,
+       "within20": 24.7
+      },
+      "ca3>alv": {
+       "labeled": 33,
+       "mad_um": 40.0,
+       "matched": 11,
+       "median_um": 40.0,
+       "unmatched": 22,
+       "within20": 9.1
+      },
+      "ca3>gcl": {
+       "labeled": 30,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": -40.0,
+       "unmatched": 29,
+       "within20": 0.0
+      },
+      "ctx>wm": {
+       "labeled": 168,
+       "mad_um": 40.0,
+       "matched": 166,
+       "median_um": -40.0,
+       "unmatched": 2,
+       "within20": 13.3
+      },
+      "gcl>ca3": {
+       "labeled": 67,
+       "mad_um": 80.0,
+       "matched": 42,
+       "median_um": 0.0,
+       "unmatched": 25,
+       "within20": 16.7
+      },
+      "gcl>hil": {
+       "labeled": 81,
+       "mad_um": 80.0,
+       "matched": 58,
+       "median_um": 0.0,
+       "unmatched": 23,
+       "within20": 13.8
+      },
+      "gcl>ml_lo": {
+       "labeled": 72,
+       "mad_um": 40.0,
+       "matched": 49,
+       "median_um": 0.0,
+       "unmatched": 23,
+       "within20": 26.5
+      },
+      "hil>ca3": {
+       "labeled": 42,
+       "mad_um": 60.0,
+       "matched": 6,
+       "median_um": 20.0,
+       "unmatched": 36,
+       "within20": 16.7
+      },
+      "hil>gcl": {
+       "labeled": 40,
+       "mad_um": 80.0,
+       "matched": 21,
+       "median_um": -40.0,
+       "unmatched": 19,
+       "within20": 19.0
+      },
+      "ml_lo>other": {
+       "labeled": 33,
+       "mad_um": 20.0,
+       "matched": 12,
+       "median_um": 20.0,
+       "unmatched": 21,
+       "within20": 25.0
+      },
+      "ml_up>gcl": {
+       "labeled": 164,
+       "mad_um": 80.0,
+       "matched": 145,
+       "median_um": -40.0,
+       "unmatched": 19,
+       "within20": 16.6
+      },
+      "other>th": {
+       "labeled": 26,
+       "mad_um": 140.0,
+       "matched": 6,
+       "median_um": 0.0,
+       "unmatched": 20,
+       "within20": 33.3
+      },
+      "wm>alv": {
+       "labeled": 85,
+       "mad_um": 80.0,
+       "matched": 25,
+       "median_um": 0.0,
+       "unmatched": 60,
+       "within20": 20.0
+      },
+      "wm>ca1so": {
+       "labeled": 83,
+       "mad_um": 40.0,
+       "matched": 55,
+       "median_um": 0.0,
+       "unmatched": 28,
+       "within20": 9.1
+      },
+      "wm>th": {
+       "labeled": 83,
+       "mad_um": 40.0,
+       "matched": 11,
+       "median_um": 0.0,
+       "unmatched": 72,
+       "within20": 18.2
+      }
+     },
+     "class_within1": {
+      "alv": [
+       122,
+       79.5
+      ],
+      "ca1slm": [
+       544,
+       64.2
+      ],
+      "ca1so": [
+       555,
+       63.1
+      ],
+      "ca1sp": [
+       338,
+       74.6
+      ],
+      "ca1sr": [
+       1111,
+       79.7
+      ],
+      "ca2": [
+       11,
+       18.2
+      ],
+      "ca3": [
+       903,
+       62.2
+      ],
+      "ctx": [
+       1558,
+       94.2
+      ],
+      "gcl": [
+       587,
+       66.6
+      ],
+      "hil": [
+       211,
+       63.0
+      ],
+      "ml_lo": [
+       309,
+       71.2
+      ],
+      "ml_up": [
+       917,
+       66.7
+      ],
+      "other": [
+       186,
+       81.7
+      ],
+      "th": [
+       1193,
+       86.7
+      ],
+      "wm": [
+       782,
+       65.1
+      ]
+     },
+     "contacts": 9327,
+     "miss_share_by_distance": {
+      "100-200": 6.1,
+      "40-100": 50.2,
+      "<=40": 34.1,
+      ">200": 9.7
+     },
+     "top_misses": [
+      [
+       "ml_up>gcl",
+       1.7
+      ],
+      [
+       "ca1slm>ml_up",
+       1.47
+      ],
+      [
+       "ca3>th",
+       1.46
+      ],
+      [
+       "th>other",
+       1.2
+      ],
+      [
+       "ca1sr>ca1slm",
+       1.19
+      ],
+      [
+       "wm>ca1so",
+       0.83
+      ],
+      [
+       "ca1so>ca1sp",
+       0.8
+      ],
+      [
+       "ctx>wm",
+       0.8
+      ],
+      [
+       "ca1so>ca1sr",
+       0.76
+      ],
+      [
+       "ca1sp>ca1sr",
+       0.72
+      ],
+      [
+       "ca3>ml_lo",
+       0.69
+      ],
+      [
+       "ca3>hil",
+       0.66
+      ],
+      [
+       "ca1sr>ml_up",
+       0.64
+      ],
+      [
+       "gcl>hil",
+       0.57
+      ],
+      [
+       "wm>ctx",
+       0.56
+      ],
+      [
+       "ca3>gcl",
+       0.56
+      ],
+      [
+       "hil>gcl",
+       0.47
+      ],
+      [
+       "ml_up>ca3",
+       0.42
+      ],
+      [
+       "gcl>ca3",
+       0.41
+      ],
+      [
+       "wm>other",
+       0.4
+      ],
+      [
+       "ml_up>hil",
+       0.38
+      ],
+      [
+       "ca1slm>ca1sr",
+       0.36
+      ],
+      [
+       "ml_up>ca1slm",
+       0.34
+      ],
+      [
+       "gcl>ml_up",
+       0.33
+      ],
+      [
+       "wm>th",
+       0.33
+      ]
+     ],
+     "within1": 75.23
+    },
+    "shield_001051": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 16,
+       "mad_um": 0.0,
+       "matched": 5,
+       "median_um": 40.0,
+       "unmatched": 11,
+       "within20": 0.0
+      },
+      "ca1slm>ml_up": {
+       "labeled": 35,
+       "mad_um": 40.0,
+       "matched": 35,
+       "median_um": -40.0,
+       "unmatched": 0,
+       "within20": 17.1
+      },
+      "ca1so>ca1sp": {
+       "labeled": 36,
+       "mad_um": 40.0,
+       "matched": 36,
+       "median_um": -40.0,
+       "unmatched": 0,
+       "within20": 27.8
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 38,
+       "mad_um": 40.0,
+       "matched": 38,
+       "median_um": 0.0,
+       "unmatched": 0,
+       "within20": 31.6
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 36,
+       "mad_um": 60.0,
+       "matched": 36,
+       "median_um": -40.0,
+       "unmatched": 0,
+       "within20": 22.2
+      },
+      "ca3>alv": {
+       "labeled": 8,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": 160.0,
+       "unmatched": 7,
+       "within20": 0.0
+      },
+      "ca3>gcl": {
+       "labeled": 8,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 8,
+       "within20": null
+      },
+      "ctx>wm": {
+       "labeled": 35,
+       "mad_um": 40.0,
+       "matched": 35,
+       "median_um": -40.0,
+       "unmatched": 0,
+       "within20": 20.0
+      },
+      "gcl>ca3": {
+       "labeled": 9,
+       "mad_um": 40.0,
+       "matched": 3,
+       "median_um": 120.0,
+       "unmatched": 6,
+       "within20": 0.0
+      },
+      "gcl>hil": {
+       "labeled": 23,
+       "mad_um": 60.0,
+       "matched": 18,
+       "median_um": -20.0,
+       "unmatched": 5,
+       "within20": 16.7
+      },
+      "gcl>ml_lo": {
+       "labeled": 25,
+       "mad_um": 40.0,
+       "matched": 19,
+       "median_um": 40.0,
+       "unmatched": 6,
+       "within20": 31.6
+      },
+      "hil>ca3": {
+       "labeled": 9,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 9,
+       "within20": null
+      },
+      "hil>gcl": {
+       "labeled": 15,
+       "mad_um": 40.0,
+       "matched": 13,
+       "median_um": 0.0,
+       "unmatched": 2,
+       "within20": 23.1
+      },
+      "ml_lo>other": {
+       "labeled": 14,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": 80.0,
+       "unmatched": 13,
+       "within20": 0.0
+      },
+      "ml_lo>th": {
+       "labeled": 11,
+       "mad_um": 40.0,
+       "matched": 3,
+       "median_um": 40.0,
+       "unmatched": 8,
+       "within20": 0.0
+      },
+      "ml_up>gcl": {
+       "labeled": 36,
+       "mad_um": 40.0,
+       "matched": 31,
+       "median_um": 0.0,
+       "unmatched": 5,
+       "within20": 29.0
+      },
+      "other>th": {
+       "labeled": 12,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": 40.0,
+       "unmatched": 11,
+       "within20": 0.0
+      },
+      "wm>alv": {
+       "labeled": 16,
+       "mad_um": 0.0,
+       "matched": 5,
+       "median_um": 40.0,
+       "unmatched": 11,
+       "within20": 0.0
+      },
+      "wm>ca1so": {
+       "labeled": 20,
+       "mad_um": 40.0,
+       "matched": 14,
+       "median_um": 0.0,
+       "unmatched": 6,
+       "within20": 28.6
+      },
+      "wm>th": {
+       "labeled": 18,
+       "mad_um": 80.0,
+       "matched": 5,
+       "median_um": -120.0,
+       "unmatched": 13,
+       "within20": 20.0
+      }
+     },
+     "class_within1": {
+      "alv": [
+       36,
+       63.9
+      ],
+      "ca1slm": [
+       109,
+       78.9
+      ],
+      "ca1so": [
+       110,
+       78.2
+      ],
+      "ca1sp": [
+       78,
+       85.9
+      ],
+      "ca1sr": [
+       279,
+       90.7
+      ],
+      "ca2": [
+       8,
+       25.0
+      ],
+      "ca3": [
+       177,
+       65.0
+      ],
+      "ctx": [
+       369,
+       91.1
+      ],
+      "gcl": [
+       153,
+       76.5
+      ],
+      "hil": [
+       57,
+       68.4
+      ],
+      "ml_lo": [
+       143,
+       67.1
+      ],
+      "ml_up": [
+       210,
+       78.6
+      ],
+      "other": [
+       32,
+       31.2
+      ],
+      "th": [
+       385,
+       95.1
+      ],
+      "wm": [
+       165,
+       67.9
+      ]
+     },
+     "contacts": 2311,
+     "miss_share_by_distance": {
+      "100-200": 5.9,
+      "40-100": 54.1,
+      "<=40": 37.0,
+      ">200": 3.0
+     },
+     "top_misses": [
+      [
+       "ctx>wm",
+       1.34
+      ],
+      [
+       "ca1sr>ca1slm",
+       1.04
+      ],
+      [
+       "ml_up>gcl",
+       0.91
+      ],
+      [
+       "ca3>ml_up",
+       0.87
+      ],
+      [
+       "ml_lo>ca3",
+       0.82
+      ],
+      [
+       "ca1slm>ml_up",
+       0.74
+      ],
+      [
+       "ml_lo>gcl",
+       0.74
+      ],
+      [
+       "gcl>hil",
+       0.74
+      ],
+      [
+       "ca3>gcl",
+       0.65
+      ],
+      [
+       "wm>ca3",
+       0.61
+      ],
+      [
+       "hil>gcl",
+       0.61
+      ],
+      [
+       "ml_up>ca1slm",
+       0.56
+      ],
+      [
+       "gcl>ca3",
+       0.52
+      ],
+      [
+       "other>ml_lo",
+       0.48
+      ],
+      [
+       "ca3>hil",
+       0.48
+      ],
+      [
+       "wm>th",
+       0.48
+      ],
+      [
+       "ca1so>ca1sp",
+       0.43
+      ],
+      [
+       "th>other",
+       0.39
+      ],
+      [
+       "wm>ctx",
+       0.39
+      ],
+      [
+       "ca1so>ca1sr",
+       0.35
+      ],
+      [
+       "ca1sp>ca1sr",
+       0.3
+      ],
+      [
+       "ca1slm>ca1sr",
+       0.26
+      ],
+      [
+       "other>ca3",
+       0.26
+      ],
+      [
+       "gcl>ml_up",
+       0.26
+      ],
+      [
+       "wm>ml_lo",
+       0.26
+      ]
+     ],
+     "within1": 81.05
+    }
+   }
+  },
+  "ibl": {
+   "members": 3,
+   "sources": {
+    "all": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 94,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 94,
+       "within20": null
+      },
+      "ca1slm>ml_up": {
+       "labeled": 100,
+       "mad_um": 40.0,
+       "matched": 88,
+       "median_um": 0.0,
+       "unmatched": 12,
+       "within20": 27.3
+      },
+      "ca1so>ca1sp": {
+       "labeled": 97,
+       "mad_um": 40.0,
+       "matched": 88,
+       "median_um": 0.0,
+       "unmatched": 9,
+       "within20": 35.2
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 101,
+       "mad_um": 40.0,
+       "matched": 93,
+       "median_um": 20.0,
+       "unmatched": 8,
+       "within20": 34.4
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 101,
+       "mad_um": 40.0,
+       "matched": 89,
+       "median_um": 0.0,
+       "unmatched": 12,
+       "within20": 32.6
+      },
+      "ca3>gcl": {
+       "labeled": 12,
+       "mad_um": 10.0,
+       "matched": 2,
+       "median_um": -110.0,
+       "unmatched": 10,
+       "within20": 0.0
+      },
+      "ctx>wm": {
+       "labeled": 96,
+       "mad_um": 40.0,
+       "matched": 92,
+       "median_um": 20.0,
+       "unmatched": 4,
+       "within20": 38.0
+      },
+      "gcl>hil": {
+       "labeled": 78,
+       "mad_um": 40.0,
+       "matched": 33,
+       "median_um": 20.0,
+       "unmatched": 45,
+       "within20": 45.5
+      },
+      "gcl>ml_lo": {
+       "labeled": 77,
+       "mad_um": 20.0,
+       "matched": 66,
+       "median_um": -20.0,
+       "unmatched": 11,
+       "within20": 37.9
+      },
+      "gcl>ml_up": {
+       "labeled": 12,
+       "mad_um": 0.0,
+       "matched": 2,
+       "median_um": -60.0,
+       "unmatched": 10,
+       "within20": 0.0
+      },
+      "hil>ca3": {
+       "labeled": 20,
+       "mad_um": 10.0,
+       "matched": 4,
+       "median_um": 0.0,
+       "unmatched": 16,
+       "within20": 100.0
+      },
+      "hil>gcl": {
+       "labeled": 62,
+       "mad_um": 20.0,
+       "matched": 28,
+       "median_um": -40.0,
+       "unmatched": 34,
+       "within20": 32.1
+      },
+      "ml_lo>other": {
+       "labeled": 62,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": -100.0,
+       "unmatched": 61,
+       "within20": 0.0
+      },
+      "ml_lo>wm": {
+       "labeled": 11,
+       "mad_um": 30.0,
+       "matched": 8,
+       "median_um": -50.0,
+       "unmatched": 3,
+       "within20": 37.5
+      },
+      "ml_up>gcl": {
+       "labeled": 103,
+       "mad_um": 40.0,
+       "matched": 90,
+       "median_um": -20.0,
+       "unmatched": 13,
+       "within20": 35.6
+      },
+      "other>th": {
+       "labeled": 30,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 30,
+       "within20": null
+      },
+      "other>wm": {
+       "labeled": 50,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": -120.0,
+       "unmatched": 49,
+       "within20": 0.0
+      },
+      "wm>alv": {
+       "labeled": 94,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 94,
+       "within20": null
+      },
+      "wm>other": {
+       "labeled": 20,
+       "mad_um": 30.0,
+       "matched": 8,
+       "median_um": -30.0,
+       "unmatched": 12,
+       "within20": 50.0
+      },
+      "wm>th": {
+       "labeled": 42,
+       "mad_um": 40.0,
+       "matched": 33,
+       "median_um": -20.0,
+       "unmatched": 9,
+       "within20": 30.3
+      }
+     },
+     "class_within1": {
+      "alv": [
+       147,
+       61.2
+      ],
+      "ca1slm": [
+       662,
+       58.9
+      ],
+      "ca1so": [
+       512,
+       60.5
+      ],
+      "ca1sp": [
+       407,
+       59.7
+      ],
+      "ca1sr": [
+       1427,
+       74.0
+      ],
+      "ca2": [
+       3,
+       33.3
+      ],
+      "ca3": [
+       496,
+       53.6
+      ],
+      "ctx": [
+       1571,
+       90.2
+      ],
+      "gcl": [
+       920,
+       63.8
+      ],
+      "hil": [
+       411,
+       45.7
+      ],
+      "ml_lo": [
+       696,
+       70.0
+      ],
+      "ml_up": [
+       1205,
+       62.5
+      ],
+      "other": [
+       584,
+       67.0
+      ],
+      "sub": [
+       6,
+       16.7
+      ],
+      "th": [
+       1616,
+       87.9
+      ],
+      "wm": [
+       998,
+       67.9
+      ]
+     },
+     "contacts": 11661,
+     "miss_share_by_distance": {
+      "100-200": 10.5,
+      "40-100": 33.6,
+      "<=40": 48.5,
+      ">200": 7.4
+     },
+     "top_misses": [
+      [
+       "ca1slm>ca1sr",
+       1.29
+      ],
+      [
+       "other>th",
+       1.21
+      ],
+      [
+       "wm>ctx",
+       1.19
+      ],
+      [
+       "hil>gcl",
+       1.11
+      ],
+      [
+       "ml_up>ca1slm",
+       1.04
+      ],
+      [
+       "ca1sr>ca1sp",
+       1.0
+      ],
+      [
+       "ml_up>gcl",
+       0.91
+      ],
+      [
+       "ml_lo>wm",
+       0.89
+      ],
+      [
+       "th>other",
+       0.86
+      ],
+      [
+       "ml_up>ca1sr",
+       0.78
+      ],
+      [
+       "gcl>ml_up",
+       0.7
+      ],
+      [
+       "ca1slm>ml_up",
+       0.69
+      ],
+      [
+       "ctx>wm",
+       0.68
+      ],
+      [
+       "ca3>gcl",
+       0.65
+      ],
+      [
+       "gcl>ml_lo",
+       0.62
+      ],
+      [
+       "ca1so>wm",
+       0.6
+      ],
+      [
+       "ca1sp>ca1so",
+       0.53
+      ],
+      [
+       "ca1so>ca1sp",
+       0.52
+      ],
+      [
+       "wm>ca1so",
+       0.51
+      ],
+      [
+       "wm>th",
+       0.47
+      ],
+      [
+       "ca1sr>ca1slm",
+       0.45
+      ],
+      [
+       "ca1sr>ca1so",
+       0.39
+      ],
+      [
+       "ca3>ca1sr",
+       0.39
+      ],
+      [
+       "other>wm",
+       0.39
+      ],
+      [
+       "gcl>ca3",
+       0.39
+      ]
+     ],
+     "within1": 70.99
+    },
+    "ibl": {
+     "boundaries": {
+      "alv>ca1so": {
+       "labeled": 94,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 94,
+       "within20": null
+      },
+      "ca1slm>ml_up": {
+       "labeled": 100,
+       "mad_um": 40.0,
+       "matched": 88,
+       "median_um": 0.0,
+       "unmatched": 12,
+       "within20": 27.3
+      },
+      "ca1so>ca1sp": {
+       "labeled": 97,
+       "mad_um": 40.0,
+       "matched": 88,
+       "median_um": 0.0,
+       "unmatched": 9,
+       "within20": 35.2
+      },
+      "ca1sp>ca1sr": {
+       "labeled": 101,
+       "mad_um": 40.0,
+       "matched": 93,
+       "median_um": 20.0,
+       "unmatched": 8,
+       "within20": 34.4
+      },
+      "ca1sr>ca1slm": {
+       "labeled": 101,
+       "mad_um": 40.0,
+       "matched": 89,
+       "median_um": 0.0,
+       "unmatched": 12,
+       "within20": 32.6
+      },
+      "ca3>gcl": {
+       "labeled": 12,
+       "mad_um": 10.0,
+       "matched": 2,
+       "median_um": -110.0,
+       "unmatched": 10,
+       "within20": 0.0
+      },
+      "ctx>wm": {
+       "labeled": 96,
+       "mad_um": 40.0,
+       "matched": 92,
+       "median_um": 20.0,
+       "unmatched": 4,
+       "within20": 38.0
+      },
+      "gcl>hil": {
+       "labeled": 78,
+       "mad_um": 40.0,
+       "matched": 33,
+       "median_um": 20.0,
+       "unmatched": 45,
+       "within20": 45.5
+      },
+      "gcl>ml_lo": {
+       "labeled": 77,
+       "mad_um": 20.0,
+       "matched": 66,
+       "median_um": -20.0,
+       "unmatched": 11,
+       "within20": 37.9
+      },
+      "gcl>ml_up": {
+       "labeled": 12,
+       "mad_um": 0.0,
+       "matched": 2,
+       "median_um": -60.0,
+       "unmatched": 10,
+       "within20": 0.0
+      },
+      "hil>ca3": {
+       "labeled": 20,
+       "mad_um": 10.0,
+       "matched": 4,
+       "median_um": 0.0,
+       "unmatched": 16,
+       "within20": 100.0
+      },
+      "hil>gcl": {
+       "labeled": 62,
+       "mad_um": 20.0,
+       "matched": 28,
+       "median_um": -40.0,
+       "unmatched": 34,
+       "within20": 32.1
+      },
+      "ml_lo>other": {
+       "labeled": 62,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": -100.0,
+       "unmatched": 61,
+       "within20": 0.0
+      },
+      "ml_lo>wm": {
+       "labeled": 11,
+       "mad_um": 30.0,
+       "matched": 8,
+       "median_um": -50.0,
+       "unmatched": 3,
+       "within20": 37.5
+      },
+      "ml_up>gcl": {
+       "labeled": 103,
+       "mad_um": 40.0,
+       "matched": 90,
+       "median_um": -20.0,
+       "unmatched": 13,
+       "within20": 35.6
+      },
+      "other>th": {
+       "labeled": 30,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 30,
+       "within20": null
+      },
+      "other>wm": {
+       "labeled": 50,
+       "mad_um": 0.0,
+       "matched": 1,
+       "median_um": -120.0,
+       "unmatched": 49,
+       "within20": 0.0
+      },
+      "wm>alv": {
+       "labeled": 94,
+       "mad_um": null,
+       "matched": 0,
+       "median_um": null,
+       "unmatched": 94,
+       "within20": null
+      },
+      "wm>other": {
+       "labeled": 20,
+       "mad_um": 30.0,
+       "matched": 8,
+       "median_um": -30.0,
+       "unmatched": 12,
+       "within20": 50.0
+      },
+      "wm>th": {
+       "labeled": 42,
+       "mad_um": 40.0,
+       "matched": 33,
+       "median_um": -20.0,
+       "unmatched": 9,
+       "within20": 30.3
+      }
+     },
+     "class_within1": {
+      "alv": [
+       147,
+       61.2
+      ],
+      "ca1slm": [
+       662,
+       58.9
+      ],
+      "ca1so": [
+       512,
+       60.5
+      ],
+      "ca1sp": [
+       407,
+       59.7
+      ],
+      "ca1sr": [
+       1427,
+       74.0
+      ],
+      "ca2": [
+       3,
+       33.3
+      ],
+      "ca3": [
+       496,
+       53.6
+      ],
+      "ctx": [
+       1571,
+       90.2
+      ],
+      "gcl": [
+       920,
+       63.8
+      ],
+      "hil": [
+       411,
+       45.7
+      ],
+      "ml_lo": [
+       696,
+       70.0
+      ],
+      "ml_up": [
+       1205,
+       62.5
+      ],
+      "other": [
+       584,
+       67.0
+      ],
+      "sub": [
+       6,
+       16.7
+      ],
+      "th": [
+       1616,
+       87.9
+      ],
+      "wm": [
+       998,
+       67.9
+      ]
+     },
+     "contacts": 11661,
+     "miss_share_by_distance": {
+      "100-200": 10.5,
+      "40-100": 33.6,
+      "<=40": 48.5,
+      ">200": 7.4
+     },
+     "top_misses": [
+      [
+       "ca1slm>ca1sr",
+       1.29
+      ],
+      [
+       "other>th",
+       1.21
+      ],
+      [
+       "wm>ctx",
+       1.19
+      ],
+      [
+       "hil>gcl",
+       1.11
+      ],
+      [
+       "ml_up>ca1slm",
+       1.04
+      ],
+      [
+       "ca1sr>ca1sp",
+       1.0
+      ],
+      [
+       "ml_up>gcl",
+       0.91
+      ],
+      [
+       "ml_lo>wm",
+       0.89
+      ],
+      [
+       "th>other",
+       0.86
+      ],
+      [
+       "ml_up>ca1sr",
+       0.78
+      ],
+      [
+       "gcl>ml_up",
+       0.7
+      ],
+      [
+       "ca1slm>ml_up",
+       0.69
+      ],
+      [
+       "ctx>wm",
+       0.68
+      ],
+      [
+       "ca3>gcl",
+       0.65
+      ],
+      [
+       "gcl>ml_lo",
+       0.62
+      ],
+      [
+       "ca1so>wm",
+       0.6
+      ],
+      [
+       "ca1sp>ca1so",
+       0.53
+      ],
+      [
+       "ca1so>ca1sp",
+       0.52
+      ],
+      [
+       "wm>ca1so",
+       0.51
+      ],
+      [
+       "wm>th",
+       0.47
+      ],
+      [
+       "ca1sr>ca1slm",
+       0.45
+      ],
+      [
+       "ca1sr>ca1so",
+       0.39
+      ],
+      [
+       "ca3>ca1sr",
+       0.39
+      ],
+      [
+       "other>wm",
+       0.39
+      ],
+      [
+       "gcl>ca3",
+       0.39
+      ]
+     ],
+     "within1": 70.99
+    }
+   }
+  }
+ }
+}

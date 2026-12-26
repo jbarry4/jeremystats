@@ -1,0 +1,21 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+%files
+    . /opt/leadline
+
+%post
+    pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+    pip install --no-cache-dir "/opt/leadline[formats]"
+
+%environment
+    export LEADLINE_MODELS=/models
+
+%runscript
+    exec leadline "$@"
+
+%help
+    Leadline in a container. Build from the repository root:
+        apptainer build leadline.sif hpc/Apptainer.def
+    Run with the model bundle bound at /models:
+        apptainer run --bind /path/to/leadline_models:/models leadline.sif read rec.lf.bin --plan plan.json --out res

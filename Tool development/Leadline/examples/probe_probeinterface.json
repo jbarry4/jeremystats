@@ -1,0 +1,14 @@
+{
+  "specification": "probeinterface",
+  "version": "0.2.21",
+  "probes": [
+    {
+      "ndim": 2,
+      "si_units": "um",
+      "annotations": {"name": "example 8-contact linear probe, 50 um"},
+      "contact_positions": [[0, 350], [0, 300], [0, 250], [0, 200], [0, 150], [0, 100], [0, 50], [0, 0]],
+      "device_channel_indices": [7, 6, 5, 4, 3, 2, 1, 0],
+      "shank_ids": ["", "", "", "", "", "", "", ""]
+    }
+  ]
+}

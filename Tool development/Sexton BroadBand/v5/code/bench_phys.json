@@ -1,0 +1,5 @@
+[
+ ["--label", "phys10o", "--arms", "phys10", "--splits", "ibl", "allen", "f0", "f1", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "m10o3phys", "--arms", "mix10@0,1,2", "--splits", "ibl", "allen", "f0", "f1", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "phys10opub", "--arms", "phys10", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order"]
+]

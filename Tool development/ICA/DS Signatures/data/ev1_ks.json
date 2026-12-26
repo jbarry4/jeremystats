@@ -1,0 +1,200 @@
+{
+ "signature": {
+  "pos_ratio": [
+   1.6858633536535368,
+   1.6758522492228343
+  ],
+  "pos_ratio_sd": [
+   0.1349638273441743,
+   0.1036461521936569
+  ],
+  "unit_z": -1.5181344593565542,
+  "unit_sd": 1.2569022303072308,
+  "src": "ks"
+ },
+ "m26": {
+  "csd_from": "own ICA generators",
+  "prior_ds1": 0.08058608058608058,
+  "csd": {
+   "n": {
+    "1": 22,
+    "2": 251,
+    "3": 0
+   }
+  },
+  "units_from": "Kilosort",
+  "units": {
+   "n": {
+    "1": 3,
+    "2": 252,
+    "3": 18
+   }
+  },
+  "both": {
+   "n": {
+    "1": 22,
+    "2": 251,
+    "3": 0
+   }
+  },
+  "agree_csd_units": 0.9529411764705882,
+  "ds1_csd_confirmed": 22,
+  "ds1_csd_dropped": 0,
+  "ds1_added": 0,
+  "ds3_csd": 0,
+  "ds3_both": 0,
+  "sure_csd": 1.0,
+  "sure_both": 1.0,
+  "si": {
+   "csd": 0.6797591845419638,
+   "both": 0.6797591845419638
+  }
+ },
+ "m61": {
+  "csd_from": "own ICA generators",
+  "prior_ds1": 0.08465608465596748,
+  "csd": {
+   "n": {
+    "1": 16,
+    "2": 173,
+    "3": 0
+   }
+  }
+ },
+ "m60": {
+  "csd_from": "own ICA generators",
+  "prior_ds1": 0.04554740436669886,
+  "csd": {
+   "n": {
+    "1": 19,
+    "2": 539,
+    "3": 4
+   }
+  }
+ },
+ "m59": {
+  "csd_from": "own ICA generators",
+  "prior_ds1": 0.06094027195556348,
+  "csd": {
+   "n": {
+    "1": 18,
+    "2": 458,
+    "3": 16
+   }
+  }
+ },
+ "m22": {
+  "csd_from": "own ICA generators",
+  "prior_ds1": 0.0929281799310506,
+  "csd": {
+   "n": {
+    "1": 21,
+    "2": 204,
+    "3": 1
+   }
+  },
+  "units_from": "Kilosort",
+  "units": {
+   "n": {
+    "1": 6,
+    "2": 200,
+    "3": 20
+   }
+  },
+  "both": {
+   "n": {
+    "1": 21,
+    "2": 204,
+    "3": 1
+   }
+  },
+  "agree_csd_units": 0.9024390243902439,
+  "ds1_csd_confirmed": 20,
+  "ds1_csd_dropped": 1,
+  "ds1_added": 1,
+  "ds3_csd": 1,
+  "ds3_both": 1,
+  "sure_csd": 0.9944787192478013,
+  "sure_both": 0.9910206938830832,
+  "si": {
+   "csd": 0.1552876409901145,
+   "both": 0.15373222529140862
+  }
+ },
+ "m2": {
+  "csd_from": "templates' signature (no own DS1 generator)",
+  "prior_ds1": 0.05,
+  "csd": {
+   "n": {
+    "1": 1,
+    "2": 109,
+    "3": 0
+   }
+  },
+  "units_from": "Kilosort",
+  "units": {
+   "n": {
+    "1": 1,
+    "2": 107,
+    "3": 2
+   }
+  },
+  "both": {
+   "n": {
+    "1": 1,
+    "2": 109,
+    "3": 0
+   }
+  },
+  "agree_csd_units": 0.9814814814814815,
+  "ds1_csd_confirmed": 1,
+  "ds1_csd_dropped": 0,
+  "ds1_added": 0,
+  "ds3_csd": 0,
+  "ds3_both": 0,
+  "sure_csd": 0.9992916599109192,
+  "sure_both": 0.9986674612769765,
+  "si": {
+   "csd": null,
+   "both": null
+  }
+ },
+ "m21": {
+  "csd_from": "own ICA generators",
+  "prior_ds1": 0.014285714285714318,
+  "csd": {
+   "n": {
+    "1": 1,
+    "2": 69,
+    "3": 0
+   }
+  },
+  "units_from": "Kilosort",
+  "units": {
+   "n": {
+    "1": 0,
+    "2": 69,
+    "3": 1
+   }
+  },
+  "both": {
+   "n": {
+    "1": 1,
+    "2": 69,
+    "3": 0
+   }
+  },
+  "agree_csd_units": 1.0,
+  "ds1_csd_confirmed": 1,
+  "ds1_csd_dropped": 0,
+  "ds1_added": 0,
+  "ds3_csd": 0,
+  "ds3_both": 0,
+  "sure_csd": 1.0,
+  "sure_both": 1.0,
+  "si": {
+   "csd": null,
+   "both": null
+  }
+ }
+}

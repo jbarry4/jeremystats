@@ -1,0 +1,172 @@
+[
+ {
+  "name": "nf4d0",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 4,
+  "draw": 0
+ },
+ {
+  "name": "nf4d1",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 4,
+  "draw": 1
+ },
+ {
+  "name": "nf4d2",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 4,
+  "draw": 2
+ },
+ {
+  "name": "nf8d0",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 8,
+  "draw": 0
+ },
+ {
+  "name": "nf8d1",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 8,
+  "draw": 1
+ },
+ {
+  "name": "nf8d2",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 8,
+  "draw": 2
+ },
+ {
+  "name": "xvc",
+  "splits": [
+   "ibl"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "allen_vc_raw"
+  ]
+ },
+ {
+  "name": "xos",
+  "splits": [
+   "ibl"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "openscope_dandi"
+  ]
+ },
+ {
+  "name": "xsh",
+  "splits": [
+   "ibl"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "shield_001051"
+  ]
+ },
+ {
+  "name": "xvb",
+  "splits": [
+   "ibl"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "allen_vbn"
+  ]
+ },
+ {
+  "name": "xaj",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "aeryjones2021_000165"
+  ]
+ },
+ {
+  "name": "xia",
+  "splits": [
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "ibl_agg"
+  ]
+ },
+ {
+  "name": "xsm",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz",
+   "shuman_000638"
+  ]
+ }
+]

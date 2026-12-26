@@ -1,0 +1,1574 @@
+{
+ "tag": "gF",
+ "splits": [
+  "holdout_ucl_s0"
+ ],
+ "variant": "fuse",
+ "planned": {
+  "net": {
+   "bins": 6960,
+   "accuracy": 0.7741379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7705179282868526,
+     "precision": 0.978744939271255
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6510067114093959,
+     "precision": 0.3464285714285714
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.7980513728963685,
+     "precision": 0.8790243902439024
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.84375,
+     "precision": 0.38207547169811323
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7021276595744681,
+     "precision": 0.8446069469835467
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7741935483870968,
+     "precision": 0.3302752293577982
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7434743474347435,
+     "precision": 0.9527104959630911
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4528301886792453,
+     "precision": 0.1875
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.8535745047372955,
+     "precision": 0.894404332129964
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 1,
+    "sparse_at_70": 2,
+    "met": false,
+    "progress": 0.695385332709169,
+    "well": {
+     "Isocortex": 0.7705179282868526,
+     "HPF": 0.7980513728963685,
+     "TH": 0.7434743474347435,
+     "MB": 0.8535745047372955,
+     "STR": 0.7021276595744681
+    },
+    "sparse": {
+     "OLF": 0.6510067114093959,
+     "HY": 0.4528301886792453,
+     "PAL": 0.7741935483870968,
+     "CTXsp": 0.84375,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "net_ucl": {
+   "bins": 6960,
+   "accuracy": 0.7741379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7705179282868526,
+     "precision": 0.978744939271255
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6510067114093959,
+     "precision": 0.3464285714285714
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.7980513728963685,
+     "precision": 0.8790243902439024
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.84375,
+     "precision": 0.38207547169811323
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7021276595744681,
+     "precision": 0.8446069469835467
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7741935483870968,
+     "precision": 0.3302752293577982
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7434743474347435,
+     "precision": 0.9527104959630911
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4528301886792453,
+     "precision": 0.1875
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.8535745047372955,
+     "precision": 0.894404332129964
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 1,
+    "sparse_at_70": 2,
+    "met": false,
+    "progress": 0.695385332709169,
+    "well": {
+     "Isocortex": 0.7705179282868526,
+     "HPF": 0.7980513728963685,
+     "TH": 0.7434743474347435,
+     "MB": 0.8535745047372955,
+     "STR": 0.7021276595744681
+    },
+    "sparse": {
+     "OLF": 0.6510067114093959,
+     "HY": 0.4528301886792453,
+     "PAL": 0.7741935483870968,
+     "CTXsp": 0.84375,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "net_beryl": {
+   "bins": 8827,
+   "accuracy": 0.27461198595219216,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 0,
+   "beryl_at_70": 1,
+   "beryl_median_recall": 0.439207982755024
+  },
+  "net_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.31153846153846154,
+    "precision": 0.5869565217391305
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.7298245614035088,
+    "precision": 0.7050847457627119
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.5670886075949367,
+    "precision": 0.8296296296296296
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.5205479452054794,
+    "precision": 0.6440677966101694
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.18315018315018314,
+    "precision": 0.6097560975609756
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.5231607629427792,
+    "precision": 0.5853658536585366
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.68,
+    "precision": 0.6480938416422287
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.3459915611814346,
+    "precision": 0.5616438356164384
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.35786802030456855,
+    "precision": 0.6588785046728972
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.02951019166413143,
+    "precision": 0.8508771929824561
+   }
+  },
+  "line": {
+   "bins": 6960,
+   "accuracy": 0.8366379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.8633466135458168,
+     "precision": 0.97262118491921
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6040268456375839,
+     "precision": 0.5325443786982249
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.8556244464127547,
+     "precision": 0.8805834092980857
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.3229166666666667,
+     "precision": 0.6326530612244898
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.8632218844984803,
+     "precision": 0.8231884057971014
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.5376344086021505,
+     "precision": 0.9433962264150944
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7641764176417641,
+     "precision": 0.9528619528619529
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4716981132075472,
+     "precision": 0.44642857142857145
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.9276485788113695,
+     "precision": 0.9268502581755593
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": null
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": null
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": null
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 4,
+    "sparse_at_70": 0,
+    "met": false,
+    "progress": 0.6434440951845825,
+    "well": {
+     "Isocortex": 0.8633466135458168,
+     "HPF": 0.8556244464127547,
+     "TH": 0.7641764176417641,
+     "MB": 0.9276485788113695,
+     "STR": 0.8632218844984803
+    },
+    "sparse": {
+     "OLF": 0.6040268456375839,
+     "HY": 0.4716981132075472,
+     "PAL": 0.5376344086021505,
+     "CTXsp": 0.3229166666666667,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "line_beryl": {
+   "bins": 8827,
+   "accuracy": 0.4582530871190665,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 2,
+   "beryl_at_70": 5,
+   "beryl_median_recall": 0.6831748377562166
+  },
+  "line_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.6423076923076924,
+    "precision": 0.5680272108843537
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.8596491228070176,
+    "precision": 0.7291666666666666
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.6582278481012658,
+    "precision": 0.6190476190476191
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.7568493150684932,
+    "precision": 0.6597014925373135
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.2967032967032967,
+    "precision": 0.7570093457943925
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.9509536784741145,
+    "precision": 0.6243291592128801
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.7353846153846154,
+    "precision": 0.5469107551487414
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.4767932489451477,
+    "precision": 0.5485436893203883
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.7081218274111675,
+    "precision": 0.7045454545454546
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.27897779129905687,
+    "precision": 0.6028928336620645
+   }
+  },
+  "plan": {
+   "bins": 6960,
+   "accuracy": 0.6293103448275862,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7581673306772908,
+     "precision": 0.8614757808963331
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.3221476510067114,
+     "precision": 0.366412213740458
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.5810451727192205,
+     "precision": 0.5899280575539568
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.21875,
+     "precision": 0.6363636363636364
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.756838905775076,
+     "precision": 0.6916666666666667
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.0,
+     "precision": 0.0
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.47164716471647167,
+     "precision": 0.7328671328671329
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.32075471698113206,
+     "precision": 0.23943661971830985
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.6141257536606374,
+     "precision": 0.775
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": null
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": null
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 0,
+    "sparse_at_70": 0,
+    "met": false,
+    "progress": 0.4340176969753515,
+    "well": {
+     "Isocortex": 0.7581673306772908,
+     "HPF": 0.5810451727192205,
+     "TH": 0.47164716471647167,
+     "MB": 0.6141257536606374,
+     "STR": 0.756838905775076
+    },
+    "sparse": {
+     "OLF": 0.3221476510067114,
+     "HY": 0.32075471698113206,
+     "PAL": 0.0,
+     "CTXsp": 0.21875,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "plan_beryl": {
+   "bins": 8827,
+   "accuracy": 0.24447717231222385,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 1,
+   "beryl_at_70": 1,
+   "beryl_median_recall": 0.3675998052580331
+  },
+  "plan_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.38076923076923075,
+    "precision": 0.49748743718592964
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.4245614035087719,
+    "precision": 0.3389355742296919
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.24556962025316456,
+    "precision": 0.2559366754617414
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.3835616438356164,
+    "precision": 0.35782747603833864
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.05128205128205128,
+    "precision": 0.5384615384615384
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.8419618528610354,
+    "precision": 0.40025906735751293
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.27384615384615385,
+    "precision": 0.24585635359116023
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.35443037974683544,
+    "precision": 0.38009049773755654
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.6040609137055838,
+    "precision": 0.5994962216624685
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.17067234560389413,
+    "precision": 0.4590834697217676
+   }
+  },
+  "fused": {
+   "bins": 6960,
+   "accuracy": 0.8160919540229885,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.8211155378486056,
+     "precision": 0.9772403982930299
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.610738255033557,
+     "precision": 0.3905579399141631
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.8299379982285208,
+     "precision": 0.8847969782813976
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.6666666666666666,
+     "precision": 0.4740740740740741
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.78419452887538,
+     "precision": 0.8417618270799347
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7849462365591398,
+     "precision": 0.4965986394557823
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7776777677767777,
+     "precision": 0.9536423841059603
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4339622641509434,
+     "precision": 0.23711340206185566
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.905254091300603,
+     "precision": 0.9155052264808362
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 3,
+    "sparse_at_70": 1,
+    "met": false,
+    "progress": 0.6997625530264053,
+    "well": {
+     "Isocortex": 0.8211155378486056,
+     "HPF": 0.8299379982285208,
+     "TH": 0.7776777677767777,
+     "MB": 0.905254091300603,
+     "STR": 0.78419452887538
+    },
+    "sparse": {
+     "OLF": 0.610738255033557,
+     "HY": 0.4339622641509434,
+     "PAL": 0.7849462365591398,
+     "CTXsp": 0.6666666666666666,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "fused_ucl": {
+   "bins": 6960,
+   "accuracy": 0.8160919540229885,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.8211155378486056,
+     "precision": 0.9772403982930299
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.610738255033557,
+     "precision": 0.3905579399141631
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.8299379982285208,
+     "precision": 0.8847969782813976
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.6666666666666666,
+     "precision": 0.4740740740740741
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.78419452887538,
+     "precision": 0.8417618270799347
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7849462365591398,
+     "precision": 0.4965986394557823
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7776777677767777,
+     "precision": 0.9536423841059603
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4339622641509434,
+     "precision": 0.23711340206185566
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.905254091300603,
+     "precision": 0.9155052264808362
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 3,
+    "sparse_at_70": 1,
+    "met": false,
+    "progress": 0.6997625530264053,
+    "well": {
+     "Isocortex": 0.8211155378486056,
+     "HPF": 0.8299379982285208,
+     "TH": 0.7776777677767777,
+     "MB": 0.905254091300603,
+     "STR": 0.78419452887538
+    },
+    "sparse": {
+     "OLF": 0.610738255033557,
+     "HY": 0.4339622641509434,
+     "PAL": 0.7849462365591398,
+     "CTXsp": 0.6666666666666666,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "fused_beryl": {
+   "bins": 8827,
+   "accuracy": 0.36512971564517954,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 2,
+   "beryl_at_70": 3,
+   "beryl_median_recall": 0.6154899894625923
+  },
+  "fused_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.6076923076923076,
+    "precision": 0.626984126984127
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.8666666666666667,
+    "precision": 0.7118155619596542
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.6253164556962025,
+    "precision": 0.7993527508090615
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.6232876712328768,
+    "precision": 0.6765799256505576
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.3663003663003663,
+    "precision": 0.7751937984496124
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.8119891008174387,
+    "precision": 0.6578366445916115
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.7076923076923077,
+    "precision": 0.5897435897435898
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.38396624472573837,
+    "precision": 0.558282208588957
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.4847715736040609,
+    "precision": 0.6870503597122302
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.08122908427137207,
+    "precision": 0.7437325905292479
+   }
+  },
+  "settings": {
+   "beta": 0.25,
+   "tau": 1.0,
+   "eps": 0.001
+  }
+ },
+ "blind": {
+  "net": {
+   "bins": 6960,
+   "accuracy": 0.7741379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7705179282868526,
+     "precision": 0.978744939271255
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6510067114093959,
+     "precision": 0.3464285714285714
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.7980513728963685,
+     "precision": 0.8790243902439024
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.84375,
+     "precision": 0.38207547169811323
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7021276595744681,
+     "precision": 0.8446069469835467
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7741935483870968,
+     "precision": 0.3302752293577982
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7434743474347435,
+     "precision": 0.9527104959630911
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4528301886792453,
+     "precision": 0.1875
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.8535745047372955,
+     "precision": 0.894404332129964
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 1,
+    "sparse_at_70": 2,
+    "met": false,
+    "progress": 0.695385332709169,
+    "well": {
+     "Isocortex": 0.7705179282868526,
+     "HPF": 0.7980513728963685,
+     "TH": 0.7434743474347435,
+     "MB": 0.8535745047372955,
+     "STR": 0.7021276595744681
+    },
+    "sparse": {
+     "OLF": 0.6510067114093959,
+     "HY": 0.4528301886792453,
+     "PAL": 0.7741935483870968,
+     "CTXsp": 0.84375,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "net_ucl": {
+   "bins": 6960,
+   "accuracy": 0.7741379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7705179282868526,
+     "precision": 0.978744939271255
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6510067114093959,
+     "precision": 0.3464285714285714
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.7980513728963685,
+     "precision": 0.8790243902439024
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.84375,
+     "precision": 0.38207547169811323
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7021276595744681,
+     "precision": 0.8446069469835467
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7741935483870968,
+     "precision": 0.3302752293577982
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7434743474347435,
+     "precision": 0.9527104959630911
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4528301886792453,
+     "precision": 0.1875
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.8535745047372955,
+     "precision": 0.894404332129964
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 1,
+    "sparse_at_70": 2,
+    "met": false,
+    "progress": 0.695385332709169,
+    "well": {
+     "Isocortex": 0.7705179282868526,
+     "HPF": 0.7980513728963685,
+     "TH": 0.7434743474347435,
+     "MB": 0.8535745047372955,
+     "STR": 0.7021276595744681
+    },
+    "sparse": {
+     "OLF": 0.6510067114093959,
+     "HY": 0.4528301886792453,
+     "PAL": 0.7741935483870968,
+     "CTXsp": 0.84375,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "net_beryl": {
+   "bins": 8827,
+   "accuracy": 0.27461198595219216,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 0,
+   "beryl_at_70": 1,
+   "beryl_median_recall": 0.439207982755024
+  },
+  "net_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.31153846153846154,
+    "precision": 0.5869565217391305
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.7298245614035088,
+    "precision": 0.7050847457627119
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.5670886075949367,
+    "precision": 0.8296296296296296
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.5205479452054794,
+    "precision": 0.6440677966101694
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.18315018315018314,
+    "precision": 0.6097560975609756
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.5231607629427792,
+    "precision": 0.5853658536585366
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.68,
+    "precision": 0.6480938416422287
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.3459915611814346,
+    "precision": 0.5616438356164384
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.35786802030456855,
+    "precision": 0.6588785046728972
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.02951019166413143,
+    "precision": 0.8508771929824561
+   }
+  },
+  "line": {
+   "bins": 6960,
+   "accuracy": 0.8030172413793103,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.8131474103585657,
+     "precision": 0.9682163187855788
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6375838926174496,
+     "precision": 0.46568627450980393
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.8653675819309123,
+     "precision": 0.8286683630195081
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.40625,
+     "precision": 0.4936708860759494
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7674772036474165,
+     "precision": 0.7437407952871871
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.45161290322580644,
+     "precision": 0.9545454545454546
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7425742574257426,
+     "precision": 0.9280089988751407
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.22641509433962265,
+     "precision": 0.22641509433962265
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.9069767441860465,
+     "precision": 0.8804347826086957
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": null
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 3,
+    "sparse_at_70": 0,
+    "met": false,
+    "progress": 0.6122805855502254,
+    "well": {
+     "Isocortex": 0.8131474103585657,
+     "HPF": 0.8653675819309123,
+     "TH": 0.7425742574257426,
+     "MB": 0.9069767441860465,
+     "STR": 0.7674772036474165
+    },
+    "sparse": {
+     "OLF": 0.6375838926174496,
+     "HY": 0.22641509433962265,
+     "PAL": 0.45161290322580644,
+     "CTXsp": 0.40625,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "line_beryl": {
+   "bins": 8827,
+   "accuracy": 0.39084626713492693,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 2,
+   "beryl_at_70": 3,
+   "beryl_median_recall": 0.5287801283162823
+  },
+  "line_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.6192307692307693,
+    "precision": 0.47076023391812866
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.9017543859649123,
+    "precision": 0.6710182767624021
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.5746835443037974,
+    "precision": 0.5732323232323232
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.4828767123287671,
+    "precision": 0.47315436241610737
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.20146520146520147,
+    "precision": 0.6875
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.8637602179836512,
+    "precision": 0.5437392795883362
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.7661538461538462,
+    "precision": 0.5010060362173038
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.25316455696202533,
+    "precision": 0.44776119402985076
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.46446700507614214,
+    "precision": 0.6535714285714286
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.25311834499543656,
+    "precision": 0.6390168970814132
+   }
+  },
+  "fused": {
+   "bins": 6960,
+   "accuracy": 0.7741379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7705179282868526,
+     "precision": 0.978744939271255
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6510067114093959,
+     "precision": 0.3464285714285714
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.7980513728963685,
+     "precision": 0.8790243902439024
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.84375,
+     "precision": 0.38207547169811323
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7021276595744681,
+     "precision": 0.8446069469835467
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7741935483870968,
+     "precision": 0.3302752293577982
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7434743474347435,
+     "precision": 0.9527104959630911
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4528301886792453,
+     "precision": 0.1875
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.8535745047372955,
+     "precision": 0.894404332129964
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 1,
+    "sparse_at_70": 2,
+    "met": false,
+    "progress": 0.695385332709169,
+    "well": {
+     "Isocortex": 0.7705179282868526,
+     "HPF": 0.7980513728963685,
+     "TH": 0.7434743474347435,
+     "MB": 0.8535745047372955,
+     "STR": 0.7021276595744681
+    },
+    "sparse": {
+     "OLF": 0.6510067114093959,
+     "HY": 0.4528301886792453,
+     "PAL": 0.7741935483870968,
+     "CTXsp": 0.84375,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "fused_ucl": {
+   "bins": 6960,
+   "accuracy": 0.7741379310344828,
+   "per_class": {
+    "outside": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "Isocortex": {
+     "bins": 2510,
+     "recall": 0.7705179282868526,
+     "precision": 0.978744939271255
+    },
+    "OLF": {
+     "bins": 149,
+     "recall": 0.6510067114093959,
+     "precision": 0.3464285714285714
+    },
+    "HPF": {
+     "bins": 1129,
+     "recall": 0.7980513728963685,
+     "precision": 0.8790243902439024
+    },
+    "CTXsp": {
+     "bins": 96,
+     "recall": 0.84375,
+     "precision": 0.38207547169811323
+    },
+    "STR": {
+     "bins": 658,
+     "recall": 0.7021276595744681,
+     "precision": 0.8446069469835467
+    },
+    "PAL": {
+     "bins": 93,
+     "recall": 0.7741935483870968,
+     "precision": 0.3302752293577982
+    },
+    "TH": {
+     "bins": 1111,
+     "recall": 0.7434743474347435,
+     "precision": 0.9527104959630911
+    },
+    "HY": {
+     "bins": 53,
+     "recall": 0.4528301886792453,
+     "precision": 0.1875
+    },
+    "MB": {
+     "bins": 1161,
+     "recall": 0.8535745047372955,
+     "precision": 0.894404332129964
+    },
+    "P": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "MY": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "CB": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "fiber tracts": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    },
+    "VS": {
+     "bins": 0,
+     "recall": null,
+     "precision": 0.0
+    }
+   },
+   "verdict": {
+    "well_at_80": 1,
+    "sparse_at_70": 2,
+    "met": false,
+    "progress": 0.695385332709169,
+    "well": {
+     "Isocortex": 0.7705179282868526,
+     "HPF": 0.7980513728963685,
+     "TH": 0.7434743474347435,
+     "MB": 0.8535745047372955,
+     "STR": 0.7021276595744681
+    },
+    "sparse": {
+     "OLF": 0.6510067114093959,
+     "HY": 0.4528301886792453,
+     "PAL": 0.7741935483870968,
+     "CTXsp": 0.84375,
+     "P": null,
+     "MY": null,
+     "CB": null
+    }
+   }
+  },
+  "fused_beryl": {
+   "bins": 8827,
+   "accuracy": 0.27461198595219216,
+   "beryl_regions_200_bins": 10,
+   "beryl_at_80": 0,
+   "beryl_at_70": 1,
+   "beryl_median_recall": 0.439207982755024
+  },
+  "fused_beryl_per_class": {
+   "MRN": {
+    "bins": 260,
+    "recall": 0.31153846153846154,
+    "precision": 0.5869565217391305
+   },
+   "SCm": {
+    "bins": 285,
+    "recall": 0.7298245614035088,
+    "precision": 0.7050847457627119
+   },
+   "CA1": {
+    "bins": 395,
+    "recall": 0.5670886075949367,
+    "precision": 0.8296296296296296
+   },
+   "VISp": {
+    "bins": 292,
+    "recall": 0.5205479452054794,
+    "precision": 0.6440677966101694
+   },
+   "VISam": {
+    "bins": 273,
+    "recall": 0.18315018315018314,
+    "precision": 0.6097560975609756
+   },
+   "CP": {
+    "bins": 367,
+    "recall": 0.5231607629427792,
+    "precision": 0.5853658536585366
+   },
+   "DG": {
+    "bins": 325,
+    "recall": 0.68,
+    "precision": 0.6480938416422287
+   },
+   "PL": {
+    "bins": 237,
+    "recall": 0.3459915611814346,
+    "precision": 0.5616438356164384
+   },
+   "MOs": {
+    "bins": 394,
+    "recall": 0.35786802030456855,
+    "precision": 0.6588785046728972
+   },
+   "root": {
+    "bins": 3287,
+    "recall": 0.02951019166413143,
+    "precision": 0.8508771929824561
+   }
+  },
+  "settings": {
+   "beta": 0.0,
+   "tau": 1.0,
+   "eps": 0.01
+  }
+ }
+}

@@ -1,0 +1,25 @@
+[    56 s] 40 of 40 recordings already read
+[   103 s] relative inputs ready
+[   201 s]   tf_ctx   held out KCNT1 m1603 s2 2026-06-24    AUC 0.861 (99 s)
+[   295 s]   tf_ctx   held out KCNT1 m1604 s2 2026-06-29    AUC 0.879 (94 s)
+[   369 s]   tf_ctx   held out KCNT1 m1606 s1 2026-08-04    AUC 0.871 (74 s)
+[   443 s]   tf_ctx   held out KCNT1 m1609 s1 2026-07-15    AUC 0.950 (74 s)
+[   518 s]   tf_ctx   held out KCNT1 m1619 s1 2026-08-18    AUC 0.876 (75 s)
+[   610 s]   tf_ctx   held out KCNT1 m306 s1 2026-02-24     AUC 0.878 (91 s)
+[   701 s]   tf_ctx   held out KCNT1 m526 s1 2026-03-26     AUC 0.898 (91 s)
+[   774 s]   tf_ctx   held out KCNT1 m530 s1 2026-04-07     AUC 0.943 (73 s)
+[   850 s]   tf_ctx   held out KCNT1 m531 s1 2026-07-22     AUC 0.737 (75 s)
+[   925 s]   tf_ctx   held out KCNT1 m576 s1 2026-07-23     AUC 0.879 (75 s)
+[   925 s] tf_ctx   AUC 0.835 (median 0.878) | zero-garbage: 16.2%, 7 through | 99%: 39.8%, 46 through | unprimed AUC 0.771
+[  1201 s]   hgb_ctx  held out KCNT1 m1603 s2 2026-06-24    AUC 0.895 (276 s)
+[  1512 s]   hgb_ctx  held out KCNT1 m1604 s2 2026-06-29    AUC 0.910 (311 s)
+[  1877 s]   hgb_ctx  held out KCNT1 m1606 s1 2026-08-04    AUC 0.897 (364 s)
+[  2255 s]   hgb_ctx  held out KCNT1 m1609 s1 2026-07-15    AUC 0.981 (378 s)
+[  2798 s]   hgb_ctx  held out KCNT1 m1619 s1 2026-08-18    AUC 0.900 (543 s)
+[  4443 s]   hgb_ctx  held out KCNT1 m306 s1 2026-02-24     AUC 0.899 (1645 s)
+[  5868 s]   hgb_ctx  held out KCNT1 m526 s1 2026-03-26     AUC 0.918 (1425 s)
+[  6289 s]   hgb_ctx  held out KCNT1 m530 s1 2026-04-07     AUC 0.944 (421 s)
+[  6572 s]   hgb_ctx  held out KCNT1 m531 s1 2026-07-22     AUC 0.793 (283 s)
+[  6910 s]   hgb_ctx  held out KCNT1 m576 s1 2026-07-23     AUC 0.905 (338 s)
+[  6910 s] hgb_ctx  AUC 0.882 (median 0.902) | zero-garbage: 12.2%, 1 through | 99%: 46.7%, 33 through | unprimed AUC 0.835
+[  6910 s] done

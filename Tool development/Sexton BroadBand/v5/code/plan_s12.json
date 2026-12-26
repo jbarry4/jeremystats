@@ -1,0 +1,32 @@
+[
+ {
+  "name": "pnc150",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "clean": 150.0,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ]
+ },
+ {
+  "name": "pnc100",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "clean": 100.0,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ]
+ }
+]

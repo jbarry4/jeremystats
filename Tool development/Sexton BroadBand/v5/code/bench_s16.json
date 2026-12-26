@@ -1,0 +1,5 @@
+[
+ ["--label", "ptio", "--arms", "pti", "--splits", "allen", "f0", "f1", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "xibo", "--arms", "xib", "--splits", "allen", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "pnspcr5o", "--arms", "pns@0,1,2", "pcr5", "--splits", "ibl", "allen", "f0", "f1", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"]
+]

@@ -1,0 +1,32 @@
+[
+ [
+  "--label",
+  "shape1",
+  "--arms",
+  "v4:shape",
+  "--splits",
+  "allen",
+  "f0",
+  "f1",
+  "f2",
+  "f3",
+  "f4"
+ ],
+ [
+  "--label",
+  "shapeo",
+  "--arms",
+  "v4:shape",
+  "--tgain",
+  "0",
+  "--tmode",
+  "order",
+  "--splits",
+  "allen",
+  "f0",
+  "f1",
+  "f2",
+  "f3",
+  "f4"
+ ]
+]

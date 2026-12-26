@@ -1,0 +1,2452 @@
+{
+ "arm": "shape",
+ "code": {
+  "v3/sexton/__init__.py": "761fd87ac409861ecb83649311b6185420edf4c87e85b074ca3cb827100ba955",
+  "v3/sexton/cfg.py": "529149d930e61f5a454b83697bde97b3fea60bf02f7432594a9f13014441f654",
+  "v3/sexton/data.py": "da57063e12d5deaebe3501a9436f398897e8eea8f56e477554b0ef317afc57a5",
+  "v3/sexton/decode.py": "c0f1426bb9dfe52fd83d71749c87cb1834b44818ec1e3a79fe4ddec2da11adcc",
+  "v3/sexton/guards.py": "c244ca0a866a2bccd34c3acb05cd8f1cc42bab2e8d2e863bc0afd252f32cc515",
+  "v3/sexton/httpfile.py": "7c9346960eb59bf514a10f94624c92ca37c7a70391e03930f291dcd5cf057d59",
+  "v3/sexton/labels.py": "1b1e1eee81b08a5bd27d9d3147ee8e239084403054eb393e58953804bd7858f8",
+  "v3/sexton/nwb.py": "12ba85700d2e34ad56aa125535349af2aea6bdad32cb118ca9b376d7c25cceeb",
+  "v3/sexton/sources/__init__.py": "df4bf3f1d21152ed06d58567e3552d2d194febfea8e1216aff471f410bba3f79",
+  "v3/sexton/sources/allen.py": "cb92693c97fea21821718fef6d63ba14e72f28f570a0c8b66a40af14c226c8c3",
+  "v3/sexton/sources/ibl.py": "c88fd87e11c23ec9040cda297f1618e5c87771f72ee620e5428876187852baef",
+  "v3/sexton/util.py": "d84e61c4b38aff1f8ea9fd900cab814341f71933ec5569a85211e06107979d69",
+  "v4/ablate.py": "ca912f916ef7de5f4c9e302539d5a04744174b549e65a2ac6bfd963af9d56dc6",
+  "v4/align.py": "aca0400391eb5bc5021f8a6559e9db02d0852919c9832334fbc6e112cf73cc40",
+  "v4/anatomical.py": "7fa70ca7d43325ec500024e8edda69f503ee6cb44d1b794cf91e736462c399d5",
+  "v4/audit.py": "87f5d92d5e65325515f27cd7f9ea5bdd3dd6d7b48d3e2d4319a6f3512dd1387c",
+  "v4/audit_view.py": "9df746d9b16814ebd605bdfff3e26d4ea5ddeadf2f04407f9752155b88fbe365",
+  "v4/augment.py": "7019bf16fc88ae633d24342086b828fdeaa2eddad83f94e4b02d0415ce784340",
+  "v4/case.py": "9ee255a36ac983d4e708c8945f3113fca5c529d457396030d8ab0957d4653522",
+  "v4/check_views.py": "1b45d7a2d76fa4011a3f8938ec3bd2dcdc1889c038a8c0ff143b6c1bfdef1ef3",
+  "v4/choose.py": "a49fa49ab1d29149de400857432c4a88535c9055da2e04d7fb16a5688ad153cd",
+  "v4/coarse.py": "14dc8a59275076a7608ef3e592b37333476de76ba52a161bb5e7a7680357ba45",
+  "v4/cohort.py": "6e1e162ad77e110b7557be0281a74901c00d4f8ae2632f746600f153b626c815",
+  "v4/collect.py": "81ed78882a99de4cbedc35431ff0aaf40d5af6a7be6a6d6173857f2b7d5aa8a0",
+  "v4/compare.py": "310f03ae04c8b91292621d4f263e81c803566dd1b09ae6a4278d7b1ef2f6c49e",
+  "v4/coverage.py": "642820019be77880b9c852b73e6f6bdae207a5c18d11b3f2e67fb5ee52afdfc6",
+  "v4/decision.py": "272ae6f39899e2df681776ccae422d87de58b25921373606790520ba306a6c7c",
+  "v4/duration.py": "7b37a8e47ec32dc19d36aac8b94f9f9ce1904b411d49f4be652793df89fb6b8c",
+  "v4/engine.py": "f5a05859e8cf97865ef45e30b50e5f577a4eab3fd7f6933e04c93a9008be2fff",
+  "v4/expand.py": "132ec293b8177e195b9c6493170943bfd2576b8b9bf0974968497fb334d6116a",
+  "v4/expanded.py": "237f58de09c84128416cea4d67d2c6f1b792b02eaeeb9a7b6a3f1a9598eac5d5",
+  "v4/fastband.py": "3251027560f1604643b47387d802ed9423ce1f0a6504fab99a8506c0750fed84",
+  "v4/fastcheck.py": "a060e78b238894a74b82495c592750a94b88aaa5ac3fe96aaea71e13145cbb1d",
+  "v4/features.py": "cd73effa71d3c377b4dfcde9555025fa11250e34da9af5eb9b7aa33374ff7ad0",
+  "v4/field.py": "faa8dea64256bf543a1647ade35a688bc06c440a7bc5199002f76d20212a7dcb",
+  "v4/forecast.py": "fe51f63c389e87a536a9ac4e71bbb7e2882725088fd7ccf0abb3a44f84897d66",
+  "v4/inventory.py": "dde01378f8a3ba8996410888896b6fbd5d0d78baa7682d81eb5aaeae2406375d",
+  "v4/io4.py": "3b82da804772be3c555d20a271028207b2c682fe92dbcdcbd0c3b97f504550ac",
+  "v4/job.sh": "c2750e33cf5c6073aecadfb7ee36cc99e3d9de30ebbd2fcf037e045178ea4056",
+  "v4/landmark.py": "d44c421ace4c694ed9e97237a1f913f4be1725e07cb297c14e89ff46b3200128",
+  "v4/late.py": "677bae21c462adb0e800412d35b93363117dfaa9cdbefbaa824b5299341d7af2",
+  "v4/later.py": "0c6a2f44211d32eccf14c55edf19e7a24997e179dcb331206eed6bd5a1d638fd",
+  "v4/localize.py": "2db79fc3340c9abadef2cce5af54a3d79383fa302a2aa8523e22e6ccd91f3a29",
+  "v4/mapping.py": "63b60b032b529893ac1363e89364cae43c4331ab2c2ddc78e46ccaaabdb69a85",
+  "v4/narrow.py": "975fa1300ff3129e255accde293bbc6ffa5a6e75e72a68c51faf5329d74a1168",
+  "v4/network.py": "64df9a2f633292e73e0ac4226c20187f49b2250ee78037d3e0671614e263f88b",
+  "v4/offtarget.py": "c827837df32d996a0e26c28f3cc1edba8433aac2ee12edb5e369401a76862d0b",
+  "v4/paired.py": "3d82725b7590690d15eb8ba923e0ebee20053065d9bf7fb22aeaa797bd67b9ad",
+  "v4/physiology.py": "1db88ef6b09ebfb222c38f673eed989ba133854046dcf66f228b5c295eb67239",
+  "v4/plans.py": "20aca2ca2ec2fac7b9b981caef65cd1a88a5f3487f5fa147313ad19a58df94f0",
+  "v4/policy.py": "62c505b1699f3c5a8db0462807de6cc5b674b174d5e56f46c42e4c8309bd178c",
+  "v4/prepare.py": "4d5bee7c0f6ae16aaaeeaf21f36f47107d6679f7eb8c2c50dd2375ccdd0fb661",
+  "v4/proposals.py": "ea5112dc3379220e7cd5be1dfb35b91e8fa2608ff60201b6a31245cc41ce5930",
+  "v4/rangeio.py": "c71bbf06a63238ec7b697f39df0f12b171ea15a6c7181a7196e8caedfafe1e5f",
+  "v4/reading.py": "ce01989d749162b8cb10a38654058302b26a19c459757fe05d72f4c211f578fd",
+  "v4/registration.py": "e549ef72154110a6e33afcefbd8c4d186b68a0644b04f9e1e708835c1f844a1c",
+  "v4/render.py": "bd011e93203be9a4d07719945f57ec31fa19c6ed23f338fa67b60953c236b2d7",
+  "v4/review_eval.py": "adbbbcefa91b0ef12c3f95f6332cdf9148d347ae68423eb3b0f4bbe3563776e0",
+  "v4/ripple.py": "5c95595d4e7e45c13af843defb084253167ed3e7c23f06096ce1a6ed5db7f5bd",
+  "v4/score.py": "3cff18670d773993b7b347122906ef76f970329e397aa0ef7804f93d3d0a4e95",
+  "v4/second.py": "1e0cfc0629d89ccc8d656248c5a0c340ebe18ff50ac7b72cd11b819d88e06b67",
+  "v4/span.py": "b33d5cc9596ab3e7e8a9f65fb2d297d743abe3823f41f914e9440bde2c2f4eb2",
+  "v4/spectra.py": "4b0c8867becbe6c3b84bbfbdb98d451198fe5694e1fee0c318e3b673212539cf",
+  "v4/stage.py": "509862ece366028bad2d49d8d713306211f58338e1fcc851034208c7456bcd05",
+  "v4/studio.py": "ed138658f592d411bb674f9a3d48c00892cb732e7bdec971645d0fc886337285",
+  "v4/study.py": "d1f2803b3c9ea3f16fb228af96ad596c11e5b57cdf4f16d24a187e12b6f6cb26",
+  "v4/support.py": "c5b2b7901b74ade394b15ac205421b0e6c19db179137e9796f44cbafddceafbd",
+  "v4/test_core.py": "96fbd0f247cf53c751596ab88037b9560c9e11511ee680f8180f508f303a30e8",
+  "v4/test_studio.py": "6360c56427e69b8335218fbc320b06542052ddc09b6184f2eb21dc62227af246",
+  "v4/timing.py": "4a9b525dea15b02d5ac027a8547193e871266bd1f1dd9f07e4aa02814e62eb6f",
+  "v4/train.py": "a65949f76038734c74e6d5a131a6ca9ea9d20f8615caaf5417228fae9e4395cb",
+  "v4/trajectory.py": "707a9acfce8a65faebf3c5479b3dd945c0b5096b040edb354896593e4eaaa18b",
+  "v4/verify_frame.py": "47684756df949e2e3338acbfe7ef060be8eaae5d09ad16d10cd1e5806a324acf",
+  "v4/volume.py": "b59dd999bdaa74f8c269b12b34498e2035572e61df8d97818d7912340839cb1d",
+  "v4/wide.py": "d954998e2aa907a50ebd14527c78adca82a676ffe8c4eda5348eaf0d29e658b9"
+ },
+ "cutoffs": {
+  "f0": {
+   "cortex": {
+    "high": 0.3545265793800354,
+    "low": 0.09552711993455887,
+    "negative": 16,
+    "positive": 23
+   },
+   "crossing": {
+    "high": 0.22172750532627106,
+    "low": 0.17219112813472748,
+    "negative": 22,
+    "positive": 20
+   },
+   "granule": {
+    "high": 0.2567114233970642,
+    "low": 0.03374527022242546,
+    "negative": 22,
+    "positive": 22
+   },
+   "hippocampus": {
+    "high": 0.4955695569515228,
+    "low": 0.38196659088134766,
+    "negative": 20,
+    "positive": 22
+   },
+   "pyramidal": {
+    "high": 0.3809782862663269,
+    "low": 0.05840272456407547,
+    "negative": 22,
+    "positive": 20
+   },
+   "thalamus": {
+    "high": 0.6668130159378052,
+    "low": 0.10624855756759644,
+    "negative": 21,
+    "positive": 19
+   }
+  },
+  "f1": {
+   "cortex": {
+    "high": 0.2733801007270813,
+    "low": 0.0956578180193901,
+    "negative": 14,
+    "positive": 21
+   },
+   "crossing": {
+    "high": 0.28904739022254944,
+    "low": 0.1864570826292038,
+    "negative": 20,
+    "positive": 18
+   },
+   "granule": {
+    "high": 0.27085626125335693,
+    "low": 0.10844096541404724,
+    "negative": 20,
+    "positive": 19
+   },
+   "hippocampus": {
+    "high": 0.5050651431083679,
+    "low": 0.39634841680526733,
+    "negative": 18,
+    "positive": 20
+   },
+   "pyramidal": {
+    "high": 0.33414968848228455,
+    "low": 0.014881945215165615,
+    "negative": 19,
+    "positive": 19
+   },
+   "thalamus": {
+    "high": 0.5736095309257507,
+    "low": 0.15809476375579834,
+    "negative": 19,
+    "positive": 18
+   }
+  },
+  "f2": {
+   "cortex": {
+    "high": 0.266959011554718,
+    "low": 0.0972789078950882,
+    "negative": 15,
+    "positive": 24
+   },
+   "crossing": {
+    "high": 0.22563105821609497,
+    "low": 0.1449042707681656,
+    "negative": 23,
+    "positive": 20
+   },
+   "granule": {
+    "high": 0.23768168687820435,
+    "low": 0.03703086078166962,
+    "negative": 23,
+    "positive": 22
+   },
+   "hippocampus": {
+    "high": 0.42555662989616394,
+    "low": 0.3914717137813568,
+    "negative": 20,
+    "positive": 23
+   },
+   "pyramidal": {
+    "high": 0.3864257335662842,
+    "low": 0.024796588346362114,
+    "negative": 22,
+    "positive": 21
+   },
+   "thalamus": {
+    "high": 0.5819597840309143,
+    "low": 0.09765784442424774,
+    "negative": 22,
+    "positive": 19
+   }
+  },
+  "f3": {
+   "cortex": {
+    "high": 0.3233560025691986,
+    "low": 0.056241877377033234,
+    "negative": 16,
+    "positive": 22
+   },
+   "crossing": {
+    "high": 0.25327935814857483,
+    "low": 0.09259229898452759,
+    "negative": 22,
+    "positive": 19
+   },
+   "granule": {
+    "high": 0.2148970067501068,
+    "low": 0.07346264272928238,
+    "negative": 22,
+    "positive": 21
+   },
+   "hippocampus": {
+    "high": 0.426876038312912,
+    "low": 0.35186922550201416,
+    "negative": 20,
+    "positive": 22
+   },
+   "pyramidal": {
+    "high": 0.29674071073532104,
+    "low": 0.029490645974874496,
+    "negative": 21,
+    "positive": 20
+   },
+   "thalamus": {
+    "high": 0.6400153636932373,
+    "low": 0.08974480628967285,
+    "negative": 22,
+    "positive": 18
+   }
+  },
+  "f4": {
+   "cortex": {
+    "high": 0.1874895989894867,
+    "low": 0.13927839696407318,
+    "negative": 11,
+    "positive": 18
+   },
+   "crossing": {
+    "high": 0.1729763150215149,
+    "low": 0.04781798645853996,
+    "negative": 17,
+    "positive": 15
+   },
+   "granule": {
+    "high": 0.1392233669757843,
+    "low": 0.06140349432826042,
+    "negative": 17,
+    "positive": 16
+   },
+   "hippocampus": {
+    "high": 0.512462317943573,
+    "low": 0.4754749536514282,
+    "negative": 14,
+    "positive": 17
+   },
+   "pyramidal": {
+    "high": 0.3650473356246948,
+    "low": 0.086823470890522,
+    "negative": 16,
+    "positive": 16
+   },
+   "thalamus": {
+    "high": 0.5787317156791687,
+    "low": 0.1298673003911972,
+    "negative": 16,
+    "positive": 14
+   }
+  }
+ },
+ "groups": {
+  "allen_full": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 991,
+     "review": 0,
+     "tp_before": 991,
+     "tp_supported": 991,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 30,
+     "fp_before": 42,
+     "fp_supported": 39,
+     "negative": 484,
+     "positive": 507,
+     "review": 211,
+     "tp_before": 359,
+     "tp_supported": 357,
+     "true_weak": 354
+    },
+    "granule": {
+     "false_weak": 13,
+     "fp_before": 14,
+     "fp_supported": 13,
+     "negative": 320,
+     "positive": 671,
+     "review": 257,
+     "tp_before": 499,
+     "tp_supported": 497,
+     "true_weak": 211
+    },
+    "hippocampus": {
+     "false_weak": 16,
+     "fp_before": 3,
+     "fp_supported": 3,
+     "negative": 68,
+     "positive": 923,
+     "review": 20,
+     "tp_before": 895,
+     "tp_supported": 895,
+     "true_weak": 57
+    },
+    "pyramidal": {
+     "false_weak": 6,
+     "fp_before": 64,
+     "fp_supported": 38,
+     "negative": 384,
+     "positive": 607,
+     "review": 214,
+     "tp_before": 561,
+     "tp_supported": 503,
+     "true_weak": 230
+    },
+    "thalamus": {
+     "false_weak": 26,
+     "fp_before": 31,
+     "fp_supported": 17,
+     "negative": 435,
+     "positive": 556,
+     "review": 240,
+     "tp_before": 434,
+     "tp_supported": 407,
+     "true_weak": 301
+    }
+   },
+   "mice": 117,
+   "records": 991
+  },
+  "allen_new": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 6,
+     "review": 0,
+     "tp_before": 6,
+     "tp_supported": 6,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 6,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 6
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 6,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 6
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 6,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 5
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 6,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 5
+    },
+    "thalamus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 6,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 4
+    }
+   },
+   "mice": 5,
+   "records": 6
+  },
+  "allen_short": {
+   "counts": {
+    "cortex": {
+     "false_weak": 41,
+     "fp_before": 24,
+     "fp_supported": 21,
+     "negative": 2651,
+     "positive": 2310,
+     "review": 187,
+     "tp_before": 2195,
+     "tp_supported": 2195,
+     "true_weak": 2517
+    },
+    "crossing": {
+     "false_weak": 41,
+     "fp_before": 32,
+     "fp_supported": 30,
+     "negative": 4618,
+     "positive": 343,
+     "review": 325,
+     "tp_before": 151,
+     "tp_supported": 149,
+     "true_weak": 4416
+    },
+    "granule": {
+     "false_weak": 57,
+     "fp_before": 45,
+     "fp_supported": 43,
+     "negative": 3899,
+     "positive": 1062,
+     "review": 635,
+     "tp_before": 671,
+     "tp_supported": 669,
+     "true_weak": 3557
+    },
+    "hippocampus": {
+     "false_weak": 179,
+     "fp_before": 40,
+     "fp_supported": 39,
+     "negative": 2362,
+     "positive": 2599,
+     "review": 177,
+     "tp_before": 2297,
+     "tp_supported": 2292,
+     "true_weak": 2274
+    },
+    "pyramidal": {
+     "false_weak": 21,
+     "fp_before": 120,
+     "fp_supported": 72,
+     "negative": 3923,
+     "positive": 1038,
+     "review": 796,
+     "tp_before": 793,
+     "tp_supported": 708,
+     "true_weak": 3364
+    },
+    "thalamus": {
+     "false_weak": 68,
+     "fp_before": 107,
+     "fp_supported": 63,
+     "negative": 3679,
+     "positive": 1282,
+     "review": 1167,
+     "tp_before": 806,
+     "tp_supported": 669,
+     "true_weak": 2994
+    }
+   },
+   "mice": 117,
+   "records": 4961
+  },
+  "allen_vbn_full_source": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 747,
+     "review": 0,
+     "tp_before": 747,
+     "tp_supported": 747,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 21,
+     "fp_before": 39,
+     "fp_supported": 36,
+     "negative": 364,
+     "positive": 383,
+     "review": 147,
+     "tp_before": 279,
+     "tp_supported": 277,
+     "true_weak": 266
+    },
+    "granule": {
+     "false_weak": 9,
+     "fp_before": 9,
+     "fp_supported": 8,
+     "negative": 231,
+     "positive": 516,
+     "review": 186,
+     "tp_before": 389,
+     "tp_supported": 387,
+     "true_weak": 157
+    },
+    "hippocampus": {
+     "false_weak": 16,
+     "fp_before": 2,
+     "fp_supported": 2,
+     "negative": 67,
+     "positive": 680,
+     "review": 20,
+     "tp_before": 652,
+     "tp_supported": 652,
+     "true_weak": 57
+    },
+    "pyramidal": {
+     "false_weak": 5,
+     "fp_before": 58,
+     "fp_supported": 33,
+     "negative": 327,
+     "positive": 420,
+     "review": 175,
+     "tp_before": 385,
+     "tp_supported": 334,
+     "true_weak": 200
+    },
+    "thalamus": {
+     "false_weak": 23,
+     "fp_before": 21,
+     "fp_supported": 13,
+     "negative": 326,
+     "positive": 421,
+     "review": 169,
+     "tp_before": 323,
+     "tp_supported": 311,
+     "true_weak": 231
+    }
+   },
+   "mice": 71,
+   "records": 747
+  },
+  "allen_vbn_new_source": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 3,
+     "review": 0,
+     "tp_before": 3,
+     "tp_supported": 3,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 2
+    },
+    "thalamus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    }
+   },
+   "mice": 2,
+   "records": 3
+  },
+  "allen_vc_raw_full_source": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 244,
+     "review": 0,
+     "tp_before": 244,
+     "tp_supported": 244,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 9,
+     "fp_before": 3,
+     "fp_supported": 3,
+     "negative": 120,
+     "positive": 124,
+     "review": 64,
+     "tp_before": 80,
+     "tp_supported": 80,
+     "true_weak": 88
+    },
+    "granule": {
+     "false_weak": 4,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 89,
+     "positive": 155,
+     "review": 71,
+     "tp_before": 110,
+     "tp_supported": 110,
+     "true_weak": 54
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 1,
+     "positive": 243,
+     "review": 0,
+     "tp_before": 243,
+     "tp_supported": 243,
+     "true_weak": 0
+    },
+    "pyramidal": {
+     "false_weak": 1,
+     "fp_before": 6,
+     "fp_supported": 5,
+     "negative": 57,
+     "positive": 187,
+     "review": 39,
+     "tp_before": 176,
+     "tp_supported": 169,
+     "true_weak": 30
+    },
+    "thalamus": {
+     "false_weak": 3,
+     "fp_before": 10,
+     "fp_supported": 4,
+     "negative": 109,
+     "positive": 135,
+     "review": 71,
+     "tp_before": 111,
+     "tp_supported": 96,
+     "true_weak": 70
+    }
+   },
+   "mice": 46,
+   "records": 244
+  },
+  "allen_vc_raw_new_source": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 3,
+     "review": 0,
+     "tp_before": 3,
+     "tp_supported": 3,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 2
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3
+    },
+    "thalamus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 1
+    }
+   },
+   "mice": 3,
+   "records": 3
+  },
+  "cortex_only": {
+   "counts": {
+    "cortex": {
+     "false_weak": 17,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 1247,
+     "review": 35,
+     "tp_before": 1196,
+     "tp_supported": 1195,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 1247,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 1247
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 1247,
+     "positive": 0,
+     "review": 8,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 1238
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 4,
+     "fp_supported": 4,
+     "negative": 1247,
+     "positive": 0,
+     "review": 21,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 1222
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 1247,
+     "positive": 0,
+     "review": 13,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 1234
+    },
+    "thalamus": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 1,
+     "negative": 1247,
+     "positive": 0,
+     "review": 29,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 1217
+    }
+   },
+   "mice": 210,
+   "records": 1247
+  },
+  "full_crossing": {
+   "counts": {
+    "cortex": {
+     "false_weak": 2,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 4,
+     "positive": 606,
+     "review": 6,
+     "tp_before": 600,
+     "tp_supported": 600,
+     "true_weak": 1
+    },
+    "crossing": {
+     "false_weak": 41,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 610,
+     "review": 140,
+     "tp_before": 438,
+     "tp_supported": 429,
+     "true_weak": 0
+    },
+    "granule": {
+     "false_weak": 11,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 610,
+     "review": 130,
+     "tp_before": 470,
+     "tp_supported": 469,
+     "true_weak": 0
+    },
+    "hippocampus": {
+     "false_weak": 1,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 610,
+     "review": 2,
+     "tp_before": 607,
+     "tp_supported": 607,
+     "true_weak": 0
+    },
+    "pyramidal": {
+     "false_weak": 8,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 610,
+     "review": 138,
+     "tp_before": 562,
+     "tp_supported": 464,
+     "true_weak": 0
+    },
+    "thalamus": {
+     "false_weak": 12,
+     "fp_before": 14,
+     "fp_supported": 8,
+     "negative": 149,
+     "positive": 461,
+     "review": 113,
+     "tp_before": 402,
+     "tp_supported": 382,
+     "true_weak": 95
+    }
+   },
+   "mice": 189,
+   "records": 610
+  },
+  "full_no_hippocampus": {
+   "counts": {
+    "cortex": {
+     "false_weak": 1,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 3,
+     "positive": 103,
+     "review": 6,
+     "tp_before": 97,
+     "tp_supported": 97,
+     "true_weak": 1
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 106,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 106
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 106,
+     "positive": 0,
+     "review": 8,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 98
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 10,
+     "fp_supported": 10,
+     "negative": 106,
+     "positive": 0,
+     "review": 16,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 80
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 0,
+     "negative": 106,
+     "positive": 0,
+     "review": 7,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 99
+    },
+    "thalamus": {
+     "false_weak": 6,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 92,
+     "positive": 14,
+     "review": 39,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 61
+    }
+   },
+   "mice": 71,
+   "records": 106
+  },
+  "ibl_full": {
+   "counts": {
+    "cortex": {
+     "false_weak": 6,
+     "fp_before": 8,
+     "fp_supported": 8,
+     "negative": 43,
+     "positive": 237,
+     "review": 35,
+     "tp_before": 215,
+     "tp_supported": 215,
+     "true_weak": 16
+    },
+    "crossing": {
+     "false_weak": 11,
+     "fp_before": 6,
+     "fp_supported": 6,
+     "negative": 177,
+     "positive": 103,
+     "review": 31,
+     "tp_before": 79,
+     "tp_supported": 72,
+     "true_weak": 160
+    },
+    "granule": {
+     "false_weak": 10,
+     "fp_before": 6,
+     "fp_supported": 6,
+     "negative": 136,
+     "positive": 144,
+     "review": 47,
+     "tp_before": 115,
+     "tp_supported": 113,
+     "true_weak": 104
+    },
+    "hippocampus": {
+     "false_weak": 24,
+     "fp_before": 7,
+     "fp_supported": 7,
+     "negative": 38,
+     "positive": 242,
+     "review": 20,
+     "tp_before": 207,
+     "tp_supported": 206,
+     "true_weak": 23
+    },
+    "pyramidal": {
+     "false_weak": 8,
+     "fp_before": 12,
+     "fp_supported": 3,
+     "negative": 139,
+     "positive": 141,
+     "review": 123,
+     "tp_before": 110,
+     "tp_supported": 50,
+     "true_weak": 96
+    },
+    "thalamus": {
+     "false_weak": 13,
+     "fp_before": 6,
+     "fp_supported": 3,
+     "negative": 127,
+     "positive": 153,
+     "review": 77,
+     "tp_before": 113,
+     "tp_supported": 104,
+     "true_weak": 83
+    }
+   },
+   "mice": 125,
+   "records": 280
+  },
+  "ibl_full_source": {
+   "counts": {
+    "cortex": {
+     "false_weak": 6,
+     "fp_before": 8,
+     "fp_supported": 8,
+     "negative": 43,
+     "positive": 237,
+     "review": 35,
+     "tp_before": 215,
+     "tp_supported": 215,
+     "true_weak": 16
+    },
+    "crossing": {
+     "false_weak": 11,
+     "fp_before": 6,
+     "fp_supported": 6,
+     "negative": 177,
+     "positive": 103,
+     "review": 31,
+     "tp_before": 79,
+     "tp_supported": 72,
+     "true_weak": 160
+    },
+    "granule": {
+     "false_weak": 10,
+     "fp_before": 6,
+     "fp_supported": 6,
+     "negative": 136,
+     "positive": 144,
+     "review": 47,
+     "tp_before": 115,
+     "tp_supported": 113,
+     "true_weak": 104
+    },
+    "hippocampus": {
+     "false_weak": 24,
+     "fp_before": 7,
+     "fp_supported": 7,
+     "negative": 38,
+     "positive": 242,
+     "review": 20,
+     "tp_before": 207,
+     "tp_supported": 206,
+     "true_weak": 23
+    },
+    "pyramidal": {
+     "false_weak": 8,
+     "fp_before": 12,
+     "fp_supported": 3,
+     "negative": 139,
+     "positive": 141,
+     "review": 123,
+     "tp_before": 110,
+     "tp_supported": 50,
+     "true_weak": 96
+    },
+    "thalamus": {
+     "false_weak": 13,
+     "fp_before": 6,
+     "fp_supported": 3,
+     "negative": 127,
+     "positive": 153,
+     "review": 77,
+     "tp_before": 113,
+     "tp_supported": 104,
+     "true_weak": 83
+    }
+   },
+   "mice": 125,
+   "records": 280
+  },
+  "ibl_new": {
+   "counts": {
+    "cortex": {
+     "false_weak": 1,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 47,
+     "positive": 45,
+     "review": 14,
+     "tp_before": 41,
+     "tp_supported": 41,
+     "true_weak": 31
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 92,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 92
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 92,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 89
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 92,
+     "positive": 0,
+     "review": 6,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 81
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 92,
+     "positive": 0,
+     "review": 4,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 88
+    },
+    "thalamus": {
+     "false_weak": 1,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 81,
+     "positive": 11,
+     "review": 27,
+     "tp_before": 4,
+     "tp_supported": 3,
+     "true_weak": 61
+    }
+   },
+   "mice": 60,
+   "records": 92
+  },
+  "ibl_new_source": {
+   "counts": {
+    "cortex": {
+     "false_weak": 1,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 47,
+     "positive": 45,
+     "review": 14,
+     "tp_before": 41,
+     "tp_supported": 41,
+     "true_weak": 31
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 92,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 92
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 92,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 89
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 92,
+     "positive": 0,
+     "review": 6,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 81
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 92,
+     "positive": 0,
+     "review": 4,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 88
+    },
+    "thalamus": {
+     "false_weak": 1,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 81,
+     "positive": 11,
+     "review": 27,
+     "tp_before": 4,
+     "tp_supported": 3,
+     "true_weak": 61
+    }
+   },
+   "mice": 60,
+   "records": 92
+  },
+  "ibl_short": {
+   "counts": {
+    "cortex": {
+     "false_weak": 48,
+     "fp_before": 111,
+     "fp_supported": 108,
+     "negative": 1260,
+     "positive": 689,
+     "review": 323,
+     "tp_before": 545,
+     "tp_supported": 539,
+     "true_weak": 931
+    },
+    "crossing": {
+     "false_weak": 8,
+     "fp_before": 4,
+     "fp_supported": 4,
+     "negative": 1918,
+     "positive": 31,
+     "review": 41,
+     "tp_before": 9,
+     "tp_supported": 9,
+     "true_weak": 1887
+    },
+    "granule": {
+     "false_weak": 32,
+     "fp_before": 14,
+     "fp_supported": 14,
+     "negative": 1752,
+     "positive": 197,
+     "review": 144,
+     "tp_before": 119,
+     "tp_supported": 118,
+     "true_weak": 1641
+    },
+    "hippocampus": {
+     "false_weak": 120,
+     "fp_before": 34,
+     "fp_supported": 33,
+     "negative": 1383,
+     "positive": 566,
+     "review": 135,
+     "tp_before": 377,
+     "tp_supported": 377,
+     "true_weak": 1284
+    },
+    "pyramidal": {
+     "false_weak": 29,
+     "fp_before": 23,
+     "fp_supported": 7,
+     "negative": 1760,
+     "positive": 189,
+     "review": 242,
+     "tp_before": 106,
+     "tp_supported": 86,
+     "true_weak": 1585
+    },
+    "thalamus": {
+     "false_weak": 47,
+     "fp_before": 67,
+     "fp_supported": 28,
+     "negative": 1528,
+     "positive": 421,
+     "review": 623,
+     "tp_before": 231,
+     "tp_supported": 189,
+     "true_weak": 1062
+    }
+   },
+   "mice": 125,
+   "records": 1949
+  },
+  "new_no_hippocampus": {
+   "counts": {
+    "cortex": {
+     "false_weak": 1,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 47,
+     "positive": 51,
+     "review": 14,
+     "tp_before": 47,
+     "tp_supported": 47,
+     "true_weak": 31
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 98,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 98
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 98,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 95
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 5,
+     "fp_supported": 5,
+     "negative": 98,
+     "positive": 0,
+     "review": 7,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 86
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 98,
+     "positive": 0,
+     "review": 5,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 93
+    },
+    "thalamus": {
+     "false_weak": 1,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 87,
+     "positive": 11,
+     "review": 29,
+     "tp_before": 4,
+     "tp_supported": 3,
+     "true_weak": 65
+    }
+   },
+   "mice": 65,
+   "records": 98
+  },
+  "random_all": {
+   "counts": {
+    "cortex": {
+     "false_weak": 34,
+     "fp_before": 109,
+     "fp_supported": 103,
+     "negative": 1746,
+     "positive": 1005,
+     "review": 335,
+     "tp_before": 849,
+     "tp_supported": 849,
+     "true_weak": 1430
+    },
+    "crossing": {
+     "false_weak": 21,
+     "fp_before": 23,
+     "fp_supported": 22,
+     "negative": 2548,
+     "positive": 203,
+     "review": 230,
+     "tp_before": 102,
+     "tp_supported": 101,
+     "true_weak": 2377
+    },
+    "granule": {
+     "false_weak": 86,
+     "fp_before": 28,
+     "fp_supported": 25,
+     "negative": 1984,
+     "positive": 767,
+     "review": 523,
+     "tp_before": 447,
+     "tp_supported": 444,
+     "true_weak": 1673
+    },
+    "hippocampus": {
+     "false_weak": 204,
+     "fp_before": 25,
+     "fp_supported": 25,
+     "negative": 970,
+     "positive": 1781,
+     "review": 139,
+     "tp_before": 1482,
+     "tp_supported": 1477,
+     "true_weak": 906
+    },
+    "pyramidal": {
+     "false_weak": 31,
+     "fp_before": 76,
+     "fp_supported": 40,
+     "negative": 2107,
+     "positive": 644,
+     "review": 544,
+     "tp_before": 485,
+     "tp_supported": 405,
+     "true_weak": 1731
+    },
+    "thalamus": {
+     "false_weak": 74,
+     "fp_before": 92,
+     "fp_supported": 43,
+     "negative": 2187,
+     "positive": 564,
+     "review": 655,
+     "tp_before": 320,
+     "tp_supported": 256,
+     "true_weak": 1723
+    }
+   },
+   "mice": 242,
+   "records": 2751
+  },
+  "random_allen_negative": {
+   "counts": {
+    "cortex": {
+     "false_weak": 7,
+     "fp_before": 13,
+     "fp_supported": 13,
+     "negative": 288,
+     "positive": 213,
+     "review": 31,
+     "tp_before": 198,
+     "tp_supported": 198,
+     "true_weak": 252
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 501,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 501
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 501,
+     "positive": 0,
+     "review": 11,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 490
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 8,
+     "fp_supported": 8,
+     "negative": 501,
+     "positive": 0,
+     "review": 26,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 467
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 501,
+     "positive": 0,
+     "review": 19,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 482
+    },
+    "thalamus": {
+     "false_weak": 7,
+     "fp_before": 23,
+     "fp_supported": 12,
+     "negative": 395,
+     "positive": 106,
+     "review": 175,
+     "tp_before": 61,
+     "tp_supported": 47,
+     "true_weak": 260
+    }
+   },
+   "mice": 110,
+   "records": 501
+  },
+  "random_allen_short": {
+   "counts": {
+    "cortex": {
+     "false_weak": 22,
+     "fp_before": 55,
+     "fp_supported": 51,
+     "negative": 1171,
+     "positive": 808,
+     "review": 185,
+     "tp_before": 707,
+     "tp_supported": 707,
+     "true_weak": 1014
+    },
+    "crossing": {
+     "false_weak": 20,
+     "fp_before": 19,
+     "fp_supported": 19,
+     "negative": 1796,
+     "positive": 183,
+     "review": 207,
+     "tp_before": 87,
+     "tp_supported": 86,
+     "true_weak": 1647
+    },
+    "granule": {
+     "false_weak": 68,
+     "fp_before": 18,
+     "fp_supported": 17,
+     "negative": 1328,
+     "positive": 651,
+     "review": 446,
+     "tp_before": 370,
+     "tp_supported": 368,
+     "true_weak": 1080
+    },
+    "hippocampus": {
+     "false_weak": 143,
+     "fp_before": 8,
+     "fp_supported": 8,
+     "negative": 501,
+     "positive": 1478,
+     "review": 99,
+     "tp_before": 1266,
+     "tp_supported": 1262,
+     "true_weak": 467
+    },
+    "pyramidal": {
+     "false_weak": 15,
+     "fp_before": 68,
+     "fp_supported": 38,
+     "negative": 1431,
+     "positive": 548,
+     "review": 425,
+     "tp_before": 432,
+     "tp_supported": 372,
+     "true_weak": 1129
+    },
+    "thalamus": {
+     "false_weak": 51,
+     "fp_before": 59,
+     "fp_supported": 29,
+     "negative": 1596,
+     "positive": 383,
+     "review": 394,
+     "tp_before": 225,
+     "tp_supported": 179,
+     "true_weak": 1326
+    }
+   },
+   "mice": 117,
+   "records": 1979
+  },
+  "random_cortex_only": {
+   "counts": {
+    "cortex": {
+     "false_weak": 5,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 149,
+     "review": 14,
+     "tp_before": 130,
+     "tp_supported": 130,
+     "true_weak": 0
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 149,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 149
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 1,
+     "negative": 149,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 147
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 4,
+     "fp_supported": 4,
+     "negative": 149,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 144
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 1,
+     "fp_supported": 0,
+     "negative": 149,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 147
+    },
+    "thalamus": {
+     "false_weak": 0,
+     "fp_before": 4,
+     "fp_supported": 2,
+     "negative": 149,
+     "positive": 0,
+     "review": 11,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 136
+    }
+   },
+   "mice": 95,
+   "records": 149
+  },
+  "random_ibl_negative": {
+   "counts": {
+    "cortex": {
+     "false_weak": 8,
+     "fp_before": 31,
+     "fp_supported": 30,
+     "negative": 347,
+     "positive": 122,
+     "review": 90,
+     "tp_before": 78,
+     "tp_supported": 78,
+     "true_weak": 263
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 469,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 469
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 2,
+     "negative": 469,
+     "positive": 0,
+     "review": 11,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 456
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 17,
+     "fp_supported": 17,
+     "negative": 469,
+     "positive": 0,
+     "review": 13,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 439
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 0,
+     "negative": 469,
+     "positive": 0,
+     "review": 14,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 455
+    },
+    "thalamus": {
+     "false_weak": 13,
+     "fp_before": 21,
+     "fp_supported": 7,
+     "negative": 361,
+     "positive": 108,
+     "review": 198,
+     "tp_before": 47,
+     "tp_supported": 40,
+     "true_weak": 211
+    }
+   },
+   "mice": 108,
+   "records": 469
+  },
+  "random_ibl_short": {
+   "counts": {
+    "cortex": {
+     "false_weak": 12,
+     "fp_before": 54,
+     "fp_supported": 52,
+     "negative": 575,
+     "positive": 197,
+     "review": 150,
+     "tp_before": 142,
+     "tp_supported": 142,
+     "true_weak": 416
+    },
+    "crossing": {
+     "false_weak": 1,
+     "fp_before": 4,
+     "fp_supported": 3,
+     "negative": 752,
+     "positive": 20,
+     "review": 23,
+     "tp_before": 15,
+     "tp_supported": 15,
+     "true_weak": 730
+    },
+    "granule": {
+     "false_weak": 18,
+     "fp_before": 10,
+     "fp_supported": 8,
+     "negative": 656,
+     "positive": 116,
+     "review": 77,
+     "tp_before": 77,
+     "tp_supported": 76,
+     "true_weak": 593
+    },
+    "hippocampus": {
+     "false_weak": 61,
+     "fp_before": 17,
+     "fp_supported": 17,
+     "negative": 469,
+     "positive": 303,
+     "review": 40,
+     "tp_before": 216,
+     "tp_supported": 215,
+     "true_weak": 439
+    },
+    "pyramidal": {
+     "false_weak": 16,
+     "fp_before": 8,
+     "fp_supported": 2,
+     "negative": 676,
+     "positive": 96,
+     "review": 119,
+     "tp_before": 53,
+     "tp_supported": 33,
+     "true_weak": 602
+    },
+    "thalamus": {
+     "false_weak": 23,
+     "fp_before": 33,
+     "fp_supported": 14,
+     "negative": 591,
+     "positive": 181,
+     "review": 261,
+     "tp_before": 95,
+     "tp_supported": 77,
+     "true_weak": 397
+    }
+   },
+   "mice": 125,
+   "records": 772
+  },
+  "random_short_at_least_one": {
+   "counts": {
+    "cortex": {
+     "false_weak": 14,
+     "fp_before": 35,
+     "fp_supported": 31,
+     "negative": 767,
+     "positive": 441,
+     "review": 126,
+     "tp_before": 376,
+     "tp_supported": 376,
+     "true_weak": 661
+    },
+    "crossing": {
+     "false_weak": 21,
+     "fp_before": 23,
+     "fp_supported": 22,
+     "negative": 1005,
+     "positive": 203,
+     "review": 208,
+     "tp_before": 102,
+     "tp_supported": 101,
+     "true_weak": 856
+    },
+    "granule": {
+     "false_weak": 86,
+     "fp_before": 7,
+     "fp_supported": 6,
+     "negative": 441,
+     "positive": 767,
+     "review": 361,
+     "tp_before": 447,
+     "tp_supported": 444,
+     "true_weak": 311
+    },
+    "hippocampus": {
+     "false_weak": 50,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 1208,
+     "review": 30,
+     "tp_before": 1128,
+     "tp_supported": 1128,
+     "true_weak": 0
+    },
+    "pyramidal": {
+     "false_weak": 31,
+     "fp_before": 24,
+     "fp_supported": 12,
+     "negative": 564,
+     "positive": 644,
+     "review": 358,
+     "tp_before": 485,
+     "tp_supported": 405,
+     "true_weak": 402
+    },
+    "thalamus": {
+     "false_weak": 36,
+     "fp_before": 29,
+     "fp_supported": 13,
+     "negative": 960,
+     "positive": 248,
+     "review": 169,
+     "tp_before": 158,
+     "tp_supported": 128,
+     "true_weak": 862
+    }
+   },
+   "mice": 209,
+   "records": 1208
+  },
+  "random_short_crossing": {
+   "counts": {
+    "cortex": {
+     "false_weak": 8,
+     "fp_before": 3,
+     "fp_supported": 3,
+     "negative": 107,
+     "positive": 96,
+     "review": 16,
+     "tp_before": 80,
+     "tp_supported": 80,
+     "true_weak": 96
+    },
+    "crossing": {
+     "false_weak": 21,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 203,
+     "review": 81,
+     "tp_before": 102,
+     "tp_supported": 101,
+     "true_weak": 0
+    },
+    "granule": {
+     "false_weak": 11,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 203,
+     "review": 64,
+     "tp_before": 128,
+     "tp_supported": 128,
+     "true_weak": 0
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 203,
+     "review": 3,
+     "tp_before": 200,
+     "tp_supported": 200,
+     "true_weak": 0
+    },
+    "pyramidal": {
+     "false_weak": 2,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 203,
+     "review": 76,
+     "tp_before": 156,
+     "tp_supported": 125,
+     "true_weak": 0
+    },
+    "thalamus": {
+     "false_weak": 5,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 184,
+     "positive": 19,
+     "review": 25,
+     "tp_before": 5,
+     "tp_supported": 5,
+     "true_weak": 168
+    }
+   },
+   "mice": 108,
+   "records": 203
+  },
+  "random_short_no_hippocampus": {
+   "counts": {
+    "cortex": {
+     "false_weak": 15,
+     "fp_before": 44,
+     "fp_supported": 43,
+     "negative": 635,
+     "positive": 335,
+     "review": 121,
+     "tp_before": 276,
+     "tp_supported": 276,
+     "true_weak": 515
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 970,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 970
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 2,
+     "negative": 970,
+     "positive": 0,
+     "review": 22,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 946
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 25,
+     "fp_supported": 25,
+     "negative": 970,
+     "positive": 0,
+     "review": 39,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 906
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 0,
+     "negative": 970,
+     "positive": 0,
+     "review": 33,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 937
+    },
+    "thalamus": {
+     "false_weak": 20,
+     "fp_before": 44,
+     "fp_supported": 19,
+     "negative": 756,
+     "positive": 214,
+     "review": 373,
+     "tp_before": 108,
+     "tp_supported": 87,
+     "true_weak": 471
+    }
+   },
+   "mice": 218,
+   "records": 970
+  },
+  "random_thalamus_only": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 2,
+     "negative": 98,
+     "positive": 0,
+     "review": 4,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 92
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 98,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 98
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 98,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 98
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 2,
+     "negative": 98,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 96
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 98,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 97
+    },
+    "thalamus": {
+     "false_weak": 6,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 98,
+     "review": 41,
+     "tp_before": 62,
+     "tp_supported": 51,
+     "true_weak": 0
+    }
+   },
+   "mice": 66,
+   "records": 98
+  },
+  "short_at_least_one": {
+   "counts": {
+    "cortex": {
+     "false_weak": 34,
+     "fp_before": 32,
+     "fp_supported": 31,
+     "negative": 1214,
+     "positive": 898,
+     "review": 161,
+     "tp_before": 804,
+     "tp_supported": 803,
+     "true_weak": 1083
+    },
+    "crossing": {
+     "false_weak": 49,
+     "fp_before": 36,
+     "fp_supported": 34,
+     "negative": 1738,
+     "positive": 374,
+     "review": 354,
+     "tp_before": 160,
+     "tp_supported": 158,
+     "true_weak": 1517
+    },
+    "granule": {
+     "false_weak": 89,
+     "fp_before": 13,
+     "fp_supported": 13,
+     "negative": 853,
+     "positive": 1259,
+     "review": 468,
+     "tp_before": 790,
+     "tp_supported": 787,
+     "true_weak": 755
+    },
+    "hippocampus": {
+     "false_weak": 63,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 2112,
+     "review": 77,
+     "tp_before": 1972,
+     "tp_supported": 1972,
+     "true_weak": 0
+    },
+    "pyramidal": {
+     "false_weak": 50,
+     "fp_before": 39,
+     "fp_supported": 15,
+     "negative": 885,
+     "positive": 1227,
+     "review": 658,
+     "tp_before": 899,
+     "tp_supported": 794,
+     "true_weak": 595
+    },
+    "thalamus": {
+     "false_weak": 46,
+     "fp_before": 51,
+     "fp_supported": 26,
+     "negative": 1527,
+     "positive": 585,
+     "review": 353,
+     "tp_before": 413,
+     "tp_supported": 355,
+     "true_weak": 1332
+    }
+   },
+   "mice": 228,
+   "records": 2112
+  },
+  "short_crossing": {
+   "counts": {
+    "cortex": {
+     "false_weak": 21,
+     "fp_before": 3,
+     "fp_supported": 3,
+     "negative": 275,
+     "positive": 99,
+     "review": 56,
+     "tp_before": 56,
+     "tp_supported": 56,
+     "true_weak": 238
+    },
+    "crossing": {
+     "false_weak": 49,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 374,
+     "review": 167,
+     "tp_before": 160,
+     "tp_supported": 158,
+     "true_weak": 0
+    },
+    "granule": {
+     "false_weak": 10,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 374,
+     "review": 111,
+     "tp_before": 253,
+     "tp_supported": 253,
+     "true_weak": 0
+    },
+    "hippocampus": {
+     "false_weak": 2,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 374,
+     "review": 1,
+     "tp_before": 371,
+     "tp_supported": 371,
+     "true_weak": 0
+    },
+    "pyramidal": {
+     "false_weak": 6,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 374,
+     "review": 174,
+     "tp_before": 250,
+     "tp_supported": 194,
+     "true_weak": 0
+    },
+    "thalamus": {
+     "false_weak": 12,
+     "fp_before": 5,
+     "fp_supported": 0,
+     "negative": 311,
+     "positive": 63,
+     "review": 63,
+     "tp_before": 23,
+     "tp_supported": 16,
+     "true_weak": 283
+    }
+   },
+   "mice": 132,
+   "records": 374
+  },
+  "short_no_hippocampus": {
+   "counts": {
+    "cortex": {
+     "false_weak": 46,
+     "fp_before": 66,
+     "fp_supported": 65,
+     "negative": 2079,
+     "positive": 1666,
+     "review": 274,
+     "tp_before": 1531,
+     "tp_supported": 1526,
+     "true_weak": 1834
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 3745,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3745
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 3,
+     "fp_supported": 2,
+     "negative": 3745,
+     "positive": 0,
+     "review": 64,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3679
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 74,
+     "fp_supported": 72,
+     "negative": 3745,
+     "positive": 0,
+     "review": 115,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3558
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 9,
+     "fp_supported": 4,
+     "negative": 3745,
+     "positive": 0,
+     "review": 95,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 3646
+    },
+    "thalamus": {
+     "false_weak": 48,
+     "fp_before": 108,
+     "fp_supported": 60,
+     "negative": 2880,
+     "positive": 865,
+     "review": 1245,
+     "tp_before": 452,
+     "tp_supported": 358,
+     "true_weak": 2034
+    }
+   },
+   "mice": 242,
+   "records": 3745
+  },
+  "thalamus_only": {
+   "counts": {
+    "cortex": {
+     "false_weak": 0,
+     "fp_before": 3,
+     "fp_supported": 3,
+     "negative": 305,
+     "positive": 0,
+     "review": 10,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 292
+    },
+    "crossing": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 305,
+     "positive": 0,
+     "review": 0,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 305
+    },
+    "granule": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 305,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 303
+    },
+    "hippocampus": {
+     "false_weak": 0,
+     "fp_before": 2,
+     "fp_supported": 2,
+     "negative": 305,
+     "positive": 0,
+     "review": 2,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 301
+    },
+    "pyramidal": {
+     "false_weak": 0,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 305,
+     "positive": 0,
+     "review": 1,
+     "tp_before": 0,
+     "tp_supported": 0,
+     "true_weak": 304
+    },
+    "thalamus": {
+     "false_weak": 8,
+     "fp_before": 0,
+     "fp_supported": 0,
+     "negative": 0,
+     "positive": 305,
+     "review": 121,
+     "tp_before": 212,
+     "tp_supported": 176,
+     "true_weak": 0
+    }
+   },
+   "mice": 122,
+   "records": 305
+  }
+ },
+ "inputs": {
+  "f0_0": "aab67b764fe4a4059fbb2aa1188155f44409da33c743abab66eddfc608d9d367",
+  "f0_1": "c4ae63dd12066d40a12be529dc1478af47731a92d029bf3cde297b8326bc5876",
+  "f0_2": "a53c7e6089de6e2bab9d7b55ded5c30e446aa843d456219319637103fcab79da",
+  "f1_0": "c8550460fd22b60b39440fac5cb443cfdf3cd732fb486c7d1a5920458659944a",
+  "f1_1": "0735c822d211e514fb7de426b821f4a551c8630a3f2d5efdadb664b62ccef402",
+  "f1_2": "0d88bb9ff4b27c78e4db68544e0202639ca76d20da4ceb6bc88c63556feb8967",
+  "f2_0": "1f2fca5f0de37912f11cf1c9a30e6cddfdf064ce5b84d32981aac2e25f66a7aa",
+  "f2_1": "d45d8205ff619a4faee217d8f80ee538656e8f8032e28c58cd0a785403e53199",
+  "f2_2": "96550759adea24ba6364ad434839ed0048992a4a093e3c8fa075ef5afdea4c75",
+  "f3_0": "f557f883c655c4f648388e1da6c9e1dcf1e50ce34156208e2e2759200ed8d862",
+  "f3_1": "58c2b621b4102b293a957e1e97420dd4c7fc3553c6d0f03ddbc7dab2e40ccf0a",
+  "f3_2": "268f88d995013bb209d8710c45ec3311ccbef5789a435f6da138ccf75e9ab5cf",
+  "f4_0": "c66560fbf4dff6958ebd59b3df2b47dd203ccb3dd228c049e6012052b3712652",
+  "f4_1": "3f220e396728dc89b83090bde899eb2f914f467e7a90fa6774006169d081da69",
+  "f4_2": "9afbfa2cda180e4f3ce93616ce7b661a142bee56e852fd3b252dfc2dfbe1a2bd"
+ },
+ "scheme": "folds"
+}

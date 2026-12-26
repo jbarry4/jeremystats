@@ -1,0 +1,16 @@
+{
+ "cells|m26": "m26: DS2s make the dentate cells fire about 12x; DS1s barely move them and fire less than DS2s of their size (Kilosort P 2e-07)",
+ "cells|m61": "m61: the same signature, stronger: DS1s fire 3.5 DS2 spreads below DS2s of their size (P 2e-06)",
+ "cells|m60": "m60: ICA's DS1s are quiet (P 0.001); the battery's old DS1s were not (AUC 0.48), so the cells side with ICA's rescue",
+ "cells|m21": "m21: its one DS1 is the quietest of its 70 DSs",
+ "cells|m59": "m59: ICA's DS1s are not quiet (AUC 0.50); the quiet events sit at a different ICA component (next page)",
+ "cells|m22": "m22: ICA's DS1s lean quiet (AUC 0.64, P 0.04), while the battery's old DS1s fired more than its DS2s (AUC 0.23)",
+ "cells|m2": "m2: ICA finds no DS1s; its DS2s make the dentate cells fire about 9x",
+ "sinks|m26": "m26: the cells confirm ICA's 22 DS1s, every one stable across refits (separation 0.81)",
+ "sinks|m61": "m61: the cells confirm ICA's 16 DS1s, every one stable across refits (separation 0.91)",
+ "sinks|m60": "m60: the cells confirm 17 of ICA's 19 DS1s; the 2 off the DS1 cluster go to DS2, though both are quiet (separation 0.54 before, 0.84 after ICA, 0.87 with the cells)",
+ "sinks|m21": "m21: the cells confirm its one DS1",
+ "sinks|m59": "m59 rescued: the cells pick ICA's farthest component, and its 5 quiet DS1s split cleanly from 487 DS2s (separation 0.28 after ICA, 0.93 with the cells)",
+ "sinks|m22": "m22 not rescued: only 2 events are DS1s on both signatures; ICA's other 19 sit between DS2 and DS1 and mostly make the cells fire (14 of 19), so they go back to DS2",
+ "sinks|m2": "m2 not settled: 2 events have far, DS1-like sinks, but the cells split on them (one quiet, one busy), and 2 events are too few to call"
+}

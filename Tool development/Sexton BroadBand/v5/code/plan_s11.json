@@ -1,0 +1,55 @@
+[
+ {
+  "name": "pns",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ]
+ },
+ {
+  "name": "pls1",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "lshift": 1,
+  "lpen": 0.02
+ },
+ {
+  "name": "pls2",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "lshift": 2,
+  "lpen": 0.02
+ },
+ {
+  "name": "pls2h",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "lshift": 2,
+  "lpen": 0.05
+ }
+]

@@ -1,0 +1,205 @@
+[
+ {
+  "name": "db5",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   5
+  ]
+ },
+ {
+  "name": "db6",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   6
+  ]
+ },
+ {
+  "name": "db56",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   5,
+   6
+  ]
+ },
+ {
+  "name": "db0",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   0
+  ]
+ },
+ {
+  "name": "db1",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   1
+  ]
+ },
+ {
+  "name": "db2",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   2
+  ]
+ },
+ {
+  "name": "db3",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   3
+  ]
+ },
+ {
+  "name": "db4",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropband": [
+   4
+  ]
+ },
+ {
+  "name": "df58",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropfeat": [
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "name": "df12",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "dropfeat": [
+   1,
+   2,
+   9,
+   10
+  ]
+ },
+ {
+  "name": "bd20",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "banddrop": 0.2
+ }
+]

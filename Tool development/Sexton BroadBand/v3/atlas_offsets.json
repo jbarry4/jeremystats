@@ -1,0 +1,181 @@
+{
+ "made_by": "tools/source_offsets.py",
+ "dev_fold_excluded": 0,
+ "min_um": 20.0,
+ "agree_um": 60.0,
+ "sign": "landmark minus label: + moves the labels deeper",
+ "sources": {
+  "allen_vbn": {
+   "probes": 467,
+   "ca1_um": -60.0,
+   "ca1_ci": [
+    -65.0,
+    -50.0
+   ],
+   "ca1_mice": 62,
+   "dg_um": -40.0,
+   "dg_ci": [
+    -50.0,
+    -20.0
+   ],
+   "dg_mice": 61,
+   "all_um": -50.0,
+   "all_ci": [
+    -64.2,
+    -40.0
+   ],
+   "all_mice": 62,
+   "sides_agree": true,
+   "apply_ca1_um": -50.0,
+   "apply_dg_um": -50.0,
+   "note": "shift applied"
+  },
+  "allen_vc_raw": {
+   "probes": 183,
+   "ca1_um": -150.0,
+   "ca1_ci": [
+    -167.5,
+    -130.0
+   ],
+   "ca1_mice": 40,
+   "dg_um": -190.0,
+   "dg_ci": [
+    -210.0,
+    -150.0
+   ],
+   "dg_mice": 39,
+   "all_um": -150.0,
+   "all_ci": [
+    -173.3,
+    -131.2
+   ],
+   "all_mice": 40,
+   "sides_agree": true,
+   "apply_ca1_um": -150.0,
+   "apply_dg_um": -150.0,
+   "note": "shift applied"
+  },
+  "ibl": {
+   "probes": 146,
+   "ca1_um": 107.5,
+   "ca1_ci": [
+    80.0,
+    170.0
+   ],
+   "ca1_mice": 84,
+   "dg_um": 12.5,
+   "dg_ci": [
+    -7.5,
+    26.2
+   ],
+   "dg_mice": 78,
+   "all_um": 88.8,
+   "all_ci": [
+    52.9,
+    127.9
+   ],
+   "all_mice": 90,
+   "sides_agree": false,
+   "apply_ca1_um": 0.0,
+   "apply_dg_um": 0.0,
+   "note": "sides disagree: not a plain shift, left as published"
+  },
+  "ibl_agg": {
+   "probes": 49,
+   "ca1_um": null,
+   "ca1_ci": null,
+   "ca1_mice": 0,
+   "dg_um": 75.0,
+   "dg_ci": [
+    -15.0,
+    625.0
+   ],
+   "dg_mice": 6,
+   "all_um": 75.0,
+   "all_ci": [
+    -47.5,
+    625.0
+   ],
+   "all_mice": 6,
+   "sides_agree": false,
+   "apply_ca1_um": 0.0,
+   "apply_dg_um": 0.0,
+   "note": "no reliable offset"
+  },
+  "openscope_dandi": {
+   "probes": 286,
+   "ca1_um": -20.0,
+   "ca1_ci": [
+    -40.0,
+    35.0
+   ],
+   "ca1_mice": 67,
+   "dg_um": -62.5,
+   "dg_ci": [
+    -97.5,
+    -40.0
+   ],
+   "dg_mice": 62,
+   "all_um": -40.0,
+   "all_ci": [
+    -60.0,
+    -25.0
+   ],
+   "all_mice": 67,
+   "sides_agree": true,
+   "apply_ca1_um": -40.0,
+   "apply_dg_um": -40.0,
+   "note": "shift applied"
+  },
+  "shield_001051": {
+   "probes": 122,
+   "ca1_um": 20.0,
+   "ca1_ci": [
+    -10.0,
+    30.0
+   ],
+   "ca1_mice": 17,
+   "dg_um": -20.0,
+   "dg_ci": [
+    -40.0,
+    -10.0
+   ],
+   "dg_mice": 17,
+   "all_um": 5.0,
+   "all_ci": [
+    -20.0,
+    10.0
+   ],
+   "all_mice": 17,
+   "sides_agree": true,
+   "apply_ca1_um": 0.0,
+   "apply_dg_um": 0.0,
+   "note": "no reliable offset"
+  },
+  "steinmetz": {
+   "probes": 20,
+   "ca1_um": -75.0,
+   "ca1_ci": [
+    -190.0,
+    150.0
+   ],
+   "ca1_mice": 7,
+   "dg_um": -275.0,
+   "dg_ci": [
+    -415.0,
+    -95.0
+   ],
+   "dg_mice": 7,
+   "all_um": -88.3,
+   "all_ci": [
+    -246.7,
+    10.0
+   ],
+   "all_mice": 7,
+   "sides_agree": false,
+   "apply_ca1_um": 0.0,
+   "apply_dg_um": 0.0,
+   "note": "sides disagree: not a plain shift, left as published"
+  }
+ }
+}

@@ -1,0 +1,447 @@
+{
+ "rule": "sha256(mouse)[:8] mod 20 == 7 on mice of sources added after the test list (ibl, allen_vbn, allen_vc) was frozen",
+ "shanks": [
+  {
+   "source": "openscope",
+   "mouse": "openscope/620334",
+   "unit": "620334_1189887297_probeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/620334",
+   "unit": "620334_1189887297_probeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/620334",
+   "unit": "620334_1189887297_probeF"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/620334",
+   "unit": "620334_1189887297_probeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/620334",
+   "unit": "620334_1189887297_probeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/620334",
+   "unit": "620334_1189887297_probeE"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-10_15-07-13_ProbeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-10_15-07-13_ProbeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-10_15-07-13_ProbeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-10_15-07-13_ProbeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-10_15-07-13_ProbeE"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-10_15-07-13_ProbeF"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-25_15-47-48_ProbeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-25_15-47-48_ProbeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-25_15-47-48_ProbeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-25_15-47-48_ProbeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-25_15-47-48_ProbeE"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-25_15-47-48_ProbeF"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-24_15-41-18_ProbeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-24_15-41-18_ProbeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-24_15-41-18_ProbeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-24_15-41-18_ProbeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-24_15-41-18_ProbeE"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-24_15-41-18_ProbeF"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-12_14-34-33_ProbeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-12_14-34-33_ProbeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-12_14-34-33_ProbeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-12_14-34-33_ProbeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/820459",
+   "unit": "820459_ecephys_820459_2025-11-12_14-34-33_ProbeF"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-23_17-08-31_ProbeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-23_17-08-31_ProbeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-23_17-08-31_ProbeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-23_17-08-31_ProbeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-23_17-08-31_ProbeE"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-23_17-08-31_ProbeF"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-26_16-15-13_ProbeA"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-26_16-15-13_ProbeB"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-26_16-15-13_ProbeC"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-26_16-15-13_ProbeD"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-26_16-15-13_ProbeE"
+  },
+  {
+   "source": "openscope",
+   "mouse": "openscope/834686",
+   "unit": "834686_ecephys_834686_2026-03-26_16-15-13_ProbeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-283_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-284_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-286_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-287_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-285_probeC"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-288_probeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-289_probeC"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-290_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-292_probeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-294_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-291_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-293_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-299_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-296_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-295_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-298_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-300_probeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-304_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-303_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-301_probeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-302_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-305_probeC"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/623322",
+   "unit": "623322_probe-306_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-355_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-356_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-357_probeC"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-358_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-360_probeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-359_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-361_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-365_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-364_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-366_probeC"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-367_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-368_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-370_probeA"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-371_probeB"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-369_probeF"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-373_probeD"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-372_probeC"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-374_probeE"
+  },
+  {
+   "source": "shield",
+   "mouse": "shield/626279",
+   "unit": "626279_probe-375_probeF"
+  },
+  {
+   "source": "pfcmap",
+   "mouse": "pfcmap/518804_2",
+   "unit": "518804_2_518804_20220301-probe0_probe1"
+  },
+  {
+   "source": "pfcmap",
+   "mouse": "pfcmap/PL062",
+   "unit": "PL062_PL062_20200420-probe0_probe1"
+  },
+  {
+   "source": "pfcmap",
+   "mouse": "pfcmap/PL062",
+   "unit": "PL062_PL062_20200420-probe1_probe1"
+  },
+  {
+   "source": "pfcmap",
+   "mouse": "pfcmap/PL062",
+   "unit": "PL062_PL062_20200420-probe2_probe1"
+  }
+ ],
+ "n_shanks": 87,
+ "n_mice": 7,
+ "by_source": {
+  "openscope": 41,
+  "shield": 42,
+  "pfcmap": 4
+ }
+}

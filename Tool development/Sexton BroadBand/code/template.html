@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sexton Coverage Map</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --ink-1: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #6b6a66;
+  --hair: #e1e0d9;
+  --axis: #c3c2b7;
+  --ring: rgba(11,11,11,0.10);
+  --accent: #2a78d6;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --view-bg: #fcfcfb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface-1: #1a1a19;
+    --surface-2: #232322;
+    --ink-1: #f0efec;
+    --ink-2: #c3c2b7;
+    --ink-3: #9a9890;
+    --hair: #2c2c2a;
+    --axis: #383835;
+    --ring: rgba(255,255,255,0.10);
+    --accent: #3987e5;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+    --view-bg: #121211;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface-1: #1a1a19;
+  --surface-2: #232322;
+  --ink-1: #f0efec;
+  --ink-2: #c3c2b7;
+  --ink-3: #9a9890;
+  --hair: #2c2c2a;
+  --axis: #383835;
+  --ring: rgba(255,255,255,0.10);
+  --accent: #3987e5;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+  --view-bg: #121211;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink-1);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { min-height: 100vh; overflow-y: auto; }
+header { padding: 18px 20px 10px; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }
+header h1 { font-size: 20px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); }
+header .theme { margin-left: auto; }
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 420px; gap: 12px; padding: 0 16px 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; }
+.card + .card { margin-top: 12px; }
+.card h2 { font-size: 13px; font-weight: 650; margin: 0 0 8px; color: var(--ink-1); }
+.card h3 { font-size: 12px; font-weight: 600; margin: 12px 0 6px; color: var(--ink-2); }
+.note { color: var(--ink-3); font-size: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 7px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; color: var(--ink-2); padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--axis); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+.row label.lab { min-width: 84px; color: var(--ink-2); font-size: 12.5px; }
+input[type=range] { flex: 1; min-width: 100px; accent-color: var(--accent); }
+.val { font-variant-numeric: tabular-nums; color: var(--ink-1); font-size: 12.5px; min-width: 44px; text-align: right; }
+.ds { display: grid; grid-template-columns: 18px 12px 1fr; gap: 4px 8px; align-items: start; padding: 6px 0; border-top: 1px solid var(--hair); }
+.ds:first-of-type { border-top: 0; }
+.ds input { margin: 2px 0 0; accent-color: var(--accent); }
+.chip { width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
+.ds .nm { font-weight: 600; font-size: 12.5px; }
+.ds .meta { color: var(--ink-3); font-size: 11.5px; grid-column: 3; }
+.layout { align-items: start; }
+#view { position: sticky; top: 12px; height: min(calc(100vh - 110px), 980px); min-height: 520px; background: var(--view-bg); border: 1px solid var(--ring); border-radius: 10px; overflow: hidden; }
+#c3 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#busy { position: absolute; top: 10px; left: 12px; font-size: 12px; color: var(--ink-2); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 6px; padding: 3px 8px; display: none; }
+#cbar { position: absolute; right: 12px; bottom: 12px; width: 230px; background: var(--surface-1); border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; }
+#cbar canvas { width: 100%; height: 12px; display: block; border-radius: 3px; }
+#cbar .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-top: 3px; }
+#cbar .unit { font-size: 11.5px; color: var(--ink-1); margin-bottom: 5px; }
+#orient { position: absolute; left: 12px; bottom: 12px; font-size: 11.5px; color: var(--ink-3); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 8px; padding: 6px 9px; max-width: 280px; }
+#slice { width: 100%; display: block; border-radius: 6px; background: var(--view-bg); cursor: crosshair; }
+#hover { min-height: 64px; font-size: 12px; color: var(--ink-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+#hover b { color: var(--ink-1); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+td.l, th.l { text-align: left; }
+.wide { padding: 0 16px 24px; }
+.wide .card { overflow-x: auto; }
+.legendrow { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--ink-2); margin-top: 8px; }
+.legendrow span i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+@media (max-width: 1280px) { .layout { grid-template-columns: 290px minmax(0, 1fr); } #side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #side .card + .card { margin-top: 0; } }
+@media (max-width: 820px) { .layout { grid-template-columns: 1fr; padding: 0 16px 16px; } #view { order: -1; } #side { display: block; } #side .card + .card { margin-top: 12px; } #view { position: relative; top: 0; height: 62vh; min-height: 360px; } header { padding: 14px 16px 8px; } .wide { padding: 0 16px 24px; } #cbar { width: 180px; } #orient { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Sexton BroadBand: where the data are</h1>
+  <span class="sub" id="summary"></span>
+  <span class="theme seg" role="group" aria-label="Theme">
+    <button data-theme="auto" aria-pressed="true">Auto</button><button data-theme="light" aria-pressed="false">Light</button><button data-theme="dark" aria-pressed="false">Dark</button>
+  </span>
+</header>
+<div class="layout">
+  <aside>
+    <div class="card">
+      <h2>Map</h2>
+      <div class="row"><label class="lab">Region</label>
+        <span class="seg" id="segGrid"><button data-v="hpf">Hippocampus (50 µm)</button><button data-v="brain">Whole brain (100 µm)</button></span></div>
+      <div class="row"><label class="lab">Measure</label>
+        <span class="seg" id="segMeasure"><button data-v="tracks">Tracks</button><button data-v="sites">Sites</button><button data-v="ctx">Layer context</button></span></div>
+      <div class="row"><label class="lab">Precision</label>
+        <span class="seg" id="segPrec" role="group" aria-label="Precision tiers shown"><button data-t="Absolute">Absolute</button><button data-t="Accurate">Accurate</button><button data-t="About">About</button></span></div>
+      <p class="note" id="precNote"></p>
+      <div class="row"><label class="lab">State</label>
+        <span class="seg" id="segState" role="group" aria-label="Brain states shown"><button data-s="awake">Awake</button><button data-s="asleep">Asleep</button><button data-s="anesthetized">Anesthetized</button></span></div>
+      <p class="note" id="stateNote"></p>
+      <div class="row"><label class="lab">Sites shown</label>
+        <span class="seg" id="segHeld"><button data-v="all">All placed</button><button data-v="held">LFP on disk</button></span></div>
+      <div class="row"><label class="lab">Hemispheres</label>
+        <span class="seg" id="segFold"><button data-v="as">As recorded</button><button data-v="fold">Folded to right</button></span></div>
+      <div class="row"><label class="lab">Smoothing</label><input type="range" id="sigmaMul" min="0.5" max="3" step="0.25" value="1"><span class="val" id="sigmaMulV"></span></div>
+      <p class="note" id="measureNote"></p>
+    </div>
+    <div class="card">
+      <h2>Datasets</h2>
+      <div class="row"><span class="seg" id="segPreset"><button data-p="model" aria-pressed="false">Model set: wake, Absolute, LFP on disk</button></span></div>
+      <div id="dsList"></div>
+      <p class="note" id="unplacedNote"></p>
+    </div>
+    <div class="card" id="modelCard" style="display:none">
+      <h2>Placement model: stages</h2>
+      <div class="row"><span class="seg" id="segStage"><button data-v="off">Off</button><button data-v="training">1 Training</button><button data-v="refined">2 Refined</button><button data-v="heldout">3 Held-out test</button><button data-v="pten">4 Our WT placed</button></span></div>
+      <p class="note" id="stageNote"></p>
+      <div class="legendrow" id="stageLegend"></div>
+    </div>
+    <div class="card">
+      <h2>Display</h2>
+      <div class="row"><label class="lab">Show above</label><input type="range" id="thr" min="0" max="0.9" step="0.01" value="0.45"><span class="val" id="thrV"></span></div>
+      <div class="row"><label class="lab">Opacity</label><input type="range" id="opac" min="0.1" max="2" step="0.05" value="0.8"><span class="val" id="opacV"></span></div>
+      <div class="row"><label class="lab">Color scale</label>
+        <span class="seg" id="segScale"><button data-v="log">Log</button><button data-v="lin">Linear</button></span></div>
+      <div class="row"><label class="lab">Outlines</label>
+        <span class="seg" id="segMesh"><button data-v="on">Shown</button><button data-v="off">Hidden</button></span></div>
+      <div class="row"><label class="lab">Probe tracks</label>
+        <span class="seg" id="segTracks"><button data-v="on">Shown</button><button data-v="off">Hidden</button></span></div>
+      <div class="row"><label class="lab">Slice plane</label>
+        <span class="seg" id="segPlaneShow"><button data-v="on">Shown</button><button data-v="off">Hidden</button></span></div>
+    </div>
+  </aside>
+  <section id="view">
+    <canvas id="c3"></canvas>
+    <div id="busy">Smoothing</div>
+    <div id="orient">Drag to turn, scroll to zoom, right-drag to pan. Up is dorsal; the camera starts behind and above the animal, so its right is on your right.</div>
+    <div id="cbar"><div class="unit" id="cbarUnit"></div><canvas id="cbarC" width="256" height="12"></canvas><div class="ticks"><span id="t0"></span><span id="t1"></span><span id="t2"></span></div></div>
+  </section>
+  <div id="side">
+    <div class="card">
+      <h2>Slice</h2>
+      <div class="row"><span class="seg" id="segPlane"><button data-v="coronal">Coronal</button><button data-v="sagittal">Sagittal</button><button data-v="horizontal">Horizontal</button></span></div>
+      <div class="row"><input type="range" id="planePos" min="0" max="1" step="0.001" value="0.5"><span class="val" id="planePosV" style="min-width:110px"></span></div>
+      <canvas id="slice"></canvas>
+      <div class="legendrow" id="sliceLegend"></div>
+      <div id="hover">Point at the slice to read a voxel.</div>
+    </div>
+    <div class="card">
+      <h2>Coverage, nested</h2>
+      <p class="note" style="margin:0 0 6px">A voxel counts as covered where both maps clear their thresholds: the measure on the left, and layer context (tracks weighted by how many hippocampal layers their shank crosses within 400 µm).</p>
+      <div class="row"><label class="lab" id="covT1L">Measure at least</label><input type="range" id="covT1" min="0" max="4" step="0.05" value="0.5"><span class="val" id="covT1V"></span></div>
+      <div class="row"><label class="lab">Context at least</label><input type="range" id="covT2" min="0" max="2" step="0.05" value="0.25"><span class="val" id="covT2V"></span></div>
+      <table id="covTable"></table>
+      <p class="note" id="covNote"></p>
+    </div>
+  </div>
+</div>
+<div class="wide">
+  <div class="card">
+    <h2>Sources placed in Allen CCFv3</h2>
+    <table id="srcTable"></table>
+    <p class="note" id="srcNote"></p>
+  </div>
+  <div class="card" id="ptenCard" style="display:none">
+    <h2>Our PTEN-project wild-type recordings, placed by the model</h2>
+    <div style="overflow-x:auto"><table id="ptenTable"></table></div>
+    <p class="note">AP and ML from bregma, mm; SD is the spread of the placements that fit almost as well (AP and ML lean on the craniotomy, depth does not). "Reading" is full when the contacts read as both CA1 and the dentate and that reading matches the placement on at least 70% of contacts. Contacts count from 1 at the top, 20 um apart: where the placement puts the granule layer and the hippocampal fissure, and where theta is largest (it peaks near the fissure in intact hippocampus; the placement is not forced to match it). "Layers fit" is how often the layer read at a contact matches the atlas at the placement. "Sextant" is the median distance to the lab's earlier physiology-only placement, where one exists.</p>
+  </div>
+  <div class="card" id="unplacedCard">
+    <h2>Catalogued but not placed (no atlas coordinates)</h2>
+    <table id="upTable"></table>
+  </div>
+</div>
+<script>window.SEXTON = /*__DATA__*/null;</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const D = window.SEXTON;
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 0) => (x == null || !isFinite(x)) ? 'n/a' : x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmtSig = (x) => {
+  if (!isFinite(x)) return 'n/a';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  return a >= 100 ? fmt(x, 0) : a >= 10 ? fmt(x, 1) : a >= 1 ? fmt(x, 2) : x.toPrecision(2);
+};
+
+// ---------------------------------------------------------------- decode
+async function gunzip(b64) {
+  const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const s = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+const asF32 = (u) => new Float32Array(u.buffer, u.byteOffset, u.byteLength / 4);
+const asU32 = (u) => new Uint32Array(u.buffer, u.byteOffset, u.byteLength / 4);
+
+async function decodeAll() {
+  for (const g of Object.values(D.grids)) {
+    g.labelsArr = await gunzip(g.labels);
+    g.N = g.shape[0] * g.shape[1] * g.shape[2];
+    for (const byTier of Object.values(g.sets)) {
+      for (const v of Object.values(byTier)) {
+        for (const part of ['held', 'other']) {
+          const p = v[part];
+          if (!p) continue;
+          p.idxA = asU32(await gunzip(p.idx));
+          p.nA = asU32(await gunzip(p.n));
+          p.lenA = asF32(await gunzip(p.len));
+          p.ctxA = asF32(await gunzip(p.ctx));
+        }
+      }
+    }
+    for (const m of g.meshes) {
+      m.vA = asF32(await gunzip(m.v));
+      m.fA = asU32(await gunzip(m.f));
+    }
+  }
+  D.tracksA = asF32(await gunzip(D.tracks.data));
+}
+
+// ---------------------------------------------------------------- state
+const S = {
+  grid: 'hpf', measure: 'tracks', held: 'all', fold: 'as', sigmaMul: 1,
+  thr: 0.45, opac: 0.8, scale: 'log', mesh: 'on', tracks: 'on', planeShow: 'on',
+  plane: 'coronal', planePos: 0.5, covT1: 0.5, covT2: 0.25,
+  on: Object.fromEntries(D.datasets.map((d) => [d.key, true])),
+  prec: Object.fromEntries(D.tiers.map((t) => [t, true])),
+};
+// every (dataset, tier) part currently selected, with its own smoothing width
+S.st = { awake: true, asleep: true, anesthetized: true };
+function statesOf(d) {
+  const h = (d.state && d.state.hours) || {};
+  const out = new Set();
+  if (!d.state || Object.keys(h).some((k) => k.startsWith('awake')) || !Object.keys(h).length) out.add('awake');
+  if (h.NREM || h.REM) out.add('asleep');
+  if (d.state && d.state.anesthetic && d.state.anesthetic !== 'none') out.add('anesthetized');
+  return out;
+}
+function stateOk(d) { const s = statesOf(d); return [...s].some((x) => S.st[x]); }
+function selectedParts() {
+  const out = [];
+  for (const d of D.datasets) {
+    if (!S.on[d.key] || !stateOk(d)) continue;
+    for (const t of D.tiers) {
+      if (!S.prec[t] || !d.tiers[t]) continue;
+      out.push({ d, t, info: d.tiers[t] });
+    }
+  }
+  return out;
+}
+const slotVar = (i) => getComputedStyle(document.documentElement).getPropertyValue('--s' + (1 + (i % 8))).trim();
+const isDark = () => getComputedStyle(document.documentElement).colorScheme.includes('dark');
+
+// ---------------------------------------------------------------- smoothing
+function gaussKernel(s) {
+  const r = Math.max(1, Math.ceil(3 * s));
+  const k = new Float32Array(2 * r + 1);
+  let sum = 0;
+  for (let i = -r; i <= r; i++) { k[i + r] = Math.exp(-0.5 * i * i / (s * s)); sum += k[i + r]; }
+  for (let i = 0; i < k.length; i++) k[i] /= sum;
+  return { k, r };
+}
+// separable blur along one axis; lines that are all zero are skipped
+function blurAxis(a, shape, axis, s) {
+  if (s < 0.3) return;
+  const [NA, ND, NL] = shape;
+  const len = [NA, ND, NL][axis];
+  const stride = axis === 0 ? ND * NL : axis === 1 ? NL : 1;
+  const { k, r } = gaussKernel(s);
+  const line = new Float32Array(len);
+  const out = new Float32Array(len);
+  const o1 = axis === 0 ? ND : NA, o2 = axis === 2 ? ND : NL;
+  for (let p = 0; p < o1; p++) {
+    for (let q = 0; q < o2; q++) {
+      let base;
+      if (axis === 0) base = p * NL + q;            // p=dv, q=lr
+      else if (axis === 1) base = p * ND * NL + q;   // p=ap, q=lr
+      else base = (p * ND + q) * NL;                 // p=ap, q=dv
+      let any = false;
+      for (let i = 0, j = base; i < len; i++, j += stride) { const v = a[j]; line[i] = v; if (v !== 0) any = true; }
+      if (!any) continue;
+      for (let i = 0; i < len; i++) {
+        let acc = 0;
+        const lo = Math.max(0, i - r), hi = Math.min(len - 1, i + r);
+        for (let t = lo; t <= hi; t++) acc += line[t] * k[t - i + r];
+        out[i] = acc;
+      }
+      for (let i = 0, j = base; i < len; i++, j += stride) a[j] = out[i];
+    }
+  }
+}
+function blur3(a, shape, sVox) { blurAxis(a, shape, 2, sVox); blurAxis(a, shape, 1, sVox); blurAxis(a, shape, 0, sVox); }
+
+const FIELD = { key: '', prim: null, ctx: null, max: 1, ctxMax: 1 };
+function fieldKey() {
+  return [S.grid, S.measure, S.held, S.fold, S.sigmaMul, D.datasets.filter((d) => S.on[d.key]).map((d) => d.key).join(','),
+    D.tiers.filter((t) => S.prec[t]).join(','), Object.keys(S.st).filter((k) => S.st[k]).join(',')].join('|');
+}
+function unitScale(g, measure) {
+  const vol = g.res ** 3; // um^3 per voxel
+  if (measure === 'sites') return 1e6 / vol;               // sites per (100 um)^3
+  return Math.PI * 100 * 100 / vol;                         // um of track per um^3 x pi (100 um)^2
+}
+function computeField() {
+  const key = fieldKey();
+  if (key === FIELD.key) return false;
+  const g = D.grids[S.grid];
+  const [NA, ND, NL] = g.shape;
+  const prim = new Float32Array(g.N), ctx = new Float32Array(g.N);
+  const groups = new Map();
+  for (const { d, t, info } of selectedParts()) {
+    const s = Math.round(info.sigma * 10) / 10;
+    if (!groups.has(s)) groups.set(s, []);
+    groups.get(s).push([d.key, t]);
+  }
+  const wPrim = S.measure === 'sites' ? 'nA' : 'lenA';   // the density map; context is always the second map
+  const half = NL / 2;
+  for (const [sigma, keys] of groups) {
+    const a = new Float32Array(g.N), c = new Float32Array(g.N);
+    for (const [k, t] of keys) {
+      const set = g.sets[k] && g.sets[k][t];
+      if (!set) continue;
+      for (const part of (S.held === 'held' ? ['held'] : ['held', 'other'])) {
+        const p = set[part];
+        if (!p) continue;
+        const idx = p.idxA, w = p[wPrim], wc = p.ctxA;
+        for (let t = 0; t < idx.length; t++) {
+          let j = idx[t];
+          if (S.fold === 'fold') {
+            const kk = j % NL;
+            if (kk < half) j = j - kk + (NL - 1 - kk);
+          }
+          a[j] += w[t];
+          c[j] += wc[t];
+        }
+      }
+    }
+    const sv = sigma * S.sigmaMul / g.res;
+    blur3(a, g.shape, sv);
+    blur3(c, g.shape, sv);
+    for (let i = 0; i < g.N; i++) { if (a[i] !== 0) prim[i] += a[i]; if (c[i] !== 0) ctx[i] += c[i]; }
+  }
+  const us = unitScale(g, S.measure === 'sites' ? 'sites' : 'tracks'), uc = unitScale(g, 'tracks');
+  let md = 0, mc = 0;
+  for (let i = 0; i < g.N; i++) {
+    prim[i] *= us; ctx[i] *= uc;
+    if (prim[i] > md) md = prim[i];
+    if (ctx[i] > mc) mc = ctx[i];
+  }
+  const dens = prim;
+  const show = S.measure === 'ctx' ? ctx : dens;
+  Object.assign(FIELD, { key, dens, ctx, prim: show, max: (S.measure === 'ctx' ? mc : md) || 1,
+    densMax: md || 1, ctxMax: mc || 1, grid: S.grid });
+  return true;
+}
+function normalized(v, mx) {
+  if (v <= 0) return 0;
+  if (S.scale === 'lin') return Math.min(1, v / mx);
+  const lo = mx * 1e-3;
+  if (v <= lo) return 0;
+  return Math.min(1, Math.log(v / lo) / Math.log(mx / lo));
+}
+function invNormalized(u, mx) {
+  if (S.scale === 'lin') return u * mx;
+  const lo = mx * 1e-3;
+  return u <= 0 ? 0 : lo * Math.exp(u * Math.log(mx / lo));
+}
+
+// ---------------------------------------------------------------- colormaps
+function hexToRgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+const BLUE_DARKBG = ['#0d366b', '#184f95', '#256abf', '#3987e5', '#6da7ec', '#9ec5f4', '#cde2fb', '#f2f7fe'];
+const BLUE_LIGHTBG = ['#b7d3f6', '#86b6ef', '#5598e7', '#2a78d6', '#1c5cab', '#104281', '#0d366b', '#071f3f'];
+const ORANGE_DARKBG = ['#5a2008', '#8a3410', '#b8481c', '#d95926', '#eb6834', '#f39a72', '#f8c4a8', '#fdeee6'];
+const ORANGE_LIGHTBG = ['#f8c4a8', '#f39a72', '#eb6834', '#d95926', '#b8481c', '#8a3410', '#5a2008', '#3a1404'];
+function rampTable() {
+  const stops = S.measure === 'ctx' ? (isDark() ? ORANGE_DARKBG : ORANGE_LIGHTBG) : (isDark() ? BLUE_DARKBG : BLUE_LIGHTBG);
+  const rgb = stops.map(hexToRgb);
+  const t = new Uint8Array(256 * 4);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255 * (rgb.length - 1), a = Math.floor(x), b = Math.min(rgb.length - 1, a + 1), f = x - a;
+    for (let c = 0; c < 3; c++) t[i * 4 + c] = Math.round(rgb[a][c] * (1 - f) + rgb[b][c] * f);
+    t[i * 4 + 3] = 255;
+  }
+  return t;
+}
+
+// ---------------------------------------------------------------- three.js scene
+const canvas = $('c3');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 200);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+const AP_C = 6600, DV_C = 4000, LR_C = 5700;
+const toWorld = (ap, dv, lr) => [(lr - LR_C) / 1000, -(dv - DV_C) / 1000, (ap - AP_C) / 1000];
+
+let cmapTex = new THREE.DataTexture(rampTable(), 256, 1, THREE.RGBAFormat);
+cmapTex.needsUpdate = true;
+const volMat = new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3,
+  uniforms: { vol: { value: null }, cmap: { value: cmapTex }, thr: { value: S.thr }, opac: { value: S.opac }, steps: { value: 300 } },
+  vertexShader: `
+    out vec3 vOrigin; out vec3 vDir;
+    void main() {
+      vOrigin = vec3(inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz;
+      vDir = position - vOrigin;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    precision highp float; precision highp sampler3D;
+    in vec3 vOrigin; in vec3 vDir; out vec4 color;
+    uniform sampler3D vol; uniform sampler2D cmap; uniform float thr; uniform float opac; uniform float steps;
+    vec2 hitBox(vec3 o, vec3 d) {
+      vec3 inv = 1.0 / d; vec3 t0 = (vec3(-0.5) - o) * inv; vec3 t1 = (vec3(0.5) - o) * inv;
+      vec3 tn = min(t0, t1); vec3 tx = max(t0, t1);
+      return vec2(max(max(tn.x, tn.y), tn.z), min(min(tx.x, tx.y), tx.z));
+    }
+    void main() {
+      vec3 rd = normalize(vDir);
+      vec2 b = hitBox(vOrigin, rd);
+      if (b.x > b.y) discard;
+      b.x = max(b.x, 0.0);
+      float delta = 1.7320508 / steps;
+      vec4 acc = vec4(0.0);
+      for (float t = b.x; t < b.y; t += delta) {
+        vec3 p = vOrigin + t * rd;
+        float v = texture(vol, vec3(p.x + 0.5, 0.5 - p.y, p.z + 0.5)).r;
+        if (v > thr) {
+          float a = clamp((v - thr) / max(1.0 - thr, 1e-3), 0.0, 1.0);
+          a = pow(a, 0.85) * opac * delta * 55.0;
+          vec3 c = texture(cmap, vec2(v, 0.5)).rgb;
+          acc.rgb += (1.0 - acc.a) * a * c;
+          acc.a += (1.0 - acc.a) * a;
+          if (acc.a > 0.97) break;
+        }
+      }
+      if (acc.a < 0.004) discard;
+      color = vec4(acc.rgb / max(acc.a, 1e-4), acc.a);
+    }`,
+  side: THREE.BackSide, transparent: true, depthWrite: false,
+});
+const volMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), volMat);
+volMesh.renderOrder = 0;
+scene.add(volMesh);
+let volTex = null;
+
+const rimMat = (hex, base, rim) => new THREE.ShaderMaterial({
+  uniforms: { col: { value: new THREE.Color(hex) }, base: { value: base }, rim: { value: rim } },
+  vertexShader: `varying vec3 vN; varying vec3 vV;
+    void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 col; uniform float base; uniform float rim; varying vec3 vN; varying vec3 vV;
+    void main() { float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(col, base + rim * pow(f, 2.2)); }`,
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+});
+const meshGroup = new THREE.Group(); meshGroup.renderOrder = 1; scene.add(meshGroup);
+const trackGroup = new THREE.Group(); scene.add(trackGroup);
+const planeMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x888888, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
+planeMesh.renderOrder = 3; scene.add(planeMesh);
+
+function buildMeshes() {
+  meshGroup.clear();
+  const g = D.grids[S.grid];
+  for (const m of g.meshes) {
+    const v = m.vA, n = v.length / 3;
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const w = toWorld(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]);
+      pos[i * 3] = w[0]; pos[i * 3 + 1] = w[1]; pos[i * 3 + 2] = w[2];
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(new THREE.BufferAttribute(m.fA, 1));
+    geo.computeVertexNormals();
+    const brain = m.name === 'Brain';
+    const mesh = new THREE.Mesh(geo, rimMat(m.color, brain ? 0.0 : 0.035, brain ? 0.22 : 0.5));
+    mesh.renderOrder = brain ? 1 : 2;
+    meshGroup.add(mesh);
+  }
+  meshGroup.visible = S.mesh === 'on';
+}
+function buildTracks() {
+  trackGroup.clear();
+  if (S.tracks !== 'on') return;
+  const T = D.tracksA, C = D.tracks.cols, n = D.tracks.n;
+  const pos = [], col = [];
+  const g = D.grids[S.grid];
+  for (let i = 0; i < n; i++) {
+    const si = T[i * C];
+    const d = D.datasets[si];
+    if (!S.on[d.key] || !stateOk(d)) continue;
+    if (!S.prec[D.tiers[T[i * C + 9]]]) continue;
+    if (S.held === 'held' && !T[i * C + 8]) continue;
+    if (S.grid === 'hpf' && T[i * C + 7] < 1) continue;   // hippocampus view: tracks that touch it
+    let a = [T[i * C + 1], T[i * C + 2], T[i * C + 3]], b = [T[i * C + 4], T[i * C + 5], T[i * C + 6]];
+    if (S.fold === 'fold') { if (a[2] < LR_C) a[2] = 2 * LR_C - a[2]; if (b[2] < LR_C) b[2] = 2 * LR_C - b[2]; }
+    if (S.grid === 'hpf') {   // keep the part of each shank inside the hippocampal box
+      let t0 = 0, t1 = 1, keep = true;
+      for (let ax = 0; ax < 3 && keep; ax++) {
+        const lo = g.origin[ax], hi = g.origin[ax] + g.shape[ax] * g.res, d = b[ax] - a[ax];
+        if (Math.abs(d) < 1e-9) { if (a[ax] < lo || a[ax] > hi) keep = false; continue; }
+        let u0 = (lo - a[ax]) / d, u1 = (hi - a[ax]) / d;
+        if (u0 > u1) [u0, u1] = [u1, u0];
+        t0 = Math.max(t0, u0); t1 = Math.min(t1, u1);
+        if (t0 > t1) keep = false;
+      }
+      if (!keep) continue;
+      const a2 = a.map((x, k) => x + (b[k] - x) * t0), b2 = a.map((x, k) => x + (b[k] - x) * t1);
+      a = a2; b = b2;
+    }
+    const c = new THREE.Color(slotVar(d.slot));
+    pos.push(...toWorld(...a), ...toWorld(...b));
+    col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: S.grid === 'hpf' ? 0.3 : 0.18, depthWrite: false }));
+  lines.renderOrder = 4;
+  trackGroup.add(lines);
+}
+function placeBox() {
+  const g = D.grids[S.grid];
+  const [NA, ND, NL] = g.shape;
+  const o = g.origin, r = g.res;
+  const c = toWorld(o[0] + NA * r / 2, o[1] + ND * r / 2, o[2] + NL * r / 2);
+  volMesh.position.set(...c);
+  volMesh.scale.set(NL * r / 1000, ND * r / 1000, NA * r / 1000);
+  volMesh.updateMatrixWorld();
+  return c;
+}
+function uploadVolume() {
+  const g = D.grids[S.grid];
+  const [NA, ND, NL] = g.shape;
+  const u8 = new Uint8Array(g.N);
+  const f = FIELD.prim, mx = FIELD.max;
+  for (let i = 0; i < g.N; i++) if (f[i] > 0) u8[i] = Math.round(255 * normalized(f[i], mx));
+  if (volTex) volTex.dispose();
+  volTex = new THREE.Data3DTexture(u8, NL, ND, NA);
+  volTex.format = THREE.RedFormat; volTex.type = THREE.UnsignedByteType;
+  volTex.minFilter = volTex.magFilter = THREE.LinearFilter;
+  volTex.unpackAlignment = 1; volTex.needsUpdate = true;
+  volMat.uniforms.vol.value = volTex;
+}
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+  }
+}
+function frame() {
+  resize();
+  controls.update();
+  renderer.setClearColor(new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--view-bg').trim()), 1);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+function aimCamera(center) {
+  resize();
+  const g = D.grids[S.grid];
+  const span = Math.max(...g.shape.map((n) => n * g.res)) / 1000;
+  controls.target.set(...center);
+  const dir = new THREE.Vector3(0.55, 0.62, 0.95).normalize();
+  const dist = span * 0.5 / Math.tan(camera.fov * Math.PI / 360) * 1.35 / Math.min(1, camera.aspect);
+  camera.position.set(center[0] + dir.x * dist, center[1] + dir.y * dist, center[2] + dir.z * dist);
+  camera.updateProjectionMatrix();
+}
+
+// ---------------------------------------------------------------- slice view
+const sliceC = $('slice');
+const sctx = sliceC.getContext('2d');
+let sliceMap = null; // per pixel -> voxel index
+function planeInfo() {
+  const g = D.grids[S.grid];
+  const [NA, ND, NL] = g.shape;
+  if (S.plane === 'coronal') return { n: NA, w: NL, h: ND, axis: 'AP', origin: g.origin[0] };
+  if (S.plane === 'sagittal') return { n: NL, w: NA, h: ND, axis: 'LR', origin: g.origin[2] };
+  return { n: ND, w: NL, h: NA, axis: 'DV', origin: g.origin[1] };
+}
+function voxAt(x, y, s) {
+  const g = D.grids[S.grid];
+  const [NA, ND, NL] = g.shape;
+  let i, j, k;
+  if (S.plane === 'coronal') { i = s; j = y; k = x; }
+  else if (S.plane === 'sagittal') { i = x; j = y; k = s; }
+  else { i = y; j = s; k = x; }
+  return { i, j, k, idx: (i * ND + j) * NL + k };
+}
+function labelColorTable() {
+  const nC = D.classes.length, nM = D.major.length;
+  const t = [[0, 0, 0, 0]];
+  for (const c of D.class_colors) t.push([...hexToRgb(c), 1]);
+  for (const c of D.major_colors) t.push([...hexToRgb(c), 0.45]);
+  t.push([150, 150, 150, 0.35]);
+  return t;
+}
+function drawSlice() {
+  const g = D.grids[S.grid];
+  const P = planeInfo();
+  const s = Math.min(P.n - 1, Math.max(0, Math.round(S.planePos * (P.n - 1))));
+  const pos = P.origin + (s + 0.5) * g.res;
+  $('planePosV').textContent = P.axis + ' ' + fmt(pos / 1000, 2) + ' mm';
+  const SC = 4; // screen pixels per voxel: labels stay crisp, density is interpolated
+  sliceC.width = P.w * SC; sliceC.height = P.h * SC;
+  const img = sctx.createImageData(P.w * SC, P.h * SC);
+  const bg = hexToRgb(getComputedStyle(document.documentElement).getPropertyValue('--view-bg').trim());
+  const edge = hexToRgb(getComputedStyle(document.documentElement).getPropertyValue('--ink-3').trim());
+  const ramp = rampTable();
+  const lt = labelColorTable();
+  const dark = isDark();
+  const lab = g.labelsArr, f = FIELD.prim, mx = FIELD.max;
+  const nC = D.classes.length;
+  // per-voxel caches for this plane
+  const L2 = new Uint8Array(P.w * P.h), F2 = new Float32Array(P.w * P.h);
+  for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) {
+    const v = voxAt(x, y, s);
+    L2[y * P.w + x] = lab[v.idx]; F2[y * P.w + x] = f[v.idx];
+  }
+  const W = P.w * SC, H = P.h * SC;
+  for (let py = 0; py < H; py++) {
+    const fy = (py + 0.5) / SC - 0.5, y0 = Math.max(0, Math.floor(fy)), y1 = Math.min(P.h - 1, y0 + 1), ty = Math.min(1, Math.max(0, fy - y0));
+    const yn = Math.min(P.h - 1, Math.floor(py / SC));
+    for (let px = 0; px < W; px++) {
+      const fx = (px + 0.5) / SC - 0.5, x0 = Math.max(0, Math.floor(fx)), x1 = Math.min(P.w - 1, x0 + 1), tx = Math.min(1, Math.max(0, fx - x0));
+      const xn = Math.min(P.w - 1, Math.floor(px / SC));
+      const li = L2[yn * P.w + xn];
+      const L = lt[li] || lt[0];
+      let r = bg[0], gg = bg[1], b = bg[2];
+      if (li !== 0) {
+        // atlas underlay: hippocampal classes in muted anatomy hues, the rest of the brain one neutral tone
+        if (li <= nC) {
+          const mixA = dark ? 0.42 : 0.36;
+          r = bg[0] * (1 - mixA) + L[0] * mixA; gg = bg[1] * (1 - mixA) + L[1] * mixA; b = bg[2] * (1 - mixA) + L[2] * mixA;
+        } else {
+          const k = dark ? 1.55 : 0.94;
+          r = Math.min(255, bg[0] * k); gg = Math.min(255, bg[1] * k); b = Math.min(255, bg[2] * k);
+        }
+      }
+      // boundaries between labels, one pixel at the block edge
+      const onR = (px % SC === SC - 1) && xn + 1 < P.w && L2[yn * P.w + xn + 1] !== li;
+      const onB = (py % SC === SC - 1) && yn + 1 < P.h && L2[(yn + 1) * P.w + xn] !== li;
+      if (onR || onB) {
+        const hip = li >= 1 && li <= nC;
+        const ea = hip || li === 0 ? 0.55 : 0.22;
+        r = r * (1 - ea) + edge[0] * ea; gg = gg * (1 - ea) + edge[1] * ea; b = b * (1 - ea) + edge[2] * ea;
+      }
+      const val = F2[y0 * P.w + x0] * (1 - tx) * (1 - ty) + F2[y0 * P.w + x1] * tx * (1 - ty) +
+                  F2[y1 * P.w + x0] * (1 - tx) * ty + F2[y1 * P.w + x1] * tx * ty;
+      const u = normalized(val, mx);
+      if (u > S.thr) {
+        const q = Math.round(u * 255) * 4;
+        const a = Math.min(0.92, 0.4 + 0.6 * (u - S.thr) / Math.max(1e-3, 1 - S.thr));
+        r = r * (1 - a) + ramp[q] * a; gg = gg * (1 - a) + ramp[q + 1] * a; b = b * (1 - a) + ramp[q + 2] * a;
+      }
+      const o = (py * W + px) * 4;
+      img.data[o] = r; img.data[o + 1] = gg; img.data[o + 2] = b; img.data[o + 3] = 255;
+    }
+  }
+  sctx.putImageData(img, 0, 0);
+  sliceC.style.aspectRatio = P.w + ' / ' + P.h;
+  // plane in 3D
+  const [NA, ND, NL] = g.shape, o = g.origin, r = g.res;
+  const cx = toWorld(o[0] + NA * r / 2, o[1] + ND * r / 2, o[2] + NL * r / 2);
+  planeMesh.rotation.set(0, 0, 0);
+  if (S.plane === 'coronal') { const w = toWorld(pos, 0, 0); planeMesh.position.set(cx[0], cx[1], w[2]); planeMesh.scale.set(NL * r / 1000, ND * r / 1000, 1); }
+  else if (S.plane === 'sagittal') { const w = toWorld(0, 0, pos); planeMesh.position.set(w[0], cx[1], cx[2]); planeMesh.rotation.y = Math.PI / 2; planeMesh.scale.set(NA * r / 1000, ND * r / 1000, 1); }
+  else { const w = toWorld(0, pos, 0); planeMesh.position.set(cx[0], w[1], cx[2]); planeMesh.rotation.x = Math.PI / 2; planeMesh.scale.set(NL * r / 1000, NA * r / 1000, 1); }
+  planeMesh.visible = S.planeShow === 'on';
+}
+function sliceLegend() {
+  const items = D.classes.map((c, i) => [c, D.class_colors[i]]).filter((x) => !['HPF other'].includes(x[0]));
+  $('sliceLegend').innerHTML = items.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') +
+    '<span><i style="background:var(--hair);outline:1px solid var(--axis)"></i>rest of the brain, with faint borders between Allen divisions</span>';
+}
+function rawAt(idx) {
+  const g = D.grids[S.grid];
+  const out = [];
+  for (const { d, t } of selectedParts()) {
+    let n = 0;
+    for (const part of (S.held === 'held' ? ['held'] : ['held', 'other'])) {
+      const p = g.sets[d.key] && g.sets[d.key][t] && g.sets[d.key][t][part];
+      if (!p) continue;
+      const a = p.idxA;
+      let lo = 0, hi = a.length - 1;
+      while (lo <= hi) { const m = (lo + hi) >> 1; if (a[m] === idx) { n += p.nA[m]; break; } if (a[m] < idx) lo = m + 1; else hi = m - 1; }
+    }
+    if (n) out.push(`${d.name} ${n} (${t})`);
+  }
+  return out;
+}
+sliceC.addEventListener('mousemove', (e) => {
+  const g = D.grids[S.grid];
+  const P = planeInfo();
+  const rect = sliceC.getBoundingClientRect();
+  const x = Math.floor((e.clientX - rect.left) / rect.width * P.w), y = Math.floor((e.clientY - rect.top) / rect.height * P.h);
+  if (x < 0 || y < 0 || x >= P.w || y >= P.h) return;
+  const s = Math.round(S.planePos * (P.n - 1));
+  const v = voxAt(x, y, s);
+  const ap = g.origin[0] + (v.i + 0.5) * g.res, dv = g.origin[1] + (v.j + 0.5) * g.res, lr = g.origin[2] + (v.k + 0.5) * g.res;
+  const L = g.labelsArr[v.idx];
+  const nC = D.classes.length;
+  const lname = L === 0 ? 'outside the brain' : L <= nC ? D.classes[L - 1] : L <= nC + D.major.length ? D.major[L - nC - 1] : 'other grey matter';
+  let raw = rawAt(v.idx);
+  if (S.fold === 'fold') {
+    const NL = g.shape[2], kk = v.idx % NL;
+    const mirror = v.idx - kk + (NL - 1 - kk);
+    if (mirror !== v.idx) raw = raw.concat(rawAt(mirror).map((s) => s + ' (mirrored)'));
+  }
+  $('hover').innerHTML = `<b>${lname}</b> · AP ${fmt(ap)} · DV ${fmt(dv)} · LR ${fmt(lr)} µm (CCFv3)<br>` +
+    (S.measure === 'sites' ? `Site density <b>${fmtSig(FIELD.dens[v.idx])}</b> sites per (100 µm)³`
+      : `Track density <b>${fmtSig(FIELD.dens[v.idx])}</b> tracks within 100 µm`) +
+    ` · layer context <b>${fmtSig(FIELD.ctx[v.idx])}</b><br>` +
+    `Sites in this voxel: ${raw.length ? raw.join(', ') : 'none'}`;
+});
+
+// ---------------------------------------------------------------- text bits
+function measureName() { return S.measure === 'sites' ? 'Site density' : S.measure === 'ctx' ? 'Layer context' : 'Track density'; }
+function measureUnit() { return S.measure === 'sites' ? 'sites per (100 µm)³' : S.measure === 'ctx' ? 'context-weighted tracks within 100 µm' : 'tracks within 100 µm'; }
+function measureNote() {
+  const m = {
+    tracks: 'Track density: how many probe shanks pass within about 100 µm, so a dense Neuropixels shank and a 64-contact H3 count the same. Each shank is smoothed by its own expected position error, so About shanks spread wider than Absolute ones.',
+    sites: 'Site density: recording sites per (100 µm)³. Probes with dense sites (Neuropixels, 10 µm vertical pitch) weigh more than sparse ones.',
+    ctx: 'Layer context: track density weighted by how many of CA1, CA2, CA3, DG-mo, DG-sg, DG-po and SUB/ProS the same shank crosses within 400 µm (1 layer = 0.25, 4 or more = 1). It is the map of where ICA and laminar features are usable.',
+  };
+  $('measureNote').textContent = m[S.measure];
+}
+function colorbar() {
+  const c = $('cbarC'), x = c.getContext('2d');
+  const t = rampTable();
+  const im = x.createImageData(256, 12);
+  for (let i = 0; i < 256; i++) for (let y = 0; y < 12; y++) { const o = (y * 256 + i) * 4; im.data[o] = t[i * 4]; im.data[o + 1] = t[i * 4 + 1]; im.data[o + 2] = t[i * 4 + 2]; im.data[o + 3] = i / 255 < S.thr ? 70 : 255; }
+  x.putImageData(im, 0, 0);
+  $('cbarUnit').textContent = measureName() + ', ' + measureUnit();
+  $('t0').textContent = fmtSig(invNormalized(S.thr, FIELD.max));
+  $('t1').textContent = fmtSig(invNormalized((1 + S.thr) / 2, FIELD.max));
+  $('t2').textContent = fmtSig(FIELD.max);
+}
+
+// ---------------------------------------------------------------- coverage
+const COV_ROWS = [
+  ['Hippocampal formation', null], ['CA1', ['CA1']], ['CA2', ['CA2']], ['CA3', ['CA3']],
+  ['Dentate gyrus', ['DG-mo', 'DG-sg', 'DG-po', 'DG']], ['  DG molecular', ['DG-mo']], ['  DG granule', ['DG-sg']], ['  DG hilus (polymorph)', ['DG-po']],
+  ['Subiculum + prosubiculum', ['SUB/ProS']], ['Entorhinal', ['ENT']]];
+function coverage() {
+  const g = D.grids[S.grid];
+  const nC = D.classes.length;
+  const lab = g.labelsArr, f = FIELD.dens, c = FIELD.ctx;
+  const t1 = S.covT1, t2 = S.covT2;
+  const tot = new Float64Array(nC + 1), cov = new Float64Array(nC + 1);
+  const [NA, ND, NL] = g.shape, half = NL / 2;
+  for (let i = 0; i < g.N; i++) {
+    const L = lab[i];
+    if (L === 0 || L > nC) continue;
+    if (S.fold === 'fold' && (i % NL) < half) continue;   // folded: count the right hemisphere only
+    tot[L - 1]++;
+    if (f[i] >= t1 && c[i] >= t2) cov[L - 1]++;
+  }
+  const vox = (g.res / 1000) ** 3;
+  const sitesFor = (cls) => {
+    let s = 0, ins = 0;
+    for (const { info } of selectedParts()) {
+      for (const k of cls) { s += (S.held === 'held' ? info.cls_sites_held : info.cls_sites)[k] || 0; ins += (S.held === 'held' ? info.cls_ins_held : info.cls_ins)[k] || 0; }
+    }
+    return [s, ins];
+  };
+  let rows = '<tr><th class="l">Structure</th><th>Volume<br>mm³</th><th>Covered</th><th>Sites</th><th>Shank passes</th></tr>';
+  for (const [name, cls] of COV_ROWS) {
+    const list = cls || D.classes;
+    let T = 0, C = 0;
+    for (const k of list) { const ci = D.classes.indexOf(k); T += tot[ci]; C += cov[ci]; }
+    const [s, ins] = sitesFor(list);
+    rows += `<tr><td>${name.trim() === name ? name : '&emsp;' + name.trim()}</td><td>${fmt(T * vox, 2)}</td><td>${T ? fmt(100 * C / T, 1) + '%' : 'n/a'}</td><td>${fmt(s)}</td><td>${fmt(ins)}</td></tr>`;
+  }
+  $('covTable').innerHTML = rows;
+  $('covNote').textContent = 'Covered = share of that structure\'s voxels at or above both thresholds' + (S.fold === 'fold' ? ' (right hemisphere, after folding).' : ' (both hemispheres).') +
+    ' Sites and shank passes are raw counts from the selected datasets; a shank that crosses two structures counts in both, and the whole-formation row adds them up.' +
+    ' Entorhinal cortex never clears the context map, because the context score counts hippocampal layers only.';
+}
+// coverage thresholds are absolute: tracks within 100 um (or sites per (100 um)^3), and
+// context-weighted tracks within 100 um. One shank smoothed at sigma 75 um peaks near 0.9 tracks.
+function covUnits() {
+  const sites = S.measure === 'sites';
+  const el = $('covT1');
+  el.max = sites ? 40 : 4; el.step = sites ? 0.5 : 0.05;
+  if (S.covT1 > +el.max) S.covT1 = +el.max;
+  el.value = S.covT1;
+  $('covT1V').textContent = fmt(S.covT1, sites ? 1 : 2) + (sites ? ' sites' : ' tracks');
+  $('covT2V').textContent = fmt(S.covT2, 2) + ' tracks';
+  $('covT1L').textContent = (sites ? 'Sites' : 'Tracks') + ' at least';
+}
+
+// ---------------------------------------------------------------- tables
+function sourceTables() {
+  const src = Object.fromEntries((D.sources_table || []).map((r) => [r.dataset, r]));
+  let h = '<tr><th class="l">Dataset</th><th class="l">How placed</th><th class="l">State</th><th>Absolute shanks</th><th>Accurate shanks</th><th>About shanks</th><th>Expected error µm</th><th>Subjects</th><th>Shanks in HPF</th><th>Sites in HPF</th><th>Shanks with LFP on disk</th><th>Own label on atlas branch</th></tr>';
+  for (const d of D.datasets) {
+    const s = src[d.key] || {};
+    const agree = s.label_on_atlas_branch !== '' && s.label_on_atlas_branch != null ? fmt(100 * s.label_on_atlas_branch, 1) + '%' : 'n/a';
+    const tc = (t) => d.tiers[t] ? fmt(d.tiers[t].insertions) : '0';
+    const errs = D.tiers.filter((t) => d.tiers[t]).map((t) => fmt(d.tiers[t].sigma, 0)).join(' / ');
+    h += `<tr><td class="l"><span class="chip" style="display:inline-block;vertical-align:-1px;margin-right:6px;background:${slotVar(d.slot)}"></span>${d.name}</td><td class="l">${d.how}</td><td class="l">${d.state ? d.state.preparation + '; anesthesia: ' + d.state.anesthetic + (Object.keys(d.state.hours).length ? '; ' + Object.entries(d.state.hours).map(([k, v]) => k + ' ' + fmt(v, 0) + ' h').join(', ') : '; LFP not downloaded') : ''}</td><td>${tc('Absolute')}</td><td>${tc('Accurate')}</td><td>${tc('About')}</td><td>${errs}</td><td>${fmt(d.subjects)}</td><td>${fmt(d.insertions_hpf)}</td><td>${fmt(d.sites_hpf)}</td><td>${d.key === 'barrylab' ? 'lab archive' : d.key === 'buzsaki' ? 'all' : fmt(d.held_insertions)}</td><td>${agree}</td></tr>`;
+  }
+  $('srcTable').innerHTML = h;
+  $('srcNote').textContent = 'Expected error is each shank\'s estimated 3D position error, and the map smooths every site by it. Absolute (100 µm or better): a histology track aligned to physiology and checked; Steinmetz states 88.7 µm, IBL\'s resolved alignments are taken as 75 µm by analogy. Accurate (100 to 200 µm): histology or atlas registration without a per-probe physiology check; Allen states no figure, so 125 µm is assumed, and Stringer uses SHARP-Track\'s published 126 µm. About (over 200 µm): no histology; the Barry Lab placements come from Sextant on each recording\'s own physiology, and the Buzsaki Lab mice from each paper\'s stated implant target with depth set by the session\'s hilus reference electrode or ripple layer. "Own label on atlas branch" checks the coordinates: the share of sites whose source region label contains, or is contained by, the Allen region at that point. Mouse data only. Map built ' + D.made + '.';
+  const up = D.unplaced || [];
+  if (!up.length) { $('unplacedCard').style.display = 'none'; return; }
+  const cols = Object.keys(up[0]);
+  $('upTable').innerHTML = '<tr>' + cols.map((c) => `<th class="l">${c.replace(/_/g, ' ')}</th>`).join('') + '</tr>' +
+    up.map((r) => '<tr>' + cols.map((c) => `<td class="l">${r[c]}</td>`).join('') + '</tr>').join('');
+}
+function dsList() {
+  const stateText = (d) => {
+    if (!d.state) return '';
+    const hrs = Object.entries(d.state.hours).map(([k, v]) => k + ' ' + fmt(v, 0) + ' h').join(', ');
+    return ' · ' + d.state.preparation + ', anesthesia: ' + d.state.anesthetic + (hrs ? ' · ' + hrs + ' (shank-hours of LFP)' : '');
+  };
+  $('dsList').innerHTML = D.datasets.map((d) => `
+    <div class="ds"><input type="checkbox" id="ds_${d.key}" ${S.on[d.key] ? 'checked' : ''} aria-label="${d.name}">
+      <span class="chip" style="background:${slotVar(d.slot)}"></span>
+      <label for="ds_${d.key}" class="nm">${d.name}</label>
+      <span class="meta">${fmt(d.insertions_hpf)} of ${fmt(d.insertions)} shanks reach the hippocampal formation · ${fmt(d.sites_hpf)} sites there · ${D.tiers.filter((t) => d.tiers[t]).map((t) => t + ' ' + fmt(d.tiers[t].insertions) + ' (' + fmt(d.tiers[t].sigma, 0) + ' µm)').join(', ')} · ${d.key === 'barrylab' ? 'LFP in the lab\'s own archive' : 'LFP on disk for ' + fmt(d.held_insertions) + (d.held_insertions === 1 ? ' shank' : ' shanks')}${stateText(d)}</span>
+    </div>`).join('');
+  for (const d of D.datasets) $('ds_' + d.key).addEventListener('change', (e) => { S.on[d.key] = e.target.checked; update({ tracks: true }); });
+  const held = (D.unplaced || []).filter((r) => /^(downloaded|NWB files)/.test(String(r.status)));
+  $('unplacedNote').textContent = held.length
+    ? 'Also pooled, with LFP on disk, but not in the 3D map because they carry no atlas coordinates: ' +
+      held.map((r) => r.dataset).join('; ') + '. See the table at the bottom of the page.'
+    : '';
+}
+
+// ---------------------------------------------------------------- wiring
+function seg(id, key, cb) {
+  const el = $(id);
+  const set = () => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S[key])));
+  el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { if (S[key] === b.dataset.v) return; S[key] = b.dataset.v; set(); cb(); }));
+  set();
+}
+function slider(id, key, show, cb) {
+  const el = $(id);
+  el.value = S[key];
+  const put = () => { $(id + 'V').textContent = show(S[key]); };
+  el.addEventListener('input', () => { S[key] = parseFloat(el.value); put(); cb(); });
+  put();
+}
+let pending = null;
+function update(what = {}) {
+  if (pending) clearTimeout(pending);
+  $('busy').style.display = 'block';
+  pending = setTimeout(() => {
+    pending = null;
+    const t0 = performance.now();
+    const changed = computeField();
+    if (changed || what.volume) uploadVolume();
+    if (what.grid) { buildMeshes(); aimCamera(placeBox()); }
+    if (changed || what.tracks || what.grid) buildTracks();
+    cmapTex.image.data.set(rampTable()); cmapTex.needsUpdate = true;
+    // a model stage draws lines and contacts inside the volume: dim the heat map so they read
+    volMat.uniforms.thr.value = S.thr; volMat.uniforms.opac.value = S.stage && S.stage !== 'off' ? S.opac * 0.08 : S.opac;
+    meshGroup.visible = S.mesh === 'on';
+    covUnits(); measureNote(); colorbar(); drawSlice(); coverage(); sliceLegend(); buildStage();
+    if (window.__precSync) window.__precSync();
+    $('busy').style.display = 'none';
+    $('busy').dataset.ms = Math.round(performance.now() - t0);
+  }, 30);
+}
+
+// ---------------------------------------------------------------- model stages
+const M = D.model || null;
+const LAYER_COLOR = { ctx: '#cfcdc6', wm: '#e7e5df', alv: '#b9b6ad', ca1so: '#9cc59c', ca1sp: '#3f7f3f', ca1sr: '#7fb07f',
+  ca1slm: '#bcd9bc', ml_up: '#d9a9bd', gcl: '#a34b7a', hil: '#7c5aa6', ml_lo: '#e3c2cf', ca3: '#9a9a3a', ca2: '#3fa39b',
+  sub: '#b98a4e', th: '#a8a49a', other: '#f3f2ee' };
+S.stage = 'off';
+const stageGroup = new THREE.Group(); scene.add(stageGroup);
+function pct(v) { return v == null || !isFinite(v) ? 'n/a' : Math.round(100 * v) + '%'; }
+function rampColor(u) { // light->dark on light themes, dark->bright on dark (the volume's blue ramp)
+  const st = (isDark() ? BLUE_DARKBG : BLUE_LIGHTBG).map(hexToRgb);
+  const x = Math.min(1, Math.max(0, u)) * (st.length - 1), a = Math.floor(x), b = Math.min(st.length - 1, a + 1), f = x - a;
+  return new THREE.Color(...st[a].map((c, i) => (c * (1 - f) + st[b][i] * f) / 255));
+}
+function foldLr(lr) { return S.fold === 'fold' && lr < LR_C ? 2 * LR_C - lr : lr; }
+function segLines(rows, colorOf, opacity) {
+  const pos = [], col = [];
+  for (const r of rows) {
+    const c = colorOf(r);
+    if (!c) continue;
+    pos.push(...toWorld(r[0], r[1], foldLr(r[2])), ...toWorld(r[3], r[4], foldLr(r[5])));
+    col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const l = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity, depthWrite: false }));
+  l.renderOrder = 5;
+  return l;
+}
+function buildStage() {
+  stageGroup.clear();
+  if (!M) return;
+  const slotOf = (k) => { const d = D.datasets.find((x) => x.key === k); return d ? slotVar(d.slot) : '#888'; };
+  const sm = M.summary || {}, rd = sm.rounds || [], r0 = rd[0] || {}, rf = rd[rd.length - 1] || {};
+  let note = '', legend = '';
+  trackGroup.visible = S.stage === 'off' && S.tracks === 'on';
+  if (S.stage === 'training') {
+    const ci = new THREE.Color(slotOf('ibl')), cs = new THREE.Color(slotOf('steinmetz'));
+    stageGroup.add(segLines(M.training, (r) => (r[6] ? cs : ci), 0.75));
+    note = 'Stage 1. The model learns only from public, awake, Absolute-precision shanks: ' + fmt(sm.n_ibl_absolute) +
+      ' IBL insertions from ' + (sm.labs || []).length + ' labs and ' + fmt(sm.n_steinmetz) + ' Steinmetz 2019 probes (hippocampal stretch of each shown). ' +
+      'Each contact\'s markers (band power, CSD, theta amplitude and phase, sharp-event profile, coherence, unit density) are read in 64-contact windows, an H3\'s length.';
+    legend = `<span><i style="background:${slotOf('ibl')}"></i>IBL</span><span><i style="background:${slotOf('steinmetz')}"></i>Steinmetz 2019</span>`;
+  } else if (S.stage === 'refined') {
+    const g = new THREE.Color(isDark() ? '#55554f' : '#c9c7bf');
+    stageGroup.add(segLines(M.training, () => g, 0.45));
+    stageGroup.add(segLines(M.refined, (r) => rampColor(Math.abs(r[6]) / 300), 0.95));
+    note = 'Stage 2. Overlap: each track\'s histology was allowed to slide along itself to where the other labs\' model puts it (prior: its stated error). ' +
+      'Grey: published tracks; colored: refined, darker = moved further (up to 300 um). Retraining on these took held-out exact-layer accuracy from ' +
+      pct(r0.exact) + ' to ' + pct(rf.exact) + '.';
+    legend = '<span><i style="background:' + (isDark() ? '#55554f' : '#c9c7bf') + '"></i>published track</span><span><i style="background:' + rampColor(0.1).getStyle() + '"></i>moved little</span><span><i style="background:' + rampColor(1).getStyle() + '"></i>moved 300 um</span>';
+  } else if (S.stage === 'heldout') {
+    stageGroup.add(segLines(M.heldout, (r) => rampColor(r[6]), 0.95));
+    note = 'Stage 3. Leave one lab out: every shank was scored by a model that never saw its lab, against its raw histology. ' +
+      'Hippocampal contacts with the exact layer: ' + pct(rf.exact) + ' (within 20 um ' + pct(rf.tol1) + ', within 40 um ' + pct(rf.tol2) + '); median depth error ' +
+      fmt(rf.depth_median_um, 0) + ' um. Implied model error ' + fmt(rf.implied_model_error_um, 0) + ' um, against about 75 um for one histology track. ' +
+      (sm.pten_like ? 'Stretches like ours (crossing CA1\'s cell layer and the granule layer): median depth error ' + fmt(sm.pten_like.depth_median_abs_um, 0) +
+        ' um, ' + pct(sm.pten_like.depth_within_100um) + ' within 100 um. ' : '') +
+      (sm.placement_test ? 'Placed in 3D the way our recordings are (' + fmt(sm.placement_test.n_shanks) + ' held-out probes): depth ' +
+        fmt(sm.placement_test.along_track_median_abs_um, 0) + ' um median error, AP ' + fmt(sm.placement_test.ap_median_abs_um, 0) + ' um, ML ' +
+        fmt(sm.placement_test.ml_median_abs_um, 0) + ' um (AP and ML lean on where the probe was aimed). ' : '') +
+      'Steinmetz: ' + pct(rf.steinmetz_raw) + ' against its published coordinates, ' + pct(rf.steinmetz_after_offset) + ' after one ' +
+      (rf.steinmetz_offset_um > 0 ? '+' : '') + fmt(rf.steinmetz_offset_um, 0) + ' um frame offset. Darker = more contacts right.';
+    legend = '<span><i style="background:' + rampColor(0.2).getStyle() + '"></i>20% right</span><span><i style="background:' + rampColor(0.6).getStyle() + '"></i>60%</span><span><i style="background:' + rampColor(1).getStyle() + '"></i>100%</span>';
+  } else if (S.stage === 'pten') {
+    for (const p of M.pten) {
+      const pos = [], col = [];
+      p.pts.forEach((q, k) => {
+        pos.push(...toWorld(q[0], q[1], foldLr(q[2])));
+        const c = new THREE.Color(LAYER_COLOR[M.classes[p.layers[k]]] || '#888');
+        col.push(c.r, c.g, c.b);
+      });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      const full = p.quality !== 'partial';
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: full ? 0.045 : 0.03, vertexColors: true, sizeAttenuation: true,
+        transparent: !full, opacity: full ? 1 : 0.45 }));
+      pts.renderOrder = 6;
+      stageGroup.add(pts);
+      const lg = new THREE.BufferGeometry();
+      lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      const ln = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: isDark() ? 0xf0efec : 0x0b0b0b, transparent: true, opacity: full ? 0.5 : 0.2 }));
+      ln.renderOrder = 6;
+      stageGroup.add(ln);
+    }
+    const ap = M.pten.map((p) => p.ap).sort((a, b) => a - b), ml = M.pten.map((p) => p.ml).sort((a, b) => a - b);
+    const med = (v) => v.length ? v[Math.floor(v.length / 2)] : NaN;
+    const nFull = M.pten.filter((p) => p.quality !== 'partial').length;
+    note = 'Stage 4. ' + M.pten.length + ' PTEN-project control recordings placed by the frozen model (nothing from them trained it). ' +
+      'Each dot is a contact, colored by its layer at the placement. ' + nFull + ' read as a full CA1-to-dentate sequence that the placement agrees with; ' +
+      (M.pten.length - nFull) + ' read only partly (drawn faint). Median AP ' + fmt(med(ap), 2) + ' mm, ML ' + fmt(med(ml), 2) +
+      ' mm from bregma; depth and layers come from the physiology, AP and ML mostly from the craniotomy. The table below lists each placement.';
+    const used = [...new Set(M.pten.flatMap((p) => p.layers))].sort((a, b) => a - b);
+    legend = used.map((i) => `<span><i style="background:${LAYER_COLOR[M.classes[i]]}"></i>${M.class_names[i]}</span>`).join('');
+  } else {
+    note = 'Pick a stage to see how the placement model was built and tested, and where it puts our wild-type recordings.';
+  }
+  $('stageNote').textContent = note + (S.stage !== 'off' ? ' The heat map is dimmed while a stage is shown.' : '');
+  $('stageLegend').innerHTML = legend;
+}
+
+// open each plane through the right dorsal hippocampus (about bregma -2.5 mm, 1.5 mm lateral)
+const PLANE_DEFAULT = { coronal: 7900, sagittal: 7200, horizontal: 2300 };
+function setPlaneDefault() {
+  const g = D.grids[S.grid];
+  const ax = S.plane === 'coronal' ? 0 : S.plane === 'sagittal' ? 2 : 1;
+  const t = (PLANE_DEFAULT[S.plane] - g.origin[ax]) / (g.shape[ax] * g.res);
+  S.planePos = Math.min(1, Math.max(0, t));
+  $('planePos').value = S.planePos;
+}
+
+async function main() {
+  $('summary').textContent = 'Loading the pooled catalogue';
+  await decodeAll();
+  const T = D.totals;
+  $('summary').textContent = `${fmt(T.sites)} recording sites on ${fmt(T.insertions)} probe shanks in ${fmt(T.subjects)} animals from ${D.datasets.length} sources, ${fmt(T.sites_hpf)} of the sites in the hippocampal formation. Allen CCFv3, built ${D.made}.`;
+  dsList(); sourceTables();
+  seg('segGrid', 'grid', () => { setPlaneDefault(); update({ grid: true, volume: true }); });
+  setPlaneDefault();
+  seg('segMeasure', 'measure', () => { if (S.measure === 'sites' && S.covT1 < 2) S.covT1 = 5; if (S.measure !== 'sites' && S.covT1 > 4) S.covT1 = 0.5; update({ volume: true }); });
+  seg('segHeld', 'held', () => update({ tracks: true }));
+  if (M) {
+    $('modelCard').style.display = '';
+    seg('segStage', 'stage', () => update());
+    if (M.pten && M.pten.length) {
+      $('ptenCard').style.display = '';
+      const mnum = (m) => parseInt(String(m).replace(/\D/g, ''), 10) || 0;
+      $('ptenTable').innerHTML = '<tr><th class="l">Mouse</th><th class="l">Day</th><th class="l">Reading</th><th>AP</th><th>ML</th><th>Side</th><th>SD AP / ML / DV um</th><th>Granule layer at contact</th><th>Fissure / theta peak</th><th>Layers fit</th><th>Sextant um</th></tr>' +
+        M.pten.slice().sort((a, b) => mnum(a.mouse) - mnum(b.mouse) || String(a.condition).localeCompare(String(b.condition))).map((p) =>
+          `<tr><td>${p.mouse}</td><td class="l">${p.condition}</td><td class="l">${p.quality || ''}</td><td>${fmt(p.ap, 2)}</td><td>${fmt(p.ml, 2)}</td><td>${p.side}</td><td>${p.sd.join(' / ')}</td><td>${p.gcl == null ? '' : p.gcl}</td><td>${p.fissure == null ? '' : p.fissure} / ${p.theta_peak == null ? '' : p.theta_peak}</td><td>${pct(p.agree)}</td><td>${p.sextant_um == null ? '' : fmt(p.sextant_um, 0)}</td></tr>`).join('');
+    }
+  }
+  // precision: three independent named states, pressed = shown; one always stays on
+  const precBtns = $('segPrec').querySelectorAll('button');
+  const precSync = () => {
+    precBtns.forEach((b) => b.setAttribute('aria-pressed', String(!!S.prec[b.dataset.t])));
+    const on = D.tiers.filter((t) => S.prec[t]);
+    const n = (t) => D.datasets.reduce((a, d) => a + (S.on[d.key] && d.tiers[t] ? d.tiers[t].insertions_hpf : 0), 0);
+    $('precNote').textContent = 'Absolute: 100 µm or better, histology track aligned to physiology and checked (' + fmt(n('Absolute')) +
+      ' hippocampal shanks). Accurate: 100 to 200 µm, histology or atlas registration (' + fmt(n('Accurate')) +
+      '). About: over 200 µm, no histology, placed from physiology and stated implant targets (' + fmt(n('About')) + '). Showing ' + on.join(', ') + '.';
+  };
+  precBtns.forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.t;
+    if (S.prec[t] && D.tiers.filter((x) => S.prec[x]).length === 1) return;
+    S.prec[t] = !S.prec[t];
+    precSync();
+    update({ tracks: true });
+  }));
+  precSync();
+  // preset: the wake + Absolute model set (every Absolute shank here is from an awake, head-fixed session)
+  const isModel = () => S.prec.Absolute && !S.prec.Accurate && !S.prec.About && S.held === 'held' && S.st.awake && !S.st.asleep && !S.st.anesthetized &&
+    D.datasets.every((d) => S.on[d.key] || !d.tiers.Absolute);
+  const presetBtn = $('segPreset').querySelector('button');
+  const stBtns = $('segState').querySelectorAll('button');
+  const stateSync = () => {
+    stBtns.forEach((b) => b.setAttribute('aria-pressed', String(!!S.st[b.dataset.s])));
+    const sum = (pred) => D.datasets.reduce((a, d) => a + (S.on[d.key] && d.state ? Object.entries(d.state.hours).filter(([k]) => pred(k)).reduce((x, [, v]) => x + v, 0) : 0), 0);
+    const names = (s) => D.datasets.filter((d) => statesOf(d).has(s)).map((d) => d.name).join(', ') || 'none';
+    $('stateNote').textContent = 'Awake: ' + fmt(sum((k) => k.startsWith('awake')), 0) + ' shank-hours of LFP (task, passive, freely moving) in ' + names('awake') +
+      '. Asleep: ' + fmt(sum((k) => k === 'NREM'), 0) + ' h NREM and ' + fmt(sum((k) => k === 'REM'), 0) + ' h REM, scored by the lab, only in ' + names('asleep') +
+      '. Anesthetized: ' + names('anesthetized') + '. A source shows when it has any of the states pressed; awake sessions are not sleep-scored.';
+  };
+  stBtns.forEach((b) => b.addEventListener('click', () => {
+    const s = b.dataset.s;
+    if (S.st[s] && Object.values(S.st).filter(Boolean).length === 1) return;
+    S.st[s] = !S.st[s];
+    stateSync();
+    update({ tracks: true });
+  }));
+  stateSync();
+  const syncAll = () => {
+    precSync();
+    stateSync();
+    presetBtn.setAttribute('aria-pressed', String(isModel()));
+    $('segHeld').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.held)));
+  };
+  presetBtn.addEventListener('click', () => {
+    if (isModel()) { D.tiers.forEach((t) => { S.prec[t] = true; }); S.held = 'all'; S.st = { awake: true, asleep: true, anesthetized: true }; }
+    else {
+      S.st = { awake: true, asleep: false, anesthetized: false };
+      D.tiers.forEach((t) => { S.prec[t] = t === 'Absolute'; });
+      S.held = 'held';
+      D.datasets.forEach((d) => { if (d.tiers.Absolute) { S.on[d.key] = true; const c = $('ds_' + d.key); if (c) c.checked = true; } });
+    }
+    syncAll();
+    update({ tracks: true });
+  });
+  window.__precSync = syncAll;
+  seg('segFold', 'fold', () => update({ tracks: true }));
+  seg('segScale', 'scale', () => update({ volume: true }));
+  seg('segMesh', 'mesh', () => update());
+  seg('segTracks', 'tracks', () => update({ tracks: true }));
+  seg('segPlaneShow', 'planeShow', () => update());
+  seg('segPlane', 'plane', () => { setPlaneDefault(); update(); });
+  slider('sigmaMul', 'sigmaMul', (v) => fmt(v, 2) + '×', () => update());
+  slider('thr', 'thr', (v) => fmt(v, 2), () => update());
+  slider('opac', 'opac', (v) => fmt(v, 2), () => update());
+  slider('covT1', 'covT1', (v) => fmt(v, 2), () => { covUnits(); coverage(); });
+  slider('covT2', 'covT2', (v) => fmt(v, 2), () => { covUnits(); coverage(); });
+  $('planePos').addEventListener('input', (e) => { S.planePos = parseFloat(e.target.value); drawSlice(); });
+  const thm = document.querySelector('.theme');
+  thm.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    thm.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (b.dataset.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', b.dataset.theme);
+    dsList(); sourceTables(); update({ tracks: true });
+  }));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { dsList(); sourceTables(); update({ tracks: true }); });
+  buildMeshes();
+  const c = placeBox();
+  aimCamera(c);
+  update({ volume: true, tracks: true });
+  requestAnimationFrame(frame);
+}
+main();
+</script>
+</body>
+</html>

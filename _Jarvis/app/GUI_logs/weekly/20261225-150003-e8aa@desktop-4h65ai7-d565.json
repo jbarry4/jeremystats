@@ -1,0 +1,284 @@
+{
+ "id": "20261225-150003-e8aa",
+ "shard": "desktop-4h65ai7-d565",
+ "machine": "Bluebarry",
+ "who": "Maddie Massad",
+ "at": "2026-12-25T15:00:03-05:00",
+ "since": "2026-12-18T15:00:03-05:00",
+ "until": "2026-12-25T15:00:03-05:00",
+ "status": "printed",
+ "numbers": {
+  "versions": 5,
+  "commits": 15,
+  "lines_added": 40288,
+  "lines_removed": 349,
+  "files": 138,
+  "events_banked": 0,
+  "entries_banked": 0,
+  "bank_versions": 1,
+  "calls_people": 0,
+  "calls_models": 0,
+  "recordings_new": 0,
+  "procedures": 10,
+  "people": 2,
+  "bench_people": 1
+ },
+ "code": {
+  "commits": 15,
+  "authors": {
+   "maliajaff": 8,
+   "isabellapiatek": 3,
+   "TheShanri": 2,
+   "Rain Younger": 2
+  },
+  "areas": {
+   "elsewhere": {
+    "added": 34207,
+    "removed": 29,
+    "files": 88
+   },
+   "the interface": {
+    "added": 3015,
+    "removed": 251,
+    "files": 18
+   },
+   "the server": {
+    "added": 1761,
+    "removed": 54,
+    "files": 13
+   },
+   "the scripts": {
+    "added": 950,
+    "removed": 7,
+    "files": 13
+   },
+   "the notes and docs": {
+    "added": 249,
+    "removed": 0,
+    "files": 2
+   },
+   "the checks": {
+    "added": 106,
+    "removed": 8,
+    "files": 4
+   }
+  },
+  "files": 138,
+  "added": 40288,
+  "removed": 349,
+  "records_changed": 132,
+  "uncommitted": 123
+ },
+ "versions": [
+  {
+   "v": "2026.12.18.1",
+   "day": "2026-12-18",
+   "title": "Every activity line reaches the shared database"
+  },
+  {
+   "v": "2026.12.18.2",
+   "day": "2026-12-18",
+   "title": "Xplorefinder: one recording at a time, the even channels first, and video that plays the traces"
+  },
+  {
+   "v": "2026.12.18.3",
+   "day": "2026-12-18",
+   "title": "The Confluence: a pooled spike never loses which detector found it"
+  },
+  {
+   "v": "2026.12.25.1",
+   "day": "2026-12-25",
+   "title": "Christmas"
+  },
+  {
+   "v": "2026.12.25.2",
+   "day": "2026-12-25",
+   "title": "Yule and Hanukkah"
+  }
+ ],
+ "data": {
+  "bank": {
+   "entries": 0,
+   "events": {},
+   "versions": 1,
+   "by": {
+    "Isabella Piatek": 1
+   }
+  },
+  "calls": {
+   "people": {},
+   "models": {},
+   "labels": {},
+   "sets": 0,
+   "source": "every computer (cloud)"
+  },
+  "recordings": {},
+  "activity": {
+   "people": {
+    "Maddie Massad": 16
+   },
+   "areas": {
+    "link": 16
+   },
+   "actions": 16
+  },
+  "floss": {}
+ },
+ "bench": {
+  "events": [
+   {
+    "day": "2026-12-18",
+    "what": "Active avoidance",
+    "mouse": "1654",
+    "cage": "CC-30817-1",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-18",
+    "what": "Active avoidance",
+    "mouse": "1666",
+    "cage": "CC-30797-3",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-18",
+    "what": "Active avoidance",
+    "mouse": "1672",
+    "cage": "CC-31637-2",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-19",
+    "what": "Active avoidance #2",
+    "mouse": "1654",
+    "cage": "CC-30817-1",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-19",
+    "what": "Active avoidance #2",
+    "mouse": "1666",
+    "cage": "CC-30797-3",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-19",
+    "what": "Active avoidance #2",
+    "mouse": "1672",
+    "cage": "CC-31637-2",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-22",
+    "what": "Active avoidance",
+    "mouse": "1662",
+    "cage": "CC-30796-2",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-22",
+    "what": "Active avoidance",
+    "mouse": "1684",
+    "cage": "CC-31760-2",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-23",
+    "what": "Active avoidance #2",
+    "mouse": "1662",
+    "cage": "CC-30796-2",
+    "lead": "Angelina",
+    "sessions": ""
+   },
+   {
+    "day": "2026-12-23",
+    "what": "Active avoidance #2",
+    "mouse": "1684",
+    "cage": "CC-31760-2",
+    "lead": "Angelina",
+    "sessions": ""
+   }
+  ],
+  "colony": {
+   "alive": 82,
+   "roles": {
+    "Stock": 78,
+    "Mating": 4
+   }
+  },
+  "procedures": [
+   "Tail Snip #1",
+   "Inject",
+   "Active avoidance",
+   "Active avoidance #2",
+   "Headplate",
+   "H3 probe (L)",
+   "H3 probe (R)",
+   "H10 probe (L)",
+   "H10 probe (R)",
+   "H10 opto (L)",
+   "H10 opto (R)",
+   "Perfuse",
+   "Euthanize",
+   "Tail Snip #2",
+   "Hippocampus Sectioning",
+   "M2 Sectioning"
+  ],
+  "url": "https://docs.google.com/spreadsheets/d/1SDXG1GpRhkjq2aKri3n06nOuR8TGio9QuQsyN656ERo/edit#gid=1444923131",
+  "counts": {
+   "Active avoidance": 5,
+   "Active avoidance #2": 5
+  },
+  "leads": {
+   "Angelina": 10
+  }
+ },
+ "note": {
+  "headline": "A productive week: 5 versions of Jarvis shipped, 0 events banked, and 0 calls made by people.",
+  "summary": "Work went in on the code all week: 15 commits changed 40,637 lines across 138 files. The most recent changes: The Confluence: a pooled spike never loses which detector found it; Christmas; Yule and Hanukkah. The data grew alongside it, and every call in the curation sets is kept with who made it.",
+  "progress": [
+   "Every activity line reaches the shared database (v2026.12.18.1).",
+   "Xplorefinder: one recording at a time, the even channels first, and video that plays the traces (v2026.12.18.2).",
+   "The Confluence: a pooled spike never loses which detector found it (v2026.12.18.3).",
+   "Christmas (v2026.12.25.1).",
+   "Yule and Hanukkah (v2026.12.25.2)."
+  ],
+  "bench": [
+   "Active avoidance: 5 entries, on 5 mice, led by Angelina.",
+   "Active avoidance #2: 5 entries, on 5 mice, led by Angelina.",
+   "The colony stands at 82 live mice."
+  ],
+  "data": [
+   "0 new bank entries, and 1 new versions of entries already banked.",
+   "Calls in the curation sets: 0 by people and 0 by models, across 0 sets."
+  ],
+  "next": [],
+  "watch": []
+ },
+ "writer": "Jarvis",
+ "why_plain": "Hater of AI could not finish: Failed to authenticate: OAuth token revoked. Set CLAUDE_CODE_OAUTH_TOKEN to a new token from `claude setup-token`, or unset it and run `claude auth login`.",
+ "run": {
+  "model": "sonnet",
+  "turns": 1,
+  "cost_usd": 0,
+  "seconds": 1.9
+ },
+ "emailed": [
+  {
+   "at": "2026-12-25T15:01:22-05:00",
+   "list": "lab",
+   "n": 6,
+   "ok": true,
+   "error": null,
+   "by": "Maddie Massad"
+  }
+ ]
+}

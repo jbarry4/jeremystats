@@ -1,0 +1,8 @@
+{
+ "http_port": 8771,
+ "models": "\\\\netfiles03.uvm.edu\\bigdata_jbarry\\Jeremy3\\Sexton Localizer\\models",
+ "default_bundle": "L-plain-5fold",
+ "stream_bundle": "S-plain-fast",
+ "probe": {"name": "Cambridge H3", "n_channels": 64, "pitch_um": 20.0, "csc1_at_top": true, "bad_channels": []},
+ "allow_listed_mutants": false
+}

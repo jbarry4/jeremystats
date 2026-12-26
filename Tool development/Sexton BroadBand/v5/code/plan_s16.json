@@ -1,0 +1,5 @@
+[
+ {"name": "pti", "splits": ["allen", "f0", "f1"], "mix": 1.0, "frame": "physio", "omit": ["steinmetz"],
+  "tshift": ["ibl:90:26.25"]},
+ {"name": "xib", "splits": ["allen"], "mix": 1.0, "frame": "physio", "omit": ["steinmetz", "ibl"]}
+]

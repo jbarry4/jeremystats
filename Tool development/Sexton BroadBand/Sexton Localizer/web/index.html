@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sexton Localizer</title>
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header class="banner">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span class="name">SEXTON</span><span class="what">probe localizer</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="recordings" class="tab" aria-selected="true">Recordings</button>
+    <button role="tab" data-tab="recording" class="tab" id="tabRecording" hidden>Recording</button>
+    <button role="tab" data-tab="live" class="tab">Live</button>
+  </nav>
+  <div class="right">
+    <span class="chip" id="modelChip" title="The model bundle new localizations use">model</span>
+    <div class="seg" role="group" aria-label="Theme">
+      <button data-theme-set="dark" aria-pressed="true">Dark</button><button data-theme-set="light" aria-pressed="false">Light</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ======================================================================== Recordings -->
+<section id="view-recordings" class="view active">
+  <div class="cols">
+    <div class="card new">
+      <h2>Localize a recording</h2>
+      <div id="drop" class="drop" tabindex="0">
+        <p class="big">Drop a recording folder here</p>
+        <p class="sub">A folder of CSCn.ncs files, a Lucidify snapshot (.npz), a flat .dat/.bin file, or a Sexton shard folder</p>
+        <div class="row gap">
+          <button id="pickFolder" class="btn">Choose a folder</button>
+          <button id="pickFile" class="btn ghost">Choose a file</button>
+        </div>
+      </div>
+      <div class="row gap mt">
+        <input id="path" class="grow" type="text" placeholder="or paste a path, e.g. D:\PTEN\CTL\M2_CTL\..." spellcheck="false">
+        <button id="checkPath" class="btn ghost">Check</button>
+      </div>
+      <div id="inspect" class="inspect" hidden></div>
+      <div id="job" class="job" hidden></div>
+    </div>
+    <div class="card lib">
+      <div class="row between"><h2>Saved localizations</h2><input id="libSearch" type="search" placeholder="Search" spellcheck="false"></div>
+      <div id="library" class="library"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================== One recording -->
+<section id="view-recording" class="view">
+  <div class="rechead">
+    <div class="grow">
+      <h1 id="recName">-</h1>
+      <p id="recMeta" class="muted"></p>
+      <p id="recSentence" class="sentence"></p>
+    </div>
+    <div class="actions">
+      <select id="rereadSel" title="Read the same recording again with another model (the raw files are not read again)"></select>
+      <button id="reread" class="btn ghost">Read again with this model</button>
+      <a id="recCsv" class="btn ghost" href="#">Export calls (CSV)</a>
+      <button id="recRename" class="btn ghost">Rename</button>
+      <button id="recRemove" class="btn ghost danger">Remove from the list</button>
+    </div>
+  </div>
+  <div class="recbody">
+    <div class="panel figure">
+      <div class="figbar">
+        <span class="muted">Hover a contact to see its numbers. Sinks blue, sources red.</span>
+        <div class="seg" role="group" aria-label="Call shown">
+          <button data-callmode="path" aria-pressed="true">Anatomical order</button><button data-callmode="ds" aria-pressed="false" id="callDs" hidden>With dentate spikes</button><button data-callmode="argmax" aria-pressed="false">Each contact alone</button>
+        </div>
+      </div>
+      <div id="fig" class="fig"></div>
+      <div id="legend" class="legend"></div>
+      <div id="atlas" class="atlas"></div>
+    </div>
+    <aside class="panel why">
+      <h2>Why here</h2>
+      <div id="why"></div>
+      <h2 class="mt">Review</h2>
+      <div id="review"></div>
+    </aside>
+  </div>
+  <div id="rereadJob" class="job" hidden></div>
+  <div id="tip" class="tip" hidden></div>
+</section>
+
+<!-- ======================================================================== Live -->
+<section id="view-live" class="view">
+  <div class="livebar card">
+    <div class="row gap wrap">
+      <div class="seg" role="group" aria-label="Source">
+        <button data-src="replay" aria-pressed="true">Replay a recording</button><button data-src="rig" aria-pressed="false">Rig (Lucidify bridge)</button>
+      </div>
+      <input id="livePath" class="grow" type="text" spellcheck="false" placeholder="A recording to play as if it were arriving">
+      <button id="livePick" class="btn ghost">Choose</button>
+      <select id="liveBundle" title="Model for the live reading"></select>
+      <button id="liveStart" class="btn">Start</button>
+      <button id="liveStop" class="btn ghost danger" disabled>Stop</button>
+    </div>
+    <div class="row gap wrap mt">
+      <div class="seg" role="group" aria-label="Transport"><button data-play="play" aria-pressed="true">Playing</button><button data-play="pause" aria-pressed="false">Paused</button></div>
+      <div class="seg" role="group" aria-label="Speed">
+        <button data-speed="1" aria-pressed="true">1x</button><button data-speed="2" aria-pressed="false">2x</button><button data-speed="4" aria-pressed="false">4x</button><button data-speed="8" aria-pressed="false">8x</button><button data-speed="0" aria-pressed="false">As fast as possible</button>
+      </div>
+      <div class="seg" role="group" aria-label="Probe"><button data-mode="held" aria-pressed="true">Probe held still</button><button data-mode="moving" aria-pressed="false">Probe moving</button></div>
+      <input id="seek" type="range" min="0" max="1000" value="0" class="grow" aria-label="Position in the recording">
+      <span id="seekText" class="mono muted">0:00</span>
+    </div>
+    <p id="liveStatus" class="muted mt"></p>
+  </div>
+  <div class="liveboard">
+    <div class="panel">
+      <div class="row between"><h2>Signal, live</h2><span class="muted" id="rasterNote"></span></div>
+      <div class="rasters">
+        <div><div class="cap">LFP, every contact</div><canvas id="cvTraces"></canvas></div>
+        <div><div class="cap">CSD</div><canvas id="cvCsd"></canvas></div>
+        <div><div class="cap">Theta CSD (4-12 Hz)</div><canvas id="cvTheta"></canvas></div>
+        <div><div class="cap">Layers now</div><canvas id="cvLiveRail"></canvas></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Where the borders sit, as evidence arrives</h2>
+      <canvas id="cvTrack"></canvas>
+      <div id="liveBorders" class="borders"></div>
+      <div class="row gap wrap mt">
+        <input id="cpDepth" type="number" step="1" placeholder="Manipulator depth (um)">
+        <input id="cpNote" class="grow" type="text" placeholder="Note (optional)" spellcheck="false">
+        <button id="cpMark" class="btn ghost">Mark depth</button>
+        <button id="liveSave" class="btn">Save this localization</button>
+      </div>
+      <div id="liveNotes" class="notes"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="/web/plot.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

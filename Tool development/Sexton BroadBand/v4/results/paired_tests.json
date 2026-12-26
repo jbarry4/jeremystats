@@ -1,0 +1,88 @@
+{
+ "code": {
+  "v3/sexton/__init__.py": "761fd87ac409861ecb83649311b6185420edf4c87e85b074ca3cb827100ba955",
+  "v3/sexton/cfg.py": "529149d930e61f5a454b83697bde97b3fea60bf02f7432594a9f13014441f654",
+  "v3/sexton/data.py": "da57063e12d5deaebe3501a9436f398897e8eea8f56e477554b0ef317afc57a5",
+  "v3/sexton/decode.py": "c0f1426bb9dfe52fd83d71749c87cb1834b44818ec1e3a79fe4ddec2da11adcc",
+  "v3/sexton/guards.py": "c244ca0a866a2bccd34c3acb05cd8f1cc42bab2e8d2e863bc0afd252f32cc515",
+  "v3/sexton/labels.py": "1b1e1eee81b08a5bd27d9d3147ee8e239084403054eb393e58953804bd7858f8",
+  "v4/ablate.py": "7fa7bac606139ce658796acaaadf9ca3cba73d755f344050bbf43229604f91f8",
+  "v4/align.py": "aca0400391eb5bc5021f8a6559e9db02d0852919c9832334fbc6e112cf73cc40",
+  "v4/audit.py": "87f5d92d5e65325515f27cd7f9ea5bdd3dd6d7b48d3e2d4319a6f3512dd1387c",
+  "v4/audit_view.py": "ee5a6e4282973ea99987028599a0712aa168f21dd643162ae33dc8665f4f38d8",
+  "v4/augment.py": "7019bf16fc88ae633d24342086b828fdeaa2eddad83f94e4b02d0415ce784340",
+  "v4/case.py": "9ee255a36ac983d4e708c8945f3113fca5c529d457396030d8ab0957d4653522",
+  "v4/check_views.py": "4cd4df6be7e848f08fa1e86dc978c9bf515c1695c2c6d7ce1e03f0d3a7f26647",
+  "v4/choose.py": "a49fa49ab1d29149de400857432c4a88535c9055da2e04d7fb16a5688ad153cd",
+  "v4/cohort.py": "ee8ae19b8468b4b20ba88dc3f2f9677f33997d113cad1e143b1b596e4ed95793",
+  "v4/collect.py": "592e6dd76289ae89e0cedefd1a29a6917210dde201f566f1c193f782d54b283c",
+  "v4/compare.py": "310f03ae04c8b91292621d4f263e81c803566dd1b09ae6a4278d7b1ef2f6c49e",
+  "v4/coverage.py": "642820019be77880b9c852b73e6f6bdae207a5c18d11b3f2e67fb5ee52afdfc6",
+  "v4/decision.py": "272ae6f39899e2df681776ccae422d87de58b25921373606790520ba306a6c7c",
+  "v4/engine.py": "c23b73c521814df567d1f03222fcbadc27741c6eaafbd038fa575c7867334754",
+  "v4/expand.py": "132ec293b8177e195b9c6493170943bfd2576b8b9bf0974968497fb334d6116a",
+  "v4/features.py": "cd73effa71d3c377b4dfcde9555025fa11250e34da9af5eb9b7aa33374ff7ad0",
+  "v4/inventory.py": "dde01378f8a3ba8996410888896b6fbd5d0d78baa7682d81eb5aaeae2406375d",
+  "v4/io4.py": "1009f0b397f74b3ef69b101fd7a547d15be87e1b1fbe09e82a506dffc1b64f01",
+  "v4/job.sh": "5e8fad1cb59812b706a201304f3bf280f1a1ced3f76eef684d6bd868b4b07fb9",
+  "v4/localize.py": "372658259b953490ba71e52179242ef38ff55f2c920fa85fdd3bb41dcfd10e66",
+  "v4/network.py": "64df9a2f633292e73e0ac4226c20187f49b2250ee78037d3e0671614e263f88b",
+  "v4/paired.py": "3d82725b7590690d15eb8ba923e0ebee20053065d9bf7fb22aeaa797bd67b9ad",
+  "v4/physiology.py": "1db88ef6b09ebfb222c38f673eed989ba133854046dcf66f228b5c295eb67239",
+  "v4/policy.py": "62c505b1699f3c5a8db0462807de6cc5b674b174d5e56f46c42e4c8309bd178c",
+  "v4/prepare.py": "4d5bee7c0f6ae16aaaeeaf21f36f47107d6679f7eb8c2c50dd2375ccdd0fb661",
+  "v4/reading.py": "ce01989d749162b8cb10a38654058302b26a19c459757fe05d72f4c211f578fd",
+  "v4/render.py": "84d0538c731a92bc38327502425c63dd8b84e365d1d2792811daa1ced04e2562",
+  "v4/ripple.py": "5c95595d4e7e45c13af843defb084253167ed3e7c23f06096ce1a6ed5db7f5bd",
+  "v4/score.py": "3cff18670d773993b7b347122906ef76f970329e397aa0ef7804f93d3d0a4e95",
+  "v4/span.py": "b33d5cc9596ab3e7e8a9f65fb2d297d743abe3823f41f914e9440bde2c2f4eb2",
+  "v4/stage.py": "cfde12f9dc14b7857152428992a2ff4a81736907ff8cb220f3b6624f64499258",
+  "v4/studio.py": "a989514ec792fabcfe44eb0cb992c8132d51ac733ee0ee325611196c6fdab56b",
+  "v4/test_core.py": "96fbd0f247cf53c751596ab88037b9560c9e11511ee680f8180f508f303a30e8",
+  "v4/test_studio.py": "623fee2179a30b2963f8520fac0d8a316920cb577cf7a4dfad2d4854a802ddb2",
+  "v4/train.py": "88ed8ef8ef7dd85ed32feca21f6a5367b8db08d811de19885d7aaf6ef1d9e3bf",
+  "v4/wide.py": "d954998e2aa907a50ebd14527c78adca82a676ffe8c4eda5348eaf0d29e658b9"
+ },
+ "inputs": {
+  "report_calibrated_details.json": "dbe12a254fa16e468b5ef42ef5ad273c273c502b5432a89187fa55e89aac6d68",
+  "report_details.json": "7321694f44bbd0c4d9ee9d01c7fed775b5fd9ea7e8fac6a6cf4d44eeae6a9f66"
+ },
+ "results": {
+  "report_calibrated_details.json": {
+   "allen": {
+    "cell_recall": 0.22534774652253478,
+    "within1": 0.05286947130528695
+   },
+   "full": {
+    "cell_recall": 0.00000999990000099999,
+    "within1": 0.00000999990000099999
+   },
+   "ibl": {
+    "cell_recall": 0.00000999990000099999,
+    "within1": 0.00000999990000099999
+   },
+   "lfp": {
+    "cell_recall": 0.00000999990000099999,
+    "within1": 0.9146208537914621
+   }
+  },
+  "report_details.json": {
+   "allen": {
+    "cell_recall": 0.5834741652583474,
+    "within1": 0.05877941220587794
+   },
+   "full": {
+    "cell_recall": 0.00000999990000099999,
+    "within1": 0.00000999990000099999
+   },
+   "ibl": {
+    "cell_recall": 0.00000999990000099999,
+    "within1": 0.00000999990000099999
+   },
+   "lfp": {
+    "cell_recall": 0.00000999990000099999,
+    "within1": 0.06930930690693093
+   }
+  }
+ }
+}

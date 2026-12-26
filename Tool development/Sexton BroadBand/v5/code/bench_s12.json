@@ -1,0 +1,36 @@
+[
+ [
+  "--label",
+  "pnc150o",
+  "--arms",
+  "pnc150",
+  "--splits",
+  "f0",
+  "f1",
+  "ibl",
+  "allen",
+  "--tgain",
+  "0",
+  "--tmode",
+  "order",
+  "--frame",
+  "physio"
+ ],
+ [
+  "--label",
+  "pnc100o",
+  "--arms",
+  "pnc100",
+  "--splits",
+  "f0",
+  "f1",
+  "ibl",
+  "allen",
+  "--tgain",
+  "0",
+  "--tmode",
+  "order",
+  "--frame",
+  "physio"
+ ]
+]

@@ -1,0 +1,73 @@
+{
+ "Sink size (either blade)": {
+  "p05": [
+   "m13"
+  ],
+  "p10": [
+   "m13"
+  ],
+  "group": "IED\u2212 smaller, upper blade P 0.037, lower P 0.033"
+ },
+ "Balance (upper share)": {
+  "p05": [
+   "m33",
+   "m13",
+   "m3"
+  ],
+  "p10": [
+   "m8",
+   "m33",
+   "m13",
+   "m3",
+   "m5"
+  ],
+  "group": "IED+ toward the lower blade P 0.011"
+ },
+ "Fast power for its sink": {
+  "p05": [
+   "m8",
+   "m1",
+   "m13",
+   "m28",
+   "m7",
+   "m3",
+   "m5",
+   "m34"
+  ],
+  "p10": [
+   "m8",
+   "m1",
+   "m13",
+   "m28",
+   "m7",
+   "m3",
+   "m5",
+   "m34"
+  ],
+  "group": "PTEN farther than controls P 0.0002"
+ },
+ "Units recruited": {
+  "p05": [],
+  "p10": [],
+  "group": "PTEN more than controls P 0.017"
+ },
+ "All four together": {
+  "p05": [
+   "m13",
+   "m28",
+   "m7",
+   "m3"
+  ],
+  "p10": [
+   "m8",
+   "m33",
+   "m13",
+   "m28",
+   "m7",
+   "m3",
+   "m5",
+   "m34"
+  ],
+  "group": "PTEN farther than controls P 0.0002"
+ }
+}

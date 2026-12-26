@@ -1,0 +1,54 @@
+[
+ {
+  "name": "pfl15",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "seeds": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "flip": 0.15
+ },
+ {
+  "name": "pfl15",
+  "splits": [
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "flip": 0.15
+ }
+]

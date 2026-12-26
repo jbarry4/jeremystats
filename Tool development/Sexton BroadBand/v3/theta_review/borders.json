@@ -1,0 +1,590 @@
+{
+ "shuman_000638__TS91-1_shank3": {
+  "source": "shuman_000638",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 268.75,
+    "fissure": 741.75,
+    "gcl_top": 935.25,
+    "hilus_centre": 1204.0
+   },
+   "strata": {
+    "sp_centre": 21.5,
+    "fissure": 698.75,
+    "gcl_top": 935.25,
+    "hilus_centre": 1182.5
+   },
+   "sexton_anchors": {
+    "sp_centre": 258.0,
+    "fissure": 720.25,
+    "gcl_top": 849.25,
+    "hilus_centre": 1193.25
+   },
+   "sexton_plain": {
+    "sp_centre": 258.0,
+    "fissure": 720.25,
+    "gcl_top": 870.75,
+    "hilus_centre": 1193.25
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -247.2,
+    "fissure": -43.0,
+    "gcl_top": 0.0,
+    "hilus_centre": -21.5
+   },
+   "sexton_anchors": {
+    "sp_centre": -10.8,
+    "fissure": -21.5,
+    "gcl_top": -86.0,
+    "hilus_centre": -10.8
+   },
+   "sexton_plain": {
+    "sp_centre": -10.8,
+    "fissure": -21.5,
+    "gcl_top": -64.5,
+    "hilus_centre": -10.8
+   }
+  }
+ },
+ "shuman_000638__TS118-0_shank3": {
+  "source": "shuman_000638",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 172.0,
+    "fissure": 698.75,
+    "gcl_top": 870.75,
+    "hilus_centre": 1021.25
+   },
+   "strata": {
+    "sp_centre": 10.75,
+    "fissure": null,
+    "gcl_top": 892.25,
+    "hilus_centre": 1042.75
+   },
+   "sexton_anchors": {
+    "sp_centre": 215.0,
+    "fissure": 698.75,
+    "gcl_top": 870.75,
+    "hilus_centre": 1128.75
+   },
+   "sexton_plain": {
+    "sp_centre": 215.0,
+    "fissure": 698.75,
+    "gcl_top": 849.25,
+    "hilus_centre": 1139.5
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -161.2,
+    "fissure": null,
+    "gcl_top": 21.5,
+    "hilus_centre": 21.5
+   },
+   "sexton_anchors": {
+    "sp_centre": 43.0,
+    "fissure": 0.0,
+    "gcl_top": 0.0,
+    "hilus_centre": 107.5
+   },
+   "sexton_plain": {
+    "sp_centre": 43.0,
+    "fissure": 0.0,
+    "gcl_top": -21.5,
+    "hilus_centre": 118.2
+   }
+  }
+ },
+ "shuman_000638__TS115-2_shank3": {
+  "source": "shuman_000638",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 258.0,
+    "fissure": 698.75,
+    "gcl_top": 827.75,
+    "hilus_centre": 1161.0
+   },
+   "strata": {
+    "sp_centre": 21.5,
+    "fissure": 677.25,
+    "gcl_top": 849.25,
+    "hilus_centre": 924.5
+   },
+   "sexton_anchors": {
+    "sp_centre": 215.0,
+    "fissure": 698.75,
+    "gcl_top": 870.75,
+    "hilus_centre": 1161.0
+   },
+   "sexton_plain": {
+    "sp_centre": 204.25,
+    "fissure": 698.75,
+    "gcl_top": 870.75,
+    "hilus_centre": 1161.0
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -236.5,
+    "fissure": -21.5,
+    "gcl_top": 21.5,
+    "hilus_centre": -236.5
+   },
+   "sexton_anchors": {
+    "sp_centre": -43.0,
+    "fissure": 0.0,
+    "gcl_top": 43.0,
+    "hilus_centre": 0.0
+   },
+   "sexton_plain": {
+    "sp_centre": -53.8,
+    "fissure": 0.0,
+    "gcl_top": 43.0,
+    "hilus_centre": 0.0
+   }
+  }
+ },
+ "aeryjones2021_000165__Honeybee05_HomeCage_shank1": {
+  "source": "aeryjones2021_000165",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 725.0,
+    "fissure": 1225.0,
+    "gcl_top": 1325.0,
+    "hilus_centre": 1450.0
+   },
+   "strata": {
+    "sp_centre": 325.0,
+    "fissure": 625.0,
+    "gcl_top": 875.0,
+    "hilus_centre": 1125.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 750.0,
+    "fissure": 1175.0,
+    "gcl_top": 1275.0,
+    "hilus_centre": 1550.0
+   },
+   "sexton_plain": {
+    "sp_centre": 750.0,
+    "fissure": 1225.0,
+    "gcl_top": 1325.0,
+    "hilus_centre": 1550.0
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -400.0,
+    "fissure": -600.0,
+    "gcl_top": -450.0,
+    "hilus_centre": -325.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 25.0,
+    "fissure": -50.0,
+    "gcl_top": -50.0,
+    "hilus_centre": 100.0
+   },
+   "sexton_plain": {
+    "sp_centre": 25.0,
+    "fissure": 0.0,
+    "gcl_top": 0.0,
+    "hilus_centre": 100.0
+   }
+  }
+ },
+ "aeryjones2021_000165__Cricket03_HomeCage_shank1": {
+  "source": "aeryjones2021_000165",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 800.0,
+    "fissure": 1325.0,
+    "gcl_top": 1425.0,
+    "hilus_centre": 1550.0
+   },
+   "strata": {
+    "sp_centre": 600.0,
+    "fissure": 1225.0,
+    "gcl_top": 1425.0,
+    "hilus_centre": 1525.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 800.0,
+    "fissure": 1225.0,
+    "gcl_top": 1375.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": 775.0,
+    "fissure": 1275.0,
+    "gcl_top": 1375.0,
+    "hilus_centre": null
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -200.0,
+    "fissure": -100.0,
+    "gcl_top": 0.0,
+    "hilus_centre": -25.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 0.0,
+    "fissure": -100.0,
+    "gcl_top": -50.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": -25.0,
+    "fissure": -50.0,
+    "gcl_top": -50.0,
+    "hilus_centre": null
+   }
+  }
+ },
+ "aeryjones2021_000165__Grasshopper05_HomeCage_shank1": {
+  "source": "aeryjones2021_000165",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 650.0,
+    "fissure": 1175.0,
+    "gcl_top": 1275.0,
+    "hilus_centre": 1400.0
+   },
+   "strata": {
+    "sp_centre": 450.0,
+    "fissure": 1125.0,
+    "gcl_top": null,
+    "hilus_centre": null
+   },
+   "sexton_anchors": {
+    "sp_centre": 650.0,
+    "fissure": 1075.0,
+    "gcl_top": 1275.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": 650.0,
+    "fissure": 1125.0,
+    "gcl_top": 1275.0,
+    "hilus_centre": null
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -200.0,
+    "fissure": -50.0,
+    "gcl_top": null,
+    "hilus_centre": null
+   },
+   "sexton_anchors": {
+    "sp_centre": 0.0,
+    "fissure": -100.0,
+    "gcl_top": 0.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": 0.0,
+    "fissure": -50.0,
+    "gcl_top": 0.0,
+    "hilus_centre": null
+   }
+  }
+ },
+ "allen_vc_raw__760345702_810753199": {
+  "source": "allen_vc_raw",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 680.0,
+    "fissure": 1150.0,
+    "gcl_top": 1410.0,
+    "hilus_centre": 1600.0
+   },
+   "strata": {
+    "sp_centre": 260.0,
+    "fissure": 630.0,
+    "gcl_top": 710.0,
+    "hilus_centre": 900.0
+   },
+   "sexton_anchors": {
+    "sp_centre": null,
+    "fissure": 610.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": 1344.0
+   },
+   "sexton_plain": {
+    "sp_centre": 510.0,
+    "fissure": 950.0,
+    "gcl_top": 1170.0,
+    "hilus_centre": 1350.0
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -420.0,
+    "fissure": -520.0,
+    "gcl_top": -700.0,
+    "hilus_centre": -700.0
+   },
+   "sexton_anchors": {
+    "sp_centre": null,
+    "fissure": -540.0,
+    "gcl_top": -220.0,
+    "hilus_centre": -256.0
+   },
+   "sexton_plain": {
+    "sp_centre": -170.0,
+    "fissure": -200.0,
+    "gcl_top": -240.0,
+    "hilus_centre": -250.0
+   }
+  }
+ },
+ "allen_vc_raw__789848216_805002029": {
+  "source": "allen_vc_raw",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 720.0,
+    "fissure": 1330.0,
+    "gcl_top": 1630.0,
+    "hilus_centre": 1870.0
+   },
+   "strata": {
+    "sp_centre": 420.0,
+    "fissure": 510.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": 1670.0
+   },
+   "sexton_anchors": {
+    "sp_centre": null,
+    "fissure": 710.0,
+    "gcl_top": 1210.0,
+    "hilus_centre": 1640.0
+   },
+   "sexton_plain": {
+    "sp_centre": 710.0,
+    "fissure": 1230.0,
+    "gcl_top": 1530.0,
+    "hilus_centre": 1660.0
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -300.0,
+    "fissure": -820.0,
+    "gcl_top": -440.0,
+    "hilus_centre": -200.0
+   },
+   "sexton_anchors": {
+    "sp_centre": null,
+    "fissure": -620.0,
+    "gcl_top": -420.0,
+    "hilus_centre": -230.0
+   },
+   "sexton_plain": {
+    "sp_centre": -10.0,
+    "fissure": -100.0,
+    "gcl_top": -100.0,
+    "hilus_centre": -210.0
+   }
+  }
+ },
+ "allen_vc_raw__761418226_768908582": {
+  "source": "allen_vc_raw",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 610.0,
+    "fissure": 1030.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": 1310.0
+   },
+   "strata": {
+    "sp_centre": 320.0,
+    "fissure": 490.0,
+    "gcl_top": 890.0,
+    "hilus_centre": 1050.0
+   },
+   "sexton_anchors": {
+    "sp_centre": null,
+    "fissure": 790.0,
+    "gcl_top": 1290.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": 700.0,
+    "fissure": 1070.0,
+    "gcl_top": 1250.0,
+    "hilus_centre": null
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -290.0,
+    "fissure": -540.0,
+    "gcl_top": -300.0,
+    "hilus_centre": -260.0
+   },
+   "sexton_anchors": {
+    "sp_centre": null,
+    "fissure": -240.0,
+    "gcl_top": 100.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": 90.0,
+    "fissure": 40.0,
+    "gcl_top": 60.0,
+    "hilus_centre": null
+   }
+  }
+ },
+ "ibl__0851db85-2889-4070-ac18-a40e8ebd96ba": {
+  "source": "ibl",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 610.0,
+    "fissure": 1130.0,
+    "gcl_top": 1310.0,
+    "hilus_centre": 1420.0
+   },
+   "strata": {
+    "sp_centre": 240.0,
+    "fissure": 530.0,
+    "gcl_top": 850.0,
+    "hilus_centre": 950.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 580.0,
+    "fissure": 1010.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": 590.0,
+    "fissure": 1050.0,
+    "gcl_top": 1250.0,
+    "hilus_centre": null
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -370.0,
+    "fissure": -600.0,
+    "gcl_top": -460.0,
+    "hilus_centre": -470.0
+   },
+   "sexton_anchors": {
+    "sp_centre": -30.0,
+    "fissure": -120.0,
+    "gcl_top": -120.0,
+    "hilus_centre": null
+   },
+   "sexton_plain": {
+    "sp_centre": -20.0,
+    "fissure": -80.0,
+    "gcl_top": -60.0,
+    "hilus_centre": null
+   }
+  }
+ },
+ "ibl__69f42a9c-095d-4a25-bca8-61a9869871d3": {
+  "source": "ibl",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 550.0,
+    "fissure": 910.0,
+    "gcl_top": 1110.0,
+    "hilus_centre": 1240.0
+   },
+   "strata": {
+    "sp_centre": 220.0,
+    "fissure": 350.0,
+    "gcl_top": 610.0,
+    "hilus_centre": 840.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 610.0,
+    "fissure": 990.0,
+    "gcl_top": 1170.0,
+    "hilus_centre": 1285.0
+   },
+   "sexton_plain": {
+    "sp_centre": 610.0,
+    "fissure": 970.0,
+    "gcl_top": 1150.0,
+    "hilus_centre": 1290.0
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -330.0,
+    "fissure": -560.0,
+    "gcl_top": -500.0,
+    "hilus_centre": -400.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 60.0,
+    "fissure": 80.0,
+    "gcl_top": 60.0,
+    "hilus_centre": 45.0
+   },
+   "sexton_plain": {
+    "sp_centre": 60.0,
+    "fissure": 60.0,
+    "gcl_top": 40.0,
+    "hilus_centre": 50.0
+   }
+  }
+ },
+ "ibl__f9d8aacd-b2a0-49f2-bd71-c2f5aadcfdd1": {
+  "source": "ibl",
+  "borders_um": {
+   "lab": {
+    "sp_centre": 630.0,
+    "fissure": 1030.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": 1300.0
+   },
+   "strata": {
+    "sp_centre": 480.0,
+    "fissure": 990.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": 1300.0
+   },
+   "sexton_anchors": {
+    "sp_centre": 550.0,
+    "fissure": 970.0,
+    "gcl_top": 1170.0,
+    "hilus_centre": 1300.0
+   },
+   "sexton_plain": {
+    "sp_centre": 550.0,
+    "fissure": 990.0,
+    "gcl_top": 1190.0,
+    "hilus_centre": 1300.0
+   }
+  },
+  "offset_from_lab_um": {
+   "strata": {
+    "sp_centre": -150.0,
+    "fissure": -40.0,
+    "gcl_top": 0.0,
+    "hilus_centre": 0.0
+   },
+   "sexton_anchors": {
+    "sp_centre": -80.0,
+    "fissure": -60.0,
+    "gcl_top": -20.0,
+    "hilus_centre": 0.0
+   },
+   "sexton_plain": {
+    "sp_centre": -80.0,
+    "fissure": -40.0,
+    "gcl_top": 0.0,
+    "hilus_centre": 0.0
+   }
+  }
+ }
+}

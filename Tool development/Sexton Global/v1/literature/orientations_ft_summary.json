@@ -1,0 +1,229 @@
+{
+ "articles_with_angles": 474,
+ "angle_mentions_by_5deg_articles": {
+  "0": 27,
+  "5": 30,
+  "10": 75,
+  "15": 69,
+  "20": 57,
+  "25": 31,
+  "30": 94,
+  "35": 23,
+  "40": 30,
+  "45": 83,
+  "50": 10,
+  "55": 14,
+  "60": 24,
+  "65": 6,
+  "70": 3,
+  "75": 3,
+  "80": 5,
+  "85": 4,
+  "90": 31
+ },
+ "by_region_group": {
+  "hippocampus": {
+   "10": 7,
+   "15": 4,
+   "20": 3,
+   "30": 5,
+   "35": 1,
+   "45": 3,
+   "50": 1,
+   "65": 1,
+   "70": 1,
+   "75": 2
+  },
+  "visual_cortex": {
+   "5": 2,
+   "15": 3,
+   "30": 5,
+   "35": 3,
+   "40": 3,
+   "45": 2,
+   "55": 4,
+   "60": 2,
+   "65": 1,
+   "90": 1
+  },
+  "hippocampus_ca1": {
+   "0": 2,
+   "10": 4,
+   "15": 2,
+   "20": 4,
+   "25": 1,
+   "30": 2,
+   "35": 1,
+   "45": 3,
+   "50": 1,
+   "55": 1,
+   "75": 1,
+   "90": 2
+  },
+  "somatosensory_cortex": {
+   "20": 3,
+   "30": 9,
+   "35": 3,
+   "40": 4,
+   "45": 1,
+   "55": 1,
+   "90": 1
+  },
+  "cortical_layers": {
+   "0": 1,
+   "5": 4,
+   "10": 1,
+   "15": 1,
+   "20": 2,
+   "25": 1,
+   "30": 4,
+   "35": 2,
+   "55": 2
+  },
+  "entorhinal_cortex": {
+   "0": 2,
+   "10": 7,
+   "15": 1,
+   "20": 3,
+   "25": 1,
+   "45": 2,
+   "90": 2
+  },
+  "prefrontal_cortex": {
+   "0": 1,
+   "5": 2,
+   "10": 7,
+   "15": 2,
+   "20": 1,
+   "40": 1,
+   "70": 1,
+   "85": 1
+  },
+  "cerebellar_cortex": {
+   "5": 1,
+   "10": 2,
+   "25": 1,
+   "30": 2,
+   "40": 1,
+   "45": 3,
+   "55": 2,
+   "90": 3
+  },
+  "auditory_cortex": {
+   "0": 1,
+   "10": 2,
+   "15": 3,
+   "20": 1,
+   "30": 3,
+   "35": 2,
+   "45": 1
+  },
+  "dorsal_striatum": {
+   "10": 1,
+   "15": 2,
+   "20": 2,
+   "30": 1,
+   "45": 2
+  },
+  "motor_cortex": {
+   "10": 1,
+   "15": 3,
+   "25": 2,
+   "30": 1,
+   "40": 1
+  },
+  "amygdala_central_medial": {
+   "10": 2,
+   "30": 2,
+   "55": 2
+  },
+  "thalamus": {
+   "15": 1,
+   "25": 1,
+   "30": 1,
+   "45": 1,
+   "60": 1
+  },
+  "medulla": {
+   "15": 1,
+   "45": 3
+  },
+  "somatosensory_thalamus": {
+   "10": 1,
+   "30": 2,
+   "45": 1
+  },
+  "pag": {
+   "5": 1,
+   "10": 1
+  },
+  "hippocampus_ca3_ca2": {
+   "30": 2
+  },
+  "retrosplenial_cortex": {
+   "20": 1,
+   "25": 1
+  },
+  "subiculum": {
+   "45": 1,
+   "90": 1
+  },
+  "parietal_cortex": {
+   "10": 1,
+   "20": 1
+  },
+  "olfactory_bulb": {
+   "45": 1
+  },
+  "snr": {
+   "30": 1
+  },
+  "inferior_colliculus": {
+   "40": 1
+  },
+  "auditory_thalamus": {
+   "40": 1
+  },
+  "white_matter": {
+   "15": 1
+  },
+  "midline_intralaminar_thalamus": {
+   "30": 1
+  },
+  "orbitofrontal_cortex": {
+   "5": 1
+  },
+  "lgn": {
+   "15": 1
+  },
+  "nucleus_accumbens": {
+   "15": 1
+  },
+  "superior_colliculus": {
+   "35": 1
+  },
+  "perirhinal_ectorhinal": {
+   "10": 1
+  }
+ },
+ "plane_words": {
+  "vertical": 197,
+  "lateral": 156,
+  "posterior": 98,
+  "medial": 83,
+  "anterior": 83,
+  "perpendicular": 76,
+  "sagittal": 72,
+  "coronal": 69,
+  "horizontal": 59,
+  "laterally": 31,
+  "mediolateral": 23,
+  "from the midline": 13,
+  "anteriorly": 9,
+  "posteriorly": 7,
+  "medio-lateral": 6,
+  "rostro-caudal": 4,
+  "medially": 2,
+  "rostrocaudal": 2
+ }
+}

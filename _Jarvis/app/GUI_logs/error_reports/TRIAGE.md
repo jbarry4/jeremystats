@@ -42,6 +42,38 @@ does not show up in it.
   prints around a fault. The 10-20 Root Canal bug showed up there, not in
   the traceback.
 
+## Pass 61: 2026-12-26 (morning, scheduled), 12-25 08:50 to 12-26 08:50
+
+Covered: no new fault in the reports. Bluebarry has no 12-23 to 12-25 report and no error shard since 12-18, and nothing listens on 87xx. Its 12-25 activity shard has 18 lines: the 3 and 10 that pass 60 explained, and 5 new `link.scope` lines from 17:20:42Z to 17:23:56Z (12:20 to 12:23 -05:00). Those 5 have no recording open and were written just before the Yule and Hanukkah commit (12:24:25), so they look like page checks. `git fetch` brought nothing: `origin/master` is `03f8e9b9`, which is HEAD. The commits since pass 60 bring no report, shard or other `GUI_logs` file from another machine. The cloud (read only, from `2026-12-21T22:14:06Z` on `updated_at`) had 0 `errors` rows and 0 `activity` rows, and the newest `machines.last_seen` is still 12-21 22:23:38Z. C: has 469 GB free.
+
+| Day | Machine | Real faults | Verdict |
+|---|---|---|---|
+| 12-25 | Bluebarry | 0 | No report yet. 18 activity lines, none with a recording open. The weekly email's writer failed (item 1), which the error log does not record |
+| 12-22 to 12-26 | cloud (all machines) | 0 `errors` rows | 0 `activity` rows |
+
+1. **Open, needs the user: the lab's Claude key for Hater of AI (Floss) is refused, and has been since 11-20.** Friday's weekly report (`GUI_logs/weekly/20261225-150003-e8aa@...json`) was printed and emailed to the 6 people on the lab list at 15:01:22. Its note was written by Jarvis's plain fallback, because the Claude run ended after 1.9 s with "Failed to authenticate: OAuth token revoked". Every printout from 11-20 to 12-25 (10 of them) carries that error. The last note Hater of AI wrote was 11-13. The report still goes out, so nothing in the error log shows this, and no earlier pass recorded it.
+   - Floss tickets take their key from the same place (`backend/floss_key.py`, `here()`), so a ticket run on Bluebarry should fail the same way. This pass did not run one.
+   - No code can fix this. Somebody signed in as the lab account has to make a new token with `claude setup-token`, then run `python tools/floss_setup.py KEYFILE --pin PIN` on a computer with the cloud sync. That replaces the shared copy and that computer's own copy. Other computers that already typed the PIN keep the old key until they fetch the new one.
+   - Not a fault: the 12-18 and 12-25 printouts have no `checks` section. The colony report became its own email in `2026.12.14.1`.
+
+The only app code that changed since pass 60 is `2026.12.25.2` (Yule and Hanukkah: `yule.js`, `hanukkah.js`, `christmas.js`'s classes renamed to `xc-`, `core.js`, `lite.js`, `app.css`, `index.html`, three harness pages) and a new command-line tool, `tools/merge_helper.py`. This pass read the scripts and the tool, but not the `app.css` change, and saw no fault. The `lite` (59) and `vaccskin` (73) harnesses pass with 0 failures. So do `tools/check_activity_push_cursor.py` (7 passed, 0 failed), `tools/test_dayreport.py` ("All good") and `tools/check_save_counts_flags.py` (PASSED). `node --check` is clean on the five scripts. `merge_helper.py` was not run. This pass changed no code.
+
+The harness run wrote 10 unflagged lines to Bluebarry's 12-26 activity shard (13:48:47Z to 13:50:27Z, 8 `link.scope` and 2 `trail.sealed`) and rewrote `prefs/workbench@desktop-4h65ai7-d565.json` at 08:50:29 -05:00. The 12-26 report will count the 8 `link.scope` lines as actions. They are not a person.
+
+Builds: no new report, so as pass 58 listed them. The tree here is `2026.12.25.2 03f8e9b9`.
+
+Next pass: Bluebarry's 12-23 to 12-26 reports, if Jarvis starts and backfills them. The rest is as pass 58 left it: Isabella's 12-20 and 12-21 reports (`-c6a7`), Blackbarry's 12-17 and later, Jeremy's `a9a8`, then `git fetch`, then the cloud from `2026-12-21T22:14:06Z`. Open items: item 1, and the ones before it unchanged. Pass 53's fix has still not been tested on a push.
+
+## Pass 60: 2026-12-25 (morning, scheduled), 12-24 08:50 to 12-25 08:50
+
+Covered: no new faults. Bluebarry has no 12-23 or 12-24 report and no error shard since 12-18, and nothing listens on 87xx. Its activity shard for 12-25 holds 3 lines, all `link.scope` at 03:09 to 03:10 -05:00 under Maddie Massad, with no recording open. They were written minutes before the Christmas commit, and this pass's harness pages logged the same line on each load, so they are page checks, not a person. `git fetch` brought nothing: `origin/master` is `5ea35b32`, which is HEAD (maliajaff, 12-25 03:13:42 -05:00). It merges `25dfc226`, which pass 58 read, with this computer's own work (`50e4923d`, and `fc9194c0` from 12-23), so the other machines' reports that passes 56 to 58 read through git are now on disk. The cloud (read only, from `2026-12-21T22:14:06Z` on `updated_at`) had 0 `errors` rows and 0 `activity` rows, and the newest `machines.last_seen` is still 12-21 22:23:38Z. C: has 463 GB free.
+
+The only app code that changed since pass 59 is the Christmas theme (`2026.12.25.1`): `christmas.js`, `core.js`, `lite.js`, `app.css`, `index.html` and three harness pages. The `lite` (57) and `vaccskin` (65) harnesses pass with 0 failures. So do `tools/check_activity_push_cursor.py` (7 passed, 0 failed), `tools/test_dayreport.py` ("All good") and `tools/check_save_counts_flags.py` (PASSED). This pass changed no code. The harness run left two traces: 10 more unflagged lines in Bluebarry's 12-25 activity shard (13:50:39Z to 13:52:05Z, 8 `link.scope` and 2 `trail.sealed`), which the 12-25 report will count as actions, and a rewrite of `prefs/workbench@desktop-4h65ai7-d565.json` at 13:52:08Z. The part of its diff that was read is the usual merge of other computers' prefs at server start.
+
+Builds: no new report, so as pass 58 listed them. The tree here is `2026.12.25.1 5ea35b32`. `50e4923d` is also the commit that carries pass 53's fix and everything else since `2026.12.10.1` to the other machines, so a report from a machine that has pulled it is the first real test of those fixes there.
+
+Next pass: Bluebarry's 12-23 to 12-25 reports, if Jarvis starts and backfills them. The rest is as pass 58 left it: Isabella's 12-20 and 12-21 reports (`-c6a7`), Blackbarry's 12-17 and later, Jeremy's `a9a8`, then `git fetch`, then the cloud from `2026-12-21T22:14:06Z`. Open items are unchanged, and pass 53's fix has still not been tested on a push.
+
 ## Pass 59: 2026-12-24 (morning, scheduled), 12-23 08:50 to 12-24 08:50
 
 Covered: nothing new. Bluebarry has no 12-23 report, error shard or activity shard, and nothing listens on 87xx. `origin/master` is still `25dfc226`, which passes 57 and 58 read. The cloud (read only, from `2026-12-21T22:14:06Z` on `updated_at`) had 0 `errors` rows and 0 `activity` rows, and the newest `machines.last_seen` is still 12-21 22:23:38Z. No file under `backend`, `web` or `tools` has changed since pass 58. `tools/check_activity_push_cursor.py` (7 passed, 0 failed) and `tools/test_dayreport.py` ("All good") still pass. No code changed.

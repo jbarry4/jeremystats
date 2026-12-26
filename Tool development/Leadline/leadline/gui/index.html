@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadline</title>
+<style>
+  :root { --ink: #12263a; --muted: #5b6b7a; --line: #d6dee6; --sea: #1f5f8b; --sea2: #e8f1f8; --bg: #f7f9fb; --bad: #a33; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 18px 28px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 14px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; }
+  header span { color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(360px, 520px) 1fr; gap: 22px; padding: 22px 28px; }
+  section.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  section.card h2 { margin: 0 0 10px; font-size: 15px; color: var(--sea); }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 3px; }
+  input, select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: var(--ink); background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--sea); color: #fff; }
+  .actions { display: flex; gap: 10px; }
+  .actions button { flex: 1; padding: 10px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  #check { background: #fff; color: var(--sea); border: 1px solid var(--sea); }
+  #go { background: var(--sea); color: #fff; border: 1px solid var(--sea); }
+  #go:disabled { opacity: 0.5; cursor: default; }
+  details summary { cursor: pointer; color: var(--sea); font-size: 13px; margin-top: 8px; }
+  #status { white-space: pre-wrap; font: 12px/1.45 Consolas, monospace; background: #fbfcfd; border: 1px solid var(--line); border-radius: 8px; padding: 10px; height: 220px; overflow: auto; }
+  #preview { display: flex; gap: 16px; align-items: flex-start; }
+  #preview svg { background: var(--sea2); border-radius: 6px; flex: none; }
+  #facts { font-size: 13px; }
+  #facts td { padding: 2px 8px 2px 0; vertical-align: top; }
+  #facts td:first-child { color: var(--muted); white-space: nowrap; }
+  iframe { width: 100%; height: 900px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<header><h1>Leadline</h1><span>Where is my probe? Brain regions, the track, and hippocampal layers from the recording itself.</span></header>
+<main>
+<div>
+  <section class="card">
+    <h2>1. Recording</h2>
+    <label for="recording">File or folder on this computer</label>
+    <input id="recording" placeholder="D:\data\run_g0\run_g0_imec0\run_g0_t0.imec0.lf.bin">
+    <div class="hint">SpikeGLX .bin with .meta, Open Ephys folder, Neuralynx folder or .ncs, NWB, .npy or raw .dat; more formats through neo.</div>
+    <details><summary>Raw binary settings</summary>
+      <div class="row3">
+        <div><label for="fs">Sampling rate, Hz</label><input id="fs"></div>
+        <div><label for="n_channels">Channels</label><input id="n_channels"></div>
+        <div><label for="scale_uv">Microvolts per count</label><input id="scale_uv"></div>
+      </div>
+      <label for="format">Reader</label>
+      <select id="format"><option value="">Detect from the file</option><option>spikeglx</option><option>openephys</option><option>openephys-legacy</option><option>neuralynx</option><option>nwb</option><option>array</option><option>neo</option></select>
+    </details>
+  </section>
+  <section class="card">
+    <h2>2. Probe</h2>
+    <label for="probe">Probe</label>
+    <select id="probe"><option value="">From the recording (SpikeGLX, Open Ephys and NWB files carry it)</option></select>
+    <label for="probefile">Or a probe file</label>
+    <input id="probefile" placeholder="path to a probe file">
+    <div class="hint">probeinterface .json, Kilosort chanMap.mat, a .csv of channel, x, y, a SpikeGLX .meta or an Open Ephys settings.xml.</div>
+    <label for="channel_order">Channel order (passive probes)</label>
+    <input id="channel_order" placeholder="top-first, tip-first, or a file listing the contact of each channel">
+    <div class="hint">A passive probe (Cambridge, NeuroNexus) needs the order in which its contacts reach the recording channels.</div>
+    <label for="bad">Bad channels you already know (optional)</label>
+    <input id="bad" placeholder="12, 40, 41">
+  </section>
+  <section class="card">
+    <h2>3. Craniotomy and insertion (recommended)</h2>
+    <div class="row">
+      <div><label for="ap_mm">AP from bregma, mm (+ anterior)</label><input id="ap_mm" placeholder="-2.2"></div>
+      <div><label for="ml_mm">ML from bregma, mm (+ right)</label><input id="ml_mm" placeholder="1.4"></div>
+    </div>
+    <div class="row">
+      <div><label for="depth_mm">Tip depth below the brain surface, mm</label><input id="depth_mm" placeholder="2.8"></div>
+      <div><label for="tip_dv_mm">or tip depth below bregma, mm</label><input id="tip_dv_mm"></div>
+    </div>
+    <div class="row">
+      <div><label for="ap_tilt_deg">AP tilt, degrees (+ tip posterior)</label><input id="ap_tilt_deg" placeholder="0"></div>
+      <div><label for="ml_tilt_deg">ML tilt, degrees (+ tip lateral)</label><input id="ml_tilt_deg" placeholder="0"></div>
+    </div>
+    <div class="hint">Without a plan the track search runs blind; it cannot tell the hemispheres apart and can confuse dorsal and ventral hippocampus.</div>
+  </section>
+  <section class="card">
+    <h2>4. Read</h2>
+    <label>Hippocampal layers</label>
+    <div class="seg" id="hpc" role="group" aria-label="Hippocampal layers">
+      <button type="button" data-v="auto" aria-pressed="true">Where Brain finds hippocampus</button>
+      <button type="button" data-v="always" aria-pressed="false">Whole shank</button>
+      <button type="button" data-v="never" aria-pressed="false">Off</button>
+    </div>
+    <label for="out">Results folder</label>
+    <input id="out" placeholder="next to the recording, in leadline_out">
+    <div class="actions" style="margin-top:14px">
+      <button id="check" type="button">Check inputs</button>
+      <button id="go" type="button">Read</button>
+    </div>
+  </section>
+</div>
+<div>
+  <section class="card">
+    <h2>Inputs</h2>
+    <div id="preview"><div class="hint">Check the inputs to see the probe and what Leadline will read.</div></div>
+  </section>
+  <section class="card">
+    <h2>Progress</h2>
+    <div id="status">Waiting.</div>
+  </section>
+  <div id="report"></div>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const FIELDS = ['recording', 'fs', 'n_channels', 'scale_uv', 'format', 'channel_order', 'bad', 'ap_mm', 'ml_mm',
+                'depth_mm', 'tip_dv_mm', 'ap_tilt_deg', 'ml_tilt_deg', 'out'];
+let hippocampus = 'auto';
+
+fetch('/api/probes').then(r => r.json()).then(names => {
+  for (const n of names) { const o = document.createElement('option'); o.value = n; o.textContent = n; $('probe').appendChild(o); }
+});
+for (const b of $('hpc').querySelectorAll('button')) {
+  b.addEventListener('click', () => {
+    hippocampus = b.dataset.v;
+    for (const x of $('hpc').querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+  });
+}
+
+function form() {
+  const f = {};
+  for (const k of FIELDS) { const v = $(k).value.trim(); if (v !== '') f[k] = v; }
+  const pf = $('probefile').value.trim();
+  f.probe = pf || $('probe').value || '';
+  f.hippocampus = hippocampus;
+  return f;
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+
+function drawProbe(p) {
+  const xs = p.x, ys = p.y;
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const H = 420, W = 120, pad = 10;
+  const sy = (H - 2 * pad) / Math.max(maxy - miny, 1);
+  const sx = Math.min((W - 2 * pad) / Math.max(maxx - minx, 1), sy * 4);
+  let dots = '';
+  for (let i = 0; i < xs.length; i++) {
+    const cx = pad + (xs[i] - minx) * sx, cy = H - pad - (ys[i] - miny) * sy;
+    dots += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="1.8" fill="#1f5f8b"/>';
+  }
+  return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-label="probe contacts, top of the shank at the top">' + dots + '</svg>';
+}
+
+$('check').addEventListener('click', async () => {
+  $('preview').innerHTML = '<div class="hint">Checking.</div>';
+  const r = await fetch('/api/check', {method: 'POST', body: JSON.stringify(form())});
+  const d = await r.json();
+  if (d.error) { $('preview').innerHTML = '<div class="err">' + esc(d.error) + '</div>'; return; }
+  const rec = d.recording, pr = d.probe;
+  let rows = '';
+  const add = (k, v) => { rows += '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>'; };
+  add('Reader', rec.format);
+  add('Channels', rec.n_channels + ' at ' + Math.round(rec.fs) + ' Hz');
+  add('Length', Math.round(rec.duration_s) + ' s');
+  if (rec.fast_stream) add('Spike band', 'yes, ' + Math.round(rec.fast_stream.fs) + ' Hz');
+  add('Probe', pr.name + ' (' + pr.contacts + ' contacts, ' + pr.shanks.length + ' shank' + (pr.shanks.length > 1 ? 's' : '') + ')');
+  for (const s of pr.shanks) add('Shank ' + s.shank, Math.round(s.span_um) + ' um span, rows ' + (s.row_pitch_um ? Math.round(s.row_pitch_um) + ' um apart' : 'single'));
+  add('Plan', d.plan ? JSON.stringify(d.plan) : 'none: blind track');
+  $('preview').innerHTML = drawProbe(d.probe_xy) + '<table id="facts">' + rows + '</table>';
+});
+
+$('go').addEventListener('click', async () => {
+  $('go').disabled = true;
+  $('status').textContent = '';
+  $('report').innerHTML = '';
+  const r = await fetch('/api/read', {method: 'POST', body: JSON.stringify(form())});
+  const d = await r.json();
+  if (d.error) { $('status').textContent = d.error; $('go').disabled = false; return; }
+  let n = 0;
+  const poll = async () => {
+    const q = await fetch('/api/job?id=' + d.id + '&from=' + n);
+    const j = await q.json();
+    if (j.log.length) { $('status').textContent += j.log.join('\n') + '\n'; $('status').scrollTop = 1e9; }
+    n = j.n;
+    if (j.state === 'running') { setTimeout(poll, 1000); return; }
+    $('go').disabled = false;
+    if (j.state === 'done') {
+      $('status').textContent += 'Done. Results in ' + j.out + '\n';
+      $('report').innerHTML = '<iframe title="Leadline report" src="/report?id=' + d.id + '"></iframe>';
+    }
+  };
+  poll();
+});
+</script>
+</body>
+</html>

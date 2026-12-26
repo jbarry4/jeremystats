@@ -1,0 +1,472 @@
+{
+ "arms": [
+  "pfl15"
+ ],
+ "frame": "physio",
+ "label": "pfl15o",
+ "members": {
+  "allen": 3,
+  "f0": 3,
+  "f1": 3,
+  "ibl": 3
+ },
+ "protocols": {
+  "known_lab": {
+   "all": {
+    "all": {
+     "cell_recall": 69.08,
+     "cell_v3": 76.92,
+     "exact": 72.16,
+     "mice": 91,
+     "probes": 276,
+     "rare": 0.01,
+     "segments": 11.11,
+     "true_segments": 13.16,
+     "within1": 83.86,
+     "within2": 89.54,
+     "within40": 85.69
+    },
+    "allen_vbn": {
+     "cell_recall": 71.61,
+     "cell_v3": 82.96,
+     "exact": 75.66,
+     "mice": 22,
+     "probes": 120,
+     "rare": 0.0,
+     "segments": 11.04,
+     "true_segments": 12.98,
+     "within1": 88.48,
+     "within2": 92.89,
+     "within40": 88.48
+    },
+    "allen_vc_raw": {
+     "cell_recall": 60.29,
+     "cell_v3": 66.26,
+     "exact": 67.5,
+     "mice": 15,
+     "probes": 45,
+     "rare": 0.0,
+     "segments": 11.11,
+     "true_segments": 13.62,
+     "within1": 76.5,
+     "within2": 83.11,
+     "within40": 83.11
+    },
+    "ibl": {
+     "cell_recall": 74.6,
+     "cell_v3": 76.08,
+     "exact": 71.86,
+     "mice": 24,
+     "probes": 34,
+     "rare": 0.09,
+     "segments": 11.76,
+     "true_segments": 13.97,
+     "within1": 80.25,
+     "within2": 86.38,
+     "within40": 86.38
+    },
+    "openscope_dandi": {
+     "cell_recall": 66.17,
+     "cell_v3": 73.61,
+     "exact": 69.76,
+     "mice": 22,
+     "probes": 58,
+     "rare": 0.0,
+     "segments": 10.67,
+     "true_segments": 12.64,
+     "within1": 82.73,
+     "within2": 89.37,
+     "within40": 82.73
+    },
+    "shield_001051": {
+     "cell_recall": 72.93,
+     "cell_v3": 75.58,
+     "exact": 68.95,
+     "mice": 8,
+     "probes": 19,
+     "rare": 0.0,
+     "segments": 11.68,
+     "true_segments": 13.32,
+     "within1": 82.0,
+     "within2": 89.76,
+     "within40": 82.0
+    }
+   },
+   "report": {
+    "all": null
+   },
+   "tune": {
+    "all": {
+     "cell_recall": 69.08,
+     "cell_v3": 76.92,
+     "exact": 72.16,
+     "mice": 91,
+     "probes": 276,
+     "rare": 0.01,
+     "segments": 11.11,
+     "true_segments": 13.16,
+     "within1": 83.86,
+     "within2": 89.54,
+     "within40": 85.69
+    },
+    "allen_vbn": {
+     "cell_recall": 71.61,
+     "cell_v3": 82.96,
+     "exact": 75.66,
+     "mice": 22,
+     "probes": 120,
+     "rare": 0.0,
+     "segments": 11.04,
+     "true_segments": 12.98,
+     "within1": 88.48,
+     "within2": 92.89,
+     "within40": 88.48
+    },
+    "allen_vc_raw": {
+     "cell_recall": 60.29,
+     "cell_v3": 66.26,
+     "exact": 67.5,
+     "mice": 15,
+     "probes": 45,
+     "rare": 0.0,
+     "segments": 11.11,
+     "true_segments": 13.62,
+     "within1": 76.5,
+     "within2": 83.11,
+     "within40": 83.11
+    },
+    "ibl": {
+     "cell_recall": 74.6,
+     "cell_v3": 76.08,
+     "exact": 71.86,
+     "mice": 24,
+     "probes": 34,
+     "rare": 0.09,
+     "segments": 11.76,
+     "true_segments": 13.97,
+     "within1": 80.25,
+     "within2": 86.38,
+     "within40": 86.38
+    },
+    "openscope_dandi": {
+     "cell_recall": 66.17,
+     "cell_v3": 73.61,
+     "exact": 69.76,
+     "mice": 22,
+     "probes": 58,
+     "rare": 0.0,
+     "segments": 10.67,
+     "true_segments": 12.64,
+     "within1": 82.73,
+     "within2": 89.37,
+     "within40": 82.73
+    },
+    "shield_001051": {
+     "cell_recall": 72.93,
+     "cell_v3": 75.58,
+     "exact": 68.95,
+     "mice": 8,
+     "probes": 19,
+     "rare": 0.0,
+     "segments": 11.68,
+     "true_segments": 13.32,
+     "within1": 82.0,
+     "within2": 89.76,
+     "within40": 82.0
+    }
+   }
+  },
+  "new_lab_allen": {
+   "all": {
+    "all": {
+     "cell_recall": 61.41,
+     "cell_v3": 70.64,
+     "exact": 63.41,
+     "mice": 196,
+     "probes": 714,
+     "rare": 0.29,
+     "segments": 12.0,
+     "true_segments": 13.13,
+     "within1": 75.62,
+     "within2": 82.22,
+     "within40": 76.82
+    },
+    "allen_vbn": {
+     "cell_recall": 65.2,
+     "cell_v3": 75.56,
+     "exact": 67.89,
+     "mice": 70,
+     "probes": 383,
+     "rare": 0.27,
+     "segments": 11.76,
+     "true_segments": 13.12,
+     "within1": 81.12,
+     "within2": 86.94,
+     "within40": 81.12
+    },
+    "allen_vc_raw": {
+     "cell_recall": 54.93,
+     "cell_v3": 57.49,
+     "exact": 53.11,
+     "mice": 44,
+     "probes": 124,
+     "rare": 0.37,
+     "segments": 12.49,
+     "true_segments": 13.93,
+     "within1": 61.17,
+     "within2": 68.04,
+     "within40": 68.04
+    },
+    "openscope_dandi": {
+     "cell_recall": 55.62,
+     "cell_v3": 67.28,
+     "exact": 59.93,
+     "mice": 63,
+     "probes": 168,
+     "rare": 0.3,
+     "segments": 12.13,
+     "true_segments": 12.58,
+     "within1": 72.86,
+     "within2": 80.94,
+     "within40": 72.86
+    },
+    "shield_001051": {
+     "cell_recall": 69.73,
+     "cell_v3": 78.75,
+     "exact": 67.16,
+     "mice": 19,
+     "probes": 39,
+     "rare": 0.15,
+     "segments": 12.15,
+     "true_segments": 13.05,
+     "within1": 79.48,
+     "within2": 86.43,
+     "within40": 79.48
+    }
+   },
+   "report": {
+    "all": {
+     "cell_recall": 62.1,
+     "cell_v3": 71.29,
+     "exact": 63.69,
+     "mice": 129,
+     "probes": 472,
+     "rare": 0.3,
+     "segments": 12.08,
+     "true_segments": 13.17,
+     "within1": 76.17,
+     "within2": 82.86,
+     "within40": 77.36
+    },
+    "allen_vbn": {
+     "cell_recall": 67.61,
+     "cell_v3": 76.93,
+     "exact": 69.02,
+     "mice": 48,
+     "probes": 263,
+     "rare": 0.26,
+     "segments": 11.91,
+     "true_segments": 13.18,
+     "within1": 82.61,
+     "within2": 88.52,
+     "within40": 82.61
+    },
+    "allen_vc_raw": {
+     "cell_recall": 56.08,
+     "cell_v3": 57.79,
+     "exact": 51.6,
+     "mice": 29,
+     "probes": 79,
+     "rare": 0.38,
+     "segments": 12.54,
+     "true_segments": 14.1,
+     "within1": 59.77,
+     "within2": 66.87,
+     "within40": 66.87
+    },
+    "openscope_dandi": {
+     "cell_recall": 52.24,
+     "cell_v3": 65.44,
+     "exact": 58.69,
+     "mice": 41,
+     "probes": 110,
+     "rare": 0.35,
+     "segments": 12.12,
+     "true_segments": 12.55,
+     "within1": 71.69,
+     "within2": 80.06,
+     "within40": 71.69
+    },
+    "shield_001051": {
+     "cell_recall": 67.65,
+     "cell_v3": 82.53,
+     "exact": 68.79,
+     "mice": 11,
+     "probes": 20,
+     "rare": 0.3,
+     "segments": 12.3,
+     "true_segments": 12.8,
+     "within1": 80.98,
+     "within2": 87.13,
+     "within40": 80.98
+    }
+   },
+   "tune": {
+    "all": {
+     "cell_recall": 60.06,
+     "cell_v3": 69.39,
+     "exact": 62.88,
+     "mice": 67,
+     "probes": 242,
+     "rare": 0.26,
+     "segments": 11.83,
+     "true_segments": 13.05,
+     "within1": 74.55,
+     "within2": 80.95,
+     "within40": 75.76
+    },
+    "allen_vbn": {
+     "cell_recall": 59.91,
+     "cell_v3": 72.54,
+     "exact": 65.42,
+     "mice": 22,
+     "probes": 120,
+     "rare": 0.29,
+     "segments": 11.43,
+     "true_segments": 12.98,
+     "within1": 77.86,
+     "within2": 83.47,
+     "within40": 77.86
+    },
+    "allen_vc_raw": {
+     "cell_recall": 52.92,
+     "cell_v3": 56.96,
+     "exact": 55.76,
+     "mice": 15,
+     "probes": 45,
+     "rare": 0.36,
+     "segments": 12.4,
+     "true_segments": 13.62,
+     "within1": 63.62,
+     "within2": 70.1,
+     "within40": 70.1
+    },
+    "openscope_dandi": {
+     "cell_recall": 62.04,
+     "cell_v3": 70.76,
+     "exact": 62.3,
+     "mice": 22,
+     "probes": 58,
+     "rare": 0.22,
+     "segments": 12.16,
+     "true_segments": 12.64,
+     "within1": 75.09,
+     "within2": 82.6,
+     "within40": 75.09
+    },
+    "shield_001051": {
+     "cell_recall": 71.93,
+     "cell_v3": 74.77,
+     "exact": 65.44,
+     "mice": 8,
+     "probes": 19,
+     "rare": 0.0,
+     "segments": 12.0,
+     "true_segments": 13.32,
+     "within1": 77.91,
+     "within2": 85.7,
+     "within40": 77.91
+    }
+   }
+  },
+  "new_lab_ibl": {
+   "all": {
+    "all": {
+     "cell_recall": 65.15,
+     "cell_v3": 67.12,
+     "exact": 65.38,
+     "mice": 75,
+     "probes": 103,
+     "rare": 0.28,
+     "segments": 11.85,
+     "true_segments": 14.2,
+     "within1": 73.33,
+     "within2": 79.39,
+     "within40": 79.39
+    },
+    "ibl": {
+     "cell_recall": 65.15,
+     "cell_v3": 67.12,
+     "exact": 65.38,
+     "mice": 75,
+     "probes": 103,
+     "rare": 0.28,
+     "segments": 11.85,
+     "true_segments": 14.2,
+     "within1": 73.33,
+     "within2": 79.39,
+     "within40": 79.39
+    }
+   },
+   "report": {
+    "all": {
+     "cell_recall": 62.48,
+     "cell_v3": 64.54,
+     "exact": 63.94,
+     "mice": 51,
+     "probes": 69,
+     "rare": 0.38,
+     "segments": 11.84,
+     "true_segments": 14.32,
+     "within1": 71.81,
+     "within2": 77.89,
+     "within40": 77.89
+    },
+    "ibl": {
+     "cell_recall": 62.48,
+     "cell_v3": 64.54,
+     "exact": 63.94,
+     "mice": 51,
+     "probes": 69,
+     "rare": 0.38,
+     "segments": 11.84,
+     "true_segments": 14.32,
+     "within1": 71.81,
+     "within2": 77.89,
+     "within40": 77.89
+    }
+   },
+   "tune": {
+    "all": {
+     "cell_recall": 70.58,
+     "cell_v3": 72.35,
+     "exact": 68.31,
+     "mice": 24,
+     "probes": 34,
+     "rare": 0.09,
+     "segments": 11.88,
+     "true_segments": 13.97,
+     "within1": 76.42,
+     "within2": 82.44,
+     "within40": 82.44
+    },
+    "ibl": {
+     "cell_recall": 70.58,
+     "cell_v3": 72.35,
+     "exact": 68.31,
+     "mice": 24,
+     "probes": 34,
+     "rare": 0.09,
+     "segments": 11.88,
+     "true_segments": 13.97,
+     "within1": 76.42,
+     "within2": 82.44,
+     "within40": 82.44
+    }
+   }
+  }
+ },
+ "subset": "",
+ "tgain": 0.0,
+ "tmode": "orderboth"
+}

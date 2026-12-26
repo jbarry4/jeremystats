@@ -1,0 +1,86 @@
+[
+ {
+  "name": "nf4d0",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 4,
+  "draw": 0
+ },
+ {
+  "name": "nf4d1",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 4,
+  "draw": 1
+ },
+ {
+  "name": "nf4d2",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 4,
+  "draw": 2
+ },
+ {
+  "name": "nf8d0",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 8,
+  "draw": 0
+ },
+ {
+  "name": "nf8d1",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 8,
+  "draw": 1
+ },
+ {
+  "name": "nf8d2",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "fewshot": 8,
+  "draw": 2
+ }
+]

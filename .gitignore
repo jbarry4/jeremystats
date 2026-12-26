@@ -63,3 +63,35 @@ user_pass.txt
 Thumbs.db
 __pycache__/
 *.pyc
+
+# Heavy data and outputs (2026-12-26). They stay on disk and on E:; GitHub
+# refuses files over 100 MB, and recordings and exports do not belong in a
+# public repo. Decks, figures and code next to them are still tracked.
+Tool development/Kilosort/Kilosort Data Export*
+Tool development/Prospector v2/out/
+Tool development/IED Forms/data/
+Tool development/**/*.npz
+Tool development/**/*.npy
+Tool development/**/*.mat
+Tool development/**/*.pkl
+Tool development/**/*.pt
+Tool development/**/*.zip
+Tool development/Sexton BroadBand/v5/results/powers_*.json
+Tool development/Sexton BroadBand/v5/lab_check/*.pptx
+Tool development/Sexton BroadBand/v3/theta_review/theta_review.pdf
+_Jarvis/Lab Figures/PTEN POSTER/Menus, etc/Klorig Predictive Analysis/*.jpg
+
+# Lab recording keys carry the KCNT1 genotype, and lab members stay blind to
+# it. Files that list the keys stay local (the repo is public).
+Tool development/Sexton BroadBand/v3/EXCLUDED_MUTANTS.csv
+Tool development/Sexton BroadBand/v3/miss_check/
+Tool development/Sexton BroadBand/v3/ds_review/data/
+Tool development/Sexton BroadBand/v3/ds_review/code/build_page.py
+Tool development/Sexton BroadBand/v5/lab_check/data/
+Tool development/Sexton BroadBand/v5/lab_check/code/vacc/list.json
+Tool development/Sexton Global/v2/lab/results/
+Tool development/Leadline/review/results/regression*.json
+
+# A local handoff whose byline names a lab member; committed only on request.
+Tool development/Sexton BroadBand/v3/SEXTON_EFFORTS.md
+Tool development/Sexton BroadBand/v3/sexton_efforts/

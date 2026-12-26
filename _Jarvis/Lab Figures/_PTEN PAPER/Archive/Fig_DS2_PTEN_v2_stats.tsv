@@ -1,0 +1,43 @@
+measure	comparison	test	P	P, exact Mann-Whitney	P, exact permutation
+upper-blade sink	Ctrl vs IED−	Welch	0.03662	0.04242	0.07576
+upper-blade sink	Ctrl vs IED+	Welch	0.2075	0.5303	0.2551
+upper-blade sink	IED− vs IED+	Welch	0.3111	0.2857	0.3254
+upper-blade sink	Ctrl vs Low KO	Welch	0.04811	0.1167	0.1333
+upper-blade sink	Ctrl vs High KO	Welch	0.1342	0.2949	0.1538
+upper-blade sink	Low KO vs High KO	Welch	0.5274	0.7143	0.6667
+upper-blade sink	against % knockout, all mice	Spearman rho -0.31	0.2474		
+lower-blade sink	Ctrl vs IED−	Welch	0.03332	0.07273	0.05455
+lower-blade sink	Ctrl vs IED+	Welch	0.4262	0.7551	0.3864
+lower-blade sink	IED− vs IED+	Welch	0.08449	0.06349	0.07937
+lower-blade sink	Ctrl vs Low KO	Welch	0.1021	0.1833	0.1167
+lower-blade sink	Ctrl vs High KO	Welch	0.6282	0.9452	0.6492
+lower-blade sink	Low KO vs High KO	Welch	0.1316	0.2619	0.2619
+lower-blade sink	against % knockout, all mice	Spearman rho -0.12	0.667		
+upper share	Ctrl vs IED−	Welch	0.9493	0.5273	0.9333
+upper share	Ctrl vs IED+	Welch	0.04319	0.01768	0.006313
+upper share	IED− vs IED+	Welch	0.09244	0.1905	0.119
+upper share	Ctrl vs Low KO	Welch	0.8111	0.8333	0.725
+upper share	Ctrl vs High KO	Welch	0.03334	0.01399	0.006993
+upper share	Low KO vs High KO	Welch	0.1756	0.2619	0.1548
+upper share	against % knockout, all mice	Spearman rho -0.56	0.02444		
+fast power	Ctrl vs IED−	Welch	0.3711	0.2303	0.2121
+fast power	Ctrl vs IED+	Welch	0.01955	0.002525	0.001263
+fast power	IED− vs IED+	Welch	0.02426	0.06349	0.03175
+fast power	Ctrl vs Low KO	Welch	0.7541	0.5167	0.6
+fast power	Ctrl vs High KO	Welch	0.1968	0.05128	0.1463
+fast power	Low KO vs High KO	Welch	0.2201	0.381	0.2857
+fast power	against % knockout, all mice	Spearman rho +0.46	0.0748		
+units recruited	Ctrl vs IED−	Welch	0.2726	0.3152	0.2848
+units recruited	Ctrl vs IED+	Welch	0.006747	0.01768	0.0101
+units recruited	IED− vs IED+	Welch	0.1711	0.2857	0.09524
+units recruited	Ctrl vs Low KO	Welch	0.4844	0.5167	0.4583
+units recruited	Ctrl vs High KO	Welch	0.00808	0.01399	0.005828
+units recruited	Low KO vs High KO	Welch	0.2738	0.5476	0.08333
+units recruited	against % knockout, all mice	Spearman rho +0.60	0.01491		
+combined distance	Ctrl vs IED−	Welch	0.06064	0.01212	0.006061
+combined distance	Ctrl vs IED+	Welch	0.005214	0.002525	0.001263
+combined distance	IED− vs IED+	Welch	0.5986	0.9048	0.6349
+combined distance	Ctrl vs Low KO	Welch	0.001413	0.03333	0.01667
+combined distance	Ctrl vs High KO	Welch	0.00147	0.001166	0.0005828
+combined distance	Low KO vs High KO	Welch	0.03187	0.2619	0.1071
+combined distance	against % knockout, all mice	Spearman rho +0.76	0.0005626		

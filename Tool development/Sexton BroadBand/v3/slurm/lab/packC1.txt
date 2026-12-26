@@ -1,0 +1,2 @@
+--run lab_C_mixFT_k0 --size L --steps 6000 --eval-every 1000 --lab mix --lab-rep 4 --lab-fold 0 --units-from r1c_both_f0 --anchors reduced --lr 1e-4 --warmup 300 --init /gpfs3tmp/pi/jbarry4/sakhava1/Jarvis_temp/sexton_v3/store/runs/r4_LancRed_f0/last.pt
+--run lab_C_mixFT_k1 --size L --steps 6000 --eval-every 1000 --lab mix --lab-rep 4 --lab-fold 1 --units-from r1c_both_f0 --anchors reduced --lr 1e-4 --warmup 300 --init /gpfs3tmp/pi/jbarry4/sakhava1/Jarvis_temp/sexton_v3/store/runs/r4_LancRed_f0/last.pt

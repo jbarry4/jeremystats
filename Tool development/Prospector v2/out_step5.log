@@ -1,0 +1,57 @@
+[    15 s] device: NVIDIA GeForce GTX 1070
+[   168 s] 40 of 40 recordings already read
+[   239 s] labeled windows: KCNT1 10899, PTEN 24390; missing {'kcnt1': 0, 'pten': 0}
+[   278 s] pretraining on 56577 unlabeled windows
+[   303 s]   pretraining epoch 1/30: fill-in error 2.438
+[   321 s]   pretraining epoch 2/30: fill-in error 2.072
+[   340 s]   pretraining epoch 3/30: fill-in error 1.965
+[   359 s]   pretraining epoch 4/30: fill-in error 1.904
+[   377 s]   pretraining epoch 5/30: fill-in error 1.842
+[   396 s]   pretraining epoch 6/30: fill-in error 1.736
+[   415 s]   pretraining epoch 7/30: fill-in error 1.632
+[   433 s]   pretraining epoch 8/30: fill-in error 1.520
+[   452 s]   pretraining epoch 9/30: fill-in error 1.392
+[   471 s]   pretraining epoch 10/30: fill-in error 1.256
+[   489 s]   pretraining epoch 11/30: fill-in error 1.123
+[   508 s]   pretraining epoch 12/30: fill-in error 0.999
+[   527 s]   pretraining epoch 13/30: fill-in error 0.929
+[   546 s]   pretraining epoch 14/30: fill-in error 0.873
+[   564 s]   pretraining epoch 15/30: fill-in error 0.827
+[   583 s]   pretraining epoch 16/30: fill-in error 0.796
+[   602 s]   pretraining epoch 17/30: fill-in error 0.755
+[   621 s]   pretraining epoch 18/30: fill-in error 0.724
+[   639 s]   pretraining epoch 19/30: fill-in error 0.699
+[   658 s]   pretraining epoch 20/30: fill-in error 0.688
+[   677 s]   pretraining epoch 21/30: fill-in error 0.665
+[   696 s]   pretraining epoch 22/30: fill-in error 0.648
+[   714 s]   pretraining epoch 23/30: fill-in error 0.641
+[   733 s]   pretraining epoch 24/30: fill-in error 0.629
+[   752 s]   pretraining epoch 25/30: fill-in error 0.620
+[   770 s]   pretraining epoch 26/30: fill-in error 0.620
+[   789 s]   pretraining epoch 27/30: fill-in error 0.621
+[   807 s]   pretraining epoch 28/30: fill-in error 0.613
+[   826 s]   pretraining epoch 29/30: fill-in error 0.608
+[   845 s]   pretraining epoch 30/30: fill-in error 0.610
+[   984 s]   tf_pre     held out KCNT1 m1603 s2 2026-06-24    AUC 0.837 (139 s)
+[  1115 s]   tf_pre     held out KCNT1 m1604 s2 2026-06-29    AUC 0.808 (130 s)
+[  1243 s]   tf_pre     held out KCNT1 m1606 s1 2026-08-04    AUC 0.845 (128 s)
+[  1382 s]   tf_pre     held out KCNT1 m1609 s1 2026-07-15    AUC 0.955 (138 s)
+[  1501 s]   tf_pre     held out KCNT1 m1619 s1 2026-08-18    AUC 0.838 (119 s)
+[  1618 s]   tf_pre     held out KCNT1 m306 s1 2026-02-24     AUC 0.880 (116 s)
+[  1750 s]   tf_pre     held out KCNT1 m526 s1 2026-03-26     AUC 0.880 (130 s)
+[  1870 s]   tf_pre     held out KCNT1 m530 s1 2026-04-07     AUC 0.930 (119 s)
+[  1983 s]   tf_pre     held out KCNT1 m531 s1 2026-07-22     AUC 0.713 (113 s)
+[  2100 s]   tf_pre     held out KCNT1 m576 s1 2026-07-23     AUC 0.852 (117 s)
+[  2101 s] tf_pre     AUC 0.854 (median 0.848) | zero-garbage: 19.3%, 4 through | 99%: 40.8%, 60 through | unprimed AUC 0.801
+[  2303 s]   tf_scratch held out KCNT1 m1603 s2 2026-06-24    AUC 0.831 (203 s)
+[  2506 s]   tf_scratch held out KCNT1 m1604 s2 2026-06-29    AUC 0.832 (202 s)
+[  2724 s]   tf_scratch held out KCNT1 m1606 s1 2026-08-04    AUC 0.868 (217 s)
+[  2950 s]   tf_scratch held out KCNT1 m1609 s1 2026-07-15    AUC 0.968 (225 s)
+[  3208 s]   tf_scratch held out KCNT1 m1619 s1 2026-08-18    AUC 0.845 (254 s)
+[  3410 s]   tf_scratch held out KCNT1 m306 s1 2026-02-24     AUC 0.894 (202 s)
+[  3645 s]   tf_scratch held out KCNT1 m526 s1 2026-03-26     AUC 0.884 (234 s)
+[  3825 s]   tf_scratch held out KCNT1 m530 s1 2026-04-07     AUC 0.931 (179 s)
+[  4023 s]   tf_scratch held out KCNT1 m531 s1 2026-07-22     AUC 0.718 (198 s)
+[  4216 s]   tf_scratch held out KCNT1 m576 s1 2026-07-23     AUC 0.867 (193 s)
+[  4217 s] tf_scratch AUC 0.828 (median 0.868) | zero-garbage: 17.2%, 2 through | 99%: 33.3%, 23 through | unprimed AUC 0.767
+[  4217 s] done

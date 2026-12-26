@@ -1,0 +1,4 @@
+--run lab_A_scratchS_k0 --size S --steps 8000 --eval-every 2000 --lab only --lab-fold 0 --anchors reduced --lr 5e-4 --warmup 500
+--run lab_A_scratchS_k1 --size S --steps 8000 --eval-every 2000 --lab only --lab-fold 1 --anchors reduced --lr 5e-4 --warmup 500
+--run lab_A_scratchS_k2 --size S --steps 8000 --eval-every 2000 --lab only --lab-fold 2 --anchors reduced --lr 5e-4 --warmup 500
+--run lab_A_scratchS_k3 --size S --steps 8000 --eval-every 2000 --lab only --lab-fold 3 --anchors reduced --lr 5e-4 --warmup 500

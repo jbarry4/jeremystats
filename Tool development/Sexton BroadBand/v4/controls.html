@@ -1,0 +1,126 @@
+<style>
+#dock{margin-bottom:22px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 6px 18px #1a344406;overflow:hidden}
+#panel{padding:17px 22px 20px;background:#fbfcfb;border-top:1px solid var(--line)}#dock .row{gap:10px}
+#rail{padding:11px 17px}#rail button{font-weight:600;border-color:transparent}#rail button[aria-pressed=false]{color:#365967}
+#indicator{font-size:13px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600}
+#indicator:before{content:"";width:8px;height:8px;background:#21a283;border-radius:100%;box-shadow:0 0 0 4px #e2f4ed}
+#panel input:not([type=checkbox]){font:inherit;font-size:14px;padding:8px;border:1px solid #bed0cc;border-radius:6px;min-width:0;max-width:100%;width:100%;color:var(--ink)}#panel label{font-size:13px;font-weight:500}
+#panel input[type=checkbox]{accent-color:var(--accent)}
+#options{align-items:flex-start;margin:12px 0 20px;padding:12px 0;border-block:1px solid var(--line)}
+#options>div{flex:1 1 270px}#options select{margin:6px 0;width:100%;max-width:100%}
+#options small{display:block;max-width:48ch}#options input{margin-left:0}
+#formgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;margin:15px 0}
+#panel .wide{flex:1 1 260px}#panel h2{margin-bottom:6px}
+#go{background:var(--accent);color:white;border:none;font-weight:600;padding:9px 22px}#go:disabled{opacity:.55}
+#readstate{font-size:14px;font-weight:500;color:#02695e;overflow-wrap:anywhere;max-width:100%}
+#runbar{margin:0 0 15px;align-items:center;gap:9px}#runbar:not([hidden]){display:flex;flex-wrap:wrap}#runbar progress{accent-color:var(--accent);max-width:125px}
+#runbar button{font-size:13px;padding:5px 10px}#panel[hidden],#dock [hidden]{display:none!important}
+#placeholder{background:linear-gradient(115deg,#102e41,#124c53);color:white;padding:44px 32px;border-radius:14px}
+#placeholder p{color:#c2dfdf;max-width:58ch;margin-top:10px}#placeholder svg{display:block;width:100%;max-width:710px;margin:15px auto}
+@media(max-width:780px){#formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel{padding:12px}#rail{padding:9px}#rail button{padding:7px;font-size:13px}}
+</style>
+<section id="dock">
+<div class="row" id="rail"><nav id="tabs" aria-label="Input mode"></nav><span id="indicator">Local processing</span></div>
+<form id="panel" hidden>
+<h2 id="importtitle"></h2><p id="how" class="small" style="margin-bottom:14px"></p>
+<div id="liveKind" hidden style="margin-bottom:14px"><label>Source <select id="link"><option value="file">Growing file or CSC folder</option><option value="bridge">Lucidify bridge</option></select></label>
+<small id="bridgeInfo" hidden style="display:block;max-width:80ch;margin-top:7px">Uses this computer’s Lucidify configuration, 30 kHz CSC frames and the installed client. No connection is made until you start. A gap stops the reading. No controls are sent to Cheetah.</small></div>
+<div class="row" id="fileInput"><input class="wide" id="path" required placeholder="Recording path on this computer" aria-label="Recording path">
+<button type="button" id="file">Choose recording</button><button type="button" id="folder">Neuralynx folder</button></div>
+<div id="formgrid">
+<label>Pitch (µm)<input id="pitch" type="number" value="20" step="any" min="10" max="55" required></label>
+<label>Binary channels<input id="channels" type="number" min="6" max="384" value="64" required></label>
+<label>Binary rate (Hz)<input id="fs" type="number" min="625" max="60000" value="30000" required></label>
+<label>Binary µV/count<input id="scale" type="number" step="any" value="0.195" required></label>
+<label>Bad contacts<input id="bad" placeholder="3, 18, 47"></label>
+<label>Start (s)<input id="start" type="number" min="0" step="any" value="0" required></label>
+</div>
+<div class="row" id="options"><div><label>Evidence per placement<select id="blocks">
+<option value="1">24.6 s · First update</option><option value="2">49.2 s</option>
+<option selected value="4">1 min 38 s · Standard</option><option value="8">3 min 17 s · Stationary</option>
+<option value="12">4 min 55 s · Stationary</option><option value="24">9 min 50 s · Exploratory</option></select></label>
+<small>Full-span agreement in 46 mice rose from 77.6% at 25 s to 79.1% near 5 min. Longer durations are unvalidated.</small></div>
+<div><label>Recording span<select id="scope"><option value="survey">Unknown or partial span</option><option value="local">Hippocampal window</option><option value="full">Full span · Cortex to thalamus</option></select></label>
+<small id="scopehint">For probes with uncertain placement. Band evidence needs independent confirmation.</small></div>
+<div><label><input type="checkbox" id="pairs"> Two consecutive channels per depth row</label>
+<small>Only for adjacent pairs at the same depth. The pitch is the distance between rows. Exclude sync channels and order by depth first.</small></div></div>
+<div class="row"><label><input type="checkbox" id="reverse"> Contact 1 at the bottom</label>
+<label><input type="checkbox" id="cells"> Cell-sensitive decisions</label>
+<label title="For broadband recordings at 12.5 kHz or above"><input type="checkbox" id="multiunit"> Multiunit profile · broadband only</label>
+<label><input type="checkbox" id="awake" required> New awake mouse control outside all study and lab cohorts</label>
+<button type="submit" id="go"></button></div>
+</form></section>
+<div id="runbar" hidden><span id="readstate" role="status"></span><progress max="48" id="progress"></progress>
+<button id="stop">Stop</button><button id="reset">Probe moved · Reset</button><button id="save">Export JSON</button><button id="print">Print report</button></div>
+<section id="placeholder" hidden><h2>Ready for a recording</h2><p>One linear shank at a time. Select a local recording and check the settings. The first estimate needs 24.6 seconds of awake data.</p>
+<svg viewBox="0 0 800 150" aria-hidden="true" id="signal"></svg></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ let tab=0, active=false, session="", shown=0, last=null, setup=null, epoch=0;
+ const originals=db.examples;
+ for(let i=0;i<5;i++){
+ let d="";for(let x=0;x<=800;x+=2){let r=Math.exp(-Math.pow((x-425+i*17)/111,2));let y=25+i*25+Math.sin(x*.067+i*.91)*4+r*(12*Math.sin(x*.16+i)+8*Math.sin(x*.45));d+=(x===0?"M":"L")+x+" "+y.toFixed(1)+" "}
+ $("signal").insertAdjacentHTML("beforeend",'<path d="'+d+'" fill="none" stroke="'+["#52a9ad","#6acec6","#f3b57b","#8ac8e4","#8fadc8"][i]+'" stroke-width="1.55"/>')}
+ async function post(where,data={}){
+ const r=await fetch("/"+where,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const obj=await r.json();if(!r.ok||obj.error)throw Error(obj.error||"Request failed");return obj}
+ function warn(e){$("readstate").textContent=e.message;$("runbar").hidden=false;$("progress").hidden=true;$("readstate").style.color="#a3392e"}
+ function state(phase){
+ active=["loading","reading","following"].includes(phase);
+ $("stop").hidden=!active;$("go").disabled=active;$("link").disabled=active;$("reset").hidden=tab!==2||!active;
+ $("save").hidden=$("print").hidden=!last;$("progress").hidden=!active
+ }
+ function modeFields(){
+ const rig=tab===2&&$("link").value==="bridge";
+ $("liveKind").hidden=tab!==2;
+ $("fileInput").hidden=rig;$("bridgeInfo").hidden=!rig;$("path").disabled=rig;
+ for(const k of ["channels","scale","fs","pitch","pairs"])$(k).disabled=rig;
+ $("go").textContent=tab===1?"Localize":rig?"Connect to Lucidify":"Start following";
+ $("how").textContent=tab===1?"Open a Lucidify snapshot, Neuralynx folder or interleaved int16 file. Snapshots supply rate, pitch, bad channels and scale. Neuralynx supplies rate and scale.":rig?"Listen to a new awake mouse recording. Lucidify supplies channel count, pitch, masking and polarity. Reset after every probe move.":"The reader begins at the end of the file. Estimates update every 24.6 s using a rolling window of your chosen length. Reset after each move to discard the previous position.";
+ }
+ $("link").onchange=modeFields;
+ function choose(i){
+ if(active){if(i!==tab)warn(Error("Stop the current reading before changing mode."));return}
+ epoch++;tab=i;last=null;shown=0;session="";state("idle");controls("tabs",["Examples","Open recording","Live stream"],i,choose);
+ $("panel").hidden=i===0;$("runbar").hidden=true;$("workspace").hidden=i!==0;$("placeholder").hidden=i===0;
+ $("importtitle").textContent=i===1?"Localize a recording":"Follow a growing recording";
+ $("start").disabled=i===2;modeFields();
+ demo=i===0;if(demo){db.examples=originals;recording=rule=0;show(true)}
+ }
+ for(const id of ["file","folder"])$(id).onclick=async()=>{try{const p=await post("browse",{folder:id==="folder"});if(p.path)$("path").value=p.path}catch(e){warn(e)}};
+ async function poll(token){
+ if(token!==epoch)return;
+ try{const snapshot=await (await fetch("/state",{cache:"no-store"})).json();
+ if(token!==epoch||snapshot.session!==session)return;
+ if(snapshot.error)throw Error(snapshot.error);
+ const n=snapshot.windows, live=tab===2;
+ $("progress").max=live?12:12*Number(setup.blocks);$("progress").value=live?n%12:n;
+ $("readstate").textContent=({loading:"Opening",following:"Following",reading:"Reading",complete:"Complete",stopped:"Stopped"}[snapshot.phase]||"Ready")+" · "+(n*2.048).toFixed(1)+" s received";
+ const steps=snapshot.reading?.steps, end=steps?.[steps.length-1]?.elapsed;
+ if(end&&end!==shown){
+ const first=!last;last=snapshot.reading;shown=end;db.examples=[last];recording=rule=0;step=steps.length-1;
+ $("workspace").hidden=false;$("placeholder").hidden=true;show(first)}
+ state(snapshot.phase);if(active)setTimeout(()=>poll(token),500)
+ }catch(e){state("error");warn(e)}}
+ async function begin(form){
+ const token=++epoch;setup=form;last=null;shown=0;state("loading");$("readstate").style.color="#02695e";$("readstate").textContent="Opening recording";
+ $("runbar").hidden=false;$("progress").value=0;$("workspace").hidden=true;$("placeholder").hidden=false;
+ try{session=(await post("start",form)).session;poll(token)}catch(e){state("error");warn(e)}}
+ $("panel").onsubmit=e=>{e.preventDefault();let form={live:tab===2};
+ for(let k of ["path","channels","pitch","fs","scale","bad","start","blocks"])form[k]=$(k).value;
+ form.span=$("scope").value==="full";
+ form.spectral=$("scope").value==="survey";
+ form.rig=tab===2&&$("link").value==="bridge";
+ for(let k of ["reverse","cells","awake","pairs","multiunit"])form[k]=$(k).checked;
+ if(form.rig){form.path="";form.pairs=false}
+ begin(form)};
+ $("scope").onchange=()=>{const full=$("scope").value==="full", survey=$("scope").value==="survey";$("cells").disabled=full||survey;
+ if(full||survey)$("cells").checked=false;
+ $("scopehint").textContent=survey?"Uses spectral shape and checks each band separately. Interpret isolated tissue and short views cautiously.":full?"Uses the model trained with full Allen Visual Coding spans. Best studied on long Visual Coding probes.":"For recordings expected to cross the hippocampus."};
+ $("scope").onchange();
+ $("stop").onclick=async()=>{try{await post("stop");state("stopped");$("readstate").textContent="Stopped"}catch(e){warn(e)}};
+ $("reset").onclick=()=>begin(setup);
+ $("save").onclick=()=>{if(!last)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(last)],{type:"application/json"}));a.download="sexton-v4-reading.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+ $("print").onclick=()=>window.print();choose(0)
+});
+</script>

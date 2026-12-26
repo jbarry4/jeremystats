@@ -1,0 +1,9 @@
+[
+ {"name": "mixr", "splits": ["f0", "f1", "ibl", "allen"], "mix": 0.5, "seeds": [3, 4, 5, 6, 7, 8, 9]},
+ {"name": "mix8", "splits": ["f0", "f1", "ibl", "allen"], "mix": 0.8},
+ {"name": "mix10", "splits": ["f0", "f1", "ibl", "allen"], "mix": 1.0},
+ {"name": "mixa3", "splits": ["f0", "f1", "ibl", "allen"], "mix": 0.5, "mixalpha": 0.3},
+ {"name": "mixx", "splits": ["f0", "f1", "ibl", "allen"], "mix": 0.5, "mixcross": true},
+ {"name": "dsu5", "splits": ["f0", "f1", "ibl", "allen"], "dsu": 0.5},
+ {"name": "hmix", "splits": ["f0", "f1", "ibl", "allen"], "mix": 0.5, "hmix": 0.5}
+]

@@ -1,0 +1,45 @@
+[
+ {
+  "name": "pst",
+  "splits": [
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "retoken": "state"
+ },
+ {
+  "name": "pst",
+  "splits": [
+   "f0",
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "ibl",
+   "allen"
+  ],
+  "seeds": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "retoken": "state"
+ }
+]

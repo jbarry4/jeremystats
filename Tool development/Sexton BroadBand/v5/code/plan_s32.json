@@ -1,0 +1,86 @@
+[
+ {
+  "name": "kI50",
+  "splits": [
+   "allen",
+   "f0",
+   "f1"
+  ],
+  "keepfrac": [
+   "IBL:0.5"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "name": "kI75",
+  "splits": [
+   "allen",
+   "f0",
+   "f1"
+  ],
+  "keepfrac": [
+   "IBL:0.75"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "name": "kA50",
+  "splits": [
+   "ibl",
+   "f0",
+   "f1"
+  ],
+  "keepfrac": [
+   "ALLEN:0.5"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "name": "kA75",
+  "splits": [
+   "ibl",
+   "f0",
+   "f1"
+  ],
+  "keepfrac": [
+   "ALLEN:0.75"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+]

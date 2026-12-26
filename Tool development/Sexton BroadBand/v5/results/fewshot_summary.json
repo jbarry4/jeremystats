@@ -1,0 +1,162 @@
+{
+ "v4 recipe|k=2|new_lab_ibl": {
+  "zero_shot": 56.4,
+  "zero_plus_offset": 67.0,
+  "few_shot": 64.2,
+  "few_shot_range": [
+   61.88,
+   66.02
+  ],
+  "few_plus_offset": 68.4,
+  "few_cell_recall": 46.6,
+  "probes": [
+   100,
+   100,
+   100
+  ]
+ },
+ "v4 recipe|k=2|new_lab_allen": {
+  "zero_shot": 72.4,
+  "zero_plus_offset": 74.4,
+  "few_shot": 79.4,
+  "few_shot_range": [
+   78.32,
+   80.49
+  ],
+  "few_plus_offset": 79.6,
+  "few_cell_recall": 50.3,
+  "probes": [
+   674,
+   698,
+   687
+  ]
+ },
+ "v4 recipe|k=4|new_lab_ibl": {
+  "zero_shot": 56.2,
+  "zero_plus_offset": 67.0,
+  "few_shot": 65.8,
+  "few_shot_range": [
+   64.03,
+   67.93
+  ],
+  "few_plus_offset": 68.5,
+  "few_cell_recall": 50.2,
+  "probes": [
+   97,
+   97,
+   98
+  ]
+ },
+ "v4 recipe|k=4|new_lab_allen": {
+  "zero_shot": 72.5,
+  "zero_plus_offset": 74.5,
+  "few_shot": 81.0,
+  "few_shot_range": [
+   80.47,
+   81.5
+  ],
+  "few_plus_offset": 81.0,
+  "few_cell_recall": 55.4,
+  "probes": [
+   651,
+   667,
+   667
+  ]
+ },
+ "v4 recipe|k=8|new_lab_ibl": {
+  "zero_shot": 56.1,
+  "zero_plus_offset": 67.0,
+  "few_shot": 68.5,
+  "few_shot_range": [
+   66.55,
+   70.4
+  ],
+  "few_plus_offset": 69.6,
+  "few_cell_recall": 56.6,
+  "probes": [
+   92,
+   93,
+   94
+  ]
+ },
+ "v4 recipe|k=8|new_lab_allen": {
+  "zero_shot": 72.6,
+  "zero_plus_offset": 74.6,
+  "few_shot": 82.6,
+  "few_shot_range": [
+   82.01,
+   83.01
+  ],
+  "few_plus_offset": 82.6,
+  "few_cell_recall": 57.9,
+  "probes": [
+   593,
+   605,
+   617
+  ]
+ },
+ "v5 MixStyle|k=4|new_lab_ibl": {
+  "zero_shot": 63.8,
+  "zero_plus_offset": 71.6,
+  "few_shot": 71.3,
+  "few_shot_range": [
+   70.47,
+   72.35
+  ],
+  "few_plus_offset": 72.8,
+  "few_cell_recall": 60.5,
+  "probes": [
+   97,
+   97,
+   98
+  ]
+ },
+ "v5 MixStyle|k=4|new_lab_allen": {
+  "zero_shot": 73.8,
+  "zero_plus_offset": 76.6,
+  "few_shot": 82.2,
+  "few_shot_range": [
+   81.85,
+   82.38
+  ],
+  "few_plus_offset": 82.2,
+  "few_cell_recall": 55.2,
+  "probes": [
+   651,
+   667,
+   667
+  ]
+ },
+ "v5 MixStyle|k=8|new_lab_ibl": {
+  "zero_shot": 63.9,
+  "zero_plus_offset": 71.7,
+  "few_shot": 71.9,
+  "few_shot_range": [
+   70.46,
+   73.66
+  ],
+  "few_plus_offset": 72.7,
+  "few_cell_recall": 62.5,
+  "probes": [
+   92,
+   93,
+   94
+  ]
+ },
+ "v5 MixStyle|k=8|new_lab_allen": {
+  "zero_shot": 73.9,
+  "zero_plus_offset": 76.8,
+  "few_shot": 83.2,
+  "few_shot_range": [
+   82.67,
+   83.68
+  ],
+  "few_plus_offset": 83.4,
+  "few_cell_recall": 57.6,
+  "probes": [
+   593,
+   605,
+   617
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+[
+ {"name": "few4d0", "splits": ["ibl", "allen"], "fewshot": 4, "draw": 0},
+ {"name": "few4d1", "splits": ["ibl", "allen"], "fewshot": 4, "draw": 1},
+ {"name": "few4d2", "splits": ["ibl", "allen"], "fewshot": 4, "draw": 2},
+ {"name": "base", "splits": ["f0", "f1", "ibl", "allen"], "seeds": [3, 4, 5, 6, 7, 8, 9]},
+ {"name": "tta", "splits": ["f0", "f1", "ibl", "allen"], "tta": true}
+]

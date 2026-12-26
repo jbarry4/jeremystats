@@ -1,0 +1,52 @@
+[
+ {
+  "name": "pspl",
+  "spanweight": 0.125,
+  "augtok": 2,
+  "augweight": 0.5,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "spantok": 8,
+  "spanstore": "spantok_l8"
+ },
+ {
+  "name": "pspl2",
+  "spanweight": 0.25,
+  "augtok": 2,
+  "augweight": 0.5,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "spantok": 8,
+  "spanstore": "spantok_l8"
+ }
+]

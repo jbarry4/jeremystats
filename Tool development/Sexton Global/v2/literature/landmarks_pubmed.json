@@ -1,0 +1,4925 @@
+{
+ "made": "2026-12-25 02:16",
+ "seconds": 103,
+ "landmarks": [
+  {
+   "region": "Isocortex",
+   "landmark": "slow oscillation / up-down states with a deep-layer polarity",
+   "term": "(\"slow oscillation\"[tiab] OR \"up state*\"[tiab] OR \"up-down\"[tiab] OR \"UP and DOWN\"[tiab]) AND (cortex[tiab] OR cortical[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 365,
+   "top": [
+    {
+     "pmid": "40818329",
+     "title": "Brain-breathing interaction during MRI-related anxiety.",
+     "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+     "year": "2025",
+     "first_author": "Pfurtscheller G",
+     "n_authors": 7,
+     "volume": "178",
+     "pages": "2110961",
+     "doi": "10.1016/j.clinph.2025.2110961"
+    },
+    {
+     "pmid": "30842250",
+     "title": "Sequential Neural Activity in Primary Motor Cortex during Sleep.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2019",
+     "first_author": "Xu W",
+     "n_authors": 3,
+     "volume": "39",
+     "pages": "3698-3712",
+     "doi": "10.1523/JNEUROSCI.1408-18.2019"
+    },
+    {
+     "pmid": "32332879",
+     "title": "Circ-camk4 involved in cerebral ischemia/reperfusion induced neuronal injury.",
+     "journal": "Scientific reports",
+     "year": "2020",
+     "first_author": "Zhang ZH",
+     "n_authors": 8,
+     "volume": "10",
+     "pages": "7012",
+     "doi": "10.1038/s41598-020-63686-1"
+    },
+    {
+     "pmid": "17301175",
+     "title": "Cortical control of zona incerta.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2007",
+     "first_author": "Barth\u00f3 P",
+     "n_authors": 7,
+     "volume": "27",
+     "pages": "1670-81",
+     "doi": "10.1523/JNEUROSCI.3768-06.2007"
+    },
+    {
+     "pmid": "28831071",
+     "title": "Stimulation triggers endogenous activity patterns in cultured cortical networks.",
+     "journal": "Scientific reports",
+     "year": "2017",
+     "first_author": "Pasquale V",
+     "n_authors": 3,
+     "volume": "7",
+     "pages": "9080",
+     "doi": "10.1038/s41598-017-08369-0"
+    }
+   ]
+  },
+  {
+   "region": "Isocortex",
+   "landmark": "layer 5: dense, large, wide-spiking pyramidal units",
+   "term": "(\"layer 5\"[tiab] OR \"layer V\"[tiab]) AND (pyramidal[tiab]) AND (\"extracellular\"[tiab] OR \"silicon probe*\"[tiab] OR Neuropixels[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 105,
+   "top": [
+    {
+     "pmid": "37926170",
+     "title": "Laminar organization of neocortical activities during systemic anoxia.",
+     "journal": "Neurobiology of disease",
+     "year": "2023",
+     "first_author": "Carton-Leclercq A",
+     "n_authors": 8,
+     "volume": "188",
+     "pages": "106345",
+     "doi": "10.1016/j.nbd.2023.106345"
+    },
+    {
+     "pmid": "41381488",
+     "title": "Layer 5 myelination gates corticothalamic coincidence detection.",
+     "journal": "Nature communications",
+     "year": "2025",
+     "first_author": "Jamann N",
+     "n_authors": 9,
+     "volume": "16",
+     "pages": "10922",
+     "doi": "10.1038/s41467-025-66157-1"
+    },
+    {
+     "pmid": "27824163",
+     "title": "The role of P2X7 receptors in a rodent PCP-induced schizophrenia model.",
+     "journal": "Scientific reports",
+     "year": "2016",
+     "first_author": "Kov\u00e1nyi B",
+     "n_authors": 9,
+     "volume": "6",
+     "pages": "36680",
+     "doi": "10.1038/srep36680"
+    },
+    {
+     "pmid": "29422840",
+     "title": "Mechanisms Underlying Serotonergic Excitation of Callosal Projection Neurons in the Mouse Medial Prefrontal Cortex.",
+     "journal": "Frontiers in neural circuits",
+     "year": "2018",
+     "first_author": "Stephens EK",
+     "n_authors": 3,
+     "volume": "12",
+     "pages": "2",
+     "doi": "10.3389/fncir.2018.00002"
+    },
+    {
+     "pmid": "2585046",
+     "title": "Synchronized excitation and inhibition driven by intrinsically bursting neurons in neocortex.",
+     "journal": "Journal of neurophysiology",
+     "year": "1989",
+     "first_author": "Chagnac-Amitai Y",
+     "n_authors": 2,
+     "volume": "62",
+     "pages": "1149-62",
+     "doi": "10.1152/jn.1989.62.5.1149"
+    }
+   ]
+  },
+  {
+   "region": "Isocortex",
+   "landmark": "narrow-spiking fast-spiking interneurons",
+   "term": "(\"narrow spiking\"[tiab] OR \"narrow-spiking\"[tiab] OR \"fast spiking\"[tiab] OR \"fast-spiking\"[tiab]) AND (cortex[tiab] OR cortical[tiab]) AND (waveform*[tiab] OR \"spike width\"[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 25,
+   "top": [
+    {
+     "pmid": "26245960",
+     "title": "Interspike Intervals Reveal Functionally Distinct Cell Populations in the Medial Entorhinal Cortex.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2015",
+     "first_author": "Latuske P",
+     "n_authors": 3,
+     "volume": "35",
+     "pages": "10963-76",
+     "doi": "10.1523/JNEUROSCI.0276-15.2015"
+    },
+    {
+     "pmid": "37195864",
+     "title": "Cell-type-specific propagation of visual flicker.",
+     "journal": "Cell reports",
+     "year": "2023",
+     "first_author": "Schneider M",
+     "n_authors": 4,
+     "volume": "42",
+     "pages": "112492",
+     "doi": "10.1016/j.celrep.2023.112492"
+    },
+    {
+     "pmid": "30838929",
+     "title": "Dravet Syndrome: A Developmental and Epileptic Encephalopathy.",
+     "journal": "Epilepsy currents",
+     "year": "2019",
+     "first_author": "Lopez-Santiago L",
+     "n_authors": 2,
+     "volume": "19",
+     "pages": "51-53",
+     "doi": "10.1177/1535759718822038"
+    },
+    {
+     "pmid": "35639787",
+     "title": "Learning-related congruent and incongruent changes of excitation and inhibition in distinct cortical areas.",
+     "journal": "PLoS biology",
+     "year": "2022",
+     "first_author": "Esmaeili V",
+     "n_authors": 9,
+     "volume": "20",
+     "pages": "e3001667",
+     "doi": "10.1371/journal.pbio.3001667"
+    },
+    {
+     "pmid": "36403326",
+     "title": "Longitudinal neural and vascular recovery following ultraflexible neural electrode implantation in aged mice.",
+     "journal": "Biomaterials",
+     "year": "2022",
+     "first_author": "He F",
+     "n_authors": 8,
+     "volume": "291",
+     "pages": "121905",
+     "doi": "10.1016/j.biomaterials.2022.121905"
+    }
+   ]
+  },
+  {
+   "region": "Isocortex",
+   "landmark": "breathing-coupled delta and gamma",
+   "term": "(respiration[tiab] OR breathing[tiab]) AND (cortex[tiab] OR cortical[tiab]) AND (oscillation*[tiab] OR gamma[tiab] OR delta[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 114,
+   "top": [
+    {
+     "pmid": "27927961",
+     "title": "Nasal Respiration Entrains Human Limbic Oscillations and Modulates Cognitive Function.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2016",
+     "first_author": "Zelano C",
+     "n_authors": 7,
+     "volume": "36",
+     "pages": "12448-12467",
+     "doi": "10.1523/JNEUROSCI.2586-16.2016"
+    },
+    {
+     "pmid": "35235805",
+     "title": "State-dependent olfactory processing in freely behaving mice.",
+     "journal": "Cell reports",
+     "year": "2022",
+     "first_author": "Schreck MR",
+     "n_authors": 8,
+     "volume": "38",
+     "pages": "110450",
+     "doi": "10.1016/j.celrep.2022.110450"
+    },
+    {
+     "pmid": "30890349",
+     "title": "Control of the cardiovascular and respiratory systems during sleep.",
+     "journal": "Autonomic neuroscience : basic & clinical",
+     "year": "2019",
+     "first_author": "Benarroch EE",
+     "n_authors": 1,
+     "volume": "218",
+     "pages": "54-63",
+     "doi": "10.1016/j.autneu.2019.01.007"
+    },
+    {
+     "pmid": "31855381",
+     "title": "Mu Receptors.",
+     "journal": "",
+     "year": "2026",
+     "first_author": "Chauhan V",
+     "n_authors": 2,
+     "volume": "",
+     "pages": "",
+     "doi": null
+    },
+    {
+     "pmid": "40818329",
+     "title": "Brain-breathing interaction during MRI-related anxiety.",
+     "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+     "year": "2025",
+     "first_author": "Pfurtscheller G",
+     "n_authors": 7,
+     "volume": "178",
+     "pages": "2110961",
+     "doi": "10.1016/j.clinph.2025.2110961"
+    }
+   ]
+  },
+  {
+   "region": "OLF",
+   "landmark": "respiration-locked slow LFP rhythm",
+   "term": "(\"olfactory bulb\"[tiab] OR piriform[tiab]) AND (respiration[tiab] OR sniff*[tiab] OR breathing[tiab]) AND (\"local field potential\"[tiab] OR LFP[tiab] OR rhythm[tiab] OR oscillation*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 88,
+   "top": [
+    {
+     "pmid": "27927961",
+     "title": "Nasal Respiration Entrains Human Limbic Oscillations and Modulates Cognitive Function.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2016",
+     "first_author": "Zelano C",
+     "n_authors": 7,
+     "volume": "36",
+     "pages": "12448-12467",
+     "doi": "10.1523/JNEUROSCI.2586-16.2016"
+    },
+    {
+     "pmid": "41244569",
+     "title": "Nasal respiration modulates pain perception via the olfactory Bulb-Anterior cingulate cortex circuit.",
+     "journal": "iScience",
+     "year": "2025",
+     "first_author": "Cheng R",
+     "n_authors": 9,
+     "volume": "28",
+     "pages": "113766",
+     "doi": "10.1016/j.isci.2025.113766"
+    },
+    {
+     "pmid": "33077831",
+     "title": "Respiration and brain neural dynamics associated with interval timing during odor fear learning in rats.",
+     "journal": "Scientific reports",
+     "year": "2020",
+     "first_author": "Dupin M",
+     "n_authors": 5,
+     "volume": "10",
+     "pages": "17643",
+     "doi": "10.1038/s41598-020-74741-2"
+    },
+    {
+     "pmid": "36806332",
+     "title": "Mechanisms and functions of respiration-driven gamma oscillations in the primary olfactory cortex.",
+     "journal": "eLife",
+     "year": "2023",
+     "first_author": "Gonzalez J",
+     "n_authors": 3,
+     "volume": "12",
+     "pages": "",
+     "doi": "10.7554/eLife.83044"
+    },
+    {
+     "pmid": "27445151",
+     "title": "Gamma and Beta Oscillations Define a Sequence of Neurocognitive Modes Present in Odor Processing.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2016",
+     "first_author": "Frederick DE",
+     "n_authors": 6,
+     "volume": "36",
+     "pages": "7750-67",
+     "doi": "10.1523/JNEUROSCI.0569-16.2016"
+    }
+   ]
+  },
+  {
+   "region": "OLF",
+   "landmark": "gamma and beta bursts",
+   "term": "(\"olfactory bulb\"[tiab] OR piriform[tiab]) AND (gamma[tiab] OR beta[tiab]) AND (oscillation*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 129,
+   "top": [
+    {
+     "pmid": "36190562",
+     "title": "Breathing modulates gamma synchronization across species.",
+     "journal": "Pflugers Archiv : European journal of physiology",
+     "year": "2023",
+     "first_author": "Gonz\u00e1lez J",
+     "n_authors": 8,
+     "volume": "475",
+     "pages": "49-63",
+     "doi": "10.1007/s00424-022-02753-0"
+    },
+    {
+     "pmid": "28396398",
+     "title": "Selective entrainment of gamma subbands by different slow network oscillations.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2017",
+     "first_author": "Zhong W",
+     "n_authors": 10,
+     "volume": "114",
+     "pages": "4519-4524",
+     "doi": "10.1073/pnas.1617249114"
+    },
+    {
+     "pmid": "28359762",
+     "title": "Visual deprivation induce cross-modal enhancement of olfactory perception.",
+     "journal": "Biochemical and biophysical research communications",
+     "year": "2017",
+     "first_author": "Zhou Y",
+     "n_authors": 5,
+     "volume": "486",
+     "pages": "833-838",
+     "doi": "10.1016/j.bbrc.2017.03.140"
+    },
+    {
+     "pmid": "38336844",
+     "title": "Endogenous cannabinoids in the piriform cortex tune olfactory perception.",
+     "journal": "Nature communications",
+     "year": "2024",
+     "first_author": "Terral G",
+     "n_authors": 12,
+     "volume": "15",
+     "pages": "1230",
+     "doi": "10.1038/s41467-024-45161-x"
+    },
+    {
+     "pmid": "24760854",
+     "title": "Slow oscillations in the mouse hippocampus entrained by nasal respiration.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2014",
+     "first_author": "Yanovsky Y",
+     "n_authors": 5,
+     "volume": "34",
+     "pages": "5949-64",
+     "doi": "10.1523/JNEUROSCI.5287-13.2014"
+    }
+   ]
+  },
+  {
+   "region": "OLF",
+   "landmark": "respiration-gamma phase-amplitude coupling",
+   "term": "(respiration[tiab] OR breathing[tiab] OR sniff*[tiab]) AND (\"phase-amplitude\"[tiab] OR \"cross-frequency\"[tiab] OR coupling[tiab]) AND gamma[tiab] AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 40,
+   "top": [
+    {
+     "pmid": "31855381",
+     "title": "Mu Receptors.",
+     "journal": "",
+     "year": "2026",
+     "first_author": "Chauhan V",
+     "n_authors": 2,
+     "volume": "",
+     "pages": "",
+     "doi": null
+    },
+    {
+     "pmid": "40818329",
+     "title": "Brain-breathing interaction during MRI-related anxiety.",
+     "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+     "year": "2025",
+     "first_author": "Pfurtscheller G",
+     "n_authors": 7,
+     "volume": "178",
+     "pages": "2110961",
+     "doi": "10.1016/j.clinph.2025.2110961"
+    },
+    {
+     "pmid": "29429805",
+     "title": "Respiration-Entrained Brain Rhythms Are Global but Often Overlooked.",
+     "journal": "Trends in neurosciences",
+     "year": "2018",
+     "first_author": "Tort ABL",
+     "n_authors": 3,
+     "volume": "41",
+     "pages": "186-197",
+     "doi": "10.1016/j.tins.2018.01.007"
+    },
+    {
+     "pmid": "41770069",
+     "title": "Respiratory-Limbic Coupling via a Thalamic Circuit Alleviates Anxiety.",
+     "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+     "year": "2026",
+     "first_author": "Bi S",
+     "n_authors": 16,
+     "volume": "13",
+     "pages": "e17477",
+     "doi": "10.1002/advs.202517477"
+    },
+    {
+     "pmid": "38573234",
+     "title": "Mitochondrial bioenergetics: coupling of transport to tubular mitochondrial metabolism.",
+     "journal": "Current opinion in nephrology and hypertension",
+     "year": "2024",
+     "first_author": "Cheng YW",
+     "n_authors": 2,
+     "volume": "33",
+     "pages": "405-413",
+     "doi": "10.1097/MNH.0000000000000986"
+    }
+   ]
+  },
+  {
+   "region": "OLF",
+   "landmark": "dense layer II principal cells of piriform cortex",
+   "term": "(piriform[tiab]) AND (\"layer II\"[tiab] OR \"layer 2\"[tiab]) AND (\"single unit*\"[tiab] OR \"extracellular\"[tiab] OR \"spiking\"[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 20,
+   "top": [
+    {
+     "pmid": "14736851",
+     "title": "Coordinate synaptic mechanisms contributing to olfactory cortical adaptation.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2004",
+     "first_author": "Best AR",
+     "n_authors": 2,
+     "volume": "24",
+     "pages": "652-60",
+     "doi": "10.1523/JNEUROSCI.4220-03.2004"
+    },
+    {
+     "pmid": "28196887",
+     "title": "Spontaneous activity in the piriform cortex extends the dynamic range of cortical odor coding.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2017",
+     "first_author": "Tantirigama ML",
+     "n_authors": 3,
+     "volume": "114",
+     "pages": "2407-2412",
+     "doi": "10.1073/pnas.1620939114"
+    },
+    {
+     "pmid": "11110830",
+     "title": "Comparison of odor receptive field plasticity in the rat olfactory bulb and anterior piriform cortex.",
+     "journal": "Journal of neurophysiology",
+     "year": "2000",
+     "first_author": "Wilson DA",
+     "n_authors": 1,
+     "volume": "84",
+     "pages": "3036-42",
+     "doi": "10.1152/jn.2000.84.6.3036"
+    },
+    {
+     "pmid": "21865457",
+     "title": "Complementary sensory and associative microcircuitry in primary olfactory cortex.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2011",
+     "first_author": "Wiegand HF",
+     "n_authors": 6,
+     "volume": "31",
+     "pages": "12149-58",
+     "doi": "10.1523/JNEUROSCI.0285-11.2011"
+    },
+    {
+     "pmid": "17072835",
+     "title": "Novel interneuronal network in the mouse posterior piriform cortex.",
+     "journal": "The Journal of comparative neurology",
+     "year": "2006",
+     "first_author": "Zhang C",
+     "n_authors": 5,
+     "volume": "499",
+     "pages": "1000-15",
+     "doi": "10.1002/cne.21166"
+    }
+   ]
+  },
+  {
+   "region": "HPF",
+   "landmark": "sharp-wave ripples in CA1 pyramidale",
+   "term": "(ripple*[tiab]) AND (\"sharp wave*\"[tiab] OR \"sharp-wave*\"[tiab]) AND hippocamp*[tiab] AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 554,
+   "top": [
+    {
+     "pmid": "26135716",
+     "title": "Hippocampal sharp wave-ripple: A cognitive biomarker for episodic memory and planning.",
+     "journal": "Hippocampus",
+     "year": "2015",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 1,
+     "volume": "25",
+     "pages": "1073-188",
+     "doi": "10.1002/hipo.22488"
+    },
+    {
+     "pmid": "39743590",
+     "title": "Sleep microstructure organizes memory replay.",
+     "journal": "Nature",
+     "year": "2025",
+     "first_author": "Chang H",
+     "n_authors": 7,
+     "volume": "637",
+     "pages": "1161-1169",
+     "doi": "10.1038/s41586-024-08340-w"
+    },
+    {
+     "pmid": "31197012",
+     "title": "Long-duration hippocampal sharp wave ripples improve memory.",
+     "journal": "Science (New York, N.Y.)",
+     "year": "2019",
+     "first_author": "Fern\u00e1ndez-Ruiz A",
+     "n_authors": 6,
+     "volume": "364",
+     "pages": "1082-1086",
+     "doi": "10.1126/science.aax0758"
+    },
+    {
+     "pmid": "34102111",
+     "title": "Enhancing myelin renewal reverses cognitive dysfunction in a murine model of Alzheimer's disease.",
+     "journal": "Neuron",
+     "year": "2021",
+     "first_author": "Chen JF",
+     "n_authors": 13,
+     "volume": "109",
+     "pages": "2292-2307.e5",
+     "doi": "10.1016/j.neuron.2021.05.012"
+    },
+    {
+     "pmid": "38867049",
+     "title": "Sleep loss diminishes hippocampal reactivation and replay.",
+     "journal": "Nature",
+     "year": "2024",
+     "first_author": "Giri B",
+     "n_authors": 6,
+     "volume": "630",
+     "pages": "935-942",
+     "doi": "10.1038/s41586-024-07538-2"
+    }
+   ]
+  },
+  {
+   "region": "HPF",
+   "landmark": "sharp-wave sink in stratum radiatum",
+   "term": "(\"sharp wave*\"[tiab] OR \"sharp-wave*\"[tiab]) AND (\"current source density\"[tiab] OR CSD[tiab] OR radiatum[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 34,
+   "top": [
+    {
+     "pmid": "37961150",
+     "title": "Waveform-based classification of dentate spikes.",
+     "journal": "bioRxiv : the preprint server for biology",
+     "year": "2023",
+     "first_author": "Santiago RMM",
+     "n_authors": 6,
+     "volume": "",
+     "pages": "",
+     "doi": "10.1101/2023.10.24.563826"
+    },
+    {
+     "pmid": "38316828",
+     "title": "Waveform-based classification of dentate spikes.",
+     "journal": "Scientific reports",
+     "year": "2024",
+     "first_author": "Santiago RMM",
+     "n_authors": 6,
+     "volume": "14",
+     "pages": "2989",
+     "doi": "10.1038/s41598-024-53075-3"
+    },
+    {
+     "pmid": "30535003",
+     "title": "Emergence of Coordinated Activity in the Developing Entorhinal-Hippocampal Network.",
+     "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+     "year": "2019",
+     "first_author": "Valeeva G",
+     "n_authors": 8,
+     "volume": "29",
+     "pages": "906-920",
+     "doi": "10.1093/cercor/bhy309"
+    },
+    {
+     "pmid": "12535953",
+     "title": "Hippocampal network patterns of activity in the mouse.",
+     "journal": "Neuroscience",
+     "year": "2003",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 6,
+     "volume": "116",
+     "pages": "201-11",
+     "doi": "10.1016/s0306-4522(02)00669-3"
+    },
+    {
+     "pmid": "2710328",
+     "title": "Neuronal activity in the subcortically denervated hippocampus: a chronic model for epilepsy.",
+     "journal": "Neuroscience",
+     "year": "1989",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 5,
+     "volume": "28",
+     "pages": "527-38",
+     "doi": "10.1016/0306-4522(89)90002-x"
+    }
+   ]
+  },
+  {
+   "region": "HPF",
+   "landmark": "dentate spikes (DS1, DS2) in the hilus",
+   "term": "(\"dentate spike*\"[tiab] OR \"DS1\"[tiab] OR \"DS2\"[tiab]) AND (dentate[tiab] OR hilus[tiab] OR hilar[tiab] OR hippocamp*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 33,
+   "top": [
+    {
+     "pmid": "37961150",
+     "title": "Waveform-based classification of dentate spikes.",
+     "journal": "bioRxiv : the preprint server for biology",
+     "year": "2023",
+     "first_author": "Santiago RMM",
+     "n_authors": 6,
+     "volume": "",
+     "pages": "",
+     "doi": "10.1101/2023.10.24.563826"
+    },
+    {
+     "pmid": "38316828",
+     "title": "Waveform-based classification of dentate spikes.",
+     "journal": "Scientific reports",
+     "year": "2024",
+     "first_author": "Santiago RMM",
+     "n_authors": 6,
+     "volume": "14",
+     "pages": "2989",
+     "doi": "10.1038/s41598-024-53075-3"
+    },
+    {
+     "pmid": "38480889",
+     "title": "Neural and behavioural state switching during hippocampal dentate spikes.",
+     "journal": "Nature",
+     "year": "2024",
+     "first_author": "Farrell JS",
+     "n_authors": 4,
+     "volume": "628",
+     "pages": "590-595",
+     "doi": "10.1038/s41586-024-07192-8"
+    },
+    {
+     "pmid": "12535953",
+     "title": "Hippocampal network patterns of activity in the mouse.",
+     "journal": "Neuroscience",
+     "year": "2003",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 6,
+     "volume": "116",
+     "pages": "201-11",
+     "doi": "10.1016/s0306-4522(02)00669-3"
+    },
+    {
+     "pmid": "35988182",
+     "title": "Liraglutide Nano-Preparation on Perioperative Neurocognitive Dysfunction in Aged Mice.",
+     "journal": "Cellular and molecular biology (Noisy-le-Grand, France)",
+     "year": "2022",
+     "first_author": "Zhang J",
+     "n_authors": 7,
+     "volume": "68",
+     "pages": "356-364",
+     "doi": "10.14715/cmb/2022.68.3.39"
+    }
+   ]
+  },
+  {
+   "region": "HPF",
+   "landmark": "theta phase reversal and theta-gamma coupling",
+   "term": "(theta[tiab]) AND (\"phase reversal\"[tiab] OR \"phase-amplitude\"[tiab] OR \"theta-gamma\"[tiab] OR \"cross-frequency\"[tiab]) AND hippocamp*[tiab] AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 283,
+   "top": [
+    {
+     "pmid": "30517044",
+     "title": "Theta-gamma cascades and running speed.",
+     "journal": "Journal of neurophysiology",
+     "year": "2019",
+     "first_author": "Sheremet A",
+     "n_authors": 7,
+     "volume": "121",
+     "pages": "444-458",
+     "doi": "10.1152/jn.00636.2018"
+    },
+    {
+     "pmid": "34843143",
+     "title": "Hippocampal-prefrontal interactions during spatial decision-making.",
+     "journal": "Hippocampus",
+     "year": "2022",
+     "first_author": "Tavares LCS",
+     "n_authors": 2,
+     "volume": "32",
+     "pages": "38-54",
+     "doi": "10.1002/hipo.23394"
+    },
+    {
+     "pmid": "31851917",
+     "title": "Physiological Signature of Memory Age in the Prefrontal-Hippocampal Circuit.",
+     "journal": "Cell reports",
+     "year": "2019",
+     "first_author": "Makino Y",
+     "n_authors": 5,
+     "volume": "29",
+     "pages": "3835-3846.e5",
+     "doi": "10.1016/j.celrep.2019.11.075"
+    },
+    {
+     "pmid": "36976768",
+     "title": "Pattern dynamics and stochasticity of the brain rhythms.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2023",
+     "first_author": "Hoffman C",
+     "n_authors": 4,
+     "volume": "120",
+     "pages": "e2218245120",
+     "doi": "10.1073/pnas.2218245120"
+    },
+    {
+     "pmid": "24777128",
+     "title": "Coordinated network activity in the hippocampus.",
+     "journal": "Frontiers of neurology and neuroscience",
+     "year": "2014",
+     "first_author": "Draguhn A",
+     "n_authors": 3,
+     "volume": "34",
+     "pages": "26-35",
+     "doi": "10.1159/000357026"
+    }
+   ]
+  },
+  {
+   "region": "HPF",
+   "landmark": "complex-spike bursts of pyramidal cells",
+   "term": "(\"complex spike*\"[tiab] OR \"complex-spike*\"[tiab] OR burst*[tiab]) AND (\"pyramidal cell*\"[tiab]) AND hippocamp*[tiab] AND (extracellular[tiab] OR \"single unit*\"[tiab] OR \"place cell*\"[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 132,
+   "top": [
+    {
+     "pmid": "29485402",
+     "title": "Alterations of in vivo CA1 network activity in Dp(16)1Yey Down syndrome model mice.",
+     "journal": "eLife",
+     "year": "2018",
+     "first_author": "Raveau M",
+     "n_authors": 6,
+     "volume": "7",
+     "pages": "",
+     "doi": "10.7554/eLife.31543"
+    },
+    {
+     "pmid": "9522363",
+     "title": "The pro-convulsant actions of corticotropin-releasing hormone in the hippocampus of infant rats.",
+     "journal": "Neuroscience",
+     "year": "1998",
+     "first_author": "Hollrigel GS",
+     "n_authors": 4,
+     "volume": "84",
+     "pages": "71-9",
+     "doi": "10.1016/s0306-4522(97)00499-5"
+    },
+    {
+     "pmid": "10452212",
+     "title": "Action potentials and relations to the theta rhythm of medial septal neurons in vivo.",
+     "journal": "Experimental brain research",
+     "year": "1999",
+     "first_author": "Brazhnik ES",
+     "n_authors": 2,
+     "volume": "127",
+     "pages": "244-58",
+     "doi": "10.1007/s002210050794"
+    },
+    {
+     "pmid": "2754466",
+     "title": "Induction of paroxysmal discharges in the dentate gyrus: frequency dependence and relationship to afterdischarge production.",
+     "journal": "Journal of neurophysiology",
+     "year": "1989",
+     "first_author": "Stringer JL",
+     "n_authors": 3,
+     "volume": "62",
+     "pages": "126-35",
+     "doi": "10.1152/jn.1989.62.1.126"
+    },
+    {
+     "pmid": "32554511",
+     "title": "Structural Correlates of CA2 and CA3 Pyramidal Cell Activity in Freely-Moving Mice.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2020",
+     "first_author": "Ding L",
+     "n_authors": 6,
+     "volume": "40",
+     "pages": "5797-5806",
+     "doi": "10.1523/JNEUROSCI.0099-20.2020"
+    }
+   ]
+  },
+  {
+   "region": "CTXsp",
+   "landmark": "low-rate projection neurons, few fast-spiking interneurons (BLA)",
+   "term": "(basolateral[tiab] OR \"lateral amygdala\"[tiab]) AND (\"projection neuron*\"[tiab] OR \"principal neuron*\"[tiab] OR interneuron*[tiab]) AND (\"firing rate*\"[tiab] OR \"extracellular\"[tiab] OR \"single unit*\"[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 53,
+   "top": [
+    {
+     "pmid": "35246314",
+     "title": "Convergent Coding of Recent and Remote Fear Memory in the Basolateral Amygdala.",
+     "journal": "Biological psychiatry",
+     "year": "2022",
+     "first_author": "Liu J",
+     "n_authors": 5,
+     "volume": "91",
+     "pages": "832-840",
+     "doi": "10.1016/j.biopsych.2021.12.018"
+    },
+    {
+     "pmid": "30805556",
+     "title": "Gamma Oscillations in the Basolateral Amygdala: Biophysical Mechanisms and Computational Consequences.",
+     "journal": "eNeuro",
+     "year": "2019",
+     "first_author": "Feng F",
+     "n_authors": 7,
+     "volume": "6",
+     "pages": "",
+     "doi": "10.1523/ENEURO.0388-18.2018"
+    },
+    {
+     "pmid": "35700736",
+     "title": "GluN3A excitatory glycine receptors control adult cortical and amygdalar circuits.",
+     "journal": "Neuron",
+     "year": "2022",
+     "first_author": "Bossi S",
+     "n_authors": 14,
+     "volume": "110",
+     "pages": "2438-2454.e8",
+     "doi": "10.1016/j.neuron.2022.05.016"
+    },
+    {
+     "pmid": "35772968",
+     "title": "Influence of Rat Central Thalamic Neurons on Foraging Behavior in a Hazardous Environment.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2022",
+     "first_author": "Herzallah MM",
+     "n_authors": 3,
+     "volume": "42",
+     "pages": "6053-6068",
+     "doi": "10.1523/JNEUROSCI.0461-22.2022"
+    },
+    {
+     "pmid": "19595780",
+     "title": "Impaired long-term potentiation and enhanced neuronal excitability in the amygdala of Ca(V)1.3 knockout mice.",
+     "journal": "Neurobiology of learning and memory",
+     "year": "2009",
+     "first_author": "McKinney BC",
+     "n_authors": 4,
+     "volume": "92",
+     "pages": "519-28",
+     "doi": "10.1016/j.nlm.2009.06.012"
+    }
+   ]
+  },
+  {
+   "region": "CTXsp",
+   "landmark": "4 Hz and theta coupling with hippocampus and prefrontal cortex",
+   "term": "(amygdala[tiab]) AND (theta[tiab] OR \"4 Hz\"[tiab] OR \"4-Hz\"[tiab]) AND (synchron*[tiab] OR coherence[tiab] OR oscillation*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 141,
+   "top": [
+    {
+     "pmid": "34971764",
+     "title": "Allergen disrupts amygdala-respiration coupling.",
+     "journal": "Respiratory physiology & neurobiology",
+     "year": "2022",
+     "first_author": "Dehdar K",
+     "n_authors": 3,
+     "volume": "297",
+     "pages": "103835",
+     "doi": "10.1016/j.resp.2021.103835"
+    },
+    {
+     "pmid": "34561029",
+     "title": "Allopregnanolone Mediates Affective Switching Through Modulation of Oscillatory States in the Basolateral Amygdala.",
+     "journal": "Biological psychiatry",
+     "year": "2022",
+     "first_author": "Antonoudiou P",
+     "n_authors": 11,
+     "volume": "91",
+     "pages": "283-293",
+     "doi": "10.1016/j.biopsych.2021.07.017"
+    },
+    {
+     "pmid": "32264690",
+     "title": "Theta Oscillations Through Hippocampal/Prefrontal Pathway: Importance in Cognitive Performances.",
+     "journal": "Brain connectivity",
+     "year": "2020",
+     "first_author": "Soltani Zangbar H",
+     "n_authors": 7,
+     "volume": "10",
+     "pages": "157-169",
+     "doi": "10.1089/brain.2019.0733"
+    },
+    {
+     "pmid": "28608960",
+     "title": "Theta band power increases in the posterior hippocampus predict successful episodic memory encoding in humans.",
+     "journal": "Hippocampus",
+     "year": "2017",
+     "first_author": "Lin JJ",
+     "n_authors": 7,
+     "volume": "27",
+     "pages": "1040-1053",
+     "doi": "10.1002/hipo.22751"
+    },
+    {
+     "pmid": "29255054",
+     "title": "Direct electrical stimulation of the amygdala enhances declarative memory in humans.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2018",
+     "first_author": "Inman CS",
+     "n_authors": 10,
+     "volume": "115",
+     "pages": "98-103",
+     "doi": "10.1073/pnas.1714058114"
+    }
+   ]
+  },
+  {
+   "region": "CTXsp",
+   "landmark": "BLA gamma bursts",
+   "term": "(amygdala[tiab]) AND gamma[tiab] AND (oscillation*[tiab] OR burst*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 98,
+   "top": [
+    {
+     "pmid": "34561029",
+     "title": "Allopregnanolone Mediates Affective Switching Through Modulation of Oscillatory States in the Basolateral Amygdala.",
+     "journal": "Biological psychiatry",
+     "year": "2022",
+     "first_author": "Antonoudiou P",
+     "n_authors": 11,
+     "volume": "91",
+     "pages": "283-293",
+     "doi": "10.1016/j.biopsych.2021.07.017"
+    },
+    {
+     "pmid": "29255054",
+     "title": "Direct electrical stimulation of the amygdala enhances declarative memory in humans.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2018",
+     "first_author": "Inman CS",
+     "n_authors": 10,
+     "volume": "115",
+     "pages": "98-103",
+     "doi": "10.1073/pnas.1714058114"
+    },
+    {
+     "pmid": "28638715",
+     "title": "Rat intersubjective decisions are encoded by frequency-specific oscillatory contexts.",
+     "journal": "Brain and behavior",
+     "year": "2017",
+     "first_author": "Schaich Borg J",
+     "n_authors": 7,
+     "volume": "7",
+     "pages": "e00710",
+     "doi": "10.1002/brb3.710"
+    },
+    {
+     "pmid": "30805556",
+     "title": "Gamma Oscillations in the Basolateral Amygdala: Biophysical Mechanisms and Computational Consequences.",
+     "journal": "eNeuro",
+     "year": "2019",
+     "first_author": "Feng F",
+     "n_authors": 7,
+     "volume": "6",
+     "pages": "",
+     "doi": "10.1523/ENEURO.0388-18.2018"
+    },
+    {
+     "pmid": "40818329",
+     "title": "Brain-breathing interaction during MRI-related anxiety.",
+     "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+     "year": "2025",
+     "first_author": "Pfurtscheller G",
+     "n_authors": 7,
+     "volume": "178",
+     "pages": "2110961",
+     "doi": "10.1016/j.clinph.2025.2110961"
+    }
+   ]
+  },
+  {
+   "region": "CTXsp",
+   "landmark": "claustrum slow waves",
+   "term": "(claustrum[tiab]) AND (\"slow wave*\"[tiab] OR \"slow-wave*\"[tiab] OR \"sharp wave*\"[tiab] OR oscillation*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 7,
+   "top": [
+    {
+     "pmid": "32393895",
+     "title": "The claustrum coordinates cortical slow-wave activity.",
+     "journal": "Nature neuroscience",
+     "year": "2020",
+     "first_author": "Narikiyo K",
+     "n_authors": 8,
+     "volume": "23",
+     "pages": "741-753",
+     "doi": "10.1038/s41593-020-0625-7"
+    },
+    {
+     "pmid": "6703383",
+     "title": "Fentanyl-induced seizures activate subcortical brain metabolism.",
+     "journal": "Anesthesiology",
+     "year": "1984",
+     "first_author": "Tommasino C",
+     "n_authors": 5,
+     "volume": "60",
+     "pages": "283-90",
+     "doi": "10.1097/00000542-198404000-00003"
+    },
+    {
+     "pmid": "37406098",
+     "title": "Origin and development of the claustrum in rhesus macaque.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2023",
+     "first_author": "Li H",
+     "n_authors": 3,
+     "volume": "120",
+     "pages": "e2220918120",
+     "doi": "10.1073/pnas.2220918120"
+    },
+    {
+     "pmid": "33678618",
+     "title": "[Functional Analysis of an Unexplored Brain Region: the Claustrum].",
+     "journal": "Brain and nerve = Shinkei kenkyu no shinpo",
+     "year": "2021",
+     "first_author": "Yoshihara Y",
+     "n_authors": 1,
+     "volume": "73",
+     "pages": "267-272",
+     "doi": "10.11477/mf.1416201751"
+    },
+    {
+     "pmid": "23517711",
+     "title": "Age-dependent emergence of caffeine-assisted voltage oscillations in the endopiriform nucleus of rats.",
+     "journal": "Neuroscience research",
+     "year": "2013",
+     "first_author": "Yoshimura H",
+     "n_authors": 6,
+     "volume": "76",
+     "pages": "16-21",
+     "doi": "10.1016/j.neures.2013.02.010"
+    }
+   ]
+  },
+  {
+   "region": "STR",
+   "landmark": "sparse firing of spiny projection neurons",
+   "term": "(striatum[tiab] OR striatal[tiab]) AND (\"spiny projection\"[tiab] OR \"medium spiny\"[tiab] OR \"spiny neuron*\"[tiab]) AND (\"firing rate*\"[tiab] OR \"in vivo\"[tiab]) AND (extracellular[tiab] OR \"single unit*\"[tiab] OR \"unit activity\"[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 49,
+   "top": [
+    {
+     "pmid": "19587792",
+     "title": "Involvement of Basal Ganglia network in motor disabilities induced by typical antipsychotics.",
+     "journal": "PloS one",
+     "year": "2009",
+     "first_author": "Chetrit J",
+     "n_authors": 9,
+     "volume": "4",
+     "pages": "e6208",
+     "doi": "10.1371/journal.pone.0006208"
+    },
+    {
+     "pmid": "33599609",
+     "title": "Medium spiny neurons activity reveals the discrete segregation of mouse dorsal striatum.",
+     "journal": "eLife",
+     "year": "2021",
+     "first_author": "Alegre-Cort\u00e9s J",
+     "n_authors": 4,
+     "volume": "10",
+     "pages": "",
+     "doi": "10.7554/eLife.60580"
+    },
+    {
+     "pmid": "31682992",
+     "title": "Dopamine regulates spine density in striatal projection neurons in a concentration-dependent manner.",
+     "journal": "Neurobiology of disease",
+     "year": "2020",
+     "first_author": "Alberquilla S",
+     "n_authors": 4,
+     "volume": "134",
+     "pages": "104666",
+     "doi": "10.1016/j.nbd.2019.104666"
+    },
+    {
+     "pmid": "32302302",
+     "title": "Striatal network modeling in Huntington's Disease.",
+     "journal": "PLoS computational biology",
+     "year": "2020",
+     "first_author": "Ponzi A",
+     "n_authors": 8,
+     "volume": "16",
+     "pages": "e1007648",
+     "doi": "10.1371/journal.pcbi.1007648"
+    },
+    {
+     "pmid": "18361439",
+     "title": "In vivo electrophysiology of dopamine-denervated striatum: focus on the nitric oxide/cGMP signaling pathway.",
+     "journal": "Synapse (New York, N.Y.)",
+     "year": "2008",
+     "first_author": "Galati S",
+     "n_authors": 8,
+     "volume": "62",
+     "pages": "409-20",
+     "doi": "10.1002/syn.20510"
+    }
+   ]
+  },
+  {
+   "region": "STR",
+   "landmark": "tonically active (cholinergic) neurons",
+   "term": "(\"tonically active\"[tiab] OR TANs[tiab] OR \"cholinergic interneuron*\"[tiab]) AND (striatum[tiab] OR striatal[tiab]) AND (firing[tiab] OR \"in vivo\"[tiab])",
+   "count": 278,
+   "top": [
+    {
+     "pmid": "29760524",
+     "title": "What does dopamine mean?",
+     "journal": "Nature neuroscience",
+     "year": "2018",
+     "first_author": "Berke JD",
+     "n_authors": 1,
+     "volume": "21",
+     "pages": "787-793",
+     "doi": "10.1038/s41593-018-0152-y"
+    },
+    {
+     "pmid": "37558873",
+     "title": "Intrinsic dopamine and acetylcholine dynamics in the striatum of mice.",
+     "journal": "Nature",
+     "year": "2023",
+     "first_author": "Krok AC",
+     "n_authors": 6,
+     "volume": "621",
+     "pages": "543-549",
+     "doi": "10.1038/s41586-023-05995-9"
+    },
+    {
+     "pmid": "37557915",
+     "title": "Dopamine and glutamate regulate striatal acetylcholine in decision-making.",
+     "journal": "Nature",
+     "year": "2023",
+     "first_author": "Chantranupong L",
+     "n_authors": 6,
+     "volume": "621",
+     "pages": "577-585",
+     "doi": "10.1038/s41586-023-06492-9"
+    },
+    {
+     "pmid": "40403704",
+     "title": "Enhancer AAV toolbox for accessing and perturbing striatal cell types and circuits.",
+     "journal": "Neuron",
+     "year": "2025",
+     "first_author": "Hunker AC",
+     "n_authors": 138,
+     "volume": "113",
+     "pages": "1507-1524.e17",
+     "doi": "10.1016/j.neuron.2025.04.035"
+    },
+    {
+     "pmid": "31923460",
+     "title": "Parkin deficiency perturbs striatal circuit dynamics.",
+     "journal": "Neurobiology of disease",
+     "year": "2020",
+     "first_author": "Baaske MK",
+     "n_authors": 6,
+     "volume": "137",
+     "pages": "104737",
+     "doi": "10.1016/j.nbd.2020.104737"
+    }
+   ]
+  },
+  {
+   "region": "STR",
+   "landmark": "fast-spiking interneurons",
+   "term": "(\"fast-spiking\"[tiab] OR \"fast spiking\"[tiab]) AND (striatum[tiab] OR striatal[tiab]) AND (\"in vivo\"[tiab] OR firing[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 63,
+   "top": [
+    {
+     "pmid": "31923460",
+     "title": "Parkin deficiency perturbs striatal circuit dynamics.",
+     "journal": "Neurobiology of disease",
+     "year": "2020",
+     "first_author": "Baaske MK",
+     "n_authors": 6,
+     "volume": "137",
+     "pages": "104737",
+     "doi": "10.1016/j.nbd.2020.104737"
+    },
+    {
+     "pmid": "31314645",
+     "title": "Frequency-dependent entrainment of striatal fast-spiking interneurons.",
+     "journal": "Journal of neurophysiology",
+     "year": "2019",
+     "first_author": "Higgs MH",
+     "n_authors": 2,
+     "volume": "122",
+     "pages": "1060-1072",
+     "doi": "10.1152/jn.00369.2019"
+    },
+    {
+     "pmid": "26318335",
+     "title": "Transgenic labeling of parvalbumin-expressing neurons with tdTomato.",
+     "journal": "Neuroscience",
+     "year": "2016",
+     "first_author": "Kaiser T",
+     "n_authors": 4,
+     "volume": "321",
+     "pages": "236-245",
+     "doi": "10.1016/j.neuroscience.2015.08.036"
+    },
+    {
+     "pmid": "35332539",
+     "title": "Cortical control of striatal fast-spiking interneuron synchrony.",
+     "journal": "The Journal of physiology",
+     "year": "2022",
+     "first_author": "McKeon PN",
+     "n_authors": 5,
+     "volume": "600",
+     "pages": "2189-2202",
+     "doi": "10.1113/JP282850"
+    },
+    {
+     "pmid": "29149606",
+     "title": "Chronic Stress Alters Striosome-Circuit Dynamics, Leading to Aberrant Decision-Making.",
+     "journal": "Cell",
+     "year": "2017",
+     "first_author": "Friedman A",
+     "n_authors": 18,
+     "volume": "171",
+     "pages": "1191-1205.e28",
+     "doi": "10.1016/j.cell.2017.10.017"
+    }
+   ]
+  },
+  {
+   "region": "STR",
+   "landmark": "weak local LFP generators (volume conduction)",
+   "term": "(striatum[tiab] OR striatal[tiab]) AND (\"local field potential*\"[tiab] OR LFP[tiab]) AND (\"volume conduct*\"[tiab] OR \"local origin\"[tiab] OR \"locally generated\"[tiab] OR \"current source density\"[tiab])",
+   "count": 6,
+   "top": [
+    {
+     "pmid": "28716962",
+     "title": "Gamma Oscillations in the Rat Ventral Striatum Originate in the Piriform Cortex.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2017",
+     "first_author": "Carmichael JE",
+     "n_authors": 3,
+     "volume": "37",
+     "pages": "7962-7974",
+     "doi": "10.1523/JNEUROSCI.2944-15.2017"
+    },
+    {
+     "pmid": "32634597",
+     "title": "A brief demonstration of frontostriatal connectivity in OCD patients with intracranial electrodes.",
+     "journal": "NeuroImage",
+     "year": "2020",
+     "first_author": "Smith EE",
+     "n_authors": 10,
+     "volume": "220",
+     "pages": "117138",
+     "doi": "10.1016/j.neuroimage.2020.117138"
+    },
+    {
+     "pmid": "28966971",
+     "title": "Local or Not Local: Investigating the Nature of Striatal Theta Oscillations in Behaving Rats.",
+     "journal": "eNeuro",
+     "year": "2017",
+     "first_author": "Lalla L",
+     "n_authors": 5,
+     "volume": "4",
+     "pages": "",
+     "doi": "10.1523/ENEURO.0128-17.2017"
+    },
+    {
+     "pmid": "17329629",
+     "title": "Oscillations of local field potentials in the rat dorsal striatum during spontaneous and instructed behaviors.",
+     "journal": "Journal of neurophysiology",
+     "year": "2007",
+     "first_author": "DeCoteau WE",
+     "n_authors": 7,
+     "volume": "97",
+     "pages": "3800-5",
+     "doi": "10.1152/jn.00108.2007"
+    },
+    {
+     "pmid": "24108798",
+     "title": "Sharp wave-associated synchronized inputs from the piriform cortex activate olfactory tubercle neurons during slow-wave sleep.",
+     "journal": "Journal of neurophysiology",
+     "year": "2014",
+     "first_author": "Narikiyo K",
+     "n_authors": 3,
+     "volume": "111",
+     "pages": "72-81",
+     "doi": "10.1152/jn.00535.2013"
+    }
+   ]
+  },
+  {
+   "region": "PAL",
+   "landmark": "high-frequency pausers of the external globus pallidus",
+   "term": "(\"globus pallidus\"[tiab] OR GPe[tiab] OR pallidal[tiab]) AND (\"high-frequency\"[tiab] OR \"firing rate*\"[tiab] OR pause*[tiab]) AND (neuron*[tiab]) AND (\"in vivo\"[tiab] OR awake[tiab] OR \"freely moving\"[tiab] OR behaving[tiab])",
+   "count": 127,
+   "top": [
+    {
+     "pmid": "19506070",
+     "title": "The neurophysiological correlates of motor tics following focal striatal disinhibition.",
+     "journal": "Brain : a journal of neurology",
+     "year": "2009",
+     "first_author": "McCairn KW",
+     "n_authors": 4,
+     "volume": "132",
+     "pages": "2125-38",
+     "doi": "10.1093/brain/awp142"
+    },
+    {
+     "pmid": "22164134",
+     "title": "Reduced pallidal output causes dystonia.",
+     "journal": "Frontiers in systems neuroscience",
+     "year": "2011",
+     "first_author": "Nambu A",
+     "n_authors": 10,
+     "volume": "5",
+     "pages": "89",
+     "doi": "10.3389/fnsys.2011.00089"
+    },
+    {
+     "pmid": "32649021",
+     "title": "Weakly correlated activity of pallidal neurons in behaving monkeys.",
+     "journal": "The European journal of neuroscience",
+     "year": "2021",
+     "first_author": "Wongmassang W",
+     "n_authors": 4,
+     "volume": "53",
+     "pages": "2178-2191",
+     "doi": "10.1111/ejn.14903"
+    },
+    {
+     "pmid": "27208494",
+     "title": "Striatum and globus pallidus control the electrical activity of reticular thalamic nuclei.",
+     "journal": "Brain research",
+     "year": "2016",
+     "first_author": "Villalobos N",
+     "n_authors": 7,
+     "volume": "1644",
+     "pages": "258-66",
+     "doi": "10.1016/j.brainres.2016.05.032"
+    },
+    {
+     "pmid": "32218441",
+     "title": "The globus pallidus orchestrates abnormal network dynamics in a model of Parkinsonism.",
+     "journal": "Nature communications",
+     "year": "2020",
+     "first_author": "Crompe B",
+     "n_authors": 6,
+     "volume": "11",
+     "pages": "1570",
+     "doi": "10.1038/s41467-020-15352-3"
+    }
+   ]
+  },
+  {
+   "region": "PAL",
+   "landmark": "prototypic and arkypallidal GPe cells",
+   "term": "(arkypallidal[tiab] OR prototypic[tiab]) AND (\"globus pallidus\"[tiab] OR GPe[tiab])",
+   "count": 55,
+   "top": [
+    {
+     "pmid": "25926446",
+     "title": "Prototypic and arkypallidal neurons in the dopamine-intact external globus pallidus.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2015",
+     "first_author": "Abdi A",
+     "n_authors": 16,
+     "volume": "35",
+     "pages": "6667-88",
+     "doi": "10.1523/JNEUROSCI.4662-14.2015"
+    },
+    {
+     "pmid": "38016260",
+     "title": "Arkypallidal neurons in basal ganglia circuits: Unveiling novel pallidostriatal loops?",
+     "journal": "Current opinion in neurobiology",
+     "year": "2024",
+     "first_author": "Guilhemsang L",
+     "n_authors": 2,
+     "volume": "84",
+     "pages": "102814",
+     "doi": "10.1016/j.conb.2023.102814"
+    },
+    {
+     "pmid": "33316152",
+     "title": "A spiking model of basal ganglia dynamics in stopping behavior supported by arkypallidal neurons.",
+     "journal": "The European journal of neuroscience",
+     "year": "2021",
+     "first_author": "Goenner L",
+     "n_authors": 5,
+     "volume": "53",
+     "pages": "2296-2321",
+     "doi": "10.1111/ejn.15082"
+    },
+    {
+     "pmid": "33731445",
+     "title": "Striatal Direct Pathway Targets Npas1(+) Pallidal Neurons.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2021",
+     "first_author": "Cui Q",
+     "n_authors": 13,
+     "volume": "41",
+     "pages": "3966-3987",
+     "doi": "10.1523/JNEUROSCI.2306-20.2021"
+    },
+    {
+     "pmid": "41928958",
+     "title": "External Globus Pallidus Arkypallidal Circuit Dynamics Gate Risk-Taking Behavior.",
+     "journal": "bioRxiv : the preprint server for biology",
+     "year": "2026",
+     "first_author": "Haggerty DL",
+     "n_authors": 5,
+     "volume": "",
+     "pages": "",
+     "doi": "10.64898/2026.03.20.713182"
+    }
+   ]
+  },
+  {
+   "region": "PAL",
+   "landmark": "theta-rhythmic bursting in the medial septum and diagonal band",
+   "term": "(\"medial septum\"[tiab] OR \"diagonal band\"[tiab] OR septal[tiab]) AND theta[tiab] AND (rhythmic*[tiab] OR burst*[tiab] OR pacemaker*[tiab]) AND (neuron*[tiab] OR unit*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 105,
+   "top": [
+    {
+     "pmid": "6809247",
+     "title": "[Facilitation of memory consolidation induced by electrical stimulation of the medial septal nucleus in BALB/c mice (author's transl)].",
+     "journal": "Comptes rendus des seances de l'Academie des sciences. Serie III, Sciences de la vie",
+     "year": "1982",
+     "first_author": "Galey D",
+     "n_authors": 4,
+     "volume": "294",
+     "pages": "841-4",
+     "doi": null
+    },
+    {
+     "pmid": "29403361",
+     "title": "GABAergic Neurons in the Rat Medial Septal Complex Express Relaxin-3 Receptor (RXFP3) mRNA.",
+     "journal": "Frontiers in neuroanatomy",
+     "year": "2017",
+     "first_author": "Albert-Gasc\u00f3 H",
+     "n_authors": 6,
+     "volume": "11",
+     "pages": "133",
+     "doi": "10.3389/fnana.2017.00133"
+    },
+    {
+     "pmid": "33657367",
+     "title": "Two septal-entorhinal GABAergic projections differentially control coding properties of spatially tuned neurons in the medial entorhinal cortex.",
+     "journal": "Cell reports",
+     "year": "2021",
+     "first_author": "Schlesiger MI",
+     "n_authors": 7,
+     "volume": "34",
+     "pages": "108801",
+     "doi": "10.1016/j.celrep.2021.108801"
+    },
+    {
+     "pmid": "34608335",
+     "title": "Precisely timed theta oscillations are selectively required during the encoding phase of memory.",
+     "journal": "Nature neuroscience",
+     "year": "2021",
+     "first_author": "Quirk CR",
+     "n_authors": 12,
+     "volume": "24",
+     "pages": "1614-1627",
+     "doi": "10.1038/s41593-021-00919-0"
+    },
+    {
+     "pmid": "27997999",
+     "title": "Behavior-dependent activity patterns of GABAergic long-range projecting neurons in the rat hippocampus.",
+     "journal": "Hippocampus",
+     "year": "2017",
+     "first_author": "Katona L",
+     "n_authors": 9,
+     "volume": "27",
+     "pages": "359-377",
+     "doi": "10.1002/hipo.22696"
+    }
+   ]
+  },
+  {
+   "region": "PAL",
+   "landmark": "basal forebrain bursting neurons",
+   "term": "(\"basal forebrain\"[tiab] OR \"substantia innominata\"[tiab] OR \"nucleus basalis\"[tiab]) AND (burst*[tiab] OR \"firing\"[tiab]) AND (\"in vivo\"[tiab] OR \"single unit*\"[tiab] OR awake[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 42,
+   "top": [
+    {
+     "pmid": "28507133",
+     "title": "Cholinergic shaping of neural correlations.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2017",
+     "first_author": "Minces V",
+     "n_authors": 4,
+     "volume": "114",
+     "pages": "5725-5730",
+     "doi": "10.1073/pnas.1621493114"
+    },
+    {
+     "pmid": "28791701",
+     "title": "Electrophysiological properties of basal forebrain cholinergic neurons identified by genetic and optogenetic tagging.",
+     "journal": "Journal of neurochemistry",
+     "year": "2017",
+     "first_author": "L\u00f3pez-Hern\u00e1ndez GY",
+     "n_authors": 6,
+     "volume": "142 Suppl 2",
+     "pages": "103-110",
+     "doi": "10.1111/jnc.14073"
+    },
+    {
+     "pmid": "3183710",
+     "title": "Nucleus basalis and thalamic control of neocortical activity in the freely moving rat.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1988",
+     "first_author": "Buzsaki G",
+     "n_authors": 6,
+     "volume": "8",
+     "pages": "4007-26",
+     "doi": "10.1523/JNEUROSCI.08-11-04007.1988"
+    },
+    {
+     "pmid": "8239294",
+     "title": "Basal forebrain grafts in the hippocampus and neocortex: regulation of acetylcholine release.",
+     "journal": "Annals of the New York Academy of Sciences",
+     "year": "1993",
+     "first_author": "Nilsson OG",
+     "n_authors": 4,
+     "volume": "695",
+     "pages": "267-73",
+     "doi": "10.1111/j.1749-6632.1993.tb23065.x"
+    },
+    {
+     "pmid": "25209276",
+     "title": "Neuromodulators produce distinct activated states in neocortex.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2014",
+     "first_author": "Castro-Alamancos MA",
+     "n_authors": 2,
+     "volume": "34",
+     "pages": "12353-67",
+     "doi": "10.1523/JNEUROSCI.1858-14.2014"
+    }
+   ]
+  },
+  {
+   "region": "TH",
+   "landmark": "low-threshold (T-type) bursts",
+   "term": "(thalam*[tiab] OR geniculate[tiab]) AND (\"low-threshold\"[tiab] OR \"T-type\"[tiab] OR \"LTS\"[tiab]) AND burst*[tiab]",
+   "count": 385,
+   "top": [
+    {
+     "pmid": "8500432",
+     "title": "The absence epilepsies.",
+     "journal": "Epilepsia",
+     "year": "1993",
+     "first_author": "Porter RJ",
+     "n_authors": 1,
+     "volume": "34 Suppl 3",
+     "pages": "S42-8",
+     "doi": "10.1111/j.1528-1167.1993.tb06258.x"
+    },
+    {
+     "pmid": "33704440",
+     "title": "CACNA1I gain-of-function mutations differentially affect channel gating and cause neurodevelopmental disorders.",
+     "journal": "Brain : a journal of neurology",
+     "year": "2021",
+     "first_author": "El Ghaleb Y",
+     "n_authors": 18,
+     "volume": "144",
+     "pages": "2092-2106",
+     "doi": "10.1093/brain/awab101"
+    },
+    {
+     "pmid": "31340071",
+     "title": "Cholinergic modulation of striatal nitric oxide-producing interneurons.",
+     "journal": "The European journal of neuroscience",
+     "year": "2019",
+     "first_author": "Melendez-Zaidi AE",
+     "n_authors": 3,
+     "volume": "50",
+     "pages": "3713-3731",
+     "doi": "10.1111/ejn.14528"
+    },
+    {
+     "pmid": "40834072",
+     "title": "Reticular thalamic hyperexcitability drives autism spectrum disorder behaviors in the Cntnap2 model of autism.",
+     "journal": "Science advances",
+     "year": "2025",
+     "first_author": "Jang SS",
+     "n_authors": 3,
+     "volume": "11",
+     "pages": "eadw4682",
+     "doi": "10.1126/sciadv.adw4682"
+    },
+    {
+     "pmid": "25948871",
+     "title": "Self-regulation of adult thalamocortical neurons.",
+     "journal": "Journal of neurophysiology",
+     "year": "2015",
+     "first_author": "Kasten MR",
+     "n_authors": 2,
+     "volume": "114",
+     "pages": "323-31",
+     "doi": "10.1152/jn.00800.2014"
+    }
+   ]
+  },
+  {
+   "region": "TH",
+   "landmark": "spindles from the reticular nucleus",
+   "term": "(spindle*[tiab]) AND (\"reticular nucleus\"[tiab] OR \"thalamic reticular\"[tiab] OR TRN[tiab] OR nRT[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 78,
+   "top": [
+    {
+     "pmid": "37880241",
+     "title": "The endocannabinoid N-arachidonoyl dopamine is critical for hyperalgesia induced by chronic sleep disruption.",
+     "journal": "Nature communications",
+     "year": "2023",
+     "first_author": "Ding W",
+     "n_authors": 21,
+     "volume": "14",
+     "pages": "6696",
+     "doi": "10.1038/s41467-023-42283-6"
+    },
+    {
+     "pmid": "39637206",
+     "title": "Convergence of Thalamic Mechanisms in Genetic Epilepsies.",
+     "journal": "",
+     "year": "2024",
+     "first_author": "Noebels JL",
+     "n_authors": 7,
+     "volume": "",
+     "pages": "",
+     "doi": "10.1093/med/9780197549469.003.0022"
+    },
+    {
+     "pmid": "24251564",
+     "title": "Progress and outlooks in a genetic absence epilepsy model (WAG/Rij).",
+     "journal": "Current medicinal chemistry",
+     "year": "2014",
+     "first_author": "van Luijtelaar G",
+     "n_authors": 2,
+     "volume": "21",
+     "pages": "704-21",
+     "doi": "10.2174/0929867320666131119152913"
+    },
+    {
+     "pmid": "21909233",
+     "title": "Cellular and network mechanisms of genetically-determined absence seizures.",
+     "journal": "Thalamus & related systems",
+     "year": "2005",
+     "first_author": "Pinault D",
+     "n_authors": 2,
+     "volume": "3",
+     "pages": "181-203",
+     "doi": "10.1017/S1472928807000209"
+    },
+    {
+     "pmid": "30077619",
+     "title": "Cortical and Subcortical Projections from Granular Insular Cortex Receiving Orofacial Proprioception.",
+     "journal": "Neuroscience",
+     "year": "2018",
+     "first_author": "Tsutsumi Y",
+     "n_authors": 9,
+     "volume": "388",
+     "pages": "317-329",
+     "doi": "10.1016/j.neuroscience.2018.07.047"
+    }
+   ]
+  },
+  {
+   "region": "TH",
+   "landmark": "narrowband gamma in the visual thalamus",
+   "term": "(\"narrowband gamma\"[tiab] OR \"narrow-band gamma\"[tiab]) AND (geniculate[tiab] OR thalam*[tiab] OR LGN[tiab])",
+   "count": 7,
+   "top": [
+    {
+     "pmid": "37023711",
+     "title": "Narrowband gamma oscillations propagate and synchronize throughout the mouse thalamocortical visual system.",
+     "journal": "Neuron",
+     "year": "2023",
+     "first_author": "Shin D",
+     "n_authors": 5,
+     "volume": "111",
+     "pages": "1076-1085.e8",
+     "doi": "10.1016/j.neuron.2023.03.006"
+    },
+    {
+     "pmid": "28103471",
+     "title": "New Light on Gamma Oscillations.",
+     "journal": "Neuron",
+     "year": "2017",
+     "first_author": "Welle CG",
+     "n_authors": 2,
+     "volume": "93",
+     "pages": "247-249",
+     "doi": "10.1016/j.neuron.2017.01.003"
+    },
+    {
+     "pmid": "29694281",
+     "title": "Distinct frequency bands in the local field potential are differently tuned to stimulus drift rate.",
+     "journal": "Journal of neurophysiology",
+     "year": "2018",
+     "first_author": "Salelkar S",
+     "n_authors": 3,
+     "volume": "120",
+     "pages": "681-692",
+     "doi": "10.1152/jn.00807.2017"
+    },
+    {
+     "pmid": "28103479",
+     "title": "Subcortical Source and Modulation of the Narrowband Gamma Oscillation in Mouse Visual Cortex.",
+     "journal": "Neuron",
+     "year": "2017",
+     "first_author": "Saleem AB",
+     "n_authors": 10,
+     "volume": "93",
+     "pages": "315-322",
+     "doi": "10.1016/j.neuron.2016.12.028"
+    },
+    {
+     "pmid": "28103478",
+     "title": "Modulation of Fast Narrowband Oscillations in the Mouse Retina and dLGN According to Background Light Intensity.",
+     "journal": "Neuron",
+     "year": "2017",
+     "first_author": "Storchi R",
+     "n_authors": 8,
+     "volume": "93",
+     "pages": "299-307",
+     "doi": "10.1016/j.neuron.2016.12.027"
+    }
+   ]
+  },
+  {
+   "region": "TH",
+   "landmark": "dense units, closed-field LFP",
+   "term": "(thalam*[tiab]) AND (\"current source density\"[tiab] OR \"closed field\"[tiab] OR \"volume conduct*\"[tiab]) AND (\"local field potential*\"[tiab] OR LFP[tiab])",
+   "count": 28,
+   "top": [
+    {
+     "pmid": "23872391",
+     "title": "Early gamma oscillations.",
+     "journal": "Neuroscience",
+     "year": "2013",
+     "first_author": "Khazipov R",
+     "n_authors": 3,
+     "volume": "250",
+     "pages": "240-52",
+     "doi": "10.1016/j.neuroscience.2013.07.019"
+    },
+    {
+     "pmid": "29691421",
+     "title": "Parallel detection of theta and respiration-coupled oscillations throughout the mouse brain.",
+     "journal": "Scientific reports",
+     "year": "2018",
+     "first_author": "Tort ABL",
+     "n_authors": 6,
+     "volume": "8",
+     "pages": "6432",
+     "doi": "10.1038/s41598-018-24629-z"
+    },
+    {
+     "pmid": "37714707",
+     "title": "Electrophysiological Signatures of Visual Recognition Memory across All Layers of Mouse V1.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2023",
+     "first_author": "Hayden DJ",
+     "n_authors": 6,
+     "volume": "43",
+     "pages": "7307-7321",
+     "doi": "10.1523/JNEUROSCI.0090-23.2023"
+    },
+    {
+     "pmid": "22022561",
+     "title": "Null mutations in EphB receptors decrease sharpness of frequency tuning in primary auditory cortex.",
+     "journal": "PloS one",
+     "year": "2011",
+     "first_author": "Intskirveli I",
+     "n_authors": 3,
+     "volume": "6",
+     "pages": "e26192",
+     "doi": "10.1371/journal.pone.0026192"
+    },
+    {
+     "pmid": "28432143",
+     "title": "Focal Local Field Potential Signature of the Single-Axon Monosynaptic Thalamocortical Connection.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2017",
+     "first_author": "Hagen E",
+     "n_authors": 6,
+     "volume": "37",
+     "pages": "5123-5143",
+     "doi": "10.1523/JNEUROSCI.2715-16.2017"
+    }
+   ]
+  },
+  {
+   "region": "HY",
+   "landmark": "theta-rhythmic cells of the supramammillary nucleus and mammillary bodies",
+   "term": "(supramammillary[tiab] OR mammillary[tiab] OR \"posterior hypothalam*\"[tiab]) AND theta[tiab] AND (rhythmic*[tiab] OR \"theta-related\"[tiab] OR discharge*[tiab] OR firing[tiab])",
+   "count": 64,
+   "top": [
+    {
+     "pmid": "12700104",
+     "title": "Arousal systems.",
+     "journal": "Frontiers in bioscience : a journal and virtual library",
+     "year": "2003",
+     "first_author": "Jones BE",
+     "n_authors": 1,
+     "volume": "8",
+     "pages": "s438-51",
+     "doi": "10.2741/1074"
+    },
+    {
+     "pmid": "36246504",
+     "title": "Anterior thalamic nuclei neurons sustain memory.",
+     "journal": "Current research in neurobiology",
+     "year": "2021",
+     "first_author": "Barnett SC",
+     "n_authors": 8,
+     "volume": "2",
+     "pages": "100022",
+     "doi": "10.1016/j.crneur.2021.100022"
+    },
+    {
+     "pmid": "32222556",
+     "title": "In Vivo Characterization of Neurophysiological Diversity in the Lateral Supramammillary Nucleus during Hippocampal Sharp-wave Ripples of Adult Rats.",
+     "journal": "Neuroscience",
+     "year": "2020",
+     "first_author": "Vicente AF",
+     "n_authors": 5,
+     "volume": "435",
+     "pages": "95-111",
+     "doi": "10.1016/j.neuroscience.2020.03.034"
+    },
+    {
+     "pmid": "9330355",
+     "title": "Brainstem-diencephalo-septohippocampal systems controlling the theta rhythm of the hippocampus.",
+     "journal": "Neuroscience",
+     "year": "1997",
+     "first_author": "Vertes RP",
+     "n_authors": 2,
+     "volume": "81",
+     "pages": "893-926",
+     "doi": "10.1016/s0306-4522(97)00239-x"
+    },
+    {
+     "pmid": "15556285",
+     "title": "The supramammillary area: its organization, functions and relationship to the hippocampus.",
+     "journal": "Progress in neurobiology",
+     "year": "2004",
+     "first_author": "Pan WX",
+     "n_authors": 2,
+     "volume": "74",
+     "pages": "127-66",
+     "doi": "10.1016/j.pneurobio.2004.09.003"
+    }
+   ]
+  },
+  {
+   "region": "HY",
+   "landmark": "slow tonic firing of identified lateral hypothalamic neurons",
+   "term": "(\"lateral hypothalam*\"[tiab]) AND (orexin[tiab] OR hypocretin[tiab] OR MCH[tiab] OR \"melanin-concentrating\"[tiab]) AND (discharge*[tiab] OR \"firing\"[tiab] OR \"single unit*\"[tiab] OR juxtacellular[tiab])",
+   "count": 107,
+   "top": [
+    {
+     "pmid": "18983451",
+     "title": "Physiological functions of glucose-inhibited neurones.",
+     "journal": "Acta physiologica (Oxford, England)",
+     "year": "2009",
+     "first_author": "Burdakov D",
+     "n_authors": 2,
+     "volume": "195",
+     "pages": "71-8",
+     "doi": "10.1111/j.1748-1716.2008.01922.x"
+    },
+    {
+     "pmid": "15190106",
+     "title": "Hypocretinergic control of spinal cord motoneurons.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2004",
+     "first_author": "Yamuy J",
+     "n_authors": 4,
+     "volume": "24",
+     "pages": "5336-45",
+     "doi": "10.1523/JNEUROSCI.4812-03.2004"
+    },
+    {
+     "pmid": "29908258",
+     "title": "Orexin A presynaptically decreases inhibitory synaptic transmission in rat locus coeruleus neurons.",
+     "journal": "Neuroscience letters",
+     "year": "2018",
+     "first_author": "Kargar HM",
+     "n_authors": 5,
+     "volume": "683",
+     "pages": "89-93",
+     "doi": "10.1016/j.neulet.2018.06.022"
+    },
+    {
+     "pmid": "33776641",
+     "title": "Neuropeptides as Primary Mediators of Brain Circuit Connectivity.",
+     "journal": "Frontiers in neuroscience",
+     "year": "2021",
+     "first_author": "Guillaumin MCC",
+     "n_authors": 2,
+     "volume": "15",
+     "pages": "644313",
+     "doi": "10.3389/fnins.2021.644313"
+    },
+    {
+     "pmid": "21178208",
+     "title": "Orexinergic system and pathophysiology of epilepsy.",
+     "journal": "Georgian medical news",
+     "year": "2010",
+     "first_author": "Doreulee N",
+     "n_authors": 5,
+     "volume": "",
+     "pages": "74-9",
+     "doi": null
+    }
+   ]
+  },
+  {
+   "region": "HY",
+   "landmark": "theta-coupled and locomotion-related hypothalamic activity",
+   "term": "(hypothalam*[tiab]) AND (theta[tiab]) AND (locomot*[tiab] OR \"running\"[tiab] OR \"hippocampal theta\"[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 73,
+   "top": [
+    {
+     "pmid": "39501632",
+     "title": "Supramammillary Theta Oscillations in Water Maze Learning.",
+     "journal": "Hippocampus",
+     "year": "2024",
+     "first_author": "Young CK",
+     "n_authors": 3,
+     "volume": "34",
+     "pages": "767-776",
+     "doi": "10.1002/hipo.23646"
+    },
+    {
+     "pmid": "1553103",
+     "title": "Theta rhythm: the brain stem involvement.",
+     "journal": "Neuroscience and biobehavioral reviews",
+     "year": "1992",
+     "first_author": "Gottesmann C",
+     "n_authors": 1,
+     "volume": "16",
+     "pages": "25-30",
+     "doi": "10.1016/s0149-7634(05)80047-8"
+    },
+    {
+     "pmid": "40099372",
+     "title": "Intermittent Theta Burst Stimulation Over Cerebellum Facilitates Neurological Recovery in Poststroke Depression via the cAMP/PKA/CREB Pathway.",
+     "journal": "Stroke",
+     "year": "2025",
+     "first_author": "Yang X",
+     "n_authors": 9,
+     "volume": "56",
+     "pages": "1266-1279",
+     "doi": "10.1161/STROKEAHA.124.048697"
+    },
+    {
+     "pmid": "29403361",
+     "title": "GABAergic Neurons in the Rat Medial Septal Complex Express Relaxin-3 Receptor (RXFP3) mRNA.",
+     "journal": "Frontiers in neuroanatomy",
+     "year": "2017",
+     "first_author": "Albert-Gasc\u00f3 H",
+     "n_authors": 6,
+     "volume": "11",
+     "pages": "133",
+     "doi": "10.3389/fnana.2017.00133"
+    },
+    {
+     "pmid": "27421240",
+     "title": "Is electrical coupling involved in the generation of posterior hypothalamic theta rhythm?",
+     "journal": "The European journal of neuroscience",
+     "year": "2016",
+     "first_author": "Bocian R",
+     "n_authors": 5,
+     "volume": "44",
+     "pages": "2324-33",
+     "doi": "10.1111/ejn.13338"
+    }
+   ]
+  },
+  {
+   "region": "MB",
+   "landmark": "dopamine neurons: slow regular pacemaking, wide spikes, bursts",
+   "term": "(\"dopamine neuron*\"[tiab] OR dopaminergic[tiab]) AND (\"ventral tegmental\"[tiab] OR VTA[tiab] OR \"substantia nigra\"[tiab]) AND (\"burst*\"[tiab] OR pacemak*[tiab] OR \"spike width\"[tiab] OR \"waveform\"[tiab] OR \"firing pattern*\"[tiab])",
+   "count": 653,
+   "top": [
+    {
+     "pmid": "39787240",
+     "title": "Sexually dimorphic dopaminergic circuits determine sex preference.",
+     "journal": "Science (New York, N.Y.)",
+     "year": "2025",
+     "first_author": "Wei A",
+     "n_authors": 32,
+     "volume": "387",
+     "pages": "eadq7001",
+     "doi": "10.1126/science.adq7001"
+    },
+    {
+     "pmid": "34666275",
+     "title": "TRPC3, an underestimated, universal pacemaker channel?",
+     "journal": "Cell calcium",
+     "year": "2021",
+     "first_author": "Tiapko O",
+     "n_authors": 2,
+     "volume": "100",
+     "pages": "102484",
+     "doi": "10.1016/j.ceca.2021.102484"
+    },
+    {
+     "pmid": "23235832",
+     "title": "Rapid regulation of depression-related behaviours by control of midbrain dopamine neurons.",
+     "journal": "Nature",
+     "year": "2013",
+     "first_author": "Chaudhury D",
+     "n_authors": 22,
+     "volume": "493",
+     "pages": "532-6",
+     "doi": "10.1038/nature11713"
+    },
+    {
+     "pmid": "41638204",
+     "title": "Converging dopamine pathways onto basolateral amygdala neurons encode exploration decisions.",
+     "journal": "Neuron",
+     "year": "2026",
+     "first_author": "Zheng C",
+     "n_authors": 46,
+     "volume": "114",
+     "pages": "1131-1151.e6",
+     "doi": "10.1016/j.neuron.2025.12.007"
+    },
+    {
+     "pmid": "32911641",
+     "title": "Calcium, Bioenergetics, and Parkinson's Disease.",
+     "journal": "Cells",
+     "year": "2020",
+     "first_author": "Zampese E",
+     "n_authors": 2,
+     "volume": "9",
+     "pages": "",
+     "doi": "10.3390/cells9092045"
+    }
+   ]
+  },
+  {
+   "region": "MB",
+   "landmark": "substantia nigra reticulata: fast regular GABAergic firing",
+   "term": "(\"pars reticulata\"[tiab] OR SNr[tiab] OR SNpr[tiab]) AND (\"firing rate*\"[tiab] OR \"high-frequency\"[tiab] OR \"tonic\"[tiab] OR \"regular\"[tiab]) AND (neuron*[tiab])",
+   "count": 334,
+   "top": [
+    {
+     "pmid": "38876987",
+     "title": "Scanless two-photon voltage imaging.",
+     "journal": "Nature communications",
+     "year": "2024",
+     "first_author": "Sims RR",
+     "n_authors": 11,
+     "volume": "15",
+     "pages": "5095",
+     "doi": "10.1038/s41467-024-49192-2"
+    },
+    {
+     "pmid": "36321810",
+     "title": "Altered basal ganglia output during self-restraint.",
+     "journal": "eLife",
+     "year": "2022",
+     "first_author": "Gu BM",
+     "n_authors": 2,
+     "volume": "11",
+     "pages": "",
+     "doi": "10.7554/eLife.82143"
+    },
+    {
+     "pmid": "30639196",
+     "title": "The effects of zonisamide on L-DOPA-induced dyskinesia in Parkinson's disease model mice.",
+     "journal": "Neurochemistry international",
+     "year": "2019",
+     "first_author": "Sano H",
+     "n_authors": 2,
+     "volume": "124",
+     "pages": "171-180",
+     "doi": "10.1016/j.neuint.2019.01.011"
+    },
+    {
+     "pmid": "17499116",
+     "title": "GABAergic output of the basal ganglia.",
+     "journal": "Progress in brain research",
+     "year": "2007",
+     "first_author": "Hikosaka O",
+     "n_authors": 1,
+     "volume": "160",
+     "pages": "209-26",
+     "doi": "10.1016/S0079-6123(06)60012-5"
+    },
+    {
+     "pmid": "31855381",
+     "title": "Mu Receptors.",
+     "journal": "",
+     "year": "2026",
+     "first_author": "Chauhan V",
+     "n_authors": 2,
+     "volume": "",
+     "pages": "",
+     "doi": null
+    }
+   ]
+  },
+  {
+   "region": "MB",
+   "landmark": "superior colliculus visual layers",
+   "term": "(\"superior colliculus\"[tiab]) AND (superficial[tiab] OR \"visual response*\"[tiab] OR \"receptive field*\"[tiab]) AND (mouse[tiab] OR mice[tiab])",
+   "count": 202,
+   "top": [
+    {
+     "pmid": "32445624",
+     "title": "Arousal Modulates Retinal Output.",
+     "journal": "Neuron",
+     "year": "2020",
+     "first_author": "Schr\u00f6der S",
+     "n_authors": 8,
+     "volume": "107",
+     "pages": "487-495.e9",
+     "doi": "10.1016/j.neuron.2020.04.026"
+    },
+    {
+     "pmid": "28760858",
+     "title": "Segregation of Visual Response Properties in the Mouse Superior Colliculus and Their Modulation during Locomotion.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2017",
+     "first_author": "Ito S",
+     "n_authors": 3,
+     "volume": "37",
+     "pages": "8428-8443",
+     "doi": "10.1523/JNEUROSCI.3689-16.2017"
+    },
+    {
+     "pmid": "30927368",
+     "title": "The sensory thalamus and visual midbrain in mouse lemurs.",
+     "journal": "The Journal of comparative neurology",
+     "year": "2019",
+     "first_author": "Saraf MP",
+     "n_authors": 5,
+     "volume": "527",
+     "pages": "2599-2611",
+     "doi": "10.1002/cne.24693"
+    },
+    {
+     "pmid": "37879894",
+     "title": "Reward Modulates Visual Responses in the Superficial Superior Colliculus of Mice.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2023",
+     "first_author": "Baruchin LJ",
+     "n_authors": 3,
+     "volume": "43",
+     "pages": "8663-8680",
+     "doi": "10.1523/JNEUROSCI.0089-23.2023"
+    },
+    {
+     "pmid": "33113245",
+     "title": "Structural brain plasticity induced by early blindness.",
+     "journal": "The European journal of neuroscience",
+     "year": "2021",
+     "first_author": "Touj S",
+     "n_authors": 5,
+     "volume": "53",
+     "pages": "778-795",
+     "doi": "10.1111/ejn.15028"
+    }
+   ]
+  },
+  {
+   "region": "P",
+   "landmark": "locus coeruleus: slow regular firing, wide spikes",
+   "term": "(\"locus coeruleus\"[tiab]) AND (\"firing\"[tiab] OR \"discharge\"[tiab] OR \"single unit*\"[tiab] OR \"spike*\"[tiab]) AND (awake[tiab] OR behaving[tiab] OR \"in vivo\"[tiab] OR unanesthetized[tiab])",
+   "count": 274,
+   "top": [
+    {
+     "pmid": "40335695",
+     "title": "Heterogeneous pericoerulear neurons tune arousal and exploratory behaviours.",
+     "journal": "Nature",
+     "year": "2025",
+     "first_author": "Luskin AT",
+     "n_authors": 20,
+     "volume": "643",
+     "pages": "437-447",
+     "doi": "10.1038/s41586-025-08952-w"
+    },
+    {
+     "pmid": "28729115",
+     "title": "Arousal and drug abuse.",
+     "journal": "Behavioural brain research",
+     "year": "2017",
+     "first_author": "Urbano FJ",
+     "n_authors": 3,
+     "volume": "333",
+     "pages": "276-281",
+     "doi": "10.1016/j.bbr.2017.07.013"
+    },
+    {
+     "pmid": "29477299",
+     "title": "Serotonin 5-HT(3) receptor antagonism potentiates the antidepressant activity of citalopram.",
+     "journal": "Neuropharmacology",
+     "year": "2018",
+     "first_author": "Perez-Palomar B",
+     "n_authors": 5,
+     "volume": "133",
+     "pages": "491-502",
+     "doi": "10.1016/j.neuropharm.2018.02.020"
+    },
+    {
+     "pmid": "38100349",
+     "title": "Activity-dependent constraints on catecholamine signaling.",
+     "journal": "Cell reports",
+     "year": "2023",
+     "first_author": "Li L",
+     "n_authors": 6,
+     "volume": "42",
+     "pages": "113566",
+     "doi": "10.1016/j.celrep.2023.113566"
+    },
+    {
+     "pmid": "36625030",
+     "title": "A critical brainstem relay for mediation of diffuse noxious inhibitory controls.",
+     "journal": "Brain : a journal of neurology",
+     "year": "2023",
+     "first_author": "Kucharczyk MW",
+     "n_authors": 3,
+     "volume": "146",
+     "pages": "2259-2267",
+     "doi": "10.1093/brain/awad002"
+    }
+   ]
+  },
+  {
+   "region": "P",
+   "landmark": "breathing-locked units of the parabrachial and Kolliker-Fuse nuclei",
+   "term": "(parabrachial[tiab] OR \"Kolliker-Fuse\"[tiab] OR \"K\u00f6lliker-Fuse\"[tiab] OR pontine[tiab]) AND (respirat*[tiab] OR breathing[tiab]) AND (neuron*[tiab] OR rhythm*[tiab])",
+   "count": 552,
+   "top": [
+    {
+     "pmid": "35965029",
+     "title": "Respiratory-cardiovascular interactions.",
+     "journal": "Handbook of clinical neurology",
+     "year": "2022",
+     "first_author": "Fisher JP",
+     "n_authors": 3,
+     "volume": "188",
+     "pages": "279-308",
+     "doi": "10.1016/B978-0-323-91534-2.00006-0"
+    },
+    {
+     "pmid": "35471232",
+     "title": "Mechanisms of opioid-induced respiratory depression.",
+     "journal": "Archives of toxicology",
+     "year": "2022",
+     "first_author": "Baldo BA",
+     "n_authors": 2,
+     "volume": "96",
+     "pages": "2247-2260",
+     "doi": "10.1007/s00204-022-03300-7"
+    },
+    {
+     "pmid": "8412366",
+     "title": "The central autonomic network: functional organization, dysfunction, and perspective.",
+     "journal": "Mayo Clinic proceedings",
+     "year": "1993",
+     "first_author": "Benarroch EE",
+     "n_authors": 1,
+     "volume": "68",
+     "pages": "988-1001",
+     "doi": "10.1016/s0025-6196(12)62272-1"
+    },
+    {
+     "pmid": "31445081",
+     "title": "Sex differences in breathing.",
+     "journal": "Comparative biochemistry and physiology. Part A, Molecular & integrative physiology",
+     "year": "2019",
+     "first_author": "Gargaglioni LH",
+     "n_authors": 3,
+     "volume": "238",
+     "pages": "110543",
+     "doi": "10.1016/j.cbpa.2019.110543"
+    },
+    {
+     "pmid": "39562791",
+     "title": "A top-down slow breathing circuit that alleviates negative affect in mice.",
+     "journal": "Nature neuroscience",
+     "year": "2024",
+     "first_author": "Jhang J",
+     "n_authors": 5,
+     "volume": "27",
+     "pages": "2455-2465",
+     "doi": "10.1038/s41593-024-01799-w"
+    }
+   ]
+  },
+  {
+   "region": "P",
+   "landmark": "orofacial motor rhythms (whisking, licking, chewing) in brainstem premotor nuclei",
+   "term": "(whisking[tiab] OR licking[tiab] OR chewing[tiab] OR orofacial[tiab]) AND (brainstem[tiab] OR medulla*[tiab] OR \"reticular formation\"[tiab] OR pons[tiab]) AND (rhythm*[tiab]) AND (mouse[tiab] OR mice[tiab] OR rat[tiab] OR rats[tiab] OR rodent*[tiab])",
+   "count": 42,
+   "top": [
+    {
+     "pmid": "36045290",
+     "title": "The whisking oscillator circuit.",
+     "journal": "Nature",
+     "year": "2022",
+     "first_author": "Takatoh J",
+     "n_authors": 12,
+     "volume": "609",
+     "pages": "560-568",
+     "doi": "10.1038/s41586-022-05144-8"
+    },
+    {
+     "pmid": "11891879",
+     "title": "Differential NR2A and NR2B expression between trigeminal neurons during early postnatal development.",
+     "journal": "Synapse (New York, N.Y.)",
+     "year": "2002",
+     "first_author": "Turman JE Jr",
+     "n_authors": 3,
+     "volume": "44",
+     "pages": "76-85",
+     "doi": "10.1002/syn.10059"
+    },
+    {
+     "pmid": "34728601",
+     "title": "A medullary centre for lapping in mice.",
+     "journal": "Nature communications",
+     "year": "2021",
+     "first_author": "Dempsey B",
+     "n_authors": 15,
+     "volume": "12",
+     "pages": "6307",
+     "doi": "10.1038/s41467-021-26275-y"
+    },
+    {
+     "pmid": "33515533",
+     "title": "Reciprocal connectivity of the periaqueductal gray with the ponto-medullary respiratory network in rat.",
+     "journal": "Brain research",
+     "year": "2021",
+     "first_author": "Trevizan-Ba\u00fa P",
+     "n_authors": 6,
+     "volume": "1757",
+     "pages": "147255",
+     "doi": "10.1016/j.brainres.2020.147255"
+    },
+    {
+     "pmid": "33053424",
+     "title": "The pontine K\u00f6lliker-Fuse nucleus gates facial, hypoglossal, and vagal upper airway related motor activity.",
+     "journal": "Respiratory physiology & neurobiology",
+     "year": "2021",
+     "first_author": "Dutschmann M",
+     "n_authors": 5,
+     "volume": "284",
+     "pages": "103563",
+     "doi": "10.1016/j.resp.2020.103563"
+    }
+   ]
+  },
+  {
+   "region": "MY",
+   "landmark": "respiratory rhythm generation (preBotzinger complex)",
+   "term": "(\"pre-Botzinger\"[tiab] OR \"preBotzinger\"[tiab] OR \"pre-B\u00f6tzinger\"[tiab] OR preB\u00f6tC[tiab]) AND (rhythm*[tiab])",
+   "count": 658,
+   "top": [
+    {
+     "pmid": "29740175",
+     "title": "Breathing matters.",
+     "journal": "Nature reviews. Neuroscience",
+     "year": "2018",
+     "first_author": "Del Negro CA",
+     "n_authors": 3,
+     "volume": "19",
+     "pages": "351-367",
+     "doi": "10.1038/s41583-018-0003-6"
+    },
+    {
+     "pmid": "35471232",
+     "title": "Mechanisms of opioid-induced respiratory depression.",
+     "journal": "Archives of toxicology",
+     "year": "2022",
+     "first_author": "Baldo BA",
+     "n_authors": 2,
+     "volume": "96",
+     "pages": "2247-2260",
+     "doi": "10.1007/s00204-022-03300-7"
+    },
+    {
+     "pmid": "35259917",
+     "title": "Breathing Rhythm and Pattern and Their Influence on Emotion.",
+     "journal": "Annual review of neuroscience",
+     "year": "2022",
+     "first_author": "Ashhad S",
+     "n_authors": 4,
+     "volume": "45",
+     "pages": "223-247",
+     "doi": "10.1146/annurev-neuro-090121-014424"
+    },
+    {
+     "pmid": "28360327",
+     "title": "Breathing control center neurons that promote arousal in mice.",
+     "journal": "Science (New York, N.Y.)",
+     "year": "2017",
+     "first_author": "Yackle K",
+     "n_authors": 8,
+     "volume": "355",
+     "pages": "1411-1415",
+     "doi": "10.1126/science.aai7984"
+    },
+    {
+     "pmid": "22747535",
+     "title": "Non-analgesic effects of opioids: opioid-induced respiratory depression.",
+     "journal": "Current pharmaceutical design",
+     "year": "2012",
+     "first_author": "Boom M",
+     "n_authors": 6,
+     "volume": "18",
+     "pages": "5994-6004",
+     "doi": "10.2174/138161212803582469"
+    }
+   ]
+  },
+  {
+   "region": "MY",
+   "landmark": "very regular fast firing of vestibular nucleus neurons",
+   "term": "(\"vestibular nucle*\"[tiab]) AND (neuron*[tiab]) AND (\"regular*\"[tiab] OR \"resting discharge\"[tiab] OR \"firing rate*\"[tiab] OR \"spontaneous\"[tiab])",
+   "count": 407,
+   "top": [
+    {
+     "pmid": "2682931",
+     "title": "Spontaneous vertical nystagmus.",
+     "journal": "Revue neurologique",
+     "year": "1989",
+     "first_author": "Baloh RW",
+     "n_authors": 2,
+     "volume": "145",
+     "pages": "527-32",
+     "doi": null
+    },
+    {
+     "pmid": "33909880",
+     "title": "Mitochondrial Function and Anesthetic Sensitivity in the Mouse Spinal Cord.",
+     "journal": "Anesthesiology",
+     "year": "2021",
+     "first_author": "Woods CB",
+     "n_authors": 7,
+     "volume": "134",
+     "pages": "901-914",
+     "doi": "10.1097/ALN.0000000000003794"
+    },
+    {
+     "pmid": "30413645",
+     "title": "Histamine H1 Receptor Contributes to Vestibular Compensation.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2019",
+     "first_author": "Chen ZP",
+     "n_authors": 9,
+     "volume": "39",
+     "pages": "420-433",
+     "doi": "10.1523/JNEUROSCI.1350-18.2018"
+    },
+    {
+     "pmid": "19424768",
+     "title": "Cerebellum-related characteristics of Scn8a-mutant mice.",
+     "journal": "Cerebellum (London, England)",
+     "year": "2009",
+     "first_author": "Chen K",
+     "n_authors": 5,
+     "volume": "8",
+     "pages": "192-201",
+     "doi": "10.1007/s12311-009-0110-z"
+    },
+    {
+     "pmid": "24704515",
+     "title": "Resolving the active versus passive conundrum for head direction cells.",
+     "journal": "Neuroscience",
+     "year": "2014",
+     "first_author": "Shinder ME",
+     "n_authors": 2,
+     "volume": "270",
+     "pages": "123-38",
+     "doi": "10.1016/j.neuroscience.2014.03.053"
+    }
+   ]
+  },
+  {
+   "region": "MY",
+   "landmark": "orofacial premotor rhythms in the intermediate reticular formation",
+   "term": "(\"intermediate reticular\"[tiab] OR IRt[tiab] OR \"parvicellular reticular\"[tiab]) AND (whisk*[tiab] OR lick*[tiab] OR rhythm*[tiab])",
+   "count": 42,
+   "top": [
+    {
+     "pmid": "36045290",
+     "title": "The whisking oscillator circuit.",
+     "journal": "Nature",
+     "year": "2022",
+     "first_author": "Takatoh J",
+     "n_authors": 12,
+     "volume": "609",
+     "pages": "560-568",
+     "doi": "10.1038/s41586-022-05144-8"
+    },
+    {
+     "pmid": "34728601",
+     "title": "A medullary centre for lapping in mice.",
+     "journal": "Nature communications",
+     "year": "2021",
+     "first_author": "Dempsey B",
+     "n_authors": 15,
+     "volume": "12",
+     "pages": "6307",
+     "doi": "10.1038/s41467-021-26275-y"
+    },
+    {
+     "pmid": "37211631",
+     "title": "Cholinergic projections to the preB\u00f6tzinger complex.",
+     "journal": "The Journal of comparative neurology",
+     "year": "2023",
+     "first_author": "Biancardi V",
+     "n_authors": 6,
+     "volume": "531",
+     "pages": "1317-1332",
+     "doi": "10.1002/cne.25497"
+    },
+    {
+     "pmid": "27041498",
+     "title": "Inhibition, Not Excitation, Drives Rhythmic Whisking.",
+     "journal": "Neuron",
+     "year": "2016",
+     "first_author": "Desch\u00eanes M",
+     "n_authors": 9,
+     "volume": "90",
+     "pages": "374-87",
+     "doi": "10.1016/j.neuron.2016.03.007"
+    },
+    {
+     "pmid": "9353796",
+     "title": "Motor and premotor mechanisms of licking.",
+     "journal": "Neuroscience and biobehavioral reviews",
+     "year": "1997",
+     "first_author": "Travers JB",
+     "n_authors": 3,
+     "volume": "21",
+     "pages": "631-47",
+     "doi": "10.1016/s0149-7634(96)00045-0"
+    }
+   ]
+  },
+  {
+   "region": "CB",
+   "landmark": "Purkinje simple spikes: high, regular rates; complex spikes about 1 Hz",
+   "term": "(Purkinje[tiab]) AND (\"simple spike*\"[tiab]) AND (\"complex spike*\"[tiab]) AND (\"firing rate*\"[tiab] OR frequency[tiab] OR regular*[tiab])",
+   "count": 111,
+   "top": [
+    {
+     "pmid": "35016009",
+     "title": "Olivocerebellar control of movement symmetry.",
+     "journal": "Current biology : CB",
+     "year": "2022",
+     "first_author": "Romano V",
+     "n_authors": 9,
+     "volume": "32",
+     "pages": "654-670.e4",
+     "doi": "10.1016/j.cub.2021.12.020"
+    },
+    {
+     "pmid": "34529650",
+     "title": "Cerebellar complex spikes multiplex complementary behavioral information.",
+     "journal": "PLoS biology",
+     "year": "2021",
+     "first_author": "Markanday A",
+     "n_authors": 4,
+     "volume": "19",
+     "pages": "e3001400",
+     "doi": "10.1371/journal.pbio.3001400"
+    },
+    {
+     "pmid": "28516455",
+     "title": "Heterogeneity of Purkinje cell simple spike-complex spike interactions: zebrin- and non-zebrin-related variations.",
+     "journal": "The Journal of physiology",
+     "year": "2017",
+     "first_author": "Tang T",
+     "n_authors": 11,
+     "volume": "595",
+     "pages": "5341-5357",
+     "doi": "10.1113/JP274252"
+    },
+    {
+     "pmid": "25144311",
+     "title": "Systematic regional variations in Purkinje cell spiking patterns.",
+     "journal": "PloS one",
+     "year": "2014",
+     "first_author": "Xiao J",
+     "n_authors": 11,
+     "volume": "9",
+     "pages": "e105633",
+     "doi": "10.1371/journal.pone.0105633"
+    },
+    {
+     "pmid": "24843004",
+     "title": "Cerebellar modules operate at different frequencies.",
+     "journal": "eLife",
+     "year": "2014",
+     "first_author": "Zhou H",
+     "n_authors": 10,
+     "volume": "3",
+     "pages": "e02536",
+     "doi": "10.7554/eLife.02536"
+    }
+   ]
+  },
+  {
+   "region": "CB",
+   "landmark": "Purkinje-layer fast oscillation (about 160-260 Hz)",
+   "term": "(cerebell*[tiab]) AND (\"fast oscillation*\"[tiab] OR \"high-frequency oscillation*\"[tiab] OR \"160-260\"[tiab] OR \"200 Hz\"[tiab])",
+   "count": 66,
+   "top": [
+    {
+     "pmid": "27534393",
+     "title": "25th Annual Computational Neuroscience Meeting: CNS-2016.",
+     "journal": "BMC neuroscience",
+     "year": "2016",
+     "first_author": "Sharpee TO",
+     "n_authors": 610,
+     "volume": "17 Suppl 1",
+     "pages": "54",
+     "doi": "10.1186/s12868-016-0283-6"
+    },
+    {
+     "pmid": "34094040",
+     "title": "Galvanic Vestibular Stimulation Improves Subnetwork Interactions in Parkinson's Disease.",
+     "journal": "Journal of healthcare engineering",
+     "year": "2021",
+     "first_author": "Liu A",
+     "n_authors": 12,
+     "volume": "2021",
+     "pages": "6632394",
+     "doi": "10.1155/2021/6632394"
+    },
+    {
+     "pmid": "29720550",
+     "title": "Short-Term Plasticity Combines with Excitation-Inhibition Balance to Expand Cerebellar Purkinje Cell Dynamic Range.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2018",
+     "first_author": "Grangeray-Vilmint A",
+     "n_authors": 4,
+     "volume": "38",
+     "pages": "5153-5167",
+     "doi": "10.1523/JNEUROSCI.3270-17.2018"
+    },
+    {
+     "pmid": "19409229",
+     "title": "Timing in the cerebellum: oscillations and resonance in the granular layer.",
+     "journal": "Neuroscience",
+     "year": "2009",
+     "first_author": "D'Angelo E",
+     "n_authors": 8,
+     "volume": "162",
+     "pages": "805-15",
+     "doi": "10.1016/j.neuroscience.2009.01.048"
+    },
+    {
+     "pmid": "7615875",
+     "title": "Two channels in the cerebellothalamocortical system.",
+     "journal": "The Journal of comparative neurology",
+     "year": "1995",
+     "first_author": "Steriade M",
+     "n_authors": 1,
+     "volume": "354",
+     "pages": "57-70",
+     "doi": "10.1002/cne.903540106"
+    }
+   ]
+  },
+  {
+   "region": "CB",
+   "landmark": "granular-layer 7-25 Hz oscillations",
+   "term": "(cerebell*[tiab]) AND (\"granule cell layer\"[tiab] OR \"granular layer\"[tiab]) AND (oscillation*[tiab] OR rhythm*[tiab]) AND (\"local field potential*\"[tiab] OR LFP[tiab])",
+   "count": 6,
+   "top": [
+    {
+     "pmid": "20036719",
+     "title": "Cortico-cerebellar coherence and causal connectivity during slow-wave activity.",
+     "journal": "Neuroscience",
+     "year": "2010",
+     "first_author": "Rowland NC",
+     "n_authors": 3,
+     "volume": "166",
+     "pages": "698-711",
+     "doi": "10.1016/j.neuroscience.2009.12.048"
+    },
+    {
+     "pmid": "33240052",
+     "title": "Cerebellar Cortex 4-12 Hz Oscillations and Unit Phase Relation in the Awake Rat.",
+     "journal": "Frontiers in systems neuroscience",
+     "year": "2020",
+     "first_author": "L\u00e9vesque M",
+     "n_authors": 6,
+     "volume": "14",
+     "pages": "475948",
+     "doi": "10.3389/fnsys.2020.475948"
+    },
+    {
+     "pmid": "12163529",
+     "title": "Local field potential oscillations in primate cerebellar cortex: modulation during active and passive expectancy.",
+     "journal": "Journal of neurophysiology",
+     "year": "2002",
+     "first_author": "Courtemanche R",
+     "n_authors": 3,
+     "volume": "88",
+     "pages": "771-82",
+     "doi": "10.1152/jn.2002.88.2.771"
+    },
+    {
+     "pmid": "28421552",
+     "title": "Gap Junction Modulation of Low-Frequency Oscillations in the Cerebellar Granule Cell Layer.",
+     "journal": "Cerebellum (London, England)",
+     "year": "2017",
+     "first_author": "Robinson JC",
+     "n_authors": 3,
+     "volume": "16",
+     "pages": "802-811",
+     "doi": "10.1007/s12311-017-0858-5"
+    },
+    {
+     "pmid": "19649170",
+     "title": "Synchronization in primate cerebellar granule cell layer local field potentials: basic anisotropy and dynamic changes during active expectancy.",
+     "journal": "Frontiers in cellular neuroscience",
+     "year": "2009",
+     "first_author": "Courtemanche R",
+     "n_authors": 3,
+     "volume": "3",
+     "pages": "6",
+     "doi": "10.3389/neuro.03.006.2009"
+    }
+   ]
+  },
+  {
+   "region": "CB",
+   "landmark": "fast firing of cerebellar nuclei neurons",
+   "term": "(\"cerebellar nucle*\"[tiab] OR \"deep cerebellar\"[tiab] OR \"interposed\"[tiab] OR \"fastigial\"[tiab] OR \"dentate nucleus\"[tiab]) AND (\"firing rate*\"[tiab] OR \"spontaneous\"[tiab]) AND (\"in vivo\"[tiab] OR awake[tiab] OR behaving[tiab])",
+   "count": 62,
+   "top": [
+    {
+     "pmid": "39367724",
+     "title": "Heterozygous KCNJ10 Variants Affecting Kir4.1 Channel Cause Paroxysmal Kinesigenic Dyskinesia.",
+     "journal": "Movement disorders : official journal of the Movement Disorder Society",
+     "year": "2024",
+     "first_author": "Huang X",
+     "n_authors": 23,
+     "volume": "39",
+     "pages": "2199-2210",
+     "doi": "10.1002/mds.30025"
+    },
+    {
+     "pmid": "24920627",
+     "title": "Cerebellar zonal patterning relies on Purkinje cell neurotransmission.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2014",
+     "first_author": "White JJ",
+     "n_authors": 7,
+     "volume": "34",
+     "pages": "8231-45",
+     "doi": "10.1523/JNEUROSCI.0122-14.2014"
+    },
+    {
+     "pmid": "19902318",
+     "title": "The fate of spontaneous synchronous rhythms on the cerebrocerebellar loop.",
+     "journal": "Cerebellum (London, England)",
+     "year": "2010",
+     "first_author": "Schwarz C",
+     "n_authors": 1,
+     "volume": "9",
+     "pages": "77-87",
+     "doi": "10.1007/s12311-009-0143-3"
+    },
+    {
+     "pmid": "35173588",
+     "title": "Prefrontal-Hippocampal Pathways Through the Nucleus Reuniens Are Functionally Biased by Brain State.",
+     "journal": "Frontiers in neuroanatomy",
+     "year": "2021",
+     "first_author": "Hauer BE",
+     "n_authors": 3,
+     "volume": "15",
+     "pages": "804872",
+     "doi": "10.3389/fnana.2021.804872"
+    },
+    {
+     "pmid": "28979195",
+     "title": "Cerebellar Purkinje Cells Generate Highly Correlated Spontaneous Slow-Rate Fluctuations.",
+     "journal": "Frontiers in neural circuits",
+     "year": "2017",
+     "first_author": "Cao Y",
+     "n_authors": 4,
+     "volume": "11",
+     "pages": "67",
+     "doi": "10.3389/fncir.2017.00067"
+    }
+   ]
+  },
+  {
+   "region": "fiber tracts",
+   "landmark": "few units; short-duration axonal waveforms",
+   "term": "(axonal[tiab] OR axon*[tiab]) AND (\"extracellular\"[tiab]) AND (\"short duration\"[tiab] OR \"triphasic\"[tiab] OR waveform*[tiab]) AND (recorded[tiab] OR recording*[tiab])",
+   "count": 59,
+   "top": [
+    {
+     "pmid": "41033305",
+     "title": "Ultra-high-density Neuropixels probes improve detection and identification in neuronal recordings.",
+     "journal": "Neuron",
+     "year": "2025",
+     "first_author": "Ye Z",
+     "n_authors": 34,
+     "volume": "113",
+     "pages": "3966-3982.e12",
+     "doi": "10.1016/j.neuron.2025.08.030"
+    },
+    {
+     "pmid": "31139051",
+     "title": "Modeling Analysis of Axonal After Potential at Hippocampal Mossy Fibers.",
+     "journal": "Frontiers in cellular neuroscience",
+     "year": "2019",
+     "first_author": "Kamiya H",
+     "n_authors": 1,
+     "volume": "13",
+     "pages": "210",
+     "doi": "10.3389/fncel.2019.00210"
+    },
+    {
+     "pmid": "17314237",
+     "title": "Action potential initiation and propagation in CA3 pyramidal axons.",
+     "journal": "Journal of neurophysiology",
+     "year": "2007",
+     "first_author": "Meeks JP",
+     "n_authors": 2,
+     "volume": "97",
+     "pages": "3460-72",
+     "doi": "10.1152/jn.01288.2006"
+    },
+    {
+     "pmid": "24809823",
+     "title": "Axonal noise as a source of synaptic variability.",
+     "journal": "PLoS computational biology",
+     "year": "2014",
+     "first_author": "Neishabouri A",
+     "n_authors": 2,
+     "volume": "10",
+     "pages": "e1003615",
+     "doi": "10.1371/journal.pcbi.1003615"
+    },
+    {
+     "pmid": "35034456",
+     "title": "Probing Light-Stimulated Activities in the Retina via Transparent Graphene Electrodes.",
+     "journal": "ACS applied bio materials",
+     "year": "2022",
+     "first_author": "Zhang X",
+     "n_authors": 7,
+     "volume": "5",
+     "pages": "305-312",
+     "doi": "10.1021/acsabm.1c01091"
+    }
+   ]
+  },
+  {
+   "region": "fiber tracts",
+   "landmark": "passive tissue: volume-conducted LFP, near-zero CSD",
+   "term": "(\"volume conduct*\"[tiab]) AND (\"local field potential*\"[tiab] OR LFP[tiab]) AND (\"current source density\"[tiab] OR CSD[tiab])",
+   "count": 15,
+   "top": [
+    {
+     "pmid": "35471540",
+     "title": "Computing Extracellular Electric Potentials from Neuronal Simulations.",
+     "journal": "Advances in experimental medicine and biology",
+     "year": "2022",
+     "first_author": "Ness TV",
+     "n_authors": 5,
+     "volume": "1359",
+     "pages": "179-199",
+     "doi": "10.1007/978-3-030-89439-9_8"
+    },
+    {
+     "pmid": "30010662",
+     "title": "Recording Spatially Restricted Oscillations in the Hippocampus of Behaving Mice.",
+     "journal": "Journal of visualized experiments : JoVE",
+     "year": "2018",
+     "first_author": "Sauer JF",
+     "n_authors": 3,
+     "volume": "",
+     "pages": "",
+     "doi": "10.3791/57714"
+    },
+    {
+     "pmid": "27471451",
+     "title": "Discrepancies between Multi-Electrode LFP and CSD Phase-Patterns: A Forward Modeling Study.",
+     "journal": "Frontiers in neural circuits",
+     "year": "2016",
+     "first_author": "Hindriks R",
+     "n_authors": 7,
+     "volume": "10",
+     "pages": "51",
+     "doi": "10.3389/fncir.2016.00051"
+    },
+    {
+     "pmid": "36548999",
+     "title": "Towards a mesoscale physical modeling framework for stereotactic-EEG recordings.",
+     "journal": "Journal of neural engineering",
+     "year": "2023",
+     "first_author": "Mercadal B",
+     "n_authors": 9,
+     "volume": "20",
+     "pages": "",
+     "doi": "10.1088/1741-2552/acae0c"
+    },
+    {
+     "pmid": "28924008",
+     "title": "Primary Generators of Visually Evoked Field Potentials Recorded in the Macaque Auditory Cortex.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2017",
+     "first_author": "Kajikawa Y",
+     "n_authors": 3,
+     "volume": "37",
+     "pages": "10139-10153",
+     "doi": "10.1523/JNEUROSCI.3800-16.2017"
+    }
+   ]
+  },
+  {
+   "region": "all regions",
+   "landmark": "cell-type signatures from spike trains and waveforms across the brain",
+   "term": "(Neuropixels[tiab] OR \"high-density\"[tiab]) AND (\"cell type*\"[tiab] OR \"cell-type*\"[tiab] OR \"anatomical location\"[tiab]) AND (\"spike train*\"[tiab] OR waveform*[tiab] OR \"autocorrelogram*\"[tiab])",
+   "count": 19,
+   "top": [
+    {
+     "pmid": "41033305",
+     "title": "Ultra-high-density Neuropixels probes improve detection and identification in neuronal recordings.",
+     "journal": "Neuron",
+     "year": "2025",
+     "first_author": "Ye Z",
+     "n_authors": 34,
+     "volume": "113",
+     "pages": "3966-3982.e12",
+     "doi": "10.1016/j.neuron.2025.08.030"
+    },
+    {
+     "pmid": "40023155",
+     "title": "A deep learning strategy to identify cell types across species from high-density extracellular recordings.",
+     "journal": "Cell",
+     "year": "2025",
+     "first_author": "Beau M",
+     "n_authors": 23,
+     "volume": "188",
+     "pages": "2218-2234.e22",
+     "doi": "10.1016/j.cell.2025.01.041"
+    },
+    {
+     "pmid": "37195864",
+     "title": "Cell-type-specific propagation of visual flicker.",
+     "journal": "Cell reports",
+     "year": "2023",
+     "first_author": "Schneider M",
+     "n_authors": 4,
+     "volume": "42",
+     "pages": "112492",
+     "doi": "10.1016/j.celrep.2023.112492"
+    },
+    {
+     "pmid": "27534393",
+     "title": "25th Annual Computational Neuroscience Meeting: CNS-2016.",
+     "journal": "BMC neuroscience",
+     "year": "2016",
+     "first_author": "Sharpee TO",
+     "n_authors": 610,
+     "volume": "17 Suppl 1",
+     "pages": "54",
+     "doi": "10.1186/s12868-016-0283-6"
+    },
+    {
+     "pmid": "30440559",
+     "title": "A Deep Learning Approach for the Classification of Neuronal Cell Types.",
+     "journal": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference",
+     "year": "2018",
+     "first_author": "Buccino AP",
+     "n_authors": 5,
+     "volume": "2018",
+     "pages": "999-1002",
+     "doi": "10.1109/EMBC.2018.8512498"
+    }
+   ]
+  }
+ ],
+ "cites": [
+  {
+   "author": "Buzsaki G",
+   "year": 2015,
+   "words": [
+    "sharp",
+    "ripple",
+    "biomarker"
+   ],
+   "term": "Buzsaki G[au] AND 2015[dp] AND sharp[ti] AND ripple[ti] AND biomarker[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "26135716",
+     "title": "Hippocampal sharp wave-ripple: A cognitive biomarker for episodic memory and planning.",
+     "journal": "Hippocampus",
+     "year": "2015",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 1,
+     "volume": "25",
+     "pages": "1073-188",
+     "doi": "10.1002/hipo.22488"
+    }
+   ]
+  },
+  {
+   "author": "Bragin A",
+   "year": 1995,
+   "words": [
+    "dentate",
+    "spikes",
+    "hilar"
+   ],
+   "term": "Bragin A[au] AND 1995[dp] AND dentate[ti] AND spikes[ti] AND hilar[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "7643175",
+     "title": "Dentate EEG spikes and associated interneuronal population bursts in the hippocampal hilar region of the rat.",
+     "journal": "Journal of neurophysiology",
+     "year": "1995",
+     "first_author": "Bragin A",
+     "n_authors": 5,
+     "volume": "73",
+     "pages": "1691-705",
+     "doi": "10.1152/jn.1995.73.4.1691"
+    }
+   ]
+  },
+  {
+   "author": "Dvorak D",
+   "year": 2021,
+   "words": [
+    "dentate",
+    "spikes",
+    "external"
+   ],
+   "term": "Dvorak D[au] AND 2021[dp] AND dentate[ti] AND spikes[ti] AND external[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "34348165",
+     "title": "Dentate spikes and external control of hippocampal function.",
+     "journal": "Cell reports",
+     "year": "2021",
+     "first_author": "Dvorak D",
+     "n_authors": 4,
+     "volume": "36",
+     "pages": "109497",
+     "doi": "10.1016/j.celrep.2021.109497"
+    }
+   ]
+  },
+  {
+   "author": "Farrell JS",
+   "year": 2024,
+   "words": [
+    "dentate",
+    "spikes",
+    "switching"
+   ],
+   "term": "Farrell JS[au] AND 2024[dp] AND dentate[ti] AND spikes[ti] AND switching[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "38480889",
+     "title": "Neural and behavioural state switching during hippocampal dentate spikes.",
+     "journal": "Nature",
+     "year": "2024",
+     "first_author": "Farrell JS",
+     "n_authors": 4,
+     "volume": "628",
+     "pages": "590-595",
+     "doi": "10.1038/s41586-024-07192-8"
+    }
+   ]
+  },
+  {
+   "author": "Buzsaki G",
+   "year": 2002,
+   "words": [
+    "theta",
+    "oscillations",
+    "hippocampus"
+   ],
+   "term": "Buzsaki G[au] AND 2002[dp] AND theta[ti] AND oscillations[ti] AND hippocampus[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "11832222",
+     "title": "Theta oscillations in the hippocampus.",
+     "journal": "Neuron",
+     "year": "2002",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 1,
+     "volume": "33",
+     "pages": "325-40",
+     "doi": "10.1016/s0896-6273(02)00586-x"
+    }
+   ]
+  },
+  {
+   "author": "Sullivan D",
+   "year": 2011,
+   "words": [
+    "sharp",
+    "ripples",
+    "gamma"
+   ],
+   "term": "Sullivan D[au] AND 2011[dp] AND sharp[ti] AND ripples[ti] AND gamma[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "21653864",
+     "title": "Relationships between hippocampal sharp waves, ripples, and fast gamma oscillation: influence of dentate and entorhinal cortical activity.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2011",
+     "first_author": "Sullivan D",
+     "n_authors": 6,
+     "volume": "31",
+     "pages": "8605-16",
+     "doi": "10.1523/JNEUROSCI.0294-11.2011"
+    }
+   ]
+  },
+  {
+   "author": "Mizuseki K",
+   "year": 2009,
+   "words": [
+    "theta",
+    "temporal",
+    "windows"
+   ],
+   "term": "Mizuseki K[au] AND 2009[dp] AND theta[ti] AND temporal[ti] AND windows[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "19874793",
+     "title": "Theta oscillations provide temporal windows for local circuit computation in the entorhinal-hippocampal loop.",
+     "journal": "Neuron",
+     "year": "2009",
+     "first_author": "Mizuseki K",
+     "n_authors": 4,
+     "volume": "64",
+     "pages": "267-80",
+     "doi": "10.1016/j.neuron.2009.08.037"
+    }
+   ]
+  },
+  {
+   "author": "Ranck JB",
+   "year": 1973,
+   "words": [
+    "single",
+    "neurons",
+    "hippocampal"
+   ],
+   "term": "Ranck JB[au] AND 1973[dp] AND single[ti] AND neurons[ti] AND hippocampal[ti]",
+   "count": 2,
+   "hits": [
+    {
+     "pmid": "4355646",
+     "title": "Studies on single neurons in dorsal hippocampal formation and septum in unrestrained rats. I. Behavioral correlates and firing repertoires.",
+     "journal": "Experimental neurology",
+     "year": "1973",
+     "first_author": "Ranck JB Jr",
+     "n_authors": 1,
+     "volume": "41",
+     "pages": "461-531",
+     "doi": "10.1016/0014-4886(73)90290-2"
+    },
+    {
+     "pmid": "4795728",
+     "title": "Studies on single neurons in dorsal hippocampal formation and septum in unrestrained rats. II. Hippocampal slow waves and theta cell firing during bar pressing and other behaviors.",
+     "journal": "Experimental neurology",
+     "year": "1973",
+     "first_author": "Feder R",
+     "n_authors": 2,
+     "volume": "41",
+     "pages": "532-55",
+     "doi": "10.1016/0014-4886(73)90291-4"
+    }
+   ]
+  },
+  {
+   "author": "Tort AB",
+   "year": 2010,
+   "words": [
+    "phase-amplitude",
+    "coupling"
+   ],
+   "term": "Tort AB[au] AND 2010[dp] AND phase-amplitude[ti] AND coupling[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "20463205",
+     "title": "Measuring phase-amplitude coupling between neuronal oscillations of different frequencies.",
+     "journal": "Journal of neurophysiology",
+     "year": "2010",
+     "first_author": "Tort AB",
+     "n_authors": 4,
+     "volume": "104",
+     "pages": "1195-210",
+     "doi": "10.1152/jn.00106.2010"
+    }
+   ]
+  },
+  {
+   "author": "Royer S",
+   "year": 2012,
+   "words": [
+    "bursts",
+    "place",
+    "inhibition"
+   ],
+   "term": "Royer S[au] AND 2012[dp] AND bursts[ti] AND place[ti] AND inhibition[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "22446878",
+     "title": "Control of timing, rate and bursts of hippocampal place cells by dendritic and somatic inhibition.",
+     "journal": "Nature neuroscience",
+     "year": "2012",
+     "first_author": "Royer S",
+     "n_authors": 7,
+     "volume": "15",
+     "pages": "769-75",
+     "doi": "10.1038/nn.3077"
+    }
+   ]
+  },
+  {
+   "author": "Steriade M",
+   "year": 1993,
+   "words": [
+    "thalamocortical",
+    "oscillations",
+    "aroused"
+   ],
+   "term": "Steriade M[au] AND 1993[dp] AND thalamocortical[ti] AND oscillations[ti] AND aroused[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "8235588",
+     "title": "Thalamocortical oscillations in the sleeping and aroused brain.",
+     "journal": "Science (New York, N.Y.)",
+     "year": "1993",
+     "first_author": "Steriade M",
+     "n_authors": 3,
+     "volume": "262",
+     "pages": "679-85",
+     "doi": "10.1126/science.8235588"
+    }
+   ]
+  },
+  {
+   "author": "Steriade M",
+   "year": 1993,
+   "words": [
+    "novel",
+    "slow",
+    "oscillation"
+   ],
+   "term": "Steriade M[au] AND 1993[dp] AND novel[ti] AND slow[ti] AND oscillation[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "8340806",
+     "title": "A novel slow (< 1 Hz) oscillation of neocortical neurons in vivo: depolarizing and hyperpolarizing components.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1993",
+     "first_author": "Steriade M",
+     "n_authors": 3,
+     "volume": "13",
+     "pages": "3252-65",
+     "doi": "10.1523/JNEUROSCI.13-08-03252.1993"
+    }
+   ]
+  },
+  {
+   "author": "Lu SM",
+   "year": 1992,
+   "words": [
+    "membrane",
+    "voltage",
+    "geniculate"
+   ],
+   "term": "Lu SM[au] AND 1992[dp] AND membrane[ti] AND voltage[ti] AND geniculate[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "1337104",
+     "title": "Effects of membrane voltage on receptive field properties of lateral geniculate neurons in the cat: contributions of the low-threshold Ca2+ conductance.",
+     "journal": "Journal of neurophysiology",
+     "year": "1992",
+     "first_author": "Lu SM",
+     "n_authors": 3,
+     "volume": "68",
+     "pages": "2185-98",
+     "doi": "10.1152/jn.1992.68.6.2185"
+    }
+   ]
+  },
+  {
+   "author": "Sherman SM",
+   "year": 2001,
+   "words": [
+    "tonic",
+    "burst",
+    "relay"
+   ],
+   "term": "Sherman SM[au] AND 2001[dp] AND tonic[ti] AND burst[ti] AND relay[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "11164943",
+     "title": "Tonic and burst firing: dual modes of thalamocortical relay.",
+     "journal": "Trends in neurosciences",
+     "year": "2001",
+     "first_author": "Sherman SM",
+     "n_authors": 1,
+     "volume": "24",
+     "pages": "122-6",
+     "doi": "10.1016/s0166-2236(00)01714-8"
+    }
+   ]
+  },
+  {
+   "author": "Halassa MM",
+   "year": 2011,
+   "words": [
+    "reticular",
+    "bursts",
+    "spindles"
+   ],
+   "term": "Halassa MM[au] AND 2011[dp] AND reticular[ti] AND bursts[ti] AND spindles[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "21785436",
+     "title": "Selective optical drive of thalamic reticular nucleus generates thalamic bursts and cortical spindles.",
+     "journal": "Nature neuroscience",
+     "year": "2011",
+     "first_author": "Halassa MM",
+     "n_authors": 6,
+     "volume": "14",
+     "pages": "1118-20",
+     "doi": "10.1038/nn.2880"
+    }
+   ]
+  },
+  {
+   "author": "Fernandez LMJ",
+   "year": 2020,
+   "words": [
+    "sleep",
+    "spindles",
+    "mechanisms"
+   ],
+   "term": "Fernandez LMJ[au] AND 2020[dp] AND sleep[ti] AND spindles[ti] AND mechanisms[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "31804897",
+     "title": "Sleep Spindles: Mechanisms and Functions.",
+     "journal": "Physiological reviews",
+     "year": "2020",
+     "first_author": "Fernandez LMJ",
+     "n_authors": 2,
+     "volume": "100",
+     "pages": "805-868",
+     "doi": "10.1152/physrev.00042.2018"
+    }
+   ]
+  },
+  {
+   "author": "Bereshpolova Y",
+   "year": 2011,
+   "words": [
+    "drowsy",
+    "thalamocortical"
+   ],
+   "term": "Bereshpolova Y[au] AND 2011[dp] AND drowsy[ti] AND thalamocortical[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "22131409",
+     "title": "Getting drowsy? Alert/nonalert transitions and visual thalamocortical network dynamics.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2011",
+     "first_author": "Bereshpolova Y",
+     "n_authors": 6,
+     "volume": "31",
+     "pages": "17480-7",
+     "doi": "10.1523/JNEUROSCI.2262-11.2011"
+    }
+   ]
+  },
+  {
+   "author": "Saleem AB",
+   "year": 2017,
+   "words": [
+    "narrowband",
+    "gamma"
+   ],
+   "term": "Saleem AB[au] AND 2017[dp] AND narrowband[ti] AND gamma[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "28103479",
+     "title": "Subcortical Source and Modulation of the Narrowband Gamma Oscillation in Mouse Visual Cortex.",
+     "journal": "Neuron",
+     "year": "2017",
+     "first_author": "Saleem AB",
+     "n_authors": 10,
+     "volume": "93",
+     "pages": "315-322",
+     "doi": "10.1016/j.neuron.2016.12.028"
+    }
+   ]
+  },
+  {
+   "author": "Sakata S",
+   "year": 2009,
+   "words": [
+    "laminar",
+    "auditory",
+    "cortex"
+   ],
+   "term": "Sakata S[au] AND 2009[dp] AND laminar[ti] AND auditory[ti] AND cortex[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "19914188",
+     "title": "Laminar structure of spontaneous and sensory-evoked population activity in auditory cortex.",
+     "journal": "Neuron",
+     "year": "2009",
+     "first_author": "Sakata S",
+     "n_authors": 2,
+     "volume": "64",
+     "pages": "404-18",
+     "doi": "10.1016/j.neuron.2009.09.020"
+    }
+   ]
+  },
+  {
+   "author": "Senzai Y",
+   "year": 2019,
+   "words": [
+    "layer-specific",
+    "visual",
+    "cortex"
+   ],
+   "term": "Senzai Y[au] AND 2019[dp] AND layer-specific[ti] AND visual[ti] AND cortex[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "30635232",
+     "title": "Layer-Specific Physiological Features and Interlaminar Interactions in the Primary Visual Cortex of the Mouse.",
+     "journal": "Neuron",
+     "year": "2019",
+     "first_author": "Senzai Y",
+     "n_authors": 3,
+     "volume": "101",
+     "pages": "500-513.e5",
+     "doi": "10.1016/j.neuron.2018.12.009"
+    }
+   ]
+  },
+  {
+   "author": "Bartho P",
+   "year": 2004,
+   "words": [
+    "principal",
+    "interneurons",
+    "extracellular"
+   ],
+   "term": "Bartho P[au] AND 2004[dp] AND principal[ti] AND interneurons[ti] AND extracellular[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "15056678",
+     "title": "Characterization of neocortical principal cells and interneurons by network interactions and extracellular features.",
+     "journal": "Journal of neurophysiology",
+     "year": "2004",
+     "first_author": "Barth\u00f3 P",
+     "n_authors": 6,
+     "volume": "92",
+     "pages": "600-8",
+     "doi": "10.1152/jn.01170.2003"
+    }
+   ]
+  },
+  {
+   "author": "Jia X",
+   "year": 2019,
+   "words": [
+    "high-density",
+    "backpropagation"
+   ],
+   "term": "Jia X[au] AND 2019[dp] AND high-density[ti] AND backpropagation[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "30840526",
+     "title": "High-density extracellular probes reveal dendritic backpropagation and facilitate neuron classification.",
+     "journal": "Journal of neurophysiology",
+     "year": "2019",
+     "first_author": "Jia X",
+     "n_authors": 7,
+     "volume": "121",
+     "pages": "1831-1847",
+     "doi": "10.1152/jn.00680.2018"
+    }
+   ]
+  },
+  {
+   "author": "Ito J",
+   "year": 2014,
+   "words": [
+    "barrel",
+    "respiration"
+   ],
+   "term": "Ito J[au] AND 2014[dp] AND barrel[ti] AND respiration[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "24686563",
+     "title": "Whisker barrel cortex delta oscillations and gamma power in the awake mouse are linked to respiration.",
+     "journal": "Nature communications",
+     "year": "2014",
+     "first_author": "Ito J",
+     "n_authors": 9,
+     "volume": "5",
+     "pages": "3572",
+     "doi": "10.1038/ncomms4572"
+    }
+   ]
+  },
+  {
+   "author": "Mitzdorf U",
+   "year": 1985,
+   "words": [
+    "current",
+    "source-density"
+   ],
+   "term": "Mitzdorf U[au] AND 1985[dp] AND current[ti] AND source-density[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "3880898",
+     "title": "Current source-density method and application in cat cerebral cortex: investigation of evoked potentials and EEG phenomena.",
+     "journal": "Physiological reviews",
+     "year": "1985",
+     "first_author": "Mitzdorf U",
+     "n_authors": 1,
+     "volume": "65",
+     "pages": "37-100",
+     "doi": "10.1152/physrev.1985.65.1.37"
+    }
+   ]
+  },
+  {
+   "author": "Buzsaki G",
+   "year": 2012,
+   "words": [
+    "origin",
+    "extracellular",
+    "fields"
+   ],
+   "term": "Buzsaki G[au] AND 2012[dp] AND origin[ti] AND extracellular[ti] AND fields[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "22595786",
+     "title": "The origin of extracellular fields and currents--EEG, ECoG, LFP and spikes.",
+     "journal": "Nature reviews. Neuroscience",
+     "year": "2012",
+     "first_author": "Buzs\u00e1ki G",
+     "n_authors": 3,
+     "volume": "13",
+     "pages": "407-20",
+     "doi": "10.1038/nrn3241"
+    }
+   ]
+  },
+  {
+   "author": "Rojas-Libano D",
+   "year": 2014,
+   "words": [
+    "olfactory",
+    "bulb",
+    "respiration"
+   ],
+   "term": "Rojas-Libano D[au] AND 2014[dp] AND olfactory[ti] AND bulb[ti] AND respiration[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "24966821",
+     "title": "The olfactory bulb theta rhythm follows all frequencies of diaphragmatic respiration in the freely behaving rat.",
+     "journal": "Frontiers in behavioral neuroscience",
+     "year": "2014",
+     "first_author": "Rojas-L\u00edbano D",
+     "n_authors": 4,
+     "volume": "8",
+     "pages": "214",
+     "doi": "10.3389/fnbeh.2014.00214"
+    }
+   ]
+  },
+  {
+   "author": "Kay LM",
+   "year": 2009,
+   "words": [
+    "olfactory",
+    "oscillations"
+   ],
+   "term": "Kay LM[au] AND 2009[dp] AND olfactory[ti] AND oscillations[ti]",
+   "count": 2,
+   "hits": [
+    {
+     "pmid": "19243843",
+     "title": "Olfactory oscillations: the what, how and what for.",
+     "journal": "Trends in neurosciences",
+     "year": "2009",
+     "first_author": "Kay LM",
+     "n_authors": 6,
+     "volume": "32",
+     "pages": "207-14",
+     "doi": "10.1016/j.tins.2008.11.008"
+    },
+    {
+     "pmid": "19996171",
+     "title": "Biophysical model for gamma rhythms in the olfactory bulb via subthreshold oscillations.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2009",
+     "first_author": "Brea JN",
+     "n_authors": 3,
+     "volume": "106",
+     "pages": "21954-9",
+     "doi": "10.1073/pnas.0910964106"
+    }
+   ]
+  },
+  {
+   "author": "Neville KR",
+   "year": 2003,
+   "words": [
+    "beta",
+    "gamma",
+    "olfactory"
+   ],
+   "term": "Neville KR[au] AND 2003[dp] AND beta[ti] AND gamma[ti] AND olfactory[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "12917385",
+     "title": "Beta and gamma oscillations in the olfactory system of the urethane-anesthetized rat.",
+     "journal": "Journal of neurophysiology",
+     "year": "2003",
+     "first_author": "Neville KR",
+     "n_authors": 2,
+     "volume": "90",
+     "pages": "3921-30",
+     "doi": "10.1152/jn.00475.2003"
+    }
+   ]
+  },
+  {
+   "author": "Zhong W",
+   "year": 2017,
+   "words": [
+    "gamma",
+    "subbands",
+    "entrainment"
+   ],
+   "term": "Zhong W[au] AND 2017[dp] AND gamma[ti] AND subbands[ti] AND entrainment[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "28396398",
+     "title": "Selective entrainment of gamma subbands by different slow network oscillations.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2017",
+     "first_author": "Zhong W",
+     "n_authors": 10,
+     "volume": "114",
+     "pages": "4519-4524",
+     "doi": "10.1073/pnas.1617249114"
+    }
+   ]
+  },
+  {
+   "author": "Tort ABL",
+   "year": 2018,
+   "words": [
+    "respiration-entrained",
+    "rhythms"
+   ],
+   "term": "Tort ABL[au] AND 2018[dp] AND respiration-entrained[ti] AND rhythms[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "29429805",
+     "title": "Respiration-Entrained Brain Rhythms Are Global but Often Overlooked.",
+     "journal": "Trends in neurosciences",
+     "year": "2018",
+     "first_author": "Tort ABL",
+     "n_authors": 3,
+     "volume": "41",
+     "pages": "186-197",
+     "doi": "10.1016/j.tins.2018.01.007"
+    }
+   ]
+  },
+  {
+   "author": "Bolding KA",
+   "year": 2017,
+   "words": [
+    "odor",
+    "identity",
+    "intensity"
+   ],
+   "term": "Bolding KA[au] AND 2017[dp] AND odor[ti] AND identity[ti] AND intensity[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "28379135",
+     "title": "Complementary codes for odor identity and intensity in olfactory cortex.",
+     "journal": "eLife",
+     "year": "2017",
+     "first_author": "Bolding KA",
+     "n_authors": 2,
+     "volume": "6",
+     "pages": "",
+     "doi": "10.7554/eLife.22630"
+    }
+   ]
+  },
+  {
+   "author": "Likhtik E",
+   "year": 2006,
+   "words": [
+    "basolateral",
+    "amygdala",
+    "projection"
+   ],
+   "term": "Likhtik E[au] AND 2006[dp] AND basolateral[ti] AND amygdala[ti] AND projection[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "17110739",
+     "title": "Identification of basolateral amygdala projection cells and interneurons using extracellular recordings.",
+     "journal": "Journal of neurophysiology",
+     "year": "2006",
+     "first_author": "Likhtik E",
+     "n_authors": 4,
+     "volume": "96",
+     "pages": "3257-65",
+     "doi": "10.1152/jn.00577.2006"
+    }
+   ]
+  },
+  {
+   "author": "Pare D",
+   "year": 2000,
+   "words": [
+    "lateral",
+    "amygdala",
+    "fear"
+   ],
+   "term": "Pare D[au] AND 2000[dp] AND lateral[ti] AND amygdala[ti] AND fear[ti]",
+   "count": 2,
+   "hits": [
+    {
+     "pmid": "10729351",
+     "title": "Neuronal correlates of fear in the lateral amygdala: multiple extracellular recordings in conscious cats.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2000",
+     "first_author": "Par\u00e9 D",
+     "n_authors": 2,
+     "volume": "20",
+     "pages": "2701-10",
+     "doi": "10.1523/JNEUROSCI.20-07-02701.2000"
+    },
+    {
+     "pmid": "10753976",
+     "title": "Differential fear conditioning induces reciprocal changes in the sensory responses of lateral amygdala neurons to the CS(+) and CS(-).",
+     "journal": "Learning & memory (Cold Spring Harbor, N.Y.)",
+     "year": "2000",
+     "first_author": "Collins DR",
+     "n_authors": 2,
+     "volume": "7",
+     "pages": "97-103",
+     "doi": "10.1101/lm.7.2.97"
+    }
+   ]
+  },
+  {
+   "author": "Seidenbecher T",
+   "year": 2003,
+   "words": [
+    "amygdalar",
+    "theta",
+    "synchronization"
+   ],
+   "term": "Seidenbecher T[au] AND 2003[dp] AND amygdalar[ti] AND theta[ti] AND synchronization[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "12907806",
+     "title": "Amygdalar and hippocampal theta rhythm synchronization during fear memory retrieval.",
+     "journal": "Science (New York, N.Y.)",
+     "year": "2003",
+     "first_author": "Seidenbecher T",
+     "n_authors": 4,
+     "volume": "301",
+     "pages": "846-50",
+     "doi": "10.1126/science.1085818"
+    }
+   ]
+  },
+  {
+   "author": "Karalis N",
+   "year": 2016,
+   "words": [
+    "4-Hz",
+    "prefrontal-amygdala"
+   ],
+   "term": "Karalis N[au] AND 2016[dp] AND 4-Hz[ti] AND prefrontal-amygdala[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "26878674",
+     "title": "4-Hz oscillations synchronize prefrontal-amygdala circuits during fear behavior.",
+     "journal": "Nature neuroscience",
+     "year": "2016",
+     "first_author": "Karalis N",
+     "n_authors": 11,
+     "volume": "19",
+     "pages": "605-12",
+     "doi": "10.1038/nn.4251"
+    }
+   ]
+  },
+  {
+   "author": "Popescu AT",
+   "year": 2009,
+   "words": [
+    "gamma",
+    "amygdala",
+    "striatum"
+   ],
+   "term": "Popescu AT[au] AND 2009[dp] AND gamma[ti] AND amygdala[ti] AND striatum[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "19430471",
+     "title": "Coherent gamma oscillations couple the amygdala and striatum during learning.",
+     "journal": "Nature neuroscience",
+     "year": "2009",
+     "first_author": "Popescu AT",
+     "n_authors": 3,
+     "volume": "12",
+     "pages": "801-7",
+     "doi": "10.1038/nn.2305"
+    }
+   ]
+  },
+  {
+   "author": "Narikiyo K",
+   "year": 2020,
+   "words": [
+    "claustrum",
+    "slow-wave"
+   ],
+   "term": "Narikiyo K[au] AND 2020[dp] AND claustrum[ti] AND slow-wave[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "32393895",
+     "title": "The claustrum coordinates cortical slow-wave activity.",
+     "journal": "Nature neuroscience",
+     "year": "2020",
+     "first_author": "Narikiyo K",
+     "n_authors": 8,
+     "volume": "23",
+     "pages": "741-753",
+     "doi": "10.1038/s41593-020-0625-7"
+    }
+   ]
+  },
+  {
+   "author": "Berke JD",
+   "year": 2004,
+   "words": [
+    "oscillatory",
+    "entrainment",
+    "striatal"
+   ],
+   "term": "Berke JD[au] AND 2004[dp] AND oscillatory[ti] AND entrainment[ti] AND striatal[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "15363398",
+     "title": "Oscillatory entrainment of striatal neurons in freely moving rats.",
+     "journal": "Neuron",
+     "year": "2004",
+     "first_author": "Berke JD",
+     "n_authors": 4,
+     "volume": "43",
+     "pages": "883-96",
+     "doi": "10.1016/j.neuron.2004.08.035"
+    }
+   ]
+  },
+  {
+   "author": "Aosaki T",
+   "year": 1994,
+   "words": [
+    "tonically",
+    "active",
+    "striatum"
+   ],
+   "term": "Aosaki T[au] AND 1994[dp] AND tonically[ti] AND active[ti] AND striatum[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "8207500",
+     "title": "Responses of tonically active neurons in the primate's striatum undergo systematic changes during behavioral sensorimotor conditioning.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1994",
+     "first_author": "Aosaki T",
+     "n_authors": 6,
+     "volume": "14",
+     "pages": "3969-84",
+     "doi": "10.1523/JNEUROSCI.14-06-03969.1994"
+    }
+   ]
+  },
+  {
+   "author": "Mallet N",
+   "year": 2005,
+   "words": [
+    "feedforward",
+    "fast-spiking",
+    "striatum"
+   ],
+   "term": "Mallet N[au] AND 2005[dp] AND feedforward[ti] AND fast-spiking[ti] AND striatum[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "15829638",
+     "title": "Feedforward inhibition of projection neurons by fast-spiking GABA interneurons in the rat striatum in vivo.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2005",
+     "first_author": "Mallet N",
+     "n_authors": 4,
+     "volume": "25",
+     "pages": "3857-69",
+     "doi": "10.1523/JNEUROSCI.5027-04.2005"
+    }
+   ]
+  },
+  {
+   "author": "Sharott A",
+   "year": 2009,
+   "words": [
+    "striatal",
+    "subtypes",
+    "cortical"
+   ],
+   "term": "Sharott A[au] AND 2009[dp] AND striatal[ti] AND subtypes[ti] AND cortical[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "19357282",
+     "title": "Different subtypes of striatal neurons are selectively modulated by cortical oscillations.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2009",
+     "first_author": "Sharott A",
+     "n_authors": 6,
+     "volume": "29",
+     "pages": "4571-85",
+     "doi": "10.1523/JNEUROSCI.5097-08.2009"
+    }
+   ]
+  },
+  {
+   "author": "Lalla L",
+   "year": 2017,
+   "words": [
+    "striatal",
+    "theta",
+    "local"
+   ],
+   "term": "Lalla L[au] AND 2017[dp] AND striatal[ti] AND theta[ti] AND local[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "28966971",
+     "title": "Local or Not Local: Investigating the Nature of Striatal Theta Oscillations in Behaving Rats.",
+     "journal": "eNeuro",
+     "year": "2017",
+     "first_author": "Lalla L",
+     "n_authors": 5,
+     "volume": "4",
+     "pages": "",
+     "doi": "10.1523/ENEURO.0128-17.2017"
+    }
+   ]
+  },
+  {
+   "author": "DeLong MR",
+   "year": 1971,
+   "words": [
+    "pallidal",
+    "neurons",
+    "movement"
+   ],
+   "term": "DeLong MR[au] AND 1971[dp] AND pallidal[ti] AND neurons[ti] AND movement[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "4997823",
+     "title": "Activity of pallidal neurons during movement.",
+     "journal": "Journal of neurophysiology",
+     "year": "1971",
+     "first_author": "DeLong MR",
+     "n_authors": 1,
+     "volume": "34",
+     "pages": "414-27",
+     "doi": "10.1152/jn.1971.34.3.414"
+    }
+   ]
+  },
+  {
+   "author": "Mallet N",
+   "year": 2012,
+   "words": [
+    "dichotomous",
+    "globus",
+    "pallidus"
+   ],
+   "term": "Mallet N[au] AND 2012[dp] AND dichotomous[ti] AND globus[ti] AND pallidus[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "22726837",
+     "title": "Dichotomous organization of the external globus pallidus.",
+     "journal": "Neuron",
+     "year": "2012",
+     "first_author": "Mallet N",
+     "n_authors": 8,
+     "volume": "74",
+     "pages": "1075-86",
+     "doi": "10.1016/j.neuron.2012.04.027"
+    }
+   ]
+  },
+  {
+   "author": "Benhamou L",
+   "year": 2012,
+   "words": [
+    "globus",
+    "pallidus",
+    "classification"
+   ],
+   "term": "Benhamou L[au] AND 2012[dp] AND globus[ti] AND pallidus[ti] AND classification[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "23028997",
+     "title": "Globus Pallidus external segment neuron classification in freely moving rats: a comparison to primates.",
+     "journal": "PloS one",
+     "year": "2012",
+     "first_author": "Benhamou L",
+     "n_authors": 4,
+     "volume": "7",
+     "pages": "e45421",
+     "doi": "10.1371/journal.pone.0045421"
+    }
+   ]
+  },
+  {
+   "author": "King C",
+   "year": 1998,
+   "words": [
+    "rhythmicity",
+    "medial",
+    "septum"
+   ],
+   "term": "King C[au] AND 1998[dp] AND rhythmicity[ti] AND medial[ti] AND septum[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "9749709",
+     "title": "The rhythmicity of cells of the medial septum/diagonal band of Broca in the awake freely moving rat: relationships with behaviour and hippocampal theta.",
+     "journal": "The European journal of neuroscience",
+     "year": "1998",
+     "first_author": "King C",
+     "n_authors": 3,
+     "volume": "10",
+     "pages": "464-77",
+     "doi": "10.1046/j.1460-9568.1998.00026.x"
+    }
+   ]
+  },
+  {
+   "author": "Hangya B",
+   "year": 2015,
+   "words": [
+    "cholinergic",
+    "reinforcement"
+   ],
+   "term": "Hangya B[au] AND 2015[dp] AND cholinergic[ti] AND reinforcement[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "26317475",
+     "title": "Central Cholinergic Neurons Are Rapidly Recruited by Reinforcement Feedback.",
+     "journal": "Cell",
+     "year": "2015",
+     "first_author": "Hangya B",
+     "n_authors": 4,
+     "volume": "162",
+     "pages": "1155-68",
+     "doi": "10.1016/j.cell.2015.07.057"
+    }
+   ]
+  },
+  {
+   "author": "Kocsis B",
+   "year": 1994,
+   "words": [
+    "supramammillary",
+    "mammillary",
+    "theta"
+   ],
+   "term": "Kocsis B[au] AND 1994[dp] AND supramammillary[ti] AND mammillary[ti] AND theta[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "7965097",
+     "title": "Characterization of neurons of the supramammillary nucleus and mammillary body that discharge rhythmically with the hippocampal theta rhythm in the rat.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1994",
+     "first_author": "Kocsis B",
+     "n_authors": 2,
+     "volume": "14",
+     "pages": "7040-52",
+     "doi": "10.1523/JNEUROSCI.14-11-07040.1994"
+    }
+   ]
+  },
+  {
+   "author": "Bland BH",
+   "year": 1995,
+   "words": [
+    "theta-related",
+    "caudal",
+    "diencephalon"
+   ],
+   "term": "Bland BH[au] AND 1995[dp] AND theta-related[ti] AND caudal[ti] AND diencephalon[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "7472334",
+     "title": "Discharge patterns of hippocampal theta-related cells in the caudal diencephalon of the urethan-anesthetized rat.",
+     "journal": "Journal of neurophysiology",
+     "year": "1995",
+     "first_author": "Bland BH",
+     "n_authors": 5,
+     "volume": "74",
+     "pages": "322-33",
+     "doi": "10.1152/jn.1995.74.1.322"
+    }
+   ]
+  },
+  {
+   "author": "Bland BH",
+   "year": 2001,
+   "words": [
+    "theta",
+    "synchrony",
+    "sensorimotor"
+   ],
+   "term": "Bland BH[au] AND 2001[dp] AND theta[ti] AND synchrony[ti] AND sensorimotor[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "11718888",
+     "title": "Theta band oscillation and synchrony in the hippocampal formation and associated structures: the case for its role in sensorimotor integration.",
+     "journal": "Behavioural brain research",
+     "year": "2001",
+     "first_author": "Bland BH",
+     "n_authors": 2,
+     "volume": "127",
+     "pages": "119-36",
+     "doi": "10.1016/s0166-4328(01)00358-8"
+    }
+   ]
+  },
+  {
+   "author": "Lee MG",
+   "year": 2005,
+   "words": [
+    "orexin",
+    "hypocretin",
+    "discharge"
+   ],
+   "term": "Lee MG[au] AND 2005[dp] AND orexin[ti] AND hypocretin[ti] AND discharge[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "16014733",
+     "title": "Discharge of identified orexin/hypocretin neurons across the sleep-waking cycle.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2005",
+     "first_author": "Lee MG",
+     "n_authors": 3,
+     "volume": "25",
+     "pages": "6716-20",
+     "doi": "10.1523/JNEUROSCI.1887-05.2005"
+    }
+   ]
+  },
+  {
+   "author": "Hassani OK",
+   "year": 2009,
+   "words": [
+    "melanin-concentrating",
+    "orexin",
+    "reciprocal"
+   ],
+   "term": "Hassani OK[au] AND 2009[dp] AND melanin-concentrating[ti] AND orexin[ti] AND reciprocal[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "19188611",
+     "title": "Melanin-concentrating hormone neurons discharge in a reciprocal manner to orexin neurons across the sleep-wake cycle.",
+     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+     "year": "2009",
+     "first_author": "Hassani OK",
+     "n_authors": 3,
+     "volume": "106",
+     "pages": "2418-22",
+     "doi": "10.1073/pnas.0811400106"
+    }
+   ]
+  },
+  {
+   "author": "Grace AA",
+   "year": 1984,
+   "words": [
+    "nigral",
+    "dopamine",
+    "single"
+   ],
+   "term": "Grace AA[au] AND 1984[dp] AND nigral[ti] AND dopamine[ti] AND single[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "6150070",
+     "title": "The control of firing pattern in nigral dopamine neurons: single spike firing.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1984",
+     "first_author": "Grace AA",
+     "n_authors": 2,
+     "volume": "4",
+     "pages": "2866-76",
+     "doi": "10.1523/JNEUROSCI.04-11-02866.1984"
+    }
+   ]
+  },
+  {
+   "author": "Ungless MA",
+   "year": 2012,
+   "words": [
+    "physiologically",
+    "identifying",
+    "dopamine"
+   ],
+   "term": "Ungless MA[au] AND 2012[dp] AND physiologically[ti] AND identifying[ti] AND dopamine[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "22459161",
+     "title": "Are you or aren't you? Challenges associated with physiologically identifying dopamine neurons.",
+     "journal": "Trends in neurosciences",
+     "year": "2012",
+     "first_author": "Ungless MA",
+     "n_authors": 2,
+     "volume": "35",
+     "pages": "422-30",
+     "doi": "10.1016/j.tins.2012.02.003"
+    }
+   ]
+  },
+  {
+   "author": "Cohen JY",
+   "year": 2012,
+   "words": [
+    "neuron-type-specific",
+    "ventral",
+    "tegmental"
+   ],
+   "term": "Cohen JY[au] AND 2012[dp] AND neuron-type-specific[ti] AND ventral[ti] AND tegmental[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "22258508",
+     "title": "Neuron-type-specific signals for reward and punishment in the ventral tegmental area.",
+     "journal": "Nature",
+     "year": "2012",
+     "first_author": "Cohen JY",
+     "n_authors": 5,
+     "volume": "482",
+     "pages": "85-8",
+     "doi": "10.1038/nature10754"
+    }
+   ]
+  },
+  {
+   "author": "Deniau JM",
+   "year": 2007,
+   "words": [
+    "pars",
+    "reticulata",
+    "window"
+   ],
+   "term": "Deniau JM[au] AND 2007[dp] AND pars[ti] AND reticulata[ti] AND window[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "17499113",
+     "title": "The pars reticulata of the substantia nigra: a window to basal ganglia output.",
+     "journal": "Progress in brain research",
+     "year": "2007",
+     "first_author": "Deniau JM",
+     "n_authors": 4,
+     "volume": "160",
+     "pages": "151-72",
+     "doi": "10.1016/S0079-6123(06)60009-5"
+    }
+   ]
+  },
+  {
+   "author": "Wang L",
+   "year": 2010,
+   "words": [
+    "superficial",
+    "superior",
+    "colliculus"
+   ],
+   "term": "Wang L[au] AND 2010[dp] AND superficial[ti] AND superior[ti] AND colliculus[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "21147997",
+     "title": "Visual receptive field properties of neurons in the superficial superior colliculus of the mouse.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2010",
+     "first_author": "Wang L",
+     "n_authors": 5,
+     "volume": "30",
+     "pages": "16573-84",
+     "doi": "10.1523/JNEUROSCI.3305-10.2010"
+    }
+   ]
+  },
+  {
+   "author": "Ito S",
+   "year": 2017,
+   "words": [
+    "superior",
+    "colliculus",
+    "locomotion"
+   ],
+   "term": "Ito S[au] AND 2017[dp] AND superior[ti] AND colliculus[ti] AND locomotion[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "28760858",
+     "title": "Segregation of Visual Response Properties in the Mouse Superior Colliculus and Their Modulation during Locomotion.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "2017",
+     "first_author": "Ito S",
+     "n_authors": 3,
+     "volume": "37",
+     "pages": "8428-8443",
+     "doi": "10.1523/JNEUROSCI.3689-16.2017"
+    }
+   ]
+  },
+  {
+   "author": "Aston-Jones G",
+   "year": 1981,
+   "words": [
+    "locus",
+    "coeruleus",
+    "sleep-waking"
+   ],
+   "term": "Aston-Jones G[au] AND 1981[dp] AND locus[ti] AND coeruleus[ti] AND sleep-waking[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "7346592",
+     "title": "Activity of norepinephrine-containing locus coeruleus neurons in behaving rats anticipates fluctuations in the sleep-waking cycle.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1981",
+     "first_author": "Aston-Jones G",
+     "n_authors": 2,
+     "volume": "1",
+     "pages": "876-86",
+     "doi": "10.1523/JNEUROSCI.01-08-00876.1981"
+    }
+   ]
+  },
+  {
+   "author": "Breton-Provencher V",
+   "year": 2019,
+   "words": [
+    "locus",
+    "coeruleus",
+    "GABAergic"
+   ],
+   "term": "Breton-Provencher V[au] AND 2019[dp] AND locus[ti] AND coeruleus[ti] AND GABAergic[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "30643295",
+     "title": "Active control of arousal by a locus coeruleus GABAergic circuit.",
+     "journal": "Nature neuroscience",
+     "year": "2019",
+     "first_author": "Breton-Provencher V",
+     "n_authors": 2,
+     "volume": "22",
+     "pages": "218-228",
+     "doi": "10.1038/s41593-018-0305-z"
+    }
+   ]
+  },
+  {
+   "author": "Dutschmann M",
+   "year": 2012,
+   "words": [
+    "pontine",
+    "respiratory",
+    "control"
+   ],
+   "term": "Dutschmann M[au] AND 2012[dp] AND pontine[ti] AND respiratory[ti] AND control[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "23720253",
+     "title": "Pontine mechanisms of respiratory control.",
+     "journal": "Comprehensive physiology",
+     "year": "2012",
+     "first_author": "Dutschmann M",
+     "n_authors": 2,
+     "volume": "2",
+     "pages": "2443-69",
+     "doi": "10.1002/cphy.c100015"
+    }
+   ]
+  },
+  {
+   "author": "Smith JC",
+   "year": 1991,
+   "words": [
+    "pre-Botzinger",
+    "respiratory",
+    "rhythm"
+   ],
+   "term": "Smith JC[au] AND 1991[dp] AND pre-Botzinger[ti] AND respiratory[ti] AND rhythm[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "1683005",
+     "title": "Pre-B\u00f6tzinger complex: a brainstem region that may generate respiratory rhythm in mammals.",
+     "journal": "Science (New York, N.Y.)",
+     "year": "1991",
+     "first_author": "Smith JC",
+     "n_authors": 5,
+     "volume": "254",
+     "pages": "726-9",
+     "doi": "10.1126/science.1683005"
+    }
+   ]
+  },
+  {
+   "author": "Moore JD",
+   "year": 2013,
+   "words": [
+    "orofacial",
+    "rhythms",
+    "whisking"
+   ],
+   "term": "Moore JD[au] AND 2013[dp] AND orofacial[ti] AND rhythms[ti] AND whisking[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "23624373",
+     "title": "Hierarchy of orofacial rhythms revealed through whisking and breathing.",
+     "journal": "Nature",
+     "year": "2013",
+     "first_author": "Moore JD",
+     "n_authors": 7,
+     "volume": "497",
+     "pages": "205-10",
+     "doi": "10.1038/nature12076"
+    }
+   ]
+  },
+  {
+   "author": "Beraneck M",
+   "year": 2007,
+   "words": [
+    "vestibular",
+    "nuclei",
+    "alert",
+    "mouse"
+   ],
+   "term": "Beraneck M[au] AND 2007[dp] AND vestibular[ti] AND nuclei[ti] AND alert[ti] AND mouse[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "17625061",
+     "title": "Activity of vestibular nuclei neurons during vestibular and optokinetic stimulation in the alert mouse.",
+     "journal": "Journal of neurophysiology",
+     "year": "2007",
+     "first_author": "Beraneck M",
+     "n_authors": 2,
+     "volume": "98",
+     "pages": "1549-65",
+     "doi": "10.1152/jn.00590.2007"
+    }
+   ]
+  },
+  {
+   "author": "du Lac S",
+   "year": 1995,
+   "words": [
+    "medial",
+    "vestibular",
+    "temporal"
+   ],
+   "term": "du Lac S[au] AND 1995[dp] AND medial[ti] AND vestibular[ti] AND temporal[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "8613737",
+     "title": "Cellular processing of temporal information in medial vestibular nucleus neurons.",
+     "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+     "year": "1995",
+     "first_author": "du Lac S",
+     "n_authors": 2,
+     "volume": "15",
+     "pages": "8000-10",
+     "doi": "10.1523/JNEUROSCI.15-12-08000.1995"
+    }
+   ]
+  },
+  {
+   "author": "Thach WT",
+   "year": 1968,
+   "words": [
+    "Purkinje",
+    "nuclear",
+    "alternating"
+   ],
+   "term": "Thach WT[au] AND 1968[dp] AND Purkinje[ti] AND nuclear[ti] AND alternating[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "4974877",
+     "title": "Discharge of Purkinje and cerebellar nuclear neurons during rapidly alternating arm movements in the monkey.",
+     "journal": "Journal of neurophysiology",
+     "year": "1968",
+     "first_author": "Thach WT",
+     "n_authors": 1,
+     "volume": "31",
+     "pages": "785-97",
+     "doi": "10.1152/jn.1968.31.5.785"
+    }
+   ]
+  },
+  {
+   "author": "Zhou H",
+   "year": 2014,
+   "words": [
+    "cerebellar",
+    "modules",
+    "frequencies"
+   ],
+   "term": "Zhou H[au] AND 2014[dp] AND cerebellar[ti] AND modules[ti] AND frequencies[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "24843004",
+     "title": "Cerebellar modules operate at different frequencies.",
+     "journal": "eLife",
+     "year": "2014",
+     "first_author": "Zhou H",
+     "n_authors": 10,
+     "volume": "3",
+     "pages": "e02536",
+     "doi": "10.7554/eLife.02536"
+    }
+   ]
+  },
+  {
+   "author": "Van Dijck G",
+   "year": 2013,
+   "words": [
+    "cerebellar",
+    "cortical",
+    "neurones",
+    "species"
+   ],
+   "term": "Van Dijck G[au] AND 2013[dp] AND cerebellar[ti] AND cortical[ti] AND neurones[ti] AND species[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "23469215",
+     "title": "Probabilistic identification of cerebellar cortical neurones across species.",
+     "journal": "PloS one",
+     "year": "2013",
+     "first_author": "Van Dijck G",
+     "n_authors": 15,
+     "volume": "8",
+     "pages": "e57669",
+     "doi": "10.1371/journal.pone.0057669"
+    }
+   ]
+  },
+  {
+   "author": "de Solages C",
+   "year": 2008,
+   "words": [
+    "high-frequency",
+    "purkinje",
+    "synchrony"
+   ],
+   "term": "de Solages C[au] AND 2008[dp] AND high-frequency[ti] AND purkinje[ti] AND synchrony[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "18549788",
+     "title": "High-frequency organization and synchrony of activity in the purkinje cell layer of the cerebellum.",
+     "journal": "Neuron",
+     "year": "2008",
+     "first_author": "de Solages C",
+     "n_authors": 9,
+     "volume": "58",
+     "pages": "775-88",
+     "doi": "10.1016/j.neuron.2008.05.008"
+    }
+   ]
+  },
+  {
+   "author": "Hartmann MJ",
+   "year": 1998,
+   "words": [
+    "oscillatory",
+    "cerebellar",
+    "hemispheres"
+   ],
+   "term": "Hartmann MJ[au] AND 1998[dp] AND oscillatory[ti] AND cerebellar[ti] AND hemispheres[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "9744967",
+     "title": "Oscillatory activity in the cerebellar hemispheres of unrestrained rats.",
+     "journal": "Journal of neurophysiology",
+     "year": "1998",
+     "first_author": "Hartmann MJ",
+     "n_authors": 2,
+     "volume": "80",
+     "pages": "1598-604",
+     "doi": "10.1152/jn.1998.80.3.1598"
+    }
+   ]
+  },
+  {
+   "author": "Courtemanche R",
+   "year": 2002,
+   "words": [
+    "local",
+    "field",
+    "cerebellar"
+   ],
+   "term": "Courtemanche R[au] AND 2002[dp] AND local[ti] AND field[ti] AND cerebellar[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "12163529",
+     "title": "Local field potential oscillations in primate cerebellar cortex: modulation during active and passive expectancy.",
+     "journal": "Journal of neurophysiology",
+     "year": "2002",
+     "first_author": "Courtemanche R",
+     "n_authors": 3,
+     "volume": "88",
+     "pages": "771-82",
+     "doi": "10.1152/jn.2002.88.2.771"
+    }
+   ]
+  },
+  {
+   "author": "Robbins AA",
+   "year": 2013,
+   "words": [
+    "short",
+    "duration",
+    "axonal"
+   ],
+   "term": "Robbins AA[au] AND 2013[dp] AND short[ti] AND duration[ti] AND axonal[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "24348338",
+     "title": "Short duration waveforms recorded extracellularly from freely moving rats are representative of axonal activity.",
+     "journal": "Frontiers in neural circuits",
+     "year": "2013",
+     "first_author": "Robbins AA",
+     "n_authors": 5,
+     "volume": "7",
+     "pages": "181",
+     "doi": "10.3389/fncir.2013.00181"
+    }
+   ]
+  },
+  {
+   "author": "Petersen PC",
+   "year": 2021,
+   "words": [
+    "CellExplorer"
+   ],
+   "term": "Petersen PC[au] AND 2021[dp] AND CellExplorer[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "34592168",
+     "title": "CellExplorer: A framework for visualizing and characterizing single neurons.",
+     "journal": "Neuron",
+     "year": "2021",
+     "first_author": "Petersen PC",
+     "n_authors": 5,
+     "volume": "109",
+     "pages": "3594-3608.e2",
+     "doi": "10.1016/j.neuron.2021.09.002"
+    }
+   ]
+  },
+  {
+   "author": "Steinmetz NA",
+   "year": 2019,
+   "words": [
+    "distributed",
+    "coding",
+    "choice"
+   ],
+   "term": "Steinmetz NA[au] AND 2019[dp] AND distributed[ti] AND coding[ti] AND choice[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "31776518",
+     "title": "Distributed coding of choice, action and engagement across the mouse brain.",
+     "journal": "Nature",
+     "year": "2019",
+     "first_author": "Steinmetz NA",
+     "n_authors": 4,
+     "volume": "576",
+     "pages": "266-273",
+     "doi": "10.1038/s41586-019-1787-x"
+    }
+   ]
+  },
+  {
+   "author": "Siegle JH",
+   "year": 2021,
+   "words": [
+    "survey",
+    "spiking",
+    "hierarchy"
+   ],
+   "term": "Siegle JH[au] AND 2021[dp] AND survey[ti] AND spiking[ti] AND hierarchy[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "33473216",
+     "title": "Survey of spiking in the mouse visual system reveals functional hierarchy.",
+     "journal": "Nature",
+     "year": "2021",
+     "first_author": "Siegle JH",
+     "n_authors": 90,
+     "volume": "592",
+     "pages": "86-92",
+     "doi": "10.1038/s41586-020-03171-x"
+    }
+   ]
+  },
+  {
+   "author": "Tolossa GB",
+   "year": 2024,
+   "words": [
+    "anatomy",
+    "spike",
+    "trains"
+   ],
+   "term": "Tolossa GB[au] AND 2024[dp] AND anatomy[ti] AND spike[ti] AND trains[ti]",
+   "count": 0,
+   "hits": []
+  },
+  {
+   "author": "Tolossa GB",
+   "year": 2025,
+   "words": [
+    "anatomy",
+    "spike",
+    "trains"
+   ],
+   "term": "Tolossa GB[au] AND 2025[dp] AND anatomy[ti] AND spike[ti] AND trains[ti]",
+   "count": 0,
+   "hits": []
+  },
+  {
+   "author": "Beau M",
+   "year": 2025,
+   "words": [
+    "cell",
+    "types",
+    "species"
+   ],
+   "term": "Beau M[au] AND 2025[dp] AND cell[ti] AND types[ti] AND species[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "40023155",
+     "title": "A deep learning strategy to identify cell types across species from high-density extracellular recordings.",
+     "journal": "Cell",
+     "year": "2025",
+     "first_author": "Beau M",
+     "n_authors": 23,
+     "volume": "188",
+     "pages": "2218-2234.e22",
+     "doi": "10.1016/j.cell.2025.01.041"
+    }
+   ]
+  },
+  {
+   "author": "International Brain Laboratory",
+   "year": 2025,
+   "words": [
+    "brain-wide",
+    "map"
+   ],
+   "term": "\"International Brain Laboratory\"[cn] AND 2025[dp] AND brain-wide[ti] AND map[ti]",
+   "count": 1,
+   "hits": [
+    {
+     "pmid": "40903598",
+     "title": "A brain-wide map of neural activity during complex behaviour.",
+     "journal": "Nature",
+     "year": "2025",
+     "first_author": "International Brain Laboratory",
+     "n_authors": 57,
+     "volume": "645",
+     "pages": "177-191",
+     "doi": "10.1038/s41586-025-09235-0"
+    }
+   ]
+  }
+ ]
+}

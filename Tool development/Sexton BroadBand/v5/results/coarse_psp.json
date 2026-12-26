@@ -1,0 +1,6405 @@
+{
+ "arms": [
+  "psp"
+ ],
+ "broad": [
+  "CA1",
+  "dentate gyrus",
+  "CA3/CA2",
+  "outside"
+ ],
+ "frame": "physio",
+ "protocols": {
+  "known_lab": {
+   "all": {
+    "all": {
+     "all_key_found": {
+      "mean": 77.6,
+      "n": 817
+     },
+     "all_key_within100": {
+      "mean": 58.87,
+      "n": 817
+     },
+     "b_exact": {
+      "mean": 88.62,
+      "n": 817
+     },
+     "b_within1": {
+      "mean": 92.9,
+      "n": 817
+     },
+     "brecall|CA1": {
+      "mean": 94.21,
+      "n": 817
+     },
+     "brecall|CA3/CA2": {
+      "mean": 84.72,
+      "n": 413
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.0,
+      "n": 817
+     },
+     "brecall|outside": {
+      "mean": 96.45,
+      "n": 817
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 811,
+      "within100": 92.1,
+      "within40": 67.8
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 359,
+      "within100": 79.1,
+      "within40": 47.9
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 810,
+      "within100": 98.4,
+      "within40": 86.9
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 222,
+      "within100": 82.0,
+      "within40": 53.2
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 471,
+      "within100": 86.2,
+      "within40": 58.0
+     },
+     "centre_um|other": {
+      "median": 34.9,
+      "n": 747,
+      "within100": 90.0,
+      "within40": 65.5
+     },
+     "centre_um|upper blade": {
+      "median": 50.0,
+      "n": 795,
+      "within100": 82.3,
+      "within40": 49.6
+     },
+     "centre_um|white matter/alveus": {
+      "median": 148.6,
+      "n": 807,
+      "within100": 41.5,
+      "within40": 28.9
+     },
+     "found|CA1": {
+      "mean": 99.27,
+      "n": 817
+     },
+     "found|CA3/CA2": {
+      "mean": 88.21,
+      "n": 407
+     },
+     "found|cortex": {
+      "mean": 99.63,
+      "n": 813
+     },
+     "found|hilus": {
+      "mean": 64.53,
+      "n": 344
+     },
+     "found|lower blade": {
+      "mean": 86.58,
+      "n": 544
+     },
+     "found|other": {
+      "mean": 99.47,
+      "n": 751
+     },
+     "found|upper blade": {
+      "mean": 98.15,
+      "n": 810
+     },
+     "found|white matter/alveus": {
+      "mean": 99.88,
+      "n": 808
+     },
+     "l_within1": {
+      "mean": 82.48,
+      "n": 817
+     },
+     "probes": 817,
+     "r_exact": {
+      "mean": 81.79,
+      "n": 817
+     },
+     "r_within1": {
+      "mean": 88.72,
+      "n": 817
+     },
+     "r_within40": {
+      "mean": 89.77,
+      "n": 817
+     },
+     "recall|CA1": {
+      "mean": 94.12,
+      "n": 817
+     },
+     "recall|CA3/CA2": {
+      "mean": 81.18,
+      "n": 413
+     },
+     "recall|cortex": {
+      "mean": 97.66,
+      "n": 813
+     },
+     "recall|hilus": {
+      "mean": 66.59,
+      "n": 449
+     },
+     "recall|lower blade": {
+      "mean": 78.91,
+      "n": 558
+     },
+     "recall|other": {
+      "mean": 94.66,
+      "n": 755
+     },
+     "recall|upper blade": {
+      "mean": 85.47,
+      "n": 813
+     },
+     "recall|white matter/alveus": {
+      "mean": 81.27,
+      "n": 816
+     }
+    },
+    "allen_vbn": {
+     "all_key_found": {
+      "mean": 81.72,
+      "n": 383
+     },
+     "all_key_within100": {
+      "mean": 71.54,
+      "n": 383
+     },
+     "b_exact": {
+      "mean": 90.79,
+      "n": 383
+     },
+     "b_within1": {
+      "mean": 95.38,
+      "n": 383
+     },
+     "brecall|CA1": {
+      "mean": 97.58,
+      "n": 383
+     },
+     "brecall|CA3/CA2": {
+      "mean": 85.78,
+      "n": 203
+     },
+     "brecall|dentate gyrus": {
+      "mean": 91.13,
+      "n": 383
+     },
+     "brecall|outside": {
+      "mean": 97.86,
+      "n": 383
+     },
+     "centre_um|CA1": {
+      "median": 20.0,
+      "n": 381,
+      "within100": 98.7,
+      "within40": 81.4
+     },
+     "centre_um|CA3/CA2": {
+      "median": 40.0,
+      "n": 177,
+      "within100": 82.5,
+      "within40": 52.5
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 383,
+      "within100": 99.7,
+      "within40": 97.4
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 104,
+      "within100": 93.3,
+      "within40": 56.7
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 229,
+      "within100": 94.3,
+      "within40": 65.9
+     },
+     "centre_um|other": {
+      "median": 32.0,
+      "n": 361,
+      "within100": 95.6,
+      "within40": 70.6
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 375,
+      "within100": 91.5,
+      "within40": 61.6
+     },
+     "centre_um|white matter/alveus": {
+      "median": 145.3,
+      "n": 383,
+      "within100": 43.1,
+      "within40": 34.5
+     },
+     "found|CA1": {
+      "mean": 99.48,
+      "n": 383
+     },
+     "found|CA3/CA2": {
+      "mean": 88.06,
+      "n": 201
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 383
+     },
+     "found|hilus": {
+      "mean": 78.79,
+      "n": 132
+     },
+     "found|lower blade": {
+      "mean": 84.5,
+      "n": 271
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 361
+     },
+     "found|upper blade": {
+      "mean": 97.91,
+      "n": 383
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 383
+     },
+     "l_within1": {
+      "mean": 89.71,
+      "n": 383
+     },
+     "probes": 383,
+     "r_exact": {
+      "mean": 85.29,
+      "n": 383
+     },
+     "r_within1": {
+      "mean": 92.8,
+      "n": 383
+     },
+     "r_within40": {
+      "mean": 92.8,
+      "n": 383
+     },
+     "recall|CA1": {
+      "mean": 97.51,
+      "n": 383
+     },
+     "recall|CA3/CA2": {
+      "mean": 83.02,
+      "n": 203
+     },
+     "recall|cortex": {
+      "mean": 99.51,
+      "n": 383
+     },
+     "recall|hilus": {
+      "mean": 80.28,
+      "n": 197
+     },
+     "recall|lower blade": {
+      "mean": 80.51,
+      "n": 278
+     },
+     "recall|other": {
+      "mean": 95.95,
+      "n": 363
+     },
+     "recall|upper blade": {
+      "mean": 91.43,
+      "n": 383
+     },
+     "recall|white matter/alveus": {
+      "mean": 90.26,
+      "n": 383
+     }
+    },
+    "allen_vc_raw": {
+     "all_key_found": {
+      "mean": 66.94,
+      "n": 124
+     },
+     "all_key_within100": {
+      "mean": 41.13,
+      "n": 124
+     },
+     "b_exact": {
+      "mean": 87.48,
+      "n": 124
+     },
+     "b_within1": {
+      "mean": 90.44,
+      "n": 124
+     },
+     "brecall|CA1": {
+      "mean": 92.24,
+      "n": 124
+     },
+     "brecall|CA3/CA2": {
+      "mean": 84.77,
+      "n": 47
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.52,
+      "n": 124
+     },
+     "brecall|outside": {
+      "mean": 93.16,
+      "n": 124
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 124,
+      "within100": 90.3,
+      "within40": 56.5
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 41,
+      "within100": 63.4,
+      "within40": 31.7
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 124,
+      "within100": 100.0,
+      "within40": 77.4
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 28,
+      "within100": 64.3,
+      "within40": 53.6
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 78,
+      "within100": 76.9,
+      "within40": 42.3
+     },
+     "centre_um|other": {
+      "median": 100.0,
+      "n": 112,
+      "within100": 57.1,
+      "within40": 17.9
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 123,
+      "within100": 75.6,
+      "within40": 39.0
+     },
+     "centre_um|white matter/alveus": {
+      "median": 171.3,
+      "n": 124,
+      "within100": 37.1,
+      "within40": 18.5
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 124
+     },
+     "found|CA3/CA2": {
+      "mean": 87.23,
+      "n": 47
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 124
+     },
+     "found|hilus": {
+      "mean": 43.75,
+      "n": 64
+     },
+     "found|lower blade": {
+      "mean": 90.7,
+      "n": 86
+     },
+     "found|other": {
+      "mean": 99.12,
+      "n": 113
+     },
+     "found|upper blade": {
+      "mean": 99.19,
+      "n": 124
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 124
+     },
+     "l_within1": {
+      "mean": 71.31,
+      "n": 124
+     },
+     "probes": 124,
+     "r_exact": {
+      "mean": 78.05,
+      "n": 124
+     },
+     "r_within1": {
+      "mean": 83.2,
+      "n": 124
+     },
+     "r_within40": {
+      "mean": 87.17,
+      "n": 124
+     },
+     "recall|CA1": {
+      "mean": 92.24,
+      "n": 124
+     },
+     "recall|CA3/CA2": {
+      "mean": 82.05,
+      "n": 47
+     },
+     "recall|cortex": {
+      "mean": 98.98,
+      "n": 124
+     },
+     "recall|hilus": {
+      "mean": 46.2,
+      "n": 67
+     },
+     "recall|lower blade": {
+      "mean": 76.02,
+      "n": 87
+     },
+     "recall|other": {
+      "mean": 88.45,
+      "n": 113
+     },
+     "recall|upper blade": {
+      "mean": 80.0,
+      "n": 124
+     },
+     "recall|white matter/alveus": {
+      "mean": 66.13,
+      "n": 124
+     }
+    },
+    "ibl": {
+     "all_key_found": {
+      "mean": 69.9,
+      "n": 103
+     },
+     "all_key_within100": {
+      "mean": 50.49,
+      "n": 103
+     },
+     "b_exact": {
+      "mean": 86.82,
+      "n": 103
+     },
+     "b_within1": {
+      "mean": 89.4,
+      "n": 103
+     },
+     "brecall|CA1": {
+      "mean": 89.35,
+      "n": 103
+     },
+     "brecall|CA3/CA2": {
+      "mean": 60.1,
+      "n": 29
+     },
+     "brecall|dentate gyrus": {
+      "mean": 85.68,
+      "n": 103
+     },
+     "brecall|outside": {
+      "mean": 94.86,
+      "n": 103
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 100,
+      "within100": 85.0,
+      "within40": 56.0
+     },
+     "centre_um|CA3/CA2": {
+      "median": 35.0,
+      "n": 20,
+      "within100": 75.0,
+      "within40": 55.0
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 97,
+      "within100": 94.8,
+      "within40": 75.3
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 45,
+      "within100": 84.4,
+      "within40": 64.4
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 77,
+      "within100": 87.0,
+      "within40": 59.7
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 98,
+      "within100": 95.9,
+      "within40": 80.6
+     },
+     "centre_um|upper blade": {
+      "median": 50.0,
+      "n": 99,
+      "within100": 76.8,
+      "within40": 43.4
+     },
+     "centre_um|white matter/alveus": {
+      "median": 150.0,
+      "n": 101,
+      "within100": 38.6,
+      "within40": 22.8
+     },
+     "found|CA1": {
+      "mean": 97.09,
+      "n": 103
+     },
+     "found|CA3/CA2": {
+      "mean": 68.97,
+      "n": 29
+     },
+     "found|cortex": {
+      "mean": 97.98,
+      "n": 99
+     },
+     "found|hilus": {
+      "mean": 60.0,
+      "n": 75
+     },
+     "found|lower blade": {
+      "mean": 91.67,
+      "n": 84
+     },
+     "found|other": {
+      "mean": 98.99,
+      "n": 99
+     },
+     "found|upper blade": {
+      "mean": 96.12,
+      "n": 103
+     },
+     "found|white matter/alveus": {
+      "mean": 99.02,
+      "n": 102
+     },
+     "l_within1": {
+      "mean": 74.3,
+      "n": 103
+     },
+     "probes": 103,
+     "r_exact": {
+      "mean": 78.2,
+      "n": 103
+     },
+     "r_within1": {
+      "mean": 83.0,
+      "n": 103
+     },
+     "r_within40": {
+      "mean": 86.55,
+      "n": 103
+     },
+     "recall|CA1": {
+      "mean": 89.24,
+      "n": 103
+     },
+     "recall|CA3/CA2": {
+      "mean": 54.27,
+      "n": 29
+     },
+     "recall|cortex": {
+      "mean": 91.89,
+      "n": 99
+     },
+     "recall|hilus": {
+      "mean": 50.8,
+      "n": 79
+     },
+     "recall|lower blade": {
+      "mean": 79.83,
+      "n": 84
+     },
+     "recall|other": {
+      "mean": 94.74,
+      "n": 99
+     },
+     "recall|upper blade": {
+      "mean": 77.3,
+      "n": 103
+     },
+     "recall|white matter/alveus": {
+      "mean": 68.74,
+      "n": 102
+     }
+    },
+    "openscope_dandi": {
+     "all_key_found": {
+      "mean": 79.76,
+      "n": 168
+     },
+     "all_key_within100": {
+      "mean": 48.81,
+      "n": 168
+     },
+     "b_exact": {
+      "mean": 85.72,
+      "n": 168
+     },
+     "b_within1": {
+      "mean": 91.14,
+      "n": 168
+     },
+     "brecall|CA1": {
+      "mean": 90.49,
+      "n": 168
+     },
+     "brecall|CA3/CA2": {
+      "mean": 88.04,
+      "n": 113
+     },
+     "brecall|dentate gyrus": {
+      "mean": 83.87,
+      "n": 168
+     },
+     "brecall|outside": {
+      "mean": 96.7,
+      "n": 168
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 167,
+      "within100": 82.6,
+      "within40": 57.5
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 101,
+      "within100": 82.2,
+      "within40": 46.5
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 167,
+      "within100": 97.0,
+      "within40": 79.6
+     },
+     "centre_um|hilus": {
+      "median": 100.0,
+      "n": 34,
+      "within100": 58.8,
+      "within40": 20.6
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 64,
+      "within100": 68.8,
+      "within40": 48.4
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 139,
+      "within100": 95.7,
+      "within40": 76.3
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 162,
+      "within100": 70.4,
+      "within40": 34.6
+     },
+     "centre_um|white matter/alveus": {
+      "median": 140.0,
+      "n": 165,
+      "within100": 41.8,
+      "within40": 27.3
+     },
+     "found|CA1": {
+      "mean": 99.4,
+      "n": 168
+     },
+     "found|CA3/CA2": {
+      "mean": 91.82,
+      "n": 110
+     },
+     "found|cortex": {
+      "mean": 99.4,
+      "n": 168
+     },
+     "found|hilus": {
+      "mean": 59.65,
+      "n": 57
+     },
+     "found|lower blade": {
+      "mean": 83.12,
+      "n": 77
+     },
+     "found|other": {
+      "mean": 98.58,
+      "n": 141
+     },
+     "found|upper blade": {
+      "mean": 98.78,
+      "n": 164
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 165
+     },
+     "l_within1": {
+      "mean": 79.11,
+      "n": 168
+     },
+     "probes": 168,
+     "r_exact": {
+      "mean": 78.97,
+      "n": 168
+     },
+     "r_within1": {
+      "mean": 86.99,
+      "n": 168
+     },
+     "r_within40": {
+      "mean": 86.99,
+      "n": 168
+     },
+     "recall|CA1": {
+      "mean": 90.38,
+      "n": 168
+     },
+     "recall|CA3/CA2": {
+      "mean": 83.06,
+      "n": 113
+     },
+     "recall|cortex": {
+      "mean": 96.55,
+      "n": 168
+     },
+     "recall|hilus": {
+      "mean": 64.33,
+      "n": 82
+     },
+     "recall|lower blade": {
+      "mean": 76.3,
+      "n": 82
+     },
+     "recall|other": {
+      "mean": 96.15,
+      "n": 142
+     },
+     "recall|upper blade": {
+      "mean": 80.38,
+      "n": 166
+     },
+     "recall|white matter/alveus": {
+      "mean": 79.6,
+      "n": 168
+     }
+    },
+    "shield_001051": {
+     "all_key_found": {
+      "mean": 82.05,
+      "n": 39
+     },
+     "all_key_within100": {
+      "mean": 56.41,
+      "n": 39
+     },
+     "b_exact": {
+      "mean": 88.25,
+      "n": 39
+     },
+     "b_within1": {
+      "mean": 93.28,
+      "n": 39
+     },
+     "brecall|CA1": {
+      "mean": 96.16,
+      "n": 39
+     },
+     "brecall|CA3/CA2": {
+      "mean": 90.51,
+      "n": 21
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.01,
+      "n": 39
+     },
+     "brecall|outside": {
+      "mean": 96.17,
+      "n": 39
+     },
+     "centre_um|CA1": {
+      "median": 60.0,
+      "n": 39,
+      "within100": 92.3,
+      "within40": 46.2
+     },
+     "centre_um|CA3/CA2": {
+      "median": 70.0,
+      "n": 20,
+      "within100": 70.0,
+      "within40": 40.0
+     },
+     "centre_um|cortex": {
+      "median": 40.0,
+      "n": 39,
+      "within100": 94.9,
+      "within40": 74.4
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 11,
+      "within100": 81.8,
+      "within40": 72.7
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 23,
+      "within100": 82.6,
+      "within40": 52.2
+     },
+     "centre_um|other": {
+      "median": 21.5,
+      "n": 37,
+      "within100": 97.3,
+      "within40": 78.4
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 36,
+      "within100": 77.8,
+      "within40": 44.4
+     },
+     "centre_um|white matter/alveus": {
+      "median": 150.0,
+      "n": 34,
+      "within100": 47.1,
+      "within40": 29.4
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 39
+     },
+     "found|CA3/CA2": {
+      "mean": 100.0,
+      "n": 20
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 39
+     },
+     "found|hilus": {
+      "mean": 68.75,
+      "n": 16
+     },
+     "found|lower blade": {
+      "mean": 88.46,
+      "n": 26
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 37
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 36
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "l_within1": {
+      "mean": 83.06,
+      "n": 39
+     },
+     "probes": 39,
+     "r_exact": {
+      "mean": 80.91,
+      "n": 39
+     },
+     "r_within1": {
+      "mean": 88.76,
+      "n": 39
+     },
+     "r_within40": {
+      "mean": 88.76,
+      "n": 39
+     },
+     "recall|CA1": {
+      "mean": 95.85,
+      "n": 39
+     },
+     "recall|CA3/CA2": {
+      "mean": 88.45,
+      "n": 21
+     },
+     "recall|cortex": {
+      "mean": 94.63,
+      "n": 39
+     },
+     "recall|hilus": {
+      "mean": 70.83,
+      "n": 24
+     },
+     "recall|lower blade": {
+      "mean": 76.87,
+      "n": 27
+     },
+     "recall|other": {
+      "mean": 95.03,
+      "n": 38
+     },
+     "recall|upper blade": {
+      "mean": 87.7,
+      "n": 37
+     },
+     "recall|white matter/alveus": {
+      "mean": 81.07,
+      "n": 39
+     }
+    }
+   },
+   "report": {
+    "all": {
+     "all_key_found": {
+      "mean": 79.67,
+      "n": 541
+     },
+     "all_key_within100": {
+      "mean": 61.0,
+      "n": 541
+     },
+     "b_exact": {
+      "mean": 88.22,
+      "n": 541
+     },
+     "b_within1": {
+      "mean": 92.57,
+      "n": 541
+     },
+     "brecall|CA1": {
+      "mean": 93.88,
+      "n": 541
+     },
+     "brecall|CA3/CA2": {
+      "mean": 84.58,
+      "n": 276
+     },
+     "brecall|dentate gyrus": {
+      "mean": 87.95,
+      "n": 541
+     },
+     "brecall|outside": {
+      "mean": 96.08,
+      "n": 541
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 537,
+      "within100": 91.4,
+      "within40": 67.6
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 239,
+      "within100": 81.2,
+      "within40": 48.1
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 535,
+      "within100": 98.5,
+      "within40": 87.5
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 152,
+      "within100": 84.2,
+      "within40": 55.3
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 318,
+      "within100": 86.5,
+      "within40": 59.4
+     },
+     "centre_um|other": {
+      "median": 30.9,
+      "n": 496,
+      "within100": 90.3,
+      "within40": 67.1
+     },
+     "centre_um|upper blade": {
+      "median": 50.0,
+      "n": 528,
+      "within100": 83.3,
+      "within40": 49.2
+     },
+     "centre_um|white matter/alveus": {
+      "median": 145.8,
+      "n": 534,
+      "within100": 40.8,
+      "within40": 28.3
+     },
+     "found|CA1": {
+      "mean": 99.26,
+      "n": 541
+     },
+     "found|CA3/CA2": {
+      "mean": 87.23,
+      "n": 274
+     },
+     "found|cortex": {
+      "mean": 99.44,
+      "n": 538
+     },
+     "found|hilus": {
+      "mean": 67.56,
+      "n": 225
+     },
+     "found|lower blade": {
+      "mean": 87.12,
+      "n": 365
+     },
+     "found|other": {
+      "mean": 99.4,
+      "n": 499
+     },
+     "found|upper blade": {
+      "mean": 98.51,
+      "n": 536
+     },
+     "found|white matter/alveus": {
+      "mean": 99.81,
+      "n": 535
+     },
+     "l_within1": {
+      "mean": 82.41,
+      "n": 541
+     },
+     "probes": 541,
+     "r_exact": {
+      "mean": 81.44,
+      "n": 541
+     },
+     "r_within1": {
+      "mean": 88.46,
+      "n": 541
+     },
+     "r_within40": {
+      "mean": 89.52,
+      "n": 541
+     },
+     "recall|CA1": {
+      "mean": 93.81,
+      "n": 541
+     },
+     "recall|CA3/CA2": {
+      "mean": 81.75,
+      "n": 276
+     },
+     "recall|cortex": {
+      "mean": 96.84,
+      "n": 538
+     },
+     "recall|hilus": {
+      "mean": 67.0,
+      "n": 296
+     },
+     "recall|lower blade": {
+      "mean": 79.88,
+      "n": 376
+     },
+     "recall|other": {
+      "mean": 94.62,
+      "n": 502
+     },
+     "recall|upper blade": {
+      "mean": 85.61,
+      "n": 537
+     },
+     "recall|white matter/alveus": {
+      "mean": 80.54,
+      "n": 541
+     }
+    },
+    "allen_vbn": {
+     "all_key_found": {
+      "mean": 83.65,
+      "n": 263
+     },
+     "all_key_within100": {
+      "mean": 73.76,
+      "n": 263
+     },
+     "b_exact": {
+      "mean": 91.09,
+      "n": 263
+     },
+     "b_within1": {
+      "mean": 95.75,
+      "n": 263
+     },
+     "brecall|CA1": {
+      "mean": 97.91,
+      "n": 263
+     },
+     "brecall|CA3/CA2": {
+      "mean": 84.82,
+      "n": 140
+     },
+     "brecall|dentate gyrus": {
+      "mean": 92.73,
+      "n": 263
+     },
+     "brecall|outside": {
+      "mean": 97.75,
+      "n": 263
+     },
+     "centre_um|CA1": {
+      "median": 20.0,
+      "n": 262,
+      "within100": 98.9,
+      "within40": 83.2
+     },
+     "centre_um|CA3/CA2": {
+      "median": 40.0,
+      "n": 120,
+      "within100": 86.7,
+      "within40": 53.3
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 263,
+      "within100": 100.0,
+      "within40": 97.3
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 77,
+      "within100": 94.8,
+      "within40": 61.0
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 161,
+      "within100": 94.4,
+      "within40": 68.3
+     },
+     "centre_um|other": {
+      "median": 24.5,
+      "n": 248,
+      "within100": 96.4,
+      "within40": 72.6
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 261,
+      "within100": 92.7,
+      "within40": 64.4
+     },
+     "centre_um|white matter/alveus": {
+      "median": 148.0,
+      "n": 263,
+      "within100": 42.2,
+      "within40": 34.2
+     },
+     "found|CA1": {
+      "mean": 99.62,
+      "n": 263
+     },
+     "found|CA3/CA2": {
+      "mean": 86.33,
+      "n": 139
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 263
+     },
+     "found|hilus": {
+      "mean": 81.05,
+      "n": 95
+     },
+     "found|lower blade": {
+      "mean": 85.19,
+      "n": 189
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 248
+     },
+     "found|upper blade": {
+      "mean": 99.24,
+      "n": 263
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 263
+     },
+     "l_within1": {
+      "mean": 90.68,
+      "n": 263
+     },
+     "probes": 263,
+     "r_exact": {
+      "mean": 85.58,
+      "n": 263
+     },
+     "r_within1": {
+      "mean": 93.15,
+      "n": 263
+     },
+     "r_within40": {
+      "mean": 93.15,
+      "n": 263
+     },
+     "recall|CA1": {
+      "mean": 97.85,
+      "n": 263
+     },
+     "recall|CA3/CA2": {
+      "mean": 82.45,
+      "n": 140
+     },
+     "recall|cortex": {
+      "mean": 99.39,
+      "n": 263
+     },
+     "recall|hilus": {
+      "mean": 80.89,
+      "n": 138
+     },
+     "recall|lower blade": {
+      "mean": 81.98,
+      "n": 195
+     },
+     "recall|other": {
+      "mean": 95.76,
+      "n": 250
+     },
+     "recall|upper blade": {
+      "mean": 92.74,
+      "n": 263
+     },
+     "recall|white matter/alveus": {
+      "mean": 89.94,
+      "n": 263
+     }
+    },
+    "allen_vc_raw": {
+     "all_key_found": {
+      "mean": 69.62,
+      "n": 79
+     },
+     "all_key_within100": {
+      "mean": 43.04,
+      "n": 79
+     },
+     "b_exact": {
+      "mean": 86.8,
+      "n": 79
+     },
+     "b_within1": {
+      "mean": 89.78,
+      "n": 79
+     },
+     "brecall|CA1": {
+      "mean": 92.12,
+      "n": 79
+     },
+     "brecall|CA3/CA2": {
+      "mean": 81.01,
+      "n": 27
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.71,
+      "n": 79
+     },
+     "brecall|outside": {
+      "mean": 92.4,
+      "n": 79
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 79,
+      "within100": 91.1,
+      "within40": 50.6
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 23,
+      "within100": 65.2,
+      "within40": 30.4
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 79,
+      "within100": 100.0,
+      "within40": 81.0
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 20,
+      "within100": 70.0,
+      "within40": 55.0
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 53,
+      "within100": 79.2,
+      "within40": 39.6
+     },
+     "centre_um|other": {
+      "median": 100.0,
+      "n": 72,
+      "within100": 55.6,
+      "within40": 18.1
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 78,
+      "within100": 76.9,
+      "within40": 32.1
+     },
+     "centre_um|white matter/alveus": {
+      "median": 146.9,
+      "n": 79,
+      "within100": 36.7,
+      "within40": 16.5
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 79
+     },
+     "found|CA3/CA2": {
+      "mean": 85.19,
+      "n": 27
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 79
+     },
+     "found|hilus": {
+      "mean": 47.62,
+      "n": 42
+     },
+     "found|lower blade": {
+      "mean": 92.98,
+      "n": 57
+     },
+     "found|other": {
+      "mean": 98.63,
+      "n": 73
+     },
+     "found|upper blade": {
+      "mean": 98.73,
+      "n": 79
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 79
+     },
+     "l_within1": {
+      "mean": 69.13,
+      "n": 79
+     },
+     "probes": 79,
+     "r_exact": {
+      "mean": 77.06,
+      "n": 79
+     },
+     "r_within1": {
+      "mean": 82.2,
+      "n": 79
+     },
+     "r_within40": {
+      "mean": 86.31,
+      "n": 79
+     },
+     "recall|CA1": {
+      "mean": 92.12,
+      "n": 79
+     },
+     "recall|CA3/CA2": {
+      "mean": 78.49,
+      "n": 27
+     },
+     "recall|cortex": {
+      "mean": 98.53,
+      "n": 79
+     },
+     "recall|hilus": {
+      "mean": 46.94,
+      "n": 45
+     },
+     "recall|lower blade": {
+      "mean": 77.5,
+      "n": 57
+     },
+     "recall|other": {
+      "mean": 87.92,
+      "n": 73
+     },
+     "recall|upper blade": {
+      "mean": 79.46,
+      "n": 79
+     },
+     "recall|white matter/alveus": {
+      "mean": 64.56,
+      "n": 79
+     }
+    },
+    "ibl": {
+     "all_key_found": {
+      "mean": 68.12,
+      "n": 69
+     },
+     "all_key_within100": {
+      "mean": 50.72,
+      "n": 69
+     },
+     "b_exact": {
+      "mean": 84.33,
+      "n": 69
+     },
+     "b_within1": {
+      "mean": 86.95,
+      "n": 69
+     },
+     "brecall|CA1": {
+      "mean": 87.01,
+      "n": 69
+     },
+     "brecall|CA3/CA2": {
+      "mean": 64.0,
+      "n": 22
+     },
+     "brecall|dentate gyrus": {
+      "mean": 82.39,
+      "n": 69
+     },
+     "brecall|outside": {
+      "mean": 93.53,
+      "n": 69
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 66,
+      "within100": 84.8,
+      "within40": 54.5
+     },
+     "centre_um|CA3/CA2": {
+      "median": 35.0,
+      "n": 16,
+      "within100": 75.0,
+      "within40": 56.2
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 64,
+      "within100": 92.2,
+      "within40": 73.4
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 27,
+      "within100": 77.8,
+      "within40": 63.0
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 50,
+      "within100": 84.0,
+      "within40": 56.0
+     },
+     "centre_um|other": {
+      "median": 22.5,
+      "n": 64,
+      "within100": 93.8,
+      "within40": 81.2
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 65,
+      "within100": 78.5,
+      "within40": 38.5
+     },
+     "centre_um|white matter/alveus": {
+      "median": 144.1,
+      "n": 68,
+      "within100": 39.7,
+      "within40": 23.5
+     },
+     "found|CA1": {
+      "mean": 95.65,
+      "n": 69
+     },
+     "found|CA3/CA2": {
+      "mean": 72.73,
+      "n": 22
+     },
+     "found|cortex": {
+      "mean": 96.97,
+      "n": 66
+     },
+     "found|hilus": {
+      "mean": 55.1,
+      "n": 49
+     },
+     "found|lower blade": {
+      "mean": 90.91,
+      "n": 55
+     },
+     "found|other": {
+      "mean": 98.46,
+      "n": 65
+     },
+     "found|upper blade": {
+      "mean": 94.2,
+      "n": 69
+     },
+     "found|white matter/alveus": {
+      "mean": 98.55,
+      "n": 69
+     },
+     "l_within1": {
+      "mean": 72.06,
+      "n": 69
+     },
+     "probes": 69,
+     "r_exact": {
+      "mean": 75.87,
+      "n": 69
+     },
+     "r_within1": {
+      "mean": 80.76,
+      "n": 69
+     },
+     "r_within40": {
+      "mean": 84.37,
+      "n": 69
+     },
+     "recall|CA1": {
+      "mean": 86.9,
+      "n": 69
+     },
+     "recall|CA3/CA2": {
+      "mean": 60.28,
+      "n": 22
+     },
+     "recall|cortex": {
+      "mean": 88.87,
+      "n": 66
+     },
+     "recall|hilus": {
+      "mean": 46.13,
+      "n": 52
+     },
+     "recall|lower blade": {
+      "mean": 76.54,
+      "n": 55
+     },
+     "recall|other": {
+      "mean": 94.48,
+      "n": 65
+     },
+     "recall|upper blade": {
+      "mean": 75.3,
+      "n": 69
+     },
+     "recall|white matter/alveus": {
+      "mean": 66.21,
+      "n": 69
+     }
+    },
+    "openscope_dandi": {
+     "all_key_found": {
+      "mean": 83.64,
+      "n": 110
+     },
+     "all_key_within100": {
+      "mean": 48.18,
+      "n": 110
+     },
+     "b_exact": {
+      "mean": 84.77,
+      "n": 110
+     },
+     "b_within1": {
+      "mean": 90.38,
+      "n": 110
+     },
+     "brecall|CA1": {
+      "mean": 89.35,
+      "n": 110
+     },
+     "brecall|CA3/CA2": {
+      "mean": 89.88,
+      "n": 74
+     },
+     "brecall|dentate gyrus": {
+      "mean": 81.65,
+      "n": 110
+     },
+     "brecall|outside": {
+      "mean": 96.45,
+      "n": 110
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 110,
+      "within100": 78.2,
+      "within40": 52.7
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 67,
+      "within100": 80.6,
+      "within40": 44.8
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 109,
+      "within100": 98.2,
+      "within40": 81.7
+     },
+     "centre_um|hilus": {
+      "median": 100.0,
+      "n": 23,
+      "within100": 65.2,
+      "within40": 17.4
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 44,
+      "within100": 68.2,
+      "within40": 50.0
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 93,
+      "within100": 96.8,
+      "within40": 76.3
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 106,
+      "within100": 67.0,
+      "within40": 30.2
+     },
+     "centre_um|white matter/alveus": {
+      "median": 139.0,
+      "n": 108,
+      "within100": 40.7,
+      "within40": 26.9
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 110
+     },
+     "found|CA3/CA2": {
+      "mean": 91.78,
+      "n": 73
+     },
+     "found|cortex": {
+      "mean": 99.09,
+      "n": 110
+     },
+     "found|hilus": {
+      "mean": 69.7,
+      "n": 33
+     },
+     "found|lower blade": {
+      "mean": 84.62,
+      "n": 52
+     },
+     "found|other": {
+      "mean": 98.94,
+      "n": 94
+     },
+     "found|upper blade": {
+      "mean": 99.07,
+      "n": 107
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 108
+     },
+     "l_within1": {
+      "mean": 78.12,
+      "n": 110
+     },
+     "probes": 110,
+     "r_exact": {
+      "mean": 78.02,
+      "n": 110
+     },
+     "r_within1": {
+      "mean": 86.34,
+      "n": 110
+     },
+     "r_within40": {
+      "mean": 86.34,
+      "n": 110
+     },
+     "recall|CA1": {
+      "mean": 89.35,
+      "n": 110
+     },
+     "recall|CA3/CA2": {
+      "mean": 85.86,
+      "n": 74
+     },
+     "recall|cortex": {
+      "mean": 95.48,
+      "n": 110
+     },
+     "recall|hilus": {
+      "mean": 65.82,
+      "n": 51
+     },
+     "recall|lower blade": {
+      "mean": 78.23,
+      "n": 56
+     },
+     "recall|other": {
+      "mean": 96.65,
+      "n": 94
+     },
+     "recall|upper blade": {
+      "mean": 78.51,
+      "n": 108
+     },
+     "recall|white matter/alveus": {
+      "mean": 78.88,
+      "n": 110
+     }
+    },
+    "shield_001051": {
+     "all_key_found": {
+      "mean": 85.0,
+      "n": 20
+     },
+     "all_key_within100": {
+      "mean": 70.0,
+      "n": 20
+     },
+     "b_exact": {
+      "mean": 88.4,
+      "n": 20
+     },
+     "b_within1": {
+      "mean": 93.32,
+      "n": 20
+     },
+     "brecall|CA1": {
+      "mean": 96.44,
+      "n": 20
+     },
+     "brecall|CA3/CA2": {
+      "mean": 94.0,
+      "n": 13
+     },
+     "brecall|dentate gyrus": {
+      "mean": 83.88,
+      "n": 20
+     },
+     "brecall|outside": {
+      "mean": 95.4,
+      "n": 20
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 20,
+      "within100": 90.0,
+      "within40": 55.0
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 13,
+      "within100": 69.2,
+      "within40": 38.5
+     },
+     "centre_um|cortex": {
+      "median": 40.0,
+      "n": 20,
+      "within100": 95.0,
+      "within40": 60.0
+     },
+     "centre_um|hilus": {
+      "median": 20.0,
+      "n": 5,
+      "within100": 100.0,
+      "within40": 100.0
+     },
+     "centre_um|lower blade": {
+      "median": 20.0,
+      "n": 10,
+      "within100": 90.0,
+      "within40": 80.0
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 19,
+      "within100": 100.0,
+      "within40": 89.5
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 18,
+      "within100": 88.9,
+      "within40": 55.6
+     },
+     "centre_um|white matter/alveus": {
+      "median": 170.0,
+      "n": 16,
+      "within100": 43.8,
+      "within40": 18.8
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 20
+     },
+     "found|CA3/CA2": {
+      "mean": 100.0,
+      "n": 13
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 20
+     },
+     "found|hilus": {
+      "mean": 83.33,
+      "n": 6
+     },
+     "found|lower blade": {
+      "mean": 83.33,
+      "n": 12
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 19
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 16
+     },
+     "l_within1": {
+      "mean": 85.56,
+      "n": 20
+     },
+     "probes": 20,
+     "r_exact": {
+      "mean": 82.31,
+      "n": 20
+     },
+     "r_within1": {
+      "mean": 89.74,
+      "n": 20
+     },
+     "r_within40": {
+      "mean": 89.74,
+      "n": 20
+     },
+     "recall|CA1": {
+      "mean": 95.85,
+      "n": 20
+     },
+     "recall|CA3/CA2": {
+      "mean": 94.0,
+      "n": 13
+     },
+     "recall|cortex": {
+      "mean": 90.37,
+      "n": 20
+     },
+     "recall|hilus": {
+      "mean": 80.0,
+      "n": 10
+     },
+     "recall|lower blade": {
+      "mean": 80.13,
+      "n": 13
+     },
+     "recall|other": {
+      "mean": 95.77,
+      "n": 20
+     },
+     "recall|upper blade": {
+      "mean": 90.38,
+      "n": 18
+     },
+     "recall|white matter/alveus": {
+      "mean": 78.5,
+      "n": 20
+     }
+    }
+   },
+   "tune": {
+    "all": {
+     "all_key_found": {
+      "mean": 73.55,
+      "n": 276
+     },
+     "all_key_within100": {
+      "mean": 54.71,
+      "n": 276
+     },
+     "b_exact": {
+      "mean": 89.42,
+      "n": 276
+     },
+     "b_within1": {
+      "mean": 93.55,
+      "n": 276
+     },
+     "brecall|CA1": {
+      "mean": 94.84,
+      "n": 276
+     },
+     "brecall|CA3/CA2": {
+      "mean": 85.01,
+      "n": 137
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.11,
+      "n": 276
+     },
+     "brecall|outside": {
+      "mean": 97.17,
+      "n": 276
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 274,
+      "within100": 93.4,
+      "within40": 68.2
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 120,
+      "within100": 75.0,
+      "within40": 47.5
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 275,
+      "within100": 98.2,
+      "within40": 85.8
+     },
+     "centre_um|hilus": {
+      "median": 50.0,
+      "n": 70,
+      "within100": 77.1,
+      "within40": 48.6
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 153,
+      "within100": 85.6,
+      "within40": 54.9
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 251,
+      "within100": 89.2,
+      "within40": 62.2
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 267,
+      "within100": 80.1,
+      "within40": 50.2
+     },
+     "centre_um|white matter/alveus": {
+      "median": 156.0,
+      "n": 273,
+      "within100": 42.9,
+      "within40": 30.0
+     },
+     "found|CA1": {
+      "mean": 99.28,
+      "n": 276
+     },
+     "found|CA3/CA2": {
+      "mean": 90.23,
+      "n": 133
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 275
+     },
+     "found|hilus": {
+      "mean": 58.82,
+      "n": 119
+     },
+     "found|lower blade": {
+      "mean": 85.47,
+      "n": 179
+     },
+     "found|other": {
+      "mean": 99.6,
+      "n": 252
+     },
+     "found|upper blade": {
+      "mean": 97.45,
+      "n": 274
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 273
+     },
+     "l_within1": {
+      "mean": 82.6,
+      "n": 276
+     },
+     "probes": 276,
+     "r_exact": {
+      "mean": 82.48,
+      "n": 276
+     },
+     "r_within1": {
+      "mean": 89.23,
+      "n": 276
+     },
+     "r_within40": {
+      "mean": 90.26,
+      "n": 276
+     },
+     "recall|CA1": {
+      "mean": 94.73,
+      "n": 276
+     },
+     "recall|CA3/CA2": {
+      "mean": 80.03,
+      "n": 137
+     },
+     "recall|cortex": {
+      "mean": 99.26,
+      "n": 275
+     },
+     "recall|hilus": {
+      "mean": 65.81,
+      "n": 153
+     },
+     "recall|lower blade": {
+      "mean": 76.91,
+      "n": 182
+     },
+     "recall|other": {
+      "mean": 94.75,
+      "n": 253
+     },
+     "recall|upper blade": {
+      "mean": 85.21,
+      "n": 276
+     },
+     "recall|white matter/alveus": {
+      "mean": 82.7,
+      "n": 275
+     }
+    },
+    "allen_vbn": {
+     "all_key_found": {
+      "mean": 77.5,
+      "n": 120
+     },
+     "all_key_within100": {
+      "mean": 66.67,
+      "n": 120
+     },
+     "b_exact": {
+      "mean": 90.13,
+      "n": 120
+     },
+     "b_within1": {
+      "mean": 94.57,
+      "n": 120
+     },
+     "brecall|CA1": {
+      "mean": 96.85,
+      "n": 120
+     },
+     "brecall|CA3/CA2": {
+      "mean": 87.91,
+      "n": 63
+     },
+     "brecall|dentate gyrus": {
+      "mean": 87.62,
+      "n": 120
+     },
+     "brecall|outside": {
+      "mean": 98.11,
+      "n": 120
+     },
+     "centre_um|CA1": {
+      "median": 20.0,
+      "n": 119,
+      "within100": 98.3,
+      "within40": 77.3
+     },
+     "centre_um|CA3/CA2": {
+      "median": 40.0,
+      "n": 57,
+      "within100": 73.7,
+      "within40": 50.9
+     },
+     "centre_um|cortex": {
+      "median": 0.0,
+      "n": 120,
+      "within100": 99.2,
+      "within40": 97.5
+     },
+     "centre_um|hilus": {
+      "median": 60.0,
+      "n": 27,
+      "within100": 88.9,
+      "within40": 44.4
+     },
+     "centre_um|lower blade": {
+      "median": 40.0,
+      "n": 68,
+      "within100": 94.1,
+      "within40": 60.3
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 113,
+      "within100": 93.8,
+      "within40": 66.4
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 114,
+      "within100": 88.6,
+      "within40": 55.3
+     },
+     "centre_um|white matter/alveus": {
+      "median": 137.3,
+      "n": 120,
+      "within100": 45.0,
+      "within40": 35.0
+     },
+     "found|CA1": {
+      "mean": 99.17,
+      "n": 120
+     },
+     "found|CA3/CA2": {
+      "mean": 91.94,
+      "n": 62
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 120
+     },
+     "found|hilus": {
+      "mean": 72.97,
+      "n": 37
+     },
+     "found|lower blade": {
+      "mean": 82.93,
+      "n": 82
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 113
+     },
+     "found|upper blade": {
+      "mean": 95.0,
+      "n": 120
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 120
+     },
+     "l_within1": {
+      "mean": 87.6,
+      "n": 120
+     },
+     "probes": 120,
+     "r_exact": {
+      "mean": 84.66,
+      "n": 120
+     },
+     "r_within1": {
+      "mean": 92.05,
+      "n": 120
+     },
+     "r_within40": {
+      "mean": 92.05,
+      "n": 120
+     },
+     "recall|CA1": {
+      "mean": 96.78,
+      "n": 120
+     },
+     "recall|CA3/CA2": {
+      "mean": 84.3,
+      "n": 63
+     },
+     "recall|cortex": {
+      "mean": 99.78,
+      "n": 120
+     },
+     "recall|hilus": {
+      "mean": 78.87,
+      "n": 59
+     },
+     "recall|lower blade": {
+      "mean": 77.07,
+      "n": 83
+     },
+     "recall|other": {
+      "mean": 96.4,
+      "n": 113
+     },
+     "recall|upper blade": {
+      "mean": 88.56,
+      "n": 120
+     },
+     "recall|white matter/alveus": {
+      "mean": 90.94,
+      "n": 120
+     }
+    },
+    "allen_vc_raw": {
+     "all_key_found": {
+      "mean": 62.22,
+      "n": 45
+     },
+     "all_key_within100": {
+      "mean": 37.78,
+      "n": 45
+     },
+     "b_exact": {
+      "mean": 88.67,
+      "n": 45
+     },
+     "b_within1": {
+      "mean": 91.6,
+      "n": 45
+     },
+     "brecall|CA1": {
+      "mean": 92.45,
+      "n": 45
+     },
+     "brecall|CA3/CA2": {
+      "mean": 89.86,
+      "n": 20
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.2,
+      "n": 45
+     },
+     "brecall|outside": {
+      "mean": 94.49,
+      "n": 45
+     },
+     "centre_um|CA1": {
+      "median": 30.0,
+      "n": 45,
+      "within100": 88.9,
+      "within40": 66.7
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 18,
+      "within100": 61.1,
+      "within40": 33.3
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 45,
+      "within100": 100.0,
+      "within40": 71.1
+     },
+     "centre_um|hilus": {
+      "median": 80.0,
+      "n": 8,
+      "within100": 50.0,
+      "within40": 50.0
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 25,
+      "within100": 72.0,
+      "within40": 48.0
+     },
+     "centre_um|other": {
+      "median": 99.8,
+      "n": 40,
+      "within100": 60.0,
+      "within40": 17.5
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 45,
+      "within100": 73.3,
+      "within40": 51.1
+     },
+     "centre_um|white matter/alveus": {
+      "median": 219.6,
+      "n": 45,
+      "within100": 37.8,
+      "within40": 22.2
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "found|CA3/CA2": {
+      "mean": 90.0,
+      "n": 20
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "found|hilus": {
+      "mean": 36.36,
+      "n": 22
+     },
+     "found|lower blade": {
+      "mean": 86.21,
+      "n": 29
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 40
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "l_within1": {
+      "mean": 75.14,
+      "n": 45
+     },
+     "probes": 45,
+     "r_exact": {
+      "mean": 79.78,
+      "n": 45
+     },
+     "r_within1": {
+      "mean": 84.94,
+      "n": 45
+     },
+     "r_within40": {
+      "mean": 88.67,
+      "n": 45
+     },
+     "recall|CA1": {
+      "mean": 92.45,
+      "n": 45
+     },
+     "recall|CA3/CA2": {
+      "mean": 86.86,
+      "n": 20
+     },
+     "recall|cortex": {
+      "mean": 99.78,
+      "n": 45
+     },
+     "recall|hilus": {
+      "mean": 44.67,
+      "n": 22
+     },
+     "recall|lower blade": {
+      "mean": 73.2,
+      "n": 30
+     },
+     "recall|other": {
+      "mean": 89.4,
+      "n": 40
+     },
+     "recall|upper blade": {
+      "mean": 80.95,
+      "n": 45
+     },
+     "recall|white matter/alveus": {
+      "mean": 68.88,
+      "n": 45
+     }
+    },
+    "ibl": {
+     "all_key_found": {
+      "mean": 73.53,
+      "n": 34
+     },
+     "all_key_within100": {
+      "mean": 50.0,
+      "n": 34
+     },
+     "b_exact": {
+      "mean": 91.87,
+      "n": 34
+     },
+     "b_within1": {
+      "mean": 94.37,
+      "n": 34
+     },
+     "brecall|CA1": {
+      "mean": 94.1,
+      "n": 34
+     },
+     "brecall|CA3/CA2": {
+      "mean": 47.83,
+      "n": 7
+     },
+     "brecall|dentate gyrus": {
+      "mean": 92.35,
+      "n": 34
+     },
+     "brecall|outside": {
+      "mean": 97.55,
+      "n": 34
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 34,
+      "within100": 85.3,
+      "within40": 58.8
+     },
+     "centre_um|CA3/CA2": {
+      "median": 35.0,
+      "n": 4,
+      "within100": 75.0,
+      "within40": 50.0
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 33,
+      "within100": 100.0,
+      "within40": 78.8
+     },
+     "centre_um|hilus": {
+      "median": 25.0,
+      "n": 18,
+      "within100": 94.4,
+      "within40": 66.7
+     },
+     "centre_um|lower blade": {
+      "median": 30.0,
+      "n": 27,
+      "within100": 92.6,
+      "within40": 66.7
+     },
+     "centre_um|other": {
+      "median": 10.0,
+      "n": 34,
+      "within100": 100.0,
+      "within40": 79.4
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 34,
+      "within100": 73.5,
+      "within40": 52.9
+     },
+     "centre_um|white matter/alveus": {
+      "median": 155.8,
+      "n": 33,
+      "within100": 36.4,
+      "within40": 21.2
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|CA3/CA2": {
+      "mean": 57.14,
+      "n": 7
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 33
+     },
+     "found|hilus": {
+      "mean": 69.23,
+      "n": 26
+     },
+     "found|lower blade": {
+      "mean": 93.1,
+      "n": 29
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 33
+     },
+     "l_within1": {
+      "mean": 78.85,
+      "n": 34
+     },
+     "probes": 34,
+     "r_exact": {
+      "mean": 82.94,
+      "n": 34
+     },
+     "r_within1": {
+      "mean": 87.55,
+      "n": 34
+     },
+     "r_within40": {
+      "mean": 90.97,
+      "n": 34
+     },
+     "recall|CA1": {
+      "mean": 93.99,
+      "n": 34
+     },
+     "recall|CA3/CA2": {
+      "mean": 35.41,
+      "n": 7
+     },
+     "recall|cortex": {
+      "mean": 97.94,
+      "n": 33
+     },
+     "recall|hilus": {
+      "mean": 59.8,
+      "n": 27
+     },
+     "recall|lower blade": {
+      "mean": 86.08,
+      "n": 29
+     },
+     "recall|other": {
+      "mean": 95.24,
+      "n": 34
+     },
+     "recall|upper blade": {
+      "mean": 81.36,
+      "n": 34
+     },
+     "recall|white matter/alveus": {
+      "mean": 74.04,
+      "n": 33
+     }
+    },
+    "openscope_dandi": {
+     "all_key_found": {
+      "mean": 72.41,
+      "n": 58
+     },
+     "all_key_within100": {
+      "mean": 50.0,
+      "n": 58
+     },
+     "b_exact": {
+      "mean": 87.54,
+      "n": 58
+     },
+     "b_within1": {
+      "mean": 92.58,
+      "n": 58
+     },
+     "brecall|CA1": {
+      "mean": 92.64,
+      "n": 58
+     },
+     "brecall|CA3/CA2": {
+      "mean": 84.55,
+      "n": 39
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.09,
+      "n": 58
+     },
+     "brecall|outside": {
+      "mean": 97.16,
+      "n": 58
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 57,
+      "within100": 91.2,
+      "within40": 66.7
+     },
+     "centre_um|CA3/CA2": {
+      "median": 50.0,
+      "n": 34,
+      "within100": 85.3,
+      "within40": 50.0
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 58,
+      "within100": 94.8,
+      "within40": 75.9
+     },
+     "centre_um|hilus": {
+      "median": 120.0,
+      "n": 11,
+      "within100": 45.5,
+      "within40": 27.3
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 20,
+      "within100": 70.0,
+      "within40": 45.0
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 46,
+      "within100": 93.5,
+      "within40": 76.1
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 56,
+      "within100": 76.8,
+      "within40": 42.9
+     },
+     "centre_um|white matter/alveus": {
+      "median": 151.4,
+      "n": 57,
+      "within100": 43.9,
+      "within40": 28.1
+     },
+     "found|CA1": {
+      "mean": 98.28,
+      "n": 58
+     },
+     "found|CA3/CA2": {
+      "mean": 91.89,
+      "n": 37
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 58
+     },
+     "found|hilus": {
+      "mean": 45.83,
+      "n": 24
+     },
+     "found|lower blade": {
+      "mean": 80.0,
+      "n": 25
+     },
+     "found|other": {
+      "mean": 97.87,
+      "n": 47
+     },
+     "found|upper blade": {
+      "mean": 98.25,
+      "n": 57
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 57
+     },
+     "l_within1": {
+      "mean": 80.98,
+      "n": 58
+     },
+     "probes": 58,
+     "r_exact": {
+      "mean": 80.77,
+      "n": 58
+     },
+     "r_within1": {
+      "mean": 88.22,
+      "n": 58
+     },
+     "r_within40": {
+      "mean": 88.22,
+      "n": 58
+     },
+     "recall|CA1": {
+      "mean": 92.33,
+      "n": 58
+     },
+     "recall|CA3/CA2": {
+      "mean": 77.75,
+      "n": 39
+     },
+     "recall|cortex": {
+      "mean": 98.57,
+      "n": 58
+     },
+     "recall|hilus": {
+      "mean": 61.89,
+      "n": 31
+     },
+     "recall|lower blade": {
+      "mean": 72.14,
+      "n": 26
+     },
+     "recall|other": {
+      "mean": 95.17,
+      "n": 48
+     },
+     "recall|upper blade": {
+      "mean": 83.87,
+      "n": 58
+     },
+     "recall|white matter/alveus": {
+      "mean": 80.97,
+      "n": 58
+     }
+    },
+    "shield_001051": {
+     "all_key_found": {
+      "mean": 78.95,
+      "n": 19
+     },
+     "all_key_within100": {
+      "mean": 42.11,
+      "n": 19
+     },
+     "b_exact": {
+      "mean": 88.09,
+      "n": 19
+     },
+     "b_within1": {
+      "mean": 93.24,
+      "n": 19
+     },
+     "brecall|CA1": {
+      "mean": 95.85,
+      "n": 19
+     },
+     "brecall|CA3/CA2": {
+      "mean": 84.85,
+      "n": 8
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.24,
+      "n": 19
+     },
+     "brecall|outside": {
+      "mean": 96.97,
+      "n": 19
+     },
+     "centre_um|CA1": {
+      "median": 60.0,
+      "n": 19,
+      "within100": 94.7,
+      "within40": 36.8
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 7,
+      "within100": 71.4,
+      "within40": 42.9
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 19,
+      "within100": 94.7,
+      "within40": 89.5
+     },
+     "centre_um|hilus": {
+      "median": 50.0,
+      "n": 6,
+      "within100": 66.7,
+      "within40": 50.0
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 13,
+      "within100": 76.9,
+      "within40": 30.8
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 18,
+      "within100": 94.4,
+      "within40": 66.7
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 18,
+      "within100": 66.7,
+      "within40": 33.3
+     },
+     "centre_um|white matter/alveus": {
+      "median": 100.0,
+      "n": 18,
+      "within100": 50.0,
+      "within40": 38.9
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 19
+     },
+     "found|CA3/CA2": {
+      "mean": 100.0,
+      "n": 7
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 19
+     },
+     "found|hilus": {
+      "mean": 60.0,
+      "n": 10
+     },
+     "found|lower blade": {
+      "mean": 92.86,
+      "n": 14
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "l_within1": {
+      "mean": 80.43,
+      "n": 19
+     },
+     "probes": 19,
+     "r_exact": {
+      "mean": 79.45,
+      "n": 19
+     },
+     "r_within1": {
+      "mean": 87.72,
+      "n": 19
+     },
+     "r_within40": {
+      "mean": 87.72,
+      "n": 19
+     },
+     "recall|CA1": {
+      "mean": 95.85,
+      "n": 19
+     },
+     "recall|CA3/CA2": {
+      "mean": 79.43,
+      "n": 8
+     },
+     "recall|cortex": {
+      "mean": 99.12,
+      "n": 19
+     },
+     "recall|hilus": {
+      "mean": 64.29,
+      "n": 14
+     },
+     "recall|lower blade": {
+      "mean": 73.84,
+      "n": 14
+     },
+     "recall|other": {
+      "mean": 94.22,
+      "n": 18
+     },
+     "recall|upper blade": {
+      "mean": 85.15,
+      "n": 19
+     },
+     "recall|white matter/alveus": {
+      "mean": 83.77,
+      "n": 19
+     }
+    }
+   }
+  },
+  "new_lab_allen": {
+   "all": {
+    "all": {
+     "all_key_found": {
+      "mean": 86.55,
+      "n": 714
+     },
+     "all_key_within100": {
+      "mean": 58.26,
+      "n": 714
+     },
+     "b_exact": {
+      "mean": 84.96,
+      "n": 714
+     },
+     "b_within1": {
+      "mean": 89.96,
+      "n": 714
+     },
+     "brecall|CA1": {
+      "mean": 92.9,
+      "n": 714
+     },
+     "brecall|CA3/CA2": {
+      "mean": 70.03,
+      "n": 384
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.37,
+      "n": 714
+     },
+     "brecall|outside": {
+      "mean": 93.93,
+      "n": 714
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 695,
+      "within100": 89.6,
+      "within40": 62.9
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 290,
+      "within100": 67.9,
+      "within40": 36.9
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 711,
+      "within100": 98.0,
+      "within40": 85.2
+     },
+     "centre_um|hilus": {
+      "median": 60.0,
+      "n": 221,
+      "within100": 74.2,
+      "within40": 48.9
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 418,
+      "within100": 76.3,
+      "within40": 42.3
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 650,
+      "within100": 85.1,
+      "within40": 52.3
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 695,
+      "within100": 80.1,
+      "within40": 47.1
+     },
+     "centre_um|white matter/alveus": {
+      "median": 260.0,
+      "n": 705,
+      "within100": 33.8,
+      "within40": 22.6
+     },
+     "found|CA1": {
+      "mean": 97.34,
+      "n": 714
+     },
+     "found|CA3/CA2": {
+      "mean": 76.72,
+      "n": 378
+     },
+     "found|cortex": {
+      "mean": 99.58,
+      "n": 714
+     },
+     "found|hilus": {
+      "mean": 82.16,
+      "n": 269
+     },
+     "found|lower blade": {
+      "mean": 90.87,
+      "n": 460
+     },
+     "found|other": {
+      "mean": 99.69,
+      "n": 652
+     },
+     "found|upper blade": {
+      "mean": 98.3,
+      "n": 707
+     },
+     "found|white matter/alveus": {
+      "mean": 99.86,
+      "n": 706
+     },
+     "l_within1": {
+      "mean": 77.75,
+      "n": 714
+     },
+     "probes": 714,
+     "r_exact": {
+      "mean": 77.55,
+      "n": 714
+     },
+     "r_within1": {
+      "mean": 85.11,
+      "n": 714
+     },
+     "r_within40": {
+      "mean": 85.8,
+      "n": 714
+     },
+     "recall|CA1": {
+      "mean": 92.7,
+      "n": 714
+     },
+     "recall|CA3/CA2": {
+      "mean": 63.85,
+      "n": 384
+     },
+     "recall|cortex": {
+      "mean": 96.87,
+      "n": 714
+     },
+     "recall|hilus": {
+      "mean": 76.45,
+      "n": 370
+     },
+     "recall|lower blade": {
+      "mean": 74.06,
+      "n": 474
+     },
+     "recall|other": {
+      "mean": 91.71,
+      "n": 656
+     },
+     "recall|upper blade": {
+      "mean": 84.38,
+      "n": 710
+     },
+     "recall|white matter/alveus": {
+      "mean": 76.49,
+      "n": 714
+     }
+    },
+    "allen_vbn": {
+     "all_key_found": {
+      "mean": 86.95,
+      "n": 383
+     },
+     "all_key_within100": {
+      "mean": 65.54,
+      "n": 383
+     },
+     "b_exact": {
+      "mean": 86.06,
+      "n": 383
+     },
+     "b_within1": {
+      "mean": 91.47,
+      "n": 383
+     },
+     "brecall|CA1": {
+      "mean": 95.08,
+      "n": 383
+     },
+     "brecall|CA3/CA2": {
+      "mean": 67.03,
+      "n": 203
+     },
+     "brecall|dentate gyrus": {
+      "mean": 90.09,
+      "n": 383
+     },
+     "brecall|outside": {
+      "mean": 95.21,
+      "n": 383
+     },
+     "centre_um|CA1": {
+      "median": 20.0,
+      "n": 368,
+      "within100": 95.4,
+      "within40": 73.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 149,
+      "within100": 67.1,
+      "within40": 36.9
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 382,
+      "within100": 97.6,
+      "within40": 92.1
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 119,
+      "within100": 83.2,
+      "within40": 55.5
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 240,
+      "within100": 82.1,
+      "within40": 47.5
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 361,
+      "within100": 92.2,
+      "within40": 56.2
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 375,
+      "within100": 88.0,
+      "within40": 56.8
+     },
+     "centre_um|white matter/alveus": {
+      "median": 253.3,
+      "n": 383,
+      "within100": 37.1,
+      "within40": 27.4
+     },
+     "found|CA1": {
+      "mean": 96.08,
+      "n": 383
+     },
+     "found|CA3/CA2": {
+      "mean": 74.13,
+      "n": 201
+     },
+     "found|cortex": {
+      "mean": 99.74,
+      "n": 383
+     },
+     "found|hilus": {
+      "mean": 90.15,
+      "n": 132
+     },
+     "found|lower blade": {
+      "mean": 88.56,
+      "n": 271
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 361
+     },
+     "found|upper blade": {
+      "mean": 97.91,
+      "n": 383
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 383
+     },
+     "l_within1": {
+      "mean": 83.08,
+      "n": 383
+     },
+     "probes": 383,
+     "r_exact": {
+      "mean": 79.71,
+      "n": 383
+     },
+     "r_within1": {
+      "mean": 87.88,
+      "n": 383
+     },
+     "r_within40": {
+      "mean": 87.88,
+      "n": 383
+     },
+     "recall|CA1": {
+      "mean": 94.79,
+      "n": 383
+     },
+     "recall|CA3/CA2": {
+      "mean": 60.44,
+      "n": 203
+     },
+     "recall|cortex": {
+      "mean": 97.46,
+      "n": 383
+     },
+     "recall|hilus": {
+      "mean": 86.46,
+      "n": 197
+     },
+     "recall|lower blade": {
+      "mean": 75.8,
+      "n": 278
+     },
+     "recall|other": {
+      "mean": 93.21,
+      "n": 363
+     },
+     "recall|upper blade": {
+      "mean": 89.61,
+      "n": 383
+     },
+     "recall|white matter/alveus": {
+      "mean": 82.35,
+      "n": 383
+     }
+    },
+    "allen_vc_raw": {
+     "all_key_found": {
+      "mean": 80.65,
+      "n": 124
+     },
+     "all_key_within100": {
+      "mean": 42.74,
+      "n": 124
+     },
+     "b_exact": {
+      "mean": 84.47,
+      "n": 124
+     },
+     "b_within1": {
+      "mean": 87.43,
+      "n": 124
+     },
+     "brecall|CA1": {
+      "mean": 91.54,
+      "n": 124
+     },
+     "brecall|CA3/CA2": {
+      "mean": 70.37,
+      "n": 47
+     },
+     "brecall|dentate gyrus": {
+      "mean": 85.2,
+      "n": 124
+     },
+     "brecall|outside": {
+      "mean": 89.56,
+      "n": 124
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 123,
+      "within100": 87.0,
+      "within40": 50.4
+     },
+     "centre_um|CA3/CA2": {
+      "median": 90.0,
+      "n": 36,
+      "within100": 55.6,
+      "within40": 27.8
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 124,
+      "within100": 99.2,
+      "within40": 73.4
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 41,
+      "within100": 61.0,
+      "within40": 51.2
+     },
+     "centre_um|lower blade": {
+      "median": 90.0,
+      "n": 84,
+      "within100": 59.5,
+      "within40": 26.2
+     },
+     "centre_um|other": {
+      "median": 99.3,
+      "n": 113,
+      "within100": 54.0,
+      "within40": 18.6
+     },
+     "centre_um|upper blade": {
+      "median": 70.0,
+      "n": 123,
+      "within100": 71.5,
+      "within40": 39.8
+     },
+     "centre_um|white matter/alveus": {
+      "median": 239.8,
+      "n": 124,
+      "within100": 25.0,
+      "within40": 14.5
+     },
+     "found|CA1": {
+      "mean": 99.19,
+      "n": 124
+     },
+     "found|CA3/CA2": {
+      "mean": 76.6,
+      "n": 47
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 124
+     },
+     "found|hilus": {
+      "mean": 64.06,
+      "n": 64
+     },
+     "found|lower blade": {
+      "mean": 97.67,
+      "n": 86
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 113
+     },
+     "found|upper blade": {
+      "mean": 99.19,
+      "n": 124
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 124
+     },
+     "l_within1": {
+      "mean": 66.29,
+      "n": 124
+     },
+     "probes": 124,
+     "r_exact": {
+      "mean": 74.56,
+      "n": 124
+     },
+     "r_within1": {
+      "mean": 79.38,
+      "n": 124
+     },
+     "r_within40": {
+      "mean": 83.35,
+      "n": 124
+     },
+     "recall|CA1": {
+      "mean": 91.51,
+      "n": 124
+     },
+     "recall|CA3/CA2": {
+      "mean": 66.2,
+      "n": 47
+     },
+     "recall|cortex": {
+      "mean": 99.15,
+      "n": 124
+     },
+     "recall|hilus": {
+      "mean": 53.32,
+      "n": 67
+     },
+     "recall|lower blade": {
+      "mean": 70.56,
+      "n": 87
+     },
+     "recall|other": {
+      "mean": 84.36,
+      "n": 113
+     },
+     "recall|upper blade": {
+      "mean": 75.69,
+      "n": 124
+     },
+     "recall|white matter/alveus": {
+      "mean": 59.07,
+      "n": 124
+     }
+    },
+    "openscope_dandi": {
+     "all_key_found": {
+      "mean": 88.69,
+      "n": 168
+     },
+     "all_key_within100": {
+      "mean": 52.38,
+      "n": 168
+     },
+     "b_exact": {
+      "mean": 82.5,
+      "n": 168
+     },
+     "b_within1": {
+      "mean": 88.04,
+      "n": 168
+     },
+     "brecall|CA1": {
+      "mean": 88.22,
+      "n": 168
+     },
+     "brecall|CA3/CA2": {
+      "mean": 74.24,
+      "n": 113
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.81,
+      "n": 168
+     },
+     "brecall|outside": {
+      "mean": 94.39,
+      "n": 168
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 165,
+      "within100": 80.6,
+      "within40": 52.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 90,
+      "within100": 75.6,
+      "within40": 42.2
+     },
+     "centre_um|cortex": {
+      "median": 40.0,
+      "n": 166,
+      "within100": 98.8,
+      "within40": 79.5
+     },
+     "centre_um|hilus": {
+      "median": 80.0,
+      "n": 45,
+      "within100": 62.2,
+      "within40": 33.3
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 71,
+      "within100": 74.6,
+      "within40": 42.3
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 139,
+      "within100": 88.5,
+      "within40": 65.5
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 161,
+      "within100": 67.7,
+      "within40": 32.3
+     },
+     "centre_um|white matter/alveus": {
+      "median": 282.0,
+      "n": 164,
+      "within100": 34.1,
+      "within40": 18.3
+     },
+     "found|CA1": {
+      "mean": 98.21,
+      "n": 168
+     },
+     "found|CA3/CA2": {
+      "mean": 81.82,
+      "n": 110
+     },
+     "found|cortex": {
+      "mean": 98.81,
+      "n": 168
+     },
+     "found|hilus": {
+      "mean": 78.95,
+      "n": 57
+     },
+     "found|lower blade": {
+      "mean": 92.21,
+      "n": 77
+     },
+     "found|other": {
+      "mean": 98.58,
+      "n": 141
+     },
+     "found|upper blade": {
+      "mean": 98.17,
+      "n": 164
+     },
+     "found|white matter/alveus": {
+      "mean": 99.39,
+      "n": 165
+     },
+     "l_within1": {
+      "mean": 73.73,
+      "n": 168
+     },
+     "probes": 168,
+     "r_exact": {
+      "mean": 74.75,
+      "n": 168
+     },
+     "r_within1": {
+      "mean": 82.88,
+      "n": 168
+     },
+     "r_within40": {
+      "mean": 82.88,
+      "n": 168
+     },
+     "recall|CA1": {
+      "mean": 88.08,
+      "n": 168
+     },
+     "recall|CA3/CA2": {
+      "mean": 67.7,
+      "n": 113
+     },
+     "recall|cortex": {
+      "mean": 94.48,
+      "n": 168
+     },
+     "recall|hilus": {
+      "mean": 69.47,
+      "n": 82
+     },
+     "recall|lower blade": {
+      "mean": 72.21,
+      "n": 82
+     },
+     "recall|other": {
+      "mean": 94.46,
+      "n": 142
+     },
+     "recall|upper blade": {
+      "mean": 78.64,
+      "n": 166
+     },
+     "recall|white matter/alveus": {
+      "mean": 75.65,
+      "n": 168
+     }
+    },
+    "shield_001051": {
+     "all_key_found": {
+      "mean": 92.31,
+      "n": 39
+     },
+     "all_key_within100": {
+      "mean": 61.54,
+      "n": 39
+     },
+     "b_exact": {
+      "mean": 86.29,
+      "n": 39
+     },
+     "b_within1": {
+      "mean": 91.38,
+      "n": 39
+     },
+     "brecall|CA1": {
+      "mean": 96.0,
+      "n": 39
+     },
+     "brecall|CA3/CA2": {
+      "mean": 75.64,
+      "n": 21
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.42,
+      "n": 39
+     },
+     "brecall|outside": {
+      "mean": 93.4,
+      "n": 39
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 39,
+      "within100": 82.1,
+      "within40": 51.3
+     },
+     "centre_um|CA3/CA2": {
+      "median": 100.0,
+      "n": 15,
+      "within100": 60.0,
+      "within40": 26.7
+     },
+     "centre_um|cortex": {
+      "median": 40.0,
+      "n": 39,
+      "within100": 94.9,
+      "within40": 79.5
+     },
+     "centre_um|hilus": {
+      "median": 60.0,
+      "n": 16,
+      "within100": 75.0,
+      "within40": 37.5
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 23,
+      "within100": 82.6,
+      "within40": 47.8
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 37,
+      "within100": 97.3,
+      "within40": 67.6
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 36,
+      "within100": 83.3,
+      "within40": 36.1
+     },
+     "centre_um|white matter/alveus": {
+      "median": 350.7,
+      "n": 34,
+      "within100": 26.5,
+      "within40": 17.6
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 39
+     },
+     "found|CA3/CA2": {
+      "mean": 75.0,
+      "n": 20
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 39
+     },
+     "found|hilus": {
+      "mean": 100.0,
+      "n": 16
+     },
+     "found|lower blade": {
+      "mean": 88.46,
+      "n": 26
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 37
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 36
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "l_within1": {
+      "mean": 79.1,
+      "n": 39
+     },
+     "probes": 39,
+     "r_exact": {
+      "mean": 77.94,
+      "n": 39
+     },
+     "r_within1": {
+      "mean": 85.87,
+      "n": 39
+     },
+     "r_within40": {
+      "mean": 85.87,
+      "n": 39
+     },
+     "recall|CA1": {
+      "mean": 95.84,
+      "n": 39
+     },
+     "recall|CA3/CA2": {
+      "mean": 70.88,
+      "n": 21
+     },
+     "recall|cortex": {
+      "mean": 94.07,
+      "n": 39
+     },
+     "recall|hilus": {
+      "mean": 82.64,
+      "n": 24
+     },
+     "recall|lower blade": {
+      "mean": 73.08,
+      "n": 27
+     },
+     "recall|other": {
+      "mean": 89.02,
+      "n": 38
+     },
+     "recall|upper blade": {
+      "mean": 85.1,
+      "n": 37
+     },
+     "recall|white matter/alveus": {
+      "mean": 78.0,
+      "n": 39
+     }
+    }
+   },
+   "report": {
+    "all": {
+     "all_key_found": {
+      "mean": 87.92,
+      "n": 472
+     },
+     "all_key_within100": {
+      "mean": 60.17,
+      "n": 472
+     },
+     "b_exact": {
+      "mean": 85.57,
+      "n": 472
+     },
+     "b_within1": {
+      "mean": 90.61,
+      "n": 472
+     },
+     "brecall|CA1": {
+      "mean": 93.73,
+      "n": 472
+     },
+     "brecall|CA3/CA2": {
+      "mean": 71.91,
+      "n": 254
+     },
+     "brecall|dentate gyrus": {
+      "mean": 89.3,
+      "n": 472
+     },
+     "brecall|outside": {
+      "mean": 93.7,
+      "n": 472
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 465,
+      "within100": 89.5,
+      "within40": 60.9
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 188,
+      "within100": 71.8,
+      "within40": 41.5
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 469,
+      "within100": 98.5,
+      "within40": 86.4
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 149,
+      "within100": 75.2,
+      "within40": 53.0
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 281,
+      "within100": 78.3,
+      "within40": 43.4
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 433,
+      "within100": 85.7,
+      "within40": 53.6
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 462,
+      "within100": 80.3,
+      "within40": 47.2
+     },
+     "centre_um|white matter/alveus": {
+      "median": 268.6,
+      "n": 465,
+      "within100": 32.7,
+      "within40": 21.3
+     },
+     "found|CA1": {
+      "mean": 98.52,
+      "n": 472
+     },
+     "found|CA3/CA2": {
+      "mean": 74.6,
+      "n": 252
+     },
+     "found|cortex": {
+      "mean": 99.36,
+      "n": 472
+     },
+     "found|hilus": {
+      "mean": 84.66,
+      "n": 176
+     },
+     "found|lower blade": {
+      "mean": 90.65,
+      "n": 310
+     },
+     "found|other": {
+      "mean": 99.77,
+      "n": 434
+     },
+     "found|upper blade": {
+      "mean": 98.93,
+      "n": 467
+     },
+     "found|white matter/alveus": {
+      "mean": 99.79,
+      "n": 466
+     },
+     "l_within1": {
+      "mean": 78.38,
+      "n": 472
+     },
+     "probes": 472,
+     "r_exact": {
+      "mean": 78.08,
+      "n": 472
+     },
+     "r_within1": {
+      "mean": 85.68,
+      "n": 472
+     },
+     "r_within40": {
+      "mean": 86.36,
+      "n": 472
+     },
+     "recall|CA1": {
+      "mean": 93.59,
+      "n": 472
+     },
+     "recall|CA3/CA2": {
+      "mean": 65.75,
+      "n": 254
+     },
+     "recall|cortex": {
+      "mean": 96.58,
+      "n": 472
+     },
+     "recall|hilus": {
+      "mean": 78.37,
+      "n": 244
+     },
+     "recall|lower blade": {
+      "mean": 76.03,
+      "n": 321
+     },
+     "recall|other": {
+      "mean": 91.26,
+      "n": 437
+     },
+     "recall|upper blade": {
+      "mean": 84.83,
+      "n": 468
+     },
+     "recall|white matter/alveus": {
+      "mean": 75.93,
+      "n": 472
+     }
+    },
+    "allen_vbn": {
+     "all_key_found": {
+      "mean": 88.97,
+      "n": 263
+     },
+     "all_key_within100": {
+      "mean": 68.06,
+      "n": 263
+     },
+     "b_exact": {
+      "mean": 87.14,
+      "n": 263
+     },
+     "b_within1": {
+      "mean": 92.63,
+      "n": 263
+     },
+     "brecall|CA1": {
+      "mean": 96.71,
+      "n": 263
+     },
+     "brecall|CA3/CA2": {
+      "mean": 69.03,
+      "n": 140
+     },
+     "brecall|dentate gyrus": {
+      "mean": 92.13,
+      "n": 263
+     },
+     "brecall|outside": {
+      "mean": 94.93,
+      "n": 263
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 258,
+      "within100": 96.5,
+      "within40": 72.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 99,
+      "within100": 73.7,
+      "within40": 42.4
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 262,
+      "within100": 98.5,
+      "within40": 93.5
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 87,
+      "within100": 81.6,
+      "within40": 60.9
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 169,
+      "within100": 84.0,
+      "within40": 47.3
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 248,
+      "within100": 94.0,
+      "within40": 58.1
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 261,
+      "within100": 88.9,
+      "within40": 59.4
+     },
+     "centre_um|white matter/alveus": {
+      "median": 268.6,
+      "n": 263,
+      "within100": 34.2,
+      "within40": 24.3
+     },
+     "found|CA1": {
+      "mean": 98.1,
+      "n": 263
+     },
+     "found|CA3/CA2": {
+      "mean": 71.22,
+      "n": 139
+     },
+     "found|cortex": {
+      "mean": 99.62,
+      "n": 263
+     },
+     "found|hilus": {
+      "mean": 91.58,
+      "n": 95
+     },
+     "found|lower blade": {
+      "mean": 89.42,
+      "n": 189
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 248
+     },
+     "found|upper blade": {
+      "mean": 99.24,
+      "n": 263
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 263
+     },
+     "l_within1": {
+      "mean": 84.51,
+      "n": 263
+     },
+     "probes": 263,
+     "r_exact": {
+      "mean": 80.78,
+      "n": 263
+     },
+     "r_within1": {
+      "mean": 89.06,
+      "n": 263
+     },
+     "r_within40": {
+      "mean": 89.06,
+      "n": 263
+     },
+     "recall|CA1": {
+      "mean": 96.52,
+      "n": 263
+     },
+     "recall|CA3/CA2": {
+      "mean": 62.65,
+      "n": 140
+     },
+     "recall|cortex": {
+      "mean": 97.51,
+      "n": 263
+     },
+     "recall|hilus": {
+      "mean": 87.71,
+      "n": 138
+     },
+     "recall|lower blade": {
+      "mean": 77.82,
+      "n": 195
+     },
+     "recall|other": {
+      "mean": 92.84,
+      "n": 250
+     },
+     "recall|upper blade": {
+      "mean": 91.2,
+      "n": 263
+     },
+     "recall|white matter/alveus": {
+      "mean": 81.89,
+      "n": 263
+     }
+    },
+    "allen_vc_raw": {
+     "all_key_found": {
+      "mean": 82.28,
+      "n": 79
+     },
+     "all_key_within100": {
+      "mean": 39.24,
+      "n": 79
+     },
+     "b_exact": {
+      "mean": 84.21,
+      "n": 79
+     },
+     "b_within1": {
+      "mean": 87.17,
+      "n": 79
+     },
+     "brecall|CA1": {
+      "mean": 92.25,
+      "n": 79
+     },
+     "brecall|CA3/CA2": {
+      "mean": 64.3,
+      "n": 27
+     },
+     "brecall|dentate gyrus": {
+      "mean": 84.86,
+      "n": 79
+     },
+     "brecall|outside": {
+      "mean": 89.11,
+      "n": 79
+     },
+     "centre_um|CA1": {
+      "median": 50.0,
+      "n": 79,
+      "within100": 86.1,
+      "within40": 44.3
+     },
+     "centre_um|CA3/CA2": {
+      "median": 105.0,
+      "n": 18,
+      "within100": 50.0,
+      "within40": 22.2
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 79,
+      "within100": 98.7,
+      "within40": 73.4
+     },
+     "centre_um|hilus": {
+      "median": 50.0,
+      "n": 28,
+      "within100": 60.7,
+      "within40": 50.0
+     },
+     "centre_um|lower blade": {
+      "median": 90.0,
+      "n": 55,
+      "within100": 56.4,
+      "within40": 23.6
+     },
+     "centre_um|other": {
+      "median": 109.4,
+      "n": 73,
+      "within100": 47.9,
+      "within40": 19.2
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 78,
+      "within100": 69.2,
+      "within40": 37.2
+     },
+     "centre_um|white matter/alveus": {
+      "median": 239.6,
+      "n": 79,
+      "within100": 27.8,
+      "within40": 16.5
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 79
+     },
+     "found|CA3/CA2": {
+      "mean": 66.67,
+      "n": 27
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 79
+     },
+     "found|hilus": {
+      "mean": 66.67,
+      "n": 42
+     },
+     "found|lower blade": {
+      "mean": 96.49,
+      "n": 57
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 73
+     },
+     "found|upper blade": {
+      "mean": 98.73,
+      "n": 79
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 79
+     },
+     "l_within1": {
+      "mean": 64.5,
+      "n": 79
+     },
+     "probes": 79,
+     "r_exact": {
+      "mean": 73.5,
+      "n": 79
+     },
+     "r_within1": {
+      "mean": 78.32,
+      "n": 79
+     },
+     "r_within40": {
+      "mean": 82.43,
+      "n": 79
+     },
+     "recall|CA1": {
+      "mean": 92.25,
+      "n": 79
+     },
+     "recall|CA3/CA2": {
+      "mean": 59.03,
+      "n": 27
+     },
+     "recall|cortex": {
+      "mean": 98.8,
+      "n": 79
+     },
+     "recall|hilus": {
+      "mean": 55.39,
+      "n": 45
+     },
+     "recall|lower blade": {
+      "mean": 70.44,
+      "n": 57
+     },
+     "recall|other": {
+      "mean": 82.73,
+      "n": 73
+     },
+     "recall|upper blade": {
+      "mean": 73.84,
+      "n": 79
+     },
+     "recall|white matter/alveus": {
+      "mean": 57.38,
+      "n": 79
+     }
+    },
+    "openscope_dandi": {
+     "all_key_found": {
+      "mean": 89.09,
+      "n": 110
+     },
+     "all_key_within100": {
+      "mean": 53.64,
+      "n": 110
+     },
+     "b_exact": {
+      "mean": 82.42,
+      "n": 110
+     },
+     "b_within1": {
+      "mean": 87.96,
+      "n": 110
+     },
+     "brecall|CA1": {
+      "mean": 87.18,
+      "n": 110
+     },
+     "brecall|CA3/CA2": {
+      "mean": 78.09,
+      "n": 74
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.02,
+      "n": 110
+     },
+     "brecall|outside": {
+      "mean": 94.01,
+      "n": 110
+     },
+     "centre_um|CA1": {
+      "median": 60.0,
+      "n": 108,
+      "within100": 75.9,
+      "within40": 47.2
+     },
+     "centre_um|CA3/CA2": {
+      "median": 60.0,
+      "n": 60,
+      "within100": 78.3,
+      "within40": 48.3
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 108,
+      "within100": 99.1,
+      "within40": 82.4
+     },
+     "centre_um|hilus": {
+      "median": 80.0,
+      "n": 28,
+      "within100": 64.3,
+      "within40": 32.1
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 47,
+      "within100": 80.9,
+      "within40": 46.8
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 93,
+      "within100": 90.3,
+      "within40": 64.5
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 105,
+      "within100": 64.8,
+      "within40": 26.7
+     },
+     "centre_um|white matter/alveus": {
+      "median": 260.0,
+      "n": 107,
+      "within100": 34.6,
+      "within40": 18.7
+     },
+     "found|CA1": {
+      "mean": 98.18,
+      "n": 110
+     },
+     "found|CA3/CA2": {
+      "mean": 82.19,
+      "n": 73
+     },
+     "found|cortex": {
+      "mean": 98.18,
+      "n": 110
+     },
+     "found|hilus": {
+      "mean": 84.85,
+      "n": 33
+     },
+     "found|lower blade": {
+      "mean": 90.38,
+      "n": 52
+     },
+     "found|other": {
+      "mean": 98.94,
+      "n": 94
+     },
+     "found|upper blade": {
+      "mean": 98.13,
+      "n": 107
+     },
+     "found|white matter/alveus": {
+      "mean": 99.07,
+      "n": 108
+     },
+     "l_within1": {
+      "mean": 73.0,
+      "n": 110
+     },
+     "probes": 110,
+     "r_exact": {
+      "mean": 74.54,
+      "n": 110
+     },
+     "r_within1": {
+      "mean": 82.53,
+      "n": 110
+     },
+     "r_within40": {
+      "mean": 82.53,
+      "n": 110
+     },
+     "recall|CA1": {
+      "mean": 87.1,
+      "n": 110
+     },
+     "recall|CA3/CA2": {
+      "mean": 71.6,
+      "n": 74
+     },
+     "recall|cortex": {
+      "mean": 93.82,
+      "n": 110
+     },
+     "recall|hilus": {
+      "mean": 70.13,
+      "n": 51
+     },
+     "recall|lower blade": {
+      "mean": 74.92,
+      "n": 56
+     },
+     "recall|other": {
+      "mean": 94.83,
+      "n": 94
+     },
+     "recall|upper blade": {
+      "mean": 76.98,
+      "n": 108
+     },
+     "recall|white matter/alveus": {
+      "mean": 74.37,
+      "n": 110
+     }
+    },
+    "shield_001051": {
+     "all_key_found": {
+      "mean": 90.0,
+      "n": 20
+     },
+     "all_key_within100": {
+      "mean": 75.0,
+      "n": 20
+     },
+     "b_exact": {
+      "mean": 87.53,
+      "n": 20
+     },
+     "b_within1": {
+      "mean": 92.34,
+      "n": 20
+     },
+     "brecall|CA1": {
+      "mean": 96.43,
+      "n": 20
+     },
+     "brecall|CA3/CA2": {
+      "mean": 83.6,
+      "n": 13
+     },
+     "brecall|dentate gyrus": {
+      "mean": 87.54,
+      "n": 20
+     },
+     "brecall|outside": {
+      "mean": 93.78,
+      "n": 20
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 20,
+      "within100": 85.0,
+      "within40": 55.0
+     },
+     "centre_um|CA3/CA2": {
+      "median": 100.0,
+      "n": 11,
+      "within100": 54.5,
+      "within40": 27.3
+     },
+     "centre_um|cortex": {
+      "median": 40.0,
+      "n": 20,
+      "within100": 95.0,
+      "within40": 65.0
+     },
+     "centre_um|hilus": {
+      "median": 50.0,
+      "n": 6,
+      "within100": 100.0,
+      "within40": 50.0
+     },
+     "centre_um|lower blade": {
+      "median": 20.0,
+      "n": 10,
+      "within100": 90.0,
+      "within40": 70.0
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 19,
+      "within100": 100.0,
+      "within40": 73.7
+     },
+     "centre_um|upper blade": {
+      "median": 70.0,
+      "n": 18,
+      "within100": 94.4,
+      "within40": 33.3
+     },
+     "centre_um|white matter/alveus": {
+      "median": 526.7,
+      "n": 16,
+      "within100": 18.8,
+      "within40": 12.5
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 20
+     },
+     "found|CA3/CA2": {
+      "mean": 84.62,
+      "n": 13
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 20
+     },
+     "found|hilus": {
+      "mean": 100.0,
+      "n": 6
+     },
+     "found|lower blade": {
+      "mean": 83.33,
+      "n": 12
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 19
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 16
+     },
+     "l_within1": {
+      "mean": 82.35,
+      "n": 20
+     },
+     "probes": 20,
+     "r_exact": {
+      "mean": 80.1,
+      "n": 20
+     },
+     "r_within1": {
+      "mean": 87.54,
+      "n": 20
+     },
+     "r_within40": {
+      "mean": 87.54,
+      "n": 20
+     },
+     "recall|CA1": {
+      "mean": 96.11,
+      "n": 20
+     },
+     "recall|CA3/CA2": {
+      "mean": 79.76,
+      "n": 13
+     },
+     "recall|cortex": {
+      "mean": 90.81,
+      "n": 20
+     },
+     "recall|hilus": {
+      "mean": 95.0,
+      "n": 10
+     },
+     "recall|lower blade": {
+      "mean": 78.32,
+      "n": 13
+     },
+     "recall|other": {
+      "mean": 85.99,
+      "n": 20
+     },
+     "recall|upper blade": {
+      "mean": 87.26,
+      "n": 18
+     },
+     "recall|white matter/alveus": {
+      "mean": 79.23,
+      "n": 20
+     }
+    }
+   },
+   "tune": {
+    "all": {
+     "all_key_found": {
+      "mean": 83.88,
+      "n": 242
+     },
+     "all_key_within100": {
+      "mean": 54.55,
+      "n": 242
+     },
+     "b_exact": {
+      "mean": 83.77,
+      "n": 242
+     },
+     "b_within1": {
+      "mean": 88.68,
+      "n": 242
+     },
+     "brecall|CA1": {
+      "mean": 91.28,
+      "n": 242
+     },
+     "brecall|CA3/CA2": {
+      "mean": 66.37,
+      "n": 130
+     },
+     "brecall|dentate gyrus": {
+      "mean": 86.58,
+      "n": 242
+     },
+     "brecall|outside": {
+      "mean": 94.4,
+      "n": 242
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 230,
+      "within100": 90.0,
+      "within40": 67.0
+     },
+     "centre_um|CA3/CA2": {
+      "median": 95.0,
+      "n": 102,
+      "within100": 60.8,
+      "within40": 28.4
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 242,
+      "within100": 97.1,
+      "within40": 83.1
+     },
+     "centre_um|hilus": {
+      "median": 60.0,
+      "n": 72,
+      "within100": 72.2,
+      "within40": 40.3
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 137,
+      "within100": 72.3,
+      "within40": 40.1
+     },
+     "centre_um|other": {
+      "median": 43.3,
+      "n": 217,
+      "within100": 83.9,
+      "within40": 49.8
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 233,
+      "within100": 79.8,
+      "within40": 46.8
+     },
+     "centre_um|white matter/alveus": {
+      "median": 243.3,
+      "n": 240,
+      "within100": 35.8,
+      "within40": 25.0
+     },
+     "found|CA1": {
+      "mean": 95.04,
+      "n": 242
+     },
+     "found|CA3/CA2": {
+      "mean": 80.95,
+      "n": 126
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 242
+     },
+     "found|hilus": {
+      "mean": 77.42,
+      "n": 93
+     },
+     "found|lower blade": {
+      "mean": 91.33,
+      "n": 150
+     },
+     "found|other": {
+      "mean": 99.54,
+      "n": 218
+     },
+     "found|upper blade": {
+      "mean": 97.08,
+      "n": 240
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 240
+     },
+     "l_within1": {
+      "mean": 76.5,
+      "n": 242
+     },
+     "probes": 242,
+     "r_exact": {
+      "mean": 76.53,
+      "n": 242
+     },
+     "r_within1": {
+      "mean": 84.02,
+      "n": 242
+     },
+     "r_within40": {
+      "mean": 84.71,
+      "n": 242
+     },
+     "recall|CA1": {
+      "mean": 90.96,
+      "n": 242
+     },
+     "recall|CA3/CA2": {
+      "mean": 60.15,
+      "n": 130
+     },
+     "recall|cortex": {
+      "mean": 97.43,
+      "n": 242
+     },
+     "recall|hilus": {
+      "mean": 72.73,
+      "n": 126
+     },
+     "recall|lower blade": {
+      "mean": 69.94,
+      "n": 153
+     },
+     "recall|other": {
+      "mean": 92.6,
+      "n": 219
+     },
+     "recall|upper blade": {
+      "mean": 83.5,
+      "n": 242
+     },
+     "recall|white matter/alveus": {
+      "mean": 77.59,
+      "n": 242
+     }
+    },
+    "allen_vbn": {
+     "all_key_found": {
+      "mean": 82.5,
+      "n": 120
+     },
+     "all_key_within100": {
+      "mean": 60.0,
+      "n": 120
+     },
+     "b_exact": {
+      "mean": 83.69,
+      "n": 120
+     },
+     "b_within1": {
+      "mean": 88.95,
+      "n": 120
+     },
+     "brecall|CA1": {
+      "mean": 91.51,
+      "n": 120
+     },
+     "brecall|CA3/CA2": {
+      "mean": 62.6,
+      "n": 63
+     },
+     "brecall|dentate gyrus": {
+      "mean": 85.6,
+      "n": 120
+     },
+     "brecall|outside": {
+      "mean": 95.81,
+      "n": 120
+     },
+     "centre_um|CA1": {
+      "median": 20.0,
+      "n": 110,
+      "within100": 92.7,
+      "within40": 75.5
+     },
+     "centre_um|CA3/CA2": {
+      "median": 100.0,
+      "n": 50,
+      "within100": 54.0,
+      "within40": 26.0
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 120,
+      "within100": 95.8,
+      "within40": 89.2
+     },
+     "centre_um|hilus": {
+      "median": 60.0,
+      "n": 32,
+      "within100": 87.5,
+      "within40": 40.6
+     },
+     "centre_um|lower blade": {
+      "median": 60.0,
+      "n": 71,
+      "within100": 77.5,
+      "within40": 47.9
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 113,
+      "within100": 88.5,
+      "within40": 52.2
+     },
+     "centre_um|upper blade": {
+      "median": 40.0,
+      "n": 114,
+      "within100": 86.0,
+      "within40": 50.9
+     },
+     "centre_um|white matter/alveus": {
+      "median": 218.0,
+      "n": 120,
+      "within100": 43.3,
+      "within40": 34.2
+     },
+     "found|CA1": {
+      "mean": 91.67,
+      "n": 120
+     },
+     "found|CA3/CA2": {
+      "mean": 80.65,
+      "n": 62
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 120
+     },
+     "found|hilus": {
+      "mean": 86.49,
+      "n": 37
+     },
+     "found|lower blade": {
+      "mean": 86.59,
+      "n": 82
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 113
+     },
+     "found|upper blade": {
+      "mean": 95.0,
+      "n": 120
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 120
+     },
+     "l_within1": {
+      "mean": 79.97,
+      "n": 120
+     },
+     "probes": 120,
+     "r_exact": {
+      "mean": 77.38,
+      "n": 120
+     },
+     "r_within1": {
+      "mean": 85.28,
+      "n": 120
+     },
+     "r_within40": {
+      "mean": 85.28,
+      "n": 120
+     },
+     "recall|CA1": {
+      "mean": 91.0,
+      "n": 120
+     },
+     "recall|CA3/CA2": {
+      "mean": 55.53,
+      "n": 63
+     },
+     "recall|cortex": {
+      "mean": 97.36,
+      "n": 120
+     },
+     "recall|hilus": {
+      "mean": 83.56,
+      "n": 59
+     },
+     "recall|lower blade": {
+      "mean": 71.04,
+      "n": 83
+     },
+     "recall|other": {
+      "mean": 94.03,
+      "n": 113
+     },
+     "recall|upper blade": {
+      "mean": 86.13,
+      "n": 120
+     },
+     "recall|white matter/alveus": {
+      "mean": 83.34,
+      "n": 120
+     }
+    },
+    "allen_vc_raw": {
+     "all_key_found": {
+      "mean": 77.78,
+      "n": 45
+     },
+     "all_key_within100": {
+      "mean": 48.89,
+      "n": 45
+     },
+     "b_exact": {
+      "mean": 84.94,
+      "n": 45
+     },
+     "b_within1": {
+      "mean": 87.88,
+      "n": 45
+     },
+     "brecall|CA1": {
+      "mean": 90.27,
+      "n": 45
+     },
+     "brecall|CA3/CA2": {
+      "mean": 78.55,
+      "n": 20
+     },
+     "brecall|dentate gyrus": {
+      "mean": 85.79,
+      "n": 45
+     },
+     "brecall|outside": {
+      "mean": 90.35,
+      "n": 45
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 44,
+      "within100": 88.6,
+      "within40": 61.4
+     },
+     "centre_um|CA3/CA2": {
+      "median": 90.0,
+      "n": 18,
+      "within100": 61.1,
+      "within40": 33.3
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 45,
+      "within100": 100.0,
+      "within40": 73.3
+     },
+     "centre_um|hilus": {
+      "median": 40.0,
+      "n": 13,
+      "within100": 61.5,
+      "within40": 53.8
+     },
+     "centre_um|lower blade": {
+      "median": 70.0,
+      "n": 29,
+      "within100": 65.5,
+      "within40": 31.0
+     },
+     "centre_um|other": {
+      "median": 91.7,
+      "n": 40,
+      "within100": 65.0,
+      "within40": 17.5
+     },
+     "centre_um|upper blade": {
+      "median": 50.0,
+      "n": 45,
+      "within100": 75.6,
+      "within40": 44.4
+     },
+     "centre_um|white matter/alveus": {
+      "median": 246.7,
+      "n": 45,
+      "within100": 20.0,
+      "within40": 11.1
+     },
+     "found|CA1": {
+      "mean": 97.78,
+      "n": 45
+     },
+     "found|CA3/CA2": {
+      "mean": 90.0,
+      "n": 20
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "found|hilus": {
+      "mean": 59.09,
+      "n": 22
+     },
+     "found|lower blade": {
+      "mean": 100.0,
+      "n": 29
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 40
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 45
+     },
+     "l_within1": {
+      "mean": 69.43,
+      "n": 45
+     },
+     "probes": 45,
+     "r_exact": {
+      "mean": 76.43,
+      "n": 45
+     },
+     "r_within1": {
+      "mean": 81.22,
+      "n": 45
+     },
+     "r_within40": {
+      "mean": 84.96,
+      "n": 45
+     },
+     "recall|CA1": {
+      "mean": 90.2,
+      "n": 45
+     },
+     "recall|CA3/CA2": {
+      "mean": 75.88,
+      "n": 20
+     },
+     "recall|cortex": {
+      "mean": 99.78,
+      "n": 45
+     },
+     "recall|hilus": {
+      "mean": 49.09,
+      "n": 22
+     },
+     "recall|lower blade": {
+      "mean": 70.79,
+      "n": 30
+     },
+     "recall|other": {
+      "mean": 87.31,
+      "n": 40
+     },
+     "recall|upper blade": {
+      "mean": 78.94,
+      "n": 45
+     },
+     "recall|white matter/alveus": {
+      "mean": 62.05,
+      "n": 45
+     }
+    },
+    "openscope_dandi": {
+     "all_key_found": {
+      "mean": 87.93,
+      "n": 58
+     },
+     "all_key_within100": {
+      "mean": 50.0,
+      "n": 58
+     },
+     "b_exact": {
+      "mean": 82.65,
+      "n": 58
+     },
+     "b_within1": {
+      "mean": 88.2,
+      "n": 58
+     },
+     "brecall|CA1": {
+      "mean": 90.18,
+      "n": 58
+     },
+     "brecall|CA3/CA2": {
+      "mean": 66.95,
+      "n": 39
+     },
+     "brecall|dentate gyrus": {
+      "mean": 88.31,
+      "n": 58
+     },
+     "brecall|outside": {
+      "mean": 95.09,
+      "n": 58
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 57,
+      "within100": 89.5,
+      "within40": 61.4
+     },
+     "centre_um|CA3/CA2": {
+      "median": 80.0,
+      "n": 30,
+      "within100": 70.0,
+      "within40": 30.0
+     },
+     "centre_um|cortex": {
+      "median": 40.0,
+      "n": 58,
+      "within100": 98.3,
+      "within40": 74.1
+     },
+     "centre_um|hilus": {
+      "median": 80.0,
+      "n": 17,
+      "within100": 58.8,
+      "within40": 35.3
+     },
+     "centre_um|lower blade": {
+      "median": 80.0,
+      "n": 24,
+      "within100": 62.5,
+      "within40": 33.3
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 46,
+      "within100": 84.8,
+      "within40": 67.4
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 56,
+      "within100": 73.2,
+      "within40": 42.9
+     },
+     "centre_um|white matter/alveus": {
+      "median": 290.0,
+      "n": 57,
+      "within100": 33.3,
+      "within40": 17.5
+     },
+     "found|CA1": {
+      "mean": 98.28,
+      "n": 58
+     },
+     "found|CA3/CA2": {
+      "mean": 81.08,
+      "n": 37
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 58
+     },
+     "found|hilus": {
+      "mean": 70.83,
+      "n": 24
+     },
+     "found|lower blade": {
+      "mean": 96.0,
+      "n": 25
+     },
+     "found|other": {
+      "mean": 97.87,
+      "n": 47
+     },
+     "found|upper blade": {
+      "mean": 98.25,
+      "n": 57
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 57
+     },
+     "l_within1": {
+      "mean": 75.11,
+      "n": 58
+     },
+     "probes": 58,
+     "r_exact": {
+      "mean": 75.15,
+      "n": 58
+     },
+     "r_within1": {
+      "mean": 83.54,
+      "n": 58
+     },
+     "r_within40": {
+      "mean": 83.54,
+      "n": 58
+     },
+     "recall|CA1": {
+      "mean": 89.95,
+      "n": 58
+     },
+     "recall|CA3/CA2": {
+      "mean": 60.31,
+      "n": 39
+     },
+     "recall|cortex": {
+      "mean": 95.73,
+      "n": 58
+     },
+     "recall|hilus": {
+      "mean": 68.39,
+      "n": 31
+     },
+     "recall|lower blade": {
+      "mean": 66.37,
+      "n": 26
+     },
+     "recall|other": {
+      "mean": 93.74,
+      "n": 48
+     },
+     "recall|upper blade": {
+      "mean": 81.72,
+      "n": 58
+     },
+     "recall|white matter/alveus": {
+      "mean": 78.06,
+      "n": 58
+     }
+    },
+    "shield_001051": {
+     "all_key_found": {
+      "mean": 94.74,
+      "n": 19
+     },
+     "all_key_within100": {
+      "mean": 47.37,
+      "n": 19
+     },
+     "b_exact": {
+      "mean": 84.98,
+      "n": 19
+     },
+     "b_within1": {
+      "mean": 90.38,
+      "n": 19
+     },
+     "brecall|CA1": {
+      "mean": 95.56,
+      "n": 19
+     },
+     "brecall|CA3/CA2": {
+      "mean": 62.7,
+      "n": 8
+     },
+     "brecall|dentate gyrus": {
+      "mean": 89.34,
+      "n": 19
+     },
+     "brecall|outside": {
+      "mean": 93.01,
+      "n": 19
+     },
+     "centre_um|CA1": {
+      "median": 60.0,
+      "n": 19,
+      "within100": 78.9,
+      "within40": 47.4
+     },
+     "centre_um|CA3/CA2": {
+      "median": 90.0,
+      "n": 4,
+      "within100": 75.0,
+      "within40": 25.0
+     },
+     "centre_um|cortex": {
+      "median": 20.0,
+      "n": 19,
+      "within100": 94.7,
+      "within40": 94.7
+     },
+     "centre_um|hilus": {
+      "median": 80.0,
+      "n": 10,
+      "within100": 60.0,
+      "within40": 30.0
+     },
+     "centre_um|lower blade": {
+      "median": 80.0,
+      "n": 13,
+      "within100": 76.9,
+      "within40": 30.8
+     },
+     "centre_um|other": {
+      "median": 40.0,
+      "n": 18,
+      "within100": 94.4,
+      "within40": 61.1
+     },
+     "centre_um|upper blade": {
+      "median": 80.0,
+      "n": 18,
+      "within100": 72.2,
+      "within40": 38.9
+     },
+     "centre_um|white matter/alveus": {
+      "median": 199.7,
+      "n": 18,
+      "within100": 33.3,
+      "within40": 22.2
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 19
+     },
+     "found|CA3/CA2": {
+      "mean": 57.14,
+      "n": 7
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 19
+     },
+     "found|hilus": {
+      "mean": 100.0,
+      "n": 10
+     },
+     "found|lower blade": {
+      "mean": 92.86,
+      "n": 14
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 18
+     },
+     "l_within1": {
+      "mean": 75.67,
+      "n": 19
+     },
+     "probes": 19,
+     "r_exact": {
+      "mean": 75.65,
+      "n": 19
+     },
+     "r_within1": {
+      "mean": 84.1,
+      "n": 19
+     },
+     "r_within40": {
+      "mean": 84.1,
+      "n": 19
+     },
+     "recall|CA1": {
+      "mean": 95.56,
+      "n": 19
+     },
+     "recall|CA3/CA2": {
+      "mean": 56.44,
+      "n": 8
+     },
+     "recall|cortex": {
+      "mean": 97.51,
+      "n": 19
+     },
+     "recall|hilus": {
+      "mean": 73.81,
+      "n": 14
+     },
+     "recall|lower blade": {
+      "mean": 68.22,
+      "n": 14
+     },
+     "recall|other": {
+      "mean": 92.38,
+      "n": 18
+     },
+     "recall|upper blade": {
+      "mean": 83.05,
+      "n": 19
+     },
+     "recall|white matter/alveus": {
+      "mean": 76.7,
+      "n": 19
+     }
+    }
+   }
+  },
+  "new_lab_ibl": {
+   "all": {
+    "all": {
+     "all_key_found": {
+      "mean": 56.31,
+      "n": 103
+     },
+     "all_key_within100": {
+      "mean": 38.83,
+      "n": 103
+     },
+     "b_exact": {
+      "mean": 85.82,
+      "n": 103
+     },
+     "b_within1": {
+      "mean": 88.42,
+      "n": 103
+     },
+     "brecall|CA1": {
+      "mean": 87.35,
+      "n": 103
+     },
+     "brecall|CA3/CA2": {
+      "mean": 63.01,
+      "n": 29
+     },
+     "brecall|dentate gyrus": {
+      "mean": 83.2,
+      "n": 103
+     },
+     "brecall|outside": {
+      "mean": 94.97,
+      "n": 103
+     },
+     "centre_um|CA1": {
+      "median": 50.0,
+      "n": 102,
+      "within100": 79.4,
+      "within40": 47.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 55.0,
+      "n": 24,
+      "within100": 62.5,
+      "within40": 41.7
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 95,
+      "within100": 91.6,
+      "within40": 71.6
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 31,
+      "within100": 90.3,
+      "within40": 67.7
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 77,
+      "within100": 84.4,
+      "within40": 41.6
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 97,
+      "within100": 96.9,
+      "within40": 80.4
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 101,
+      "within100": 73.3,
+      "within40": 39.6
+     },
+     "centre_um|white matter/alveus": {
+      "median": 219.5,
+      "n": 102,
+      "within100": 30.4,
+      "within40": 13.7
+     },
+     "found|CA1": {
+      "mean": 99.03,
+      "n": 103
+     },
+     "found|CA3/CA2": {
+      "mean": 82.76,
+      "n": 29
+     },
+     "found|cortex": {
+      "mean": 95.96,
+      "n": 99
+     },
+     "found|hilus": {
+      "mean": 41.33,
+      "n": 75
+     },
+     "found|lower blade": {
+      "mean": 91.67,
+      "n": 84
+     },
+     "found|other": {
+      "mean": 97.98,
+      "n": 99
+     },
+     "found|upper blade": {
+      "mean": 98.06,
+      "n": 103
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 102
+     },
+     "l_within1": {
+      "mean": 71.38,
+      "n": 103
+     },
+     "probes": 103,
+     "r_exact": {
+      "mean": 76.48,
+      "n": 103
+     },
+     "r_within1": {
+      "mean": 81.11,
+      "n": 103
+     },
+     "r_within40": {
+      "mean": 84.7,
+      "n": 103
+     },
+     "recall|CA1": {
+      "mean": 87.14,
+      "n": 103
+     },
+     "recall|CA3/CA2": {
+      "mean": 56.36,
+      "n": 29
+     },
+     "recall|cortex": {
+      "mean": 91.66,
+      "n": 99
+     },
+     "recall|hilus": {
+      "mean": 46.24,
+      "n": 79
+     },
+     "recall|lower blade": {
+      "mean": 73.18,
+      "n": 84
+     },
+     "recall|other": {
+      "mean": 93.94,
+      "n": 99
+     },
+     "recall|upper blade": {
+      "mean": 75.26,
+      "n": 103
+     },
+     "recall|white matter/alveus": {
+      "mean": 67.43,
+      "n": 102
+     }
+    },
+    "ibl": {
+     "all_key_found": {
+      "mean": 56.31,
+      "n": 103
+     },
+     "all_key_within100": {
+      "mean": 38.83,
+      "n": 103
+     },
+     "b_exact": {
+      "mean": 85.82,
+      "n": 103
+     },
+     "b_within1": {
+      "mean": 88.42,
+      "n": 103
+     },
+     "brecall|CA1": {
+      "mean": 87.35,
+      "n": 103
+     },
+     "brecall|CA3/CA2": {
+      "mean": 63.01,
+      "n": 29
+     },
+     "brecall|dentate gyrus": {
+      "mean": 83.2,
+      "n": 103
+     },
+     "brecall|outside": {
+      "mean": 94.97,
+      "n": 103
+     },
+     "centre_um|CA1": {
+      "median": 50.0,
+      "n": 102,
+      "within100": 79.4,
+      "within40": 47.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 55.0,
+      "n": 24,
+      "within100": 62.5,
+      "within40": 41.7
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 95,
+      "within100": 91.6,
+      "within40": 71.6
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 31,
+      "within100": 90.3,
+      "within40": 67.7
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 77,
+      "within100": 84.4,
+      "within40": 41.6
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 97,
+      "within100": 96.9,
+      "within40": 80.4
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 101,
+      "within100": 73.3,
+      "within40": 39.6
+     },
+     "centre_um|white matter/alveus": {
+      "median": 219.5,
+      "n": 102,
+      "within100": 30.4,
+      "within40": 13.7
+     },
+     "found|CA1": {
+      "mean": 99.03,
+      "n": 103
+     },
+     "found|CA3/CA2": {
+      "mean": 82.76,
+      "n": 29
+     },
+     "found|cortex": {
+      "mean": 95.96,
+      "n": 99
+     },
+     "found|hilus": {
+      "mean": 41.33,
+      "n": 75
+     },
+     "found|lower blade": {
+      "mean": 91.67,
+      "n": 84
+     },
+     "found|other": {
+      "mean": 97.98,
+      "n": 99
+     },
+     "found|upper blade": {
+      "mean": 98.06,
+      "n": 103
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 102
+     },
+     "l_within1": {
+      "mean": 71.38,
+      "n": 103
+     },
+     "probes": 103,
+     "r_exact": {
+      "mean": 76.48,
+      "n": 103
+     },
+     "r_within1": {
+      "mean": 81.11,
+      "n": 103
+     },
+     "r_within40": {
+      "mean": 84.7,
+      "n": 103
+     },
+     "recall|CA1": {
+      "mean": 87.14,
+      "n": 103
+     },
+     "recall|CA3/CA2": {
+      "mean": 56.36,
+      "n": 29
+     },
+     "recall|cortex": {
+      "mean": 91.66,
+      "n": 99
+     },
+     "recall|hilus": {
+      "mean": 46.24,
+      "n": 79
+     },
+     "recall|lower blade": {
+      "mean": 73.18,
+      "n": 84
+     },
+     "recall|other": {
+      "mean": 93.94,
+      "n": 99
+     },
+     "recall|upper blade": {
+      "mean": 75.26,
+      "n": 103
+     },
+     "recall|white matter/alveus": {
+      "mean": 67.43,
+      "n": 102
+     }
+    }
+   },
+   "report": {
+    "all": {
+     "all_key_found": {
+      "mean": 52.17,
+      "n": 69
+     },
+     "all_key_within100": {
+      "mean": 36.23,
+      "n": 69
+     },
+     "b_exact": {
+      "mean": 83.53,
+      "n": 69
+     },
+     "b_within1": {
+      "mean": 86.12,
+      "n": 69
+     },
+     "brecall|CA1": {
+      "mean": 85.28,
+      "n": 69
+     },
+     "brecall|CA3/CA2": {
+      "mean": 68.32,
+      "n": 22
+     },
+     "brecall|dentate gyrus": {
+      "mean": 80.11,
+      "n": 69
+     },
+     "brecall|outside": {
+      "mean": 93.39,
+      "n": 69
+     },
+     "centre_um|CA1": {
+      "median": 50.0,
+      "n": 68,
+      "within100": 77.9,
+      "within40": 44.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 55.0,
+      "n": 20,
+      "within100": 60.0,
+      "within40": 40.0
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 62,
+      "within100": 90.3,
+      "within40": 71.0
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 16,
+      "within100": 81.2,
+      "within40": 68.8
+     },
+     "centre_um|lower blade": {
+      "median": 55.0,
+      "n": 50,
+      "within100": 78.0,
+      "within40": 42.0
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 63,
+      "within100": 95.2,
+      "within40": 81.0
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 67,
+      "within100": 74.6,
+      "within40": 37.3
+     },
+     "centre_um|white matter/alveus": {
+      "median": 231.8,
+      "n": 69,
+      "within100": 33.3,
+      "within40": 14.5
+     },
+     "found|CA1": {
+      "mean": 98.55,
+      "n": 69
+     },
+     "found|CA3/CA2": {
+      "mean": 90.91,
+      "n": 22
+     },
+     "found|cortex": {
+      "mean": 93.94,
+      "n": 66
+     },
+     "found|hilus": {
+      "mean": 32.65,
+      "n": 49
+     },
+     "found|lower blade": {
+      "mean": 90.91,
+      "n": 55
+     },
+     "found|other": {
+      "mean": 96.92,
+      "n": 65
+     },
+     "found|upper blade": {
+      "mean": 97.1,
+      "n": 69
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 69
+     },
+     "l_within1": {
+      "mean": 69.32,
+      "n": 69
+     },
+     "probes": 69,
+     "r_exact": {
+      "mean": 74.24,
+      "n": 69
+     },
+     "r_within1": {
+      "mean": 78.91,
+      "n": 69
+     },
+     "r_within40": {
+      "mean": 82.5,
+      "n": 69
+     },
+     "recall|CA1": {
+      "mean": 85.11,
+      "n": 69
+     },
+     "recall|CA3/CA2": {
+      "mean": 63.51,
+      "n": 22
+     },
+     "recall|cortex": {
+      "mean": 88.44,
+      "n": 66
+     },
+     "recall|hilus": {
+      "mean": 41.41,
+      "n": 52
+     },
+     "recall|lower blade": {
+      "mean": 70.71,
+      "n": 55
+     },
+     "recall|other": {
+      "mean": 93.13,
+      "n": 65
+     },
+     "recall|upper blade": {
+      "mean": 73.0,
+      "n": 69
+     },
+     "recall|white matter/alveus": {
+      "mean": 65.36,
+      "n": 69
+     }
+    },
+    "ibl": {
+     "all_key_found": {
+      "mean": 52.17,
+      "n": 69
+     },
+     "all_key_within100": {
+      "mean": 36.23,
+      "n": 69
+     },
+     "b_exact": {
+      "mean": 83.53,
+      "n": 69
+     },
+     "b_within1": {
+      "mean": 86.12,
+      "n": 69
+     },
+     "brecall|CA1": {
+      "mean": 85.28,
+      "n": 69
+     },
+     "brecall|CA3/CA2": {
+      "mean": 68.32,
+      "n": 22
+     },
+     "brecall|dentate gyrus": {
+      "mean": 80.11,
+      "n": 69
+     },
+     "brecall|outside": {
+      "mean": 93.39,
+      "n": 69
+     },
+     "centre_um|CA1": {
+      "median": 50.0,
+      "n": 68,
+      "within100": 77.9,
+      "within40": 44.1
+     },
+     "centre_um|CA3/CA2": {
+      "median": 55.0,
+      "n": 20,
+      "within100": 60.0,
+      "within40": 40.0
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 62,
+      "within100": 90.3,
+      "within40": 71.0
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 16,
+      "within100": 81.2,
+      "within40": 68.8
+     },
+     "centre_um|lower blade": {
+      "median": 55.0,
+      "n": 50,
+      "within100": 78.0,
+      "within40": 42.0
+     },
+     "centre_um|other": {
+      "median": 20.0,
+      "n": 63,
+      "within100": 95.2,
+      "within40": 81.0
+     },
+     "centre_um|upper blade": {
+      "median": 60.0,
+      "n": 67,
+      "within100": 74.6,
+      "within40": 37.3
+     },
+     "centre_um|white matter/alveus": {
+      "median": 231.8,
+      "n": 69,
+      "within100": 33.3,
+      "within40": 14.5
+     },
+     "found|CA1": {
+      "mean": 98.55,
+      "n": 69
+     },
+     "found|CA3/CA2": {
+      "mean": 90.91,
+      "n": 22
+     },
+     "found|cortex": {
+      "mean": 93.94,
+      "n": 66
+     },
+     "found|hilus": {
+      "mean": 32.65,
+      "n": 49
+     },
+     "found|lower blade": {
+      "mean": 90.91,
+      "n": 55
+     },
+     "found|other": {
+      "mean": 96.92,
+      "n": 65
+     },
+     "found|upper blade": {
+      "mean": 97.1,
+      "n": 69
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 69
+     },
+     "l_within1": {
+      "mean": 69.32,
+      "n": 69
+     },
+     "probes": 69,
+     "r_exact": {
+      "mean": 74.24,
+      "n": 69
+     },
+     "r_within1": {
+      "mean": 78.91,
+      "n": 69
+     },
+     "r_within40": {
+      "mean": 82.5,
+      "n": 69
+     },
+     "recall|CA1": {
+      "mean": 85.11,
+      "n": 69
+     },
+     "recall|CA3/CA2": {
+      "mean": 63.51,
+      "n": 22
+     },
+     "recall|cortex": {
+      "mean": 88.44,
+      "n": 66
+     },
+     "recall|hilus": {
+      "mean": 41.41,
+      "n": 52
+     },
+     "recall|lower blade": {
+      "mean": 70.71,
+      "n": 55
+     },
+     "recall|other": {
+      "mean": 93.13,
+      "n": 65
+     },
+     "recall|upper blade": {
+      "mean": 73.0,
+      "n": 69
+     },
+     "recall|white matter/alveus": {
+      "mean": 65.36,
+      "n": 69
+     }
+    }
+   },
+   "tune": {
+    "all": {
+     "all_key_found": {
+      "mean": 64.71,
+      "n": 34
+     },
+     "all_key_within100": {
+      "mean": 44.12,
+      "n": 34
+     },
+     "b_exact": {
+      "mean": 90.48,
+      "n": 34
+     },
+     "b_within1": {
+      "mean": 93.09,
+      "n": 34
+     },
+     "brecall|CA1": {
+      "mean": 91.55,
+      "n": 34
+     },
+     "brecall|CA3/CA2": {
+      "mean": 46.32,
+      "n": 7
+     },
+     "brecall|dentate gyrus": {
+      "mean": 89.49,
+      "n": 34
+     },
+     "brecall|outside": {
+      "mean": 98.16,
+      "n": 34
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 34,
+      "within100": 82.4,
+      "within40": 52.9
+     },
+     "centre_um|CA3/CA2": {
+      "median": 50.0,
+      "n": 4,
+      "within100": 75.0,
+      "within40": 50.0
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 33,
+      "within100": 93.9,
+      "within40": 72.7
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 15,
+      "within100": 100.0,
+      "within40": 66.7
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 27,
+      "within100": 96.3,
+      "within40": 40.7
+     },
+     "centre_um|other": {
+      "median": 15.4,
+      "n": 34,
+      "within100": 100.0,
+      "within40": 79.4
+     },
+     "centre_um|upper blade": {
+      "median": 50.0,
+      "n": 34,
+      "within100": 70.6,
+      "within40": 44.1
+     },
+     "centre_um|white matter/alveus": {
+      "median": 218.0,
+      "n": 33,
+      "within100": 24.2,
+      "within40": 12.1
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|CA3/CA2": {
+      "mean": 57.14,
+      "n": 7
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 33
+     },
+     "found|hilus": {
+      "mean": 57.69,
+      "n": 26
+     },
+     "found|lower blade": {
+      "mean": 93.1,
+      "n": 29
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 33
+     },
+     "l_within1": {
+      "mean": 75.56,
+      "n": 34
+     },
+     "probes": 34,
+     "r_exact": {
+      "mean": 81.02,
+      "n": 34
+     },
+     "r_within1": {
+      "mean": 85.58,
+      "n": 34
+     },
+     "r_within40": {
+      "mean": 89.16,
+      "n": 34
+     },
+     "recall|CA1": {
+      "mean": 91.26,
+      "n": 34
+     },
+     "recall|CA3/CA2": {
+      "mean": 33.9,
+      "n": 7
+     },
+     "recall|cortex": {
+      "mean": 98.12,
+      "n": 33
+     },
+     "recall|hilus": {
+      "mean": 55.54,
+      "n": 27
+     },
+     "recall|lower blade": {
+      "mean": 77.86,
+      "n": 29
+     },
+     "recall|other": {
+      "mean": 95.5,
+      "n": 34
+     },
+     "recall|upper blade": {
+      "mean": 79.85,
+      "n": 34
+     },
+     "recall|white matter/alveus": {
+      "mean": 71.77,
+      "n": 33
+     }
+    },
+    "ibl": {
+     "all_key_found": {
+      "mean": 64.71,
+      "n": 34
+     },
+     "all_key_within100": {
+      "mean": 44.12,
+      "n": 34
+     },
+     "b_exact": {
+      "mean": 90.48,
+      "n": 34
+     },
+     "b_within1": {
+      "mean": 93.09,
+      "n": 34
+     },
+     "brecall|CA1": {
+      "mean": 91.55,
+      "n": 34
+     },
+     "brecall|CA3/CA2": {
+      "mean": 46.32,
+      "n": 7
+     },
+     "brecall|dentate gyrus": {
+      "mean": 89.49,
+      "n": 34
+     },
+     "brecall|outside": {
+      "mean": 98.16,
+      "n": 34
+     },
+     "centre_um|CA1": {
+      "median": 40.0,
+      "n": 34,
+      "within100": 82.4,
+      "within40": 52.9
+     },
+     "centre_um|CA3/CA2": {
+      "median": 50.0,
+      "n": 4,
+      "within100": 75.0,
+      "within40": 50.0
+     },
+     "centre_um|cortex": {
+      "median": 30.0,
+      "n": 33,
+      "within100": 93.9,
+      "within40": 72.7
+     },
+     "centre_um|hilus": {
+      "median": 30.0,
+      "n": 15,
+      "within100": 100.0,
+      "within40": 66.7
+     },
+     "centre_um|lower blade": {
+      "median": 50.0,
+      "n": 27,
+      "within100": 96.3,
+      "within40": 40.7
+     },
+     "centre_um|other": {
+      "median": 15.4,
+      "n": 34,
+      "within100": 100.0,
+      "within40": 79.4
+     },
+     "centre_um|upper blade": {
+      "median": 50.0,
+      "n": 34,
+      "within100": 70.6,
+      "within40": 44.1
+     },
+     "centre_um|white matter/alveus": {
+      "median": 218.0,
+      "n": 33,
+      "within100": 24.2,
+      "within40": 12.1
+     },
+     "found|CA1": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|CA3/CA2": {
+      "mean": 57.14,
+      "n": 7
+     },
+     "found|cortex": {
+      "mean": 100.0,
+      "n": 33
+     },
+     "found|hilus": {
+      "mean": 57.69,
+      "n": 26
+     },
+     "found|lower blade": {
+      "mean": 93.1,
+      "n": 29
+     },
+     "found|other": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|upper blade": {
+      "mean": 100.0,
+      "n": 34
+     },
+     "found|white matter/alveus": {
+      "mean": 100.0,
+      "n": 33
+     },
+     "l_within1": {
+      "mean": 75.56,
+      "n": 34
+     },
+     "probes": 34,
+     "r_exact": {
+      "mean": 81.02,
+      "n": 34
+     },
+     "r_within1": {
+      "mean": 85.58,
+      "n": 34
+     },
+     "r_within40": {
+      "mean": 89.16,
+      "n": 34
+     },
+     "recall|CA1": {
+      "mean": 91.26,
+      "n": 34
+     },
+     "recall|CA3/CA2": {
+      "mean": 33.9,
+      "n": 7
+     },
+     "recall|cortex": {
+      "mean": 98.12,
+      "n": 33
+     },
+     "recall|hilus": {
+      "mean": 55.54,
+      "n": 27
+     },
+     "recall|lower blade": {
+      "mean": 77.86,
+      "n": 29
+     },
+     "recall|other": {
+      "mean": 95.5,
+      "n": 34
+     },
+     "recall|upper blade": {
+      "mean": 79.85,
+      "n": 34
+     },
+     "recall|white matter/alveus": {
+      "mean": 71.77,
+      "n": 33
+     }
+    }
+   }
+  }
+ },
+ "regions": [
+  "cortex",
+  "white matter/alveus",
+  "CA1",
+  "upper blade",
+  "hilus",
+  "lower blade",
+  "CA3/CA2",
+  "other"
+ ]
+}

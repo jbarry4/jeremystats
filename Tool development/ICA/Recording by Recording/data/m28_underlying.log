@@ -1,0 +1,129 @@
+m28 {np.str_('BT'): 44, np.str_('DS1'): 14, np.str_('DS2'): 143, np.str_('DS3'): 178, np.str_('IED'): 56, np.str_('base'): 371}
+split-half agreement (min cosine) for 1..12 patterns: [0.99 0.94 0.79 0.75 0.12 0.54 0.23 0.53 0.28 0.5  0.13 0.08]
+held-out DS / quiet energy per pattern: [17.22  4.08  1.91  4.69  3.56  3.02  2.24  5.52  3.88  2.33  3.43  3.87]
+DS patterns kept: 2 they hold 75% of a held-out DS, 41% of a quiet moment
+{
+ "lab": "m28",
+ "k": 2,
+ "cap_ds": 0.7460525999726969,
+ "cap_base": 0.40846774163509464,
+ "counts": {
+  "DS": 168,
+  "BT": 44,
+  "IED": 56,
+  "base": 371,
+  "DSbig": 42
+ },
+ "n_fit": 167,
+ "take_frac_median": {
+  "DS": 0.2710935919514502,
+  "BT": 0.25069672848865765,
+  "IED": 0.21702538064251975,
+  "base": 0.9457367909841837,
+  "DSbig": 0.1766208469271055
+ },
+ "n_above_DS_floor": {
+  "BT": 1,
+  "IED": 1
+ },
+ "floor95": 0.8164967815456121,
+ "underlying_size_ratio": {
+  "BT": 1.1895658868805343,
+  "IED": 1.3066207543484978,
+  "DSbig": 1.4315050944855476
+ },
+ "underlying_size_percentile": {
+  "BT": 68.45238095238095,
+  "IED": 82.73809523809524
+ },
+ "n_beyond_largest_DS": {
+  "BT": 0,
+  "IED": 0
+ },
+ "underlying_type": {
+  "DS": {
+   "r_DS1": -0.1242860172918606,
+   "r_DS2": 0.9716747180263856,
+   "n_DS2_like": 159,
+   "n": 168
+  },
+  "BT": {
+   "r_DS1": -0.12134573632551171,
+   "r_DS2": 0.9686268506893481,
+   "n_DS2_like": 44,
+   "n": 44
+  },
+  "IED": {
+   "r_DS1": -0.09722819735057205,
+   "r_DS2": 0.9742956008835311,
+   "n_DS2_like": 56,
+   "n": 56
+  }
+ },
+ "taken_vs_profiles": {
+  "DS": {
+   "DS1": 0.029098292844345727,
+   "DS2": 0.3359101530023664
+  },
+  "BT": {
+   "DS1": 0.14096545215111161,
+   "DS2": 0.8525433489501908
+  },
+  "IED": {
+   "DS1": 0.006110518156141701,
+   "DS2": 0.8908742682564006
+  }
+ },
+ "consistency_median": {
+  "DS": 0.07411367502212524,
+  "BT": 0.2954164894109623,
+  "IED": 0.27733561450729244
+ },
+ "n_consistent": {
+  "DS": 34,
+  "BT": 22,
+  "IED": 27
+ },
+ "fast_taken_median": {
+  "DS": 12.046850522527532,
+  "BT": 39.43881950954815,
+  "IED": 65.83903167781024,
+  "base": 1.0000192436913915,
+  "DSbig": 17.421435022543218
+ },
+ "fast_all_median": {
+  "DS": 12.051490273444202,
+  "BT": 39.44371563038847,
+  "IED": 65.85741217943809,
+  "base": 1.0,
+  "DSbig": 17.429423958115414
+ },
+ "fast_taken_frac_median": {
+  "DS": 0.9998155623040832,
+  "BT": 0.9997112693675614,
+  "IED": 0.9996865496200016,
+  "base": 0.9999370004242946,
+  "DSbig": 0.9997109706556424
+ },
+ "shift_median": {
+  "DS": 2.0,
+  "BT": 1.0,
+  "IED": 1.0,
+  "base": 5.0,
+  "DSbig": 2.0
+ },
+ "tests": {
+  "fast_taken_BT_vs_largest_DS": 7.790832356731484e-06,
+  "take_frac_BT_vs_DS": 0.059168238308833845,
+  "take_frac_BT_vs_largest_DS": 0.015378873723365834,
+  "consistency_BT_vs_DS": 5.700144593490271e-06,
+  "fast_taken_BT_vs_DS": 8.378571594641567e-15,
+  "fast_taken_frac_BT_vs_DS": 0.1393122526477522,
+  "fast_taken_IED_vs_largest_DS": 3.967049275517163e-12,
+  "take_frac_IED_vs_DS": 0.007109596471089833,
+  "take_frac_IED_vs_largest_DS": 0.06452257312065317,
+  "consistency_IED_vs_DS": 7.376086401889467e-07,
+  "fast_taken_IED_vs_DS": 7.683475282984843e-25,
+  "fast_taken_frac_IED_vs_DS": 0.0588535547140365
+ }
+}

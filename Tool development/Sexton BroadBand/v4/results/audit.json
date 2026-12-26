@@ -1,0 +1,1597 @@
+{
+ "code": {
+  "v3/sexton/__init__.py": "761fd87ac409861ecb83649311b6185420edf4c87e85b074ca3cb827100ba955",
+  "v3/sexton/cfg.py": "529149d930e61f5a454b83697bde97b3fea60bf02f7432594a9f13014441f654",
+  "v3/sexton/data.py": "da57063e12d5deaebe3501a9436f398897e8eea8f56e477554b0ef317afc57a5",
+  "v3/sexton/decode.py": "c0f1426bb9dfe52fd83d71749c87cb1834b44818ec1e3a79fe4ddec2da11adcc",
+  "v3/sexton/guards.py": "c244ca0a866a2bccd34c3acb05cd8f1cc42bab2e8d2e863bc0afd252f32cc515",
+  "v3/sexton/labels.py": "1b1e1eee81b08a5bd27d9d3147ee8e239084403054eb393e58953804bd7858f8",
+  "v4/ablate.py": "7fa7bac606139ce658796acaaadf9ca3cba73d755f344050bbf43229604f91f8",
+  "v4/align.py": "aca0400391eb5bc5021f8a6559e9db02d0852919c9832334fbc6e112cf73cc40",
+  "v4/audit.py": "d3fffc13f41f8914a3531bcbb40b0b844a05f71d852d002d3c52e95754523560",
+  "v4/augment.py": "7019bf16fc88ae633d24342086b828fdeaa2eddad83f94e4b02d0415ce784340",
+  "v4/case.py": "9ee255a36ac983d4e708c8945f3113fca5c529d457396030d8ab0957d4653522",
+  "v4/check_views.py": "4cd4df6be7e848f08fa1e86dc978c9bf515c1695c2c6d7ce1e03f0d3a7f26647",
+  "v4/choose.py": "a49fa49ab1d29149de400857432c4a88535c9055da2e04d7fb16a5688ad153cd",
+  "v4/cohort.py": "93cb03ccfc11e623369e274ef5f77f6b40977f55f0b5e02d438d8e94c84c7271",
+  "v4/collect.py": "9de288ef675364e2b589d3283f09a49ddff16665204ee8e3ec99d1a9a202cf43",
+  "v4/coverage.py": "642820019be77880b9c852b73e6f6bdae207a5c18d11b3f2e67fb5ee52afdfc6",
+  "v4/decision.py": "272ae6f39899e2df681776ccae422d87de58b25921373606790520ba306a6c7c",
+  "v4/engine.py": "c23b73c521814df567d1f03222fcbadc27741c6eaafbd038fa575c7867334754",
+  "v4/expand.py": "132ec293b8177e195b9c6493170943bfd2576b8b9bf0974968497fb334d6116a",
+  "v4/features.py": "cd73effa71d3c377b4dfcde9555025fa11250e34da9af5eb9b7aa33374ff7ad0",
+  "v4/inventory.py": "dde01378f8a3ba8996410888896b6fbd5d0d78baa7682d81eb5aaeae2406375d",
+  "v4/io4.py": "1009f0b397f74b3ef69b101fd7a547d15be87e1b1fbe09e82a506dffc1b64f01",
+  "v4/job.sh": "5e8fad1cb59812b706a201304f3bf280f1a1ced3f76eef684d6bd868b4b07fb9",
+  "v4/localize.py": "372658259b953490ba71e52179242ef38ff55f2c920fa85fdd3bb41dcfd10e66",
+  "v4/network.py": "64df9a2f633292e73e0ac4226c20187f49b2250ee78037d3e0671614e263f88b",
+  "v4/paired.py": "3d82725b7590690d15eb8ba923e0ebee20053065d9bf7fb22aeaa797bd67b9ad",
+  "v4/physiology.py": "1db88ef6b09ebfb222c38f673eed989ba133854046dcf66f228b5c295eb67239",
+  "v4/policy.py": "62c505b1699f3c5a8db0462807de6cc5b674b174d5e56f46c42e4c8309bd178c",
+  "v4/prepare.py": "4d5bee7c0f6ae16aaaeeaf21f36f47107d6679f7eb8c2c50dd2375ccdd0fb661",
+  "v4/reading.py": "ce01989d749162b8cb10a38654058302b26a19c459757fe05d72f4c211f578fd",
+  "v4/render.py": "437f2698cc98e2f6441dceeaf5c5f6b5483c5062d59a3e32612044f7711a10a5",
+  "v4/score.py": "3cff18670d773993b7b347122906ef76f970329e397aa0ef7804f93d3d0a4e95",
+  "v4/stage.py": "cfde12f9dc14b7857152428992a2ff4a81736907ff8cb220f3b6624f64499258",
+  "v4/studio.py": "e71f902a6c55f539283d14e7105202c8370771f11e638a825c84f0f59c586705",
+  "v4/test_core.py": "96fbd0f247cf53c751596ab88037b9560c9e11511ee680f8180f508f303a30e8",
+  "v4/test_studio.py": "623fee2179a30b2963f8520fac0d8a316920cb577cf7a4dfad2d4854a802ddb2",
+  "v4/train.py": "066375952028e487507d903fdbdea708b2d0db6381ecf50dec4ec00252b1357d",
+  "v4/wide.py": "d954998e2aa907a50ebd14527c78adca82a676ffe8c4eda5348eaf0d29e658b9"
+ },
+ "details": {
+  "IBL / angelakilab": {
+   "ca1": {
+    "median": 190,
+    "mice": 10,
+    "quartile": [
+     67.5,
+     287.5
+    ]
+   },
+   "fissure": {
+    "median": 30,
+    "mice": 10,
+    "quartile": [
+     30,
+     65
+    ]
+   },
+   "mice": 12,
+   "probes": 19,
+   "report": 9,
+   "tested": false,
+   "tune": 3
+  },
+  "IBL / churchlandlab": {
+   "ca1": {
+    "median": 60,
+    "mice": 8,
+    "quartile": [
+     43.75,
+     71.25
+    ]
+   },
+   "fissure": {
+    "median": 20,
+    "mice": 7,
+    "quartile": [
+     10,
+     35
+    ]
+   },
+   "mice": 10,
+   "probes": 25,
+   "report": 7,
+   "tested": false,
+   "tune": 3
+  },
+  "IBL / churchlandlab_ucla": {
+   "after": 0.7062060279975017,
+   "before": 0.6821709122271902,
+   "ca1": {
+    "median": 32.5,
+    "mice": 12,
+    "quartile": [
+     15,
+     47.5
+    ]
+   },
+   "change": 0.02403511577031144,
+   "ci": [
+    -0.04802456501356905,
+    0.11362876579343487
+   ],
+   "fissure": {
+    "median": -40,
+    "mice": 12,
+    "quartile": [
+     -55,
+     -12.5
+    ]
+   },
+   "mice": 21,
+   "probes": 34,
+   "report": 13,
+   "shift": -100,
+   "suggest": false,
+   "tested": true,
+   "tune": 8
+  },
+  "IBL / cortexlab": {
+   "after": 0.5797388985100851,
+   "before": 0.48213107266206684,
+   "ca1": {
+    "median": 50,
+    "mice": 13,
+    "quartile": [
+     20,
+     250
+    ]
+   },
+   "change": 0.09760782584801833,
+   "ci": [
+    0.05283843769479836,
+    0.14578327355376458
+   ],
+   "fissure": {
+    "median": -30,
+    "mice": 13,
+    "quartile": [
+     -50,
+     -10
+    ]
+   },
+   "mice": 18,
+   "probes": 31,
+   "report": 13,
+   "shift": -60,
+   "suggest": false,
+   "tested": true,
+   "tune": 5
+  },
+  "IBL / danlab": {
+   "ca1": {
+    "median": 115,
+    "mice": 8,
+    "quartile": [
+     57.5,
+     143.75
+    ]
+   },
+   "fissure": {
+    "median": 60,
+    "mice": 6,
+    "quartile": [
+     50,
+     70
+    ]
+   },
+   "mice": 9,
+   "probes": 31,
+   "report": 6,
+   "tested": false,
+   "tune": 3
+  },
+  "IBL / hausserlab": {
+   "ca1": {
+    "median": 160,
+    "mice": 3,
+    "quartile": [
+     77.51116943359375,
+     210
+    ]
+   },
+   "fissure": {
+    "median": -70,
+    "mice": 1,
+    "quartile": [
+     -70,
+     -70
+    ]
+   },
+   "mice": 10,
+   "probes": 32,
+   "report": 7,
+   "tested": false,
+   "tune": 3
+  },
+  "IBL / hoferlab": {
+   "ca1": {
+    "median": 60,
+    "mice": 5,
+    "quartile": [
+     46.8966064453125,
+     80
+    ]
+   },
+   "fissure": {
+    "median": 70,
+    "mice": 4,
+    "quartile": [
+     67.5,
+     75
+    ]
+   },
+   "mice": 6,
+   "probes": 15,
+   "report": 2,
+   "tested": false,
+   "tune": 4
+  },
+  "IBL / mainenlab": {
+   "after": 0.6357598123329956,
+   "before": 0.628991813767165,
+   "ca1": {
+    "median": 80,
+    "mice": 14,
+    "quartile": [
+     13.75,
+     183.75
+    ]
+   },
+   "change": 0.006767998565830592,
+   "ci": [
+    -0.07774419016418611,
+    0.08339603522808296
+   ],
+   "fissure": {
+    "median": 30,
+    "mice": 11,
+    "quartile": [
+     -55,
+     120
+    ]
+   },
+   "mice": 15,
+   "probes": 26,
+   "report": 6,
+   "shift": -80,
+   "suggest": false,
+   "tested": true,
+   "tune": 9
+  },
+  "IBL / mrsicflogellab": {
+   "ca1": {
+    "median": 112.5,
+    "mice": 4,
+    "quartile": [
+     87.5,
+     128.75
+    ]
+   },
+   "fissure": {
+    "median": 65,
+    "mice": 4,
+    "quartile": [
+     27.5,
+     90
+    ]
+   },
+   "mice": 6,
+   "probes": 13,
+   "report": 3,
+   "tested": false,
+   "tune": 3
+  },
+  "IBL / steinmetzlab": {
+   "ca1": {
+    "median": 85,
+    "mice": 5,
+    "quartile": [
+     75,
+     130
+    ]
+   },
+   "fissure": {
+    "median": 55,
+    "mice": 4,
+    "quartile": [
+     -2.5,
+     120
+    ]
+   },
+   "mice": 6,
+   "probes": 17,
+   "report": 4,
+   "tested": false,
+   "tune": 2
+  },
+  "IBL / wittenlab": {
+   "ca1": {
+    "median": -20,
+    "mice": 4,
+    "quartile": [
+     -72.5,
+     97.5
+    ]
+   },
+   "fissure": {
+    "median": -45,
+    "mice": 4,
+    "quartile": [
+     -65,
+     -17.5
+    ]
+   },
+   "mice": 6,
+   "probes": 15,
+   "report": 6,
+   "tested": false,
+   "tune": 0
+  },
+  "IBL / zadorlab": {
+   "ca1": {
+    "median": 5,
+    "mice": 4,
+    "quartile": [
+     -38.95832824707031,
+     52.5
+    ]
+   },
+   "fissure": {
+    "median": 0,
+    "mice": 4,
+    "quartile": [
+     -40,
+     55
+    ]
+   },
+   "mice": 6,
+   "probes": 32,
+   "report": 2,
+   "tested": false,
+   "tune": 4
+  },
+  "OpenScope / 000248": {
+   "after": 0.6168862809132486,
+   "before": 0.5615072327256325,
+   "ca1": {
+    "median": -50,
+    "mice": 11,
+    "quartile": [
+     -60,
+     105
+    ]
+   },
+   "change": 0.05537904818761595,
+   "ci": [
+    -0.005577577599438979,
+    0.11061661295856676
+   ],
+   "fissure": {
+    "median": -110,
+    "mice": 11,
+    "quartile": [
+     -180,
+     -50
+    ]
+   },
+   "mice": 11,
+   "probes": 65,
+   "report": 7,
+   "shift": 100,
+   "suggest": false,
+   "tested": true,
+   "tune": 4
+  },
+  "OpenScope / 000563": {
+   "after": 0.6666294026716711,
+   "before": 0.6064676561133887,
+   "ca1": {
+    "median": -50,
+    "mice": 14,
+    "quartile": [
+     -97.5,
+     27.5
+    ]
+   },
+   "change": 0.06016174655828245,
+   "ci": [
+    0.02441059342706465,
+    0.09534816648200166
+   ],
+   "fissure": {
+    "median": -80,
+    "mice": 13,
+    "quartile": [
+     -140,
+     -40
+    ]
+   },
+   "mice": 14,
+   "probes": 59,
+   "report": 10,
+   "shift": 60,
+   "suggest": false,
+   "tested": true,
+   "tune": 4
+  },
+  "OpenScope / 000690": {
+   "after": 0.6625985122027596,
+   "before": 0.6625985122027596,
+   "ca1": {
+    "median": 20,
+    "mice": 21,
+    "quartile": [
+     -60,
+     110
+    ]
+   },
+   "change": 0,
+   "ci": [
+    0,
+    0
+   ],
+   "fissure": {
+    "median": -20,
+    "mice": 15,
+    "quartile": [
+     -40,
+     10
+    ]
+   },
+   "mice": 22,
+   "probes": 58,
+   "report": 12,
+   "shift": 0,
+   "suggest": false,
+   "tested": true,
+   "tune": 10
+  },
+  "OpenScope / 001191": {
+   "after": 0.6276934304794304,
+   "before": 0.5976511536504143,
+   "ca1": {
+    "median": 0,
+    "mice": 11,
+    "quartile": [
+     -25,
+     90
+    ]
+   },
+   "change": 0.030042276829015946,
+   "ci": [
+    0.013723678543904948,
+    0.04636087511412694
+   ],
+   "fissure": {
+    "median": 60,
+    "mice": 11,
+    "quartile": [
+     -10,
+     75
+    ]
+   },
+   "mice": 11,
+   "probes": 64,
+   "report": 5,
+   "shift": 20,
+   "suggest": false,
+   "tested": true,
+   "tune": 6
+  },
+  "OpenScope / 001568": {
+   "ca1": {
+    "median": 70,
+    "mice": 6,
+    "quartile": [
+     0,
+     95
+    ]
+   },
+   "fissure": {
+    "median": -20,
+    "mice": 6,
+    "quartile": [
+     -110,
+     85
+    ]
+   },
+   "mice": 7,
+   "probes": 27,
+   "report": 5,
+   "tested": false,
+   "tune": 2
+  },
+  "OpenScope / 001637": {
+   "after": 0.6549080394627981,
+   "before": 0.6549080394627981,
+   "ca1": {
+    "median": 0,
+    "mice": 15,
+    "quartile": [
+     -30,
+     35
+    ]
+   },
+   "change": 0,
+   "ci": [
+    0,
+    0
+   ],
+   "fissure": {
+    "median": -70,
+    "mice": 14,
+    "quartile": [
+     -120,
+     -45
+    ]
+   },
+   "mice": 15,
+   "probes": 197,
+   "report": 11,
+   "shift": 0,
+   "suggest": false,
+   "tested": true,
+   "tune": 4
+  }
+ },
+ "families": {
+  "allen": {
+   "all": {
+    "contacts": 93997,
+    "mice": 219,
+    "predicted_cell_when_absent": 30,
+    "probes": 1557,
+    "regions": {
+     "cortex": {
+      "actual": 14716,
+      "called": 12864,
+      "detected": 1382,
+      "edge_um": 40,
+      "false_presence": 8,
+      "hit": 11735,
+      "precision": 0.912235696517413,
+      "present": 1532,
+      "recall": 0.797431367219353
+     },
+     "hip": {
+      "actual": 48616,
+      "called": 46540,
+      "detected": 1377,
+      "edge_um": 80,
+      "false_presence": 18,
+      "hit": 42262,
+      "precision": 0.9080790717662226,
+      "present": 1456,
+      "recall": 0.8693022873128188
+     },
+     "thalamus": {
+      "actual": 8666,
+      "called": 10155,
+      "detected": 647,
+      "edge_um": 80,
+      "false_presence": 124,
+      "hit": 6648,
+      "precision": 0.6546528803545052,
+      "present": 858,
+      "recall": 0.7671359335333487
+     },
+     "white": {
+      "actual": 12762,
+      "called": 9685,
+      "detected": 1453,
+      "edge_um": 60,
+      "false_presence": 2,
+      "hit": 5782,
+      "precision": 0.5970056788848735,
+      "present": 1550,
+      "recall": 0.45306378310609624
+     }
+    },
+    "within1": 0.6772690647202753
+   },
+   "both": {
+    "contacts": 46516,
+    "mice": 196,
+    "predicted_cell_when_absent": 0,
+    "probes": 714,
+    "regions": {
+     "cortex": {
+      "actual": 7595,
+      "called": 6898,
+      "detected": 708,
+      "edge_um": 40,
+      "false_presence": 0,
+      "hit": 6528,
+      "precision": 0.9463612641345317,
+      "present": 714,
+      "recall": 0.8595128373930218
+     },
+     "hip": {
+      "actual": 26336,
+      "called": 25917,
+      "detected": 707,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 24175,
+      "precision": 0.9327854304124705,
+      "present": 714,
+      "recall": 0.9179450182260024
+     },
+     "thalamus": {
+      "actual": 5748,
+      "called": 7100,
+      "detected": 470,
+      "edge_um": 80,
+      "false_presence": 52,
+      "hit": 4937,
+      "precision": 0.6953521126760563,
+      "present": 547,
+      "recall": 0.8589074460681977
+     },
+     "white": {
+      "actual": 4784,
+      "called": 3393,
+      "detected": 704,
+      "edge_um": 40,
+      "false_presence": 0,
+      "hit": 1932,
+      "precision": 0.5694076038903625,
+      "present": 714,
+      "recall": 0.40384615384615385
+     }
+    },
+    "within1": 0.7236732026213613
+   },
+   "gc_only": {
+    "contacts": 16559,
+    "mice": 135,
+    "predicted_cell_when_absent": 0,
+    "probes": 272,
+    "regions": {
+     "cortex": {
+      "actual": 2478,
+      "called": 2183,
+      "detected": 253,
+      "edge_um": 40,
+      "false_presence": 0,
+      "hit": 1996,
+      "precision": 0.9143380668804397,
+      "present": 272,
+      "recall": 0.8054882970137207
+     },
+     "hip": {
+      "actual": 9508,
+      "called": 8558,
+      "detected": 259,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 7995,
+      "precision": 0.934213601308717,
+      "present": 272,
+      "recall": 0.8408708456037022
+     },
+     "thalamus": {
+      "actual": 1524,
+      "called": 1463,
+      "detected": 86,
+      "edge_um": 80,
+      "false_presence": 40,
+      "hit": 758,
+      "precision": 0.5181134654818865,
+      "present": 162,
+      "recall": 0.4973753280839895
+     },
+     "white": {
+      "actual": 2161,
+      "called": 1866,
+      "detected": 256,
+      "edge_um": 40,
+      "false_presence": 0,
+      "hit": 1111,
+      "precision": 0.5953912111468381,
+      "present": 272,
+      "recall": 0.5141138361869505
+     }
+    },
+    "within1": 0.5796308910424405
+   },
+   "neither": {
+    "contacts": 16637,
+    "mice": 163,
+    "predicted_cell_when_absent": 30,
+    "probes": 352,
+    "regions": {
+     "cortex": {
+      "actual": 2276,
+      "called": 1932,
+      "detected": 224,
+      "edge_um": 80,
+      "false_presence": 7,
+      "hit": 1506,
+      "precision": 0.7795031055900621,
+      "present": 329,
+      "recall": 0.6616871704745168
+     },
+     "hip": {
+      "actual": 4627,
+      "called": 4347,
+      "detected": 205,
+      "edge_um": 80,
+      "false_presence": 18,
+      "hit": 3169,
+      "precision": 0.7290085116172073,
+      "present": 251,
+      "recall": 0.6848930192349254
+     },
+     "thalamus": {
+      "actual": 423,
+      "called": 270,
+      "detected": 17,
+      "edge_um": 40,
+      "false_presence": 9,
+      "hit": 129,
+      "precision": 0.4777777777777778,
+      "present": 59,
+      "recall": 0.3049645390070922
+     },
+     "white": {
+      "actual": 3730,
+      "called": 2816,
+      "detected": 284,
+      "edge_um": 80,
+      "false_presence": 2,
+      "hit": 1893,
+      "precision": 0.6722301136363636,
+      "present": 345,
+      "recall": 0.5075067024128687
+     }
+    },
+    "within1": 0.7106985121928829
+   },
+   "sp_only": {
+    "contacts": 14285,
+    "mice": 124,
+    "predicted_cell_when_absent": 0,
+    "probes": 219,
+    "regions": {
+     "cortex": {
+      "actual": 2367,
+      "called": 1851,
+      "detected": 197,
+      "edge_um": 80,
+      "false_presence": 1,
+      "hit": 1705,
+      "precision": 0.9211237169097785,
+      "present": 217,
+      "recall": 0.7203210815378116
+     },
+     "hip": {
+      "actual": 8145,
+      "called": 7718,
+      "detected": 206,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 6923,
+      "precision": 0.8969940399067116,
+      "present": 219,
+      "recall": 0.8499693063228975
+     },
+     "thalamus": {
+      "actual": 971,
+      "called": 1322,
+      "detected": 74,
+      "edge_um": 80,
+      "false_presence": 23,
+      "hit": 824,
+      "precision": 0.6232980332829047,
+      "present": 90,
+      "recall": 0.8486096807415036
+     },
+     "white": {
+      "actual": 2087,
+      "called": 1610,
+      "detected": 209,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 846,
+      "precision": 0.5254658385093167,
+      "present": 219,
+      "recall": 0.40536655486344036
+     }
+    },
+    "within1": 0.5935150157186204
+   }
+  },
+  "ibl": {
+   "all": {
+    "contacts": 29733,
+    "mice": 125,
+    "predicted_cell_when_absent": 10,
+    "probes": 290,
+    "regions": {
+     "cortex": {
+      "actual": 3342,
+      "called": 4925,
+      "detected": 215,
+      "edge_um": 120,
+      "false_presence": 52,
+      "hit": 2747,
+      "precision": 0.557766497461929,
+      "present": 220,
+      "recall": 0.8219628964691801
+     },
+     "hip": {
+      "actual": 14215,
+      "called": 13345,
+      "detected": 215,
+      "edge_um": 80,
+      "false_presence": 17,
+      "hit": 11132,
+      "precision": 0.8341701011614837,
+      "present": 242,
+      "recall": 0.7831164263102357
+     },
+     "thalamus": {
+      "actual": 2944,
+      "called": 2259,
+      "detected": 97,
+      "edge_um": 60,
+      "false_presence": 22,
+      "hit": 1692,
+      "precision": 0.749003984063745,
+      "present": 139,
+      "recall": 0.5747282608695652
+     },
+     "white": {
+      "actual": 3617,
+      "called": 3334,
+      "detected": 248,
+      "edge_um": 140,
+      "false_presence": 31,
+      "hit": 1359,
+      "precision": 0.4076184763047391,
+      "present": 255,
+      "recall": 0.3757257395631739
+     }
+    },
+    "within1": 0.5137624031111486
+   },
+   "both": {
+    "contacts": 11661,
+    "mice": 75,
+    "predicted_cell_when_absent": 0,
+    "probes": 103,
+    "regions": {
+     "cortex": {
+      "actual": 1571,
+      "called": 2161,
+      "detected": 99,
+      "edge_um": 100,
+      "false_presence": 4,
+      "hit": 1492,
+      "precision": 0.6904211013419713,
+      "present": 99,
+      "recall": 0.9497135582431572
+     },
+     "hip": {
+      "actual": 6745,
+      "called": 6563,
+      "detected": 103,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 5932,
+      "precision": 0.9038549443851897,
+      "present": 103,
+      "recall": 0.879466271312083
+     },
+     "thalamus": {
+      "actual": 1616,
+      "called": 1318,
+      "detected": 65,
+      "edge_um": 60,
+      "false_presence": 6,
+      "hit": 1133,
+      "precision": 0.8596358118361154,
+      "present": 78,
+      "recall": 0.7011138613861386
+     },
+     "white": {
+      "actual": 1145,
+      "called": 967,
+      "detected": 101,
+      "edge_um": 100,
+      "false_presence": 1,
+      "hit": 402,
+      "precision": 0.4157187176835574,
+      "present": 102,
+      "recall": 0.35109170305676857
+     }
+    },
+    "within1": 0.5620005565178677
+   },
+   "gc_only": {
+    "contacts": 4475,
+    "mice": 39,
+    "predicted_cell_when_absent": 0,
+    "probes": 41,
+    "regions": {
+     "cortex": {
+      "actual": 246,
+      "called": 647,
+      "detected": 22,
+      "edge_um": 160,
+      "false_presence": 14,
+      "hit": 206,
+      "precision": 0.31839258114374036,
+      "present": 22,
+      "recall": 0.8373983739837398
+     },
+     "hip": {
+      "actual": 2688,
+      "called": 2220,
+      "detected": 36,
+      "edge_um": 170,
+      "false_presence": 0,
+      "hit": 1876,
+      "precision": 0.8450450450450451,
+      "present": 41,
+      "recall": 0.6979166666666666
+     },
+     "thalamus": {
+      "actual": 552,
+      "called": 266,
+      "detected": 9,
+      "edge_um": 80,
+      "false_presence": 5,
+      "hit": 155,
+      "precision": 0.5827067669172933,
+      "present": 23,
+      "recall": 0.2807971014492754
+     },
+     "white": {
+      "actual": 448,
+      "called": 476,
+      "detected": 30,
+      "edge_um": 180,
+      "false_presence": 9,
+      "hit": 146,
+      "precision": 0.3067226890756303,
+      "present": 30,
+      "recall": 0.32589285714285715
+     }
+    },
+    "within1": 0.3470568639737451
+   },
+   "neither": {
+    "contacts": 9094,
+    "mice": 64,
+    "predicted_cell_when_absent": 10,
+    "probes": 108,
+    "regions": {
+     "cortex": {
+      "actual": 1109,
+      "called": 1428,
+      "detected": 66,
+      "edge_um": 160,
+      "false_presence": 25,
+      "hit": 728,
+      "precision": 0.5098039215686274,
+      "present": 70,
+      "recall": 0.6564472497745717
+     },
+     "hip": {
+      "actual": 2075,
+      "called": 2026,
+      "detected": 38,
+      "edge_um": 40,
+      "false_presence": 17,
+      "hit": 1093,
+      "precision": 0.5394866732477789,
+      "present": 60,
+      "recall": 0.5267469879518072
+     },
+     "thalamus": {
+      "actual": 313,
+      "called": 277,
+      "detected": 6,
+      "edge_um": 80,
+      "false_presence": 9,
+      "hit": 73,
+      "precision": 0.26353790613718414,
+      "present": 15,
+      "recall": 0.23322683706070288
+     },
+     "white": {
+      "actual": 1455,
+      "called": 1482,
+      "detected": 80,
+      "edge_um": 190,
+      "false_presence": 21,
+      "hit": 629,
+      "precision": 0.4244264507422402,
+      "present": 85,
+      "recall": 0.4323024054982818
+     }
+    },
+    "within1": 0.5307421550520454
+   },
+   "sp_only": {
+    "contacts": 4503,
+    "mice": 34,
+    "predicted_cell_when_absent": 0,
+    "probes": 38,
+    "regions": {
+     "cortex": {
+      "actual": 416,
+      "called": 689,
+      "detected": 28,
+      "edge_um": 140,
+      "false_presence": 9,
+      "hit": 321,
+      "precision": 0.46589259796806964,
+      "present": 29,
+      "recall": 0.7716346153846154
+     },
+     "hip": {
+      "actual": 2707,
+      "called": 2536,
+      "detected": 38,
+      "edge_um": 90,
+      "false_presence": 0,
+      "hit": 2231,
+      "precision": 0.8797318611987381,
+      "present": 38,
+      "recall": 0.82415958625785
+     },
+     "thalamus": {
+      "actual": 463,
+      "called": 398,
+      "detected": 17,
+      "edge_um": 40,
+      "false_presence": 2,
+      "hit": 331,
+      "precision": 0.8316582914572864,
+      "present": 23,
+      "recall": 0.714902807775378
+     },
+     "white": {
+      "actual": 569,
+      "called": 409,
+      "detected": 37,
+      "edge_um": 160,
+      "false_presence": 0,
+      "hit": 182,
+      "precision": 0.4449877750611247,
+      "present": 38,
+      "recall": 0.31985940246045697
+     }
+    },
+    "within1": 0.5146198792723237
+   }
+  }
+ },
+ "report": "8dc262a1250fb5b648246788cde50c6c66693072fabd6e36ea0630b66fb90a23",
+ "sources": {
+  "aeryjones2021_000165": {
+   "ca1": {
+    "median": 50,
+    "mice": 8,
+    "quartile": [
+     0,
+     128.125
+    ]
+   },
+   "fissure": {
+    "median": -25,
+    "mice": 7,
+    "quartile": [
+     -75,
+     -25
+    ]
+   },
+   "mice": 59,
+   "probes": 946,
+   "report": 0,
+   "tested": false,
+   "tune": 0
+  },
+  "allen_vbn": {
+   "after": 0.7235867339511856,
+   "before": 0.7254113195796345,
+   "ca1": {
+    "median": -30,
+    "mice": 71,
+    "quartile": [
+     -40,
+     15
+    ]
+   },
+   "change": -0.0018245856284489798,
+   "ci": [
+    -0.01207740748017147,
+    0.010181790725501643
+   ],
+   "extent": {
+    "contacts": 37850,
+    "mice": 71,
+    "predicted_cell_when_absent": 7,
+    "probes": 747,
+    "regions": {
+     "cortex": {
+      "actual": 5708,
+      "called": 5291,
+      "detected": 647,
+      "edge_um": 40,
+      "false_presence": 3,
+      "hit": 4842,
+      "precision": 0.9151389151389151,
+      "present": 730,
+      "recall": 0.8482831114225649
+     },
+     "hip": {
+      "actual": 18538,
+      "called": 17883,
+      "detected": 641,
+      "edge_um": 40,
+      "false_presence": 11,
+      "hit": 16446,
+      "precision": 0.9196443549739977,
+      "present": 680,
+      "recall": 0.8871507174452476
+     },
+     "thalamus": {
+      "actual": 3644,
+      "called": 4080,
+      "detected": 302,
+      "edge_um": 80,
+      "false_presence": 43,
+      "hit": 2968,
+      "precision": 0.7274509803921568,
+      "present": 393,
+      "recall": 0.814489571899012
+     },
+     "white": {
+      "actual": 5073,
+      "called": 3795,
+      "detected": 701,
+      "edge_um": 40,
+      "false_presence": 0,
+      "hit": 2588,
+      "precision": 0.6819499341238472,
+      "present": 746,
+      "recall": 0.5101517839542677
+     }
+    },
+    "within1": 0.7479075798494559
+   },
+   "fissure": {
+    "median": -20,
+    "mice": 70,
+    "quartile": [
+     -60,
+     -10
+    ]
+   },
+   "mice": 71,
+   "probes": 747,
+   "report": 49,
+   "shift": 20,
+   "suggest": false,
+   "tested": true,
+   "tune": 22
+  },
+  "allen_vc_raw": {
+   "after": 0.5847120423929906,
+   "before": 0.5081058322601604,
+   "ca1": {
+    "median": -96.66667175292969,
+    "mice": 46,
+    "quartile": [
+     -134.58333587646484,
+     27.5
+    ]
+   },
+   "change": 0.07660621013283019,
+   "ci": [
+    0.04166007261292943,
+    0.1083309736696128
+   ],
+   "extent": {
+    "contacts": 25425,
+    "mice": 46,
+    "predicted_cell_when_absent": 10,
+    "probes": 246,
+    "regions": {
+     "cortex": {
+      "actual": 3588,
+      "called": 2613,
+      "detected": 216,
+      "edge_um": 80,
+      "false_presence": 2,
+      "hit": 2489,
+      "precision": 0.9525449674703406,
+      "present": 242,
+      "recall": 0.6937012263099219
+     },
+     "hip": {
+      "actual": 14501,
+      "called": 13600,
+      "detected": 236,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 12523,
+      "precision": 0.9208088235294117,
+      "present": 245,
+      "recall": 0.8635956140955796
+     },
+     "thalamus": {
+      "actual": 2077,
+      "called": 2634,
+      "detected": 84,
+      "edge_um": 160,
+      "false_presence": 29,
+      "hit": 1358,
+      "precision": 0.5155656795747912,
+      "present": 132,
+      "recall": 0.6538276360134809
+     },
+     "white": {
+      "actual": 3472,
+      "called": 2817,
+      "detected": 239,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 1553,
+      "precision": 0.5512957046503373,
+      "present": 246,
+      "recall": 0.4472926267281106
+     }
+    },
+    "within1": 0.5219055870730815
+   },
+   "fissure": {
+    "median": -147.5,
+    "mice": 44,
+    "quartile": [
+     -210,
+     -96.25
+    ]
+   },
+   "mice": 46,
+   "probes": 246,
+   "report": 31,
+   "shift": 120,
+   "suggest": true,
+   "tested": true,
+   "tune": 15
+  },
+  "buzsaki_dandi": {
+   "mice": 31,
+   "probes": 1252,
+   "tested": false,
+   "weak": true
+  },
+  "cp_002096": {
+   "mice": 11,
+   "probes": 211,
+   "tested": false,
+   "weak": true
+  },
+  "ibl": {
+   "after": 0.5407886474406985,
+   "before": 0.48766456145698367,
+   "ca1": {
+    "median": 67.5,
+    "mice": 90,
+    "quartile": [
+     20,
+     158.75
+    ]
+   },
+   "change": 0.05312408598371487,
+   "ci": [
+    0.02537578190000271,
+    0.08152466784667828
+   ],
+   "extent": {
+    "contacts": 29733,
+    "mice": 125,
+    "predicted_cell_when_absent": 10,
+    "probes": 290,
+    "regions": {
+     "cortex": {
+      "actual": 3342,
+      "called": 4925,
+      "detected": 215,
+      "edge_um": 120,
+      "false_presence": 52,
+      "hit": 2747,
+      "precision": 0.557766497461929,
+      "present": 220,
+      "recall": 0.8219628964691801
+     },
+     "hip": {
+      "actual": 14215,
+      "called": 13345,
+      "detected": 215,
+      "edge_um": 80,
+      "false_presence": 17,
+      "hit": 11132,
+      "precision": 0.8341701011614837,
+      "present": 242,
+      "recall": 0.7831164263102357
+     },
+     "thalamus": {
+      "actual": 2944,
+      "called": 2259,
+      "detected": 97,
+      "edge_um": 60,
+      "false_presence": 22,
+      "hit": 1692,
+      "precision": 0.749003984063745,
+      "present": 139,
+      "recall": 0.5747282608695652
+     },
+     "white": {
+      "actual": 3617,
+      "called": 3334,
+      "detected": 248,
+      "edge_um": 140,
+      "false_presence": 31,
+      "hit": 1359,
+      "precision": 0.4076184763047391,
+      "present": 255,
+      "recall": 0.3757257395631739
+     }
+    },
+    "within1": 0.5137624031111486
+   },
+   "fissure": {
+    "median": 15,
+    "mice": 80,
+    "quartile": [
+     -32.5,
+     70
+    ]
+   },
+   "mice": 125,
+   "probes": 290,
+   "report": 78,
+   "shift": -100,
+   "suggest": true,
+   "tested": true,
+   "tune": 47
+  },
+  "ibl_agg": {
+   "ca1": null,
+   "fissure": {
+    "median": 50,
+    "mice": 5,
+    "quartile": [
+     -10,
+     90
+    ]
+   },
+   "mice": 6,
+   "probes": 7,
+   "report": 0,
+   "tested": false,
+   "tune": 0
+  },
+  "openscope_dandi": {
+   "after": 0.6442143250215939,
+   "before": 0.6264908513200691,
+   "ca1": {
+    "median": -5,
+    "mice": 78,
+    "quartile": [
+     -60,
+     70
+    ]
+   },
+   "change": 0.017723473701524776,
+   "ci": [
+    0.008490560724807672,
+    0.027098231947406803
+   ],
+   "extent": {
+    "contacts": 25463,
+    "mice": 80,
+    "predicted_cell_when_absent": 12,
+    "probes": 470,
+    "regions": {
+     "cortex": {
+      "actual": 4559,
+      "called": 4228,
+      "detected": 440,
+      "edge_um": 80,
+      "false_presence": 3,
+      "hit": 3755,
+      "precision": 0.8881267738883633,
+      "present": 467,
+      "recall": 0.8236455363018206
+     },
+     "hip": {
+      "actual": 12875,
+      "called": 12266,
+      "detected": 411,
+      "edge_um": 80,
+      "false_presence": 6,
+      "hit": 10924,
+      "precision": 0.8905918799934779,
+      "present": 439,
+      "recall": 0.8484660194174757
+     },
+     "thalamus": {
+      "actual": 2207,
+      "called": 2743,
+      "detected": 201,
+      "edge_um": 80,
+      "false_presence": 51,
+      "hit": 1742,
+      "precision": 0.6350710900473934,
+      "present": 257,
+      "recall": 0.7893067512460353
+     },
+     "white": {
+      "actual": 3530,
+      "called": 2620,
+      "detected": 429,
+      "edge_um": 80,
+      "false_presence": 2,
+      "hit": 1419,
+      "precision": 0.5416030534351145,
+      "present": 465,
+      "recall": 0.4019830028328612
+     }
+    },
+    "within1": 0.6530041206468575
+   },
+   "fissure": {
+    "median": -40,
+    "mice": 70,
+    "quartile": [
+     -120,
+     17.5
+    ]
+   },
+   "mice": 80,
+   "probes": 470,
+   "report": 50,
+   "shift": 20,
+   "suggest": true,
+   "tested": true,
+   "tune": 30
+  },
+  "shield_001051": {
+   "after": 0.645470428913872,
+   "before": 0.6355874198428692,
+   "ca1": {
+    "median": 40,
+    "mice": 22,
+    "quartile": [
+     20,
+     107.5
+    ]
+   },
+   "change": 0.009883009071002745,
+   "ci": [
+    -0.00364195616236132,
+    0.022900991292570696
+   ],
+   "extent": {
+    "contacts": 5259,
+    "mice": 22,
+    "predicted_cell_when_absent": 1,
+    "probes": 94,
+    "regions": {
+     "cortex": {
+      "actual": 861,
+      "called": 732,
+      "detected": 79,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 649,
+      "precision": 0.8866120218579235,
+      "present": 93,
+      "recall": 0.7537746806039489
+     },
+     "hip": {
+      "actual": 2702,
+      "called": 2791,
+      "detected": 89,
+      "edge_um": 80,
+      "false_presence": 1,
+      "hit": 2369,
+      "precision": 0.8487997133643855,
+      "present": 92,
+      "recall": 0.8767579570688379
+     },
+     "thalamus": {
+      "actual": 738,
+      "called": 698,
+      "detected": 60,
+      "edge_um": 40,
+      "false_presence": 1,
+      "hit": 580,
+      "precision": 0.830945558739255,
+      "present": 76,
+      "recall": 0.7859078590785907
+     },
+     "white": {
+      "actual": 687,
+      "called": 453,
+      "detected": 84,
+      "edge_um": 80,
+      "false_presence": 0,
+      "hit": 222,
+      "precision": 0.4900662251655629,
+      "present": 93,
+      "recall": 0.3231441048034934
+     }
+    },
+    "within1": 0.6438325584885507
+   },
+   "fissure": {
+    "median": -40,
+    "mice": 19,
+    "quartile": [
+     -60,
+     15
+    ]
+   },
+   "mice": 22,
+   "probes": 94,
+   "report": 14,
+   "shift": -40,
+   "suggest": false,
+   "tested": true,
+   "tune": 8
+  },
+  "shuman_000638": {
+   "ca1": {
+    "median": -5.375,
+    "mice": 10,
+    "quartile": [
+     -21.5,
+     8.0625
+    ]
+   },
+   "fissure": {
+    "median": 5.375,
+    "mice": 10,
+    "quartile": [
+     -10.75,
+     10.75
+    ]
+   },
+   "mice": 10,
+   "probes": 10,
+   "report": 0,
+   "tested": false,
+   "tune": 0
+  },
+  "singer_001371": {
+   "mice": 7,
+   "probes": 131,
+   "tested": false,
+   "weak": true
+  },
+  "steinmetz": {
+   "ca1": {
+    "median": 80,
+    "mice": 9,
+    "quartile": [
+     -70,
+     290
+    ]
+   },
+   "fissure": {
+    "median": -235,
+    "mice": 9,
+    "quartile": [
+     -270,
+     -110
+    ]
+   },
+   "mice": 9,
+   "probes": 43,
+   "report": 0,
+   "tested": false,
+   "tune": 0
+  }
+ }
+}

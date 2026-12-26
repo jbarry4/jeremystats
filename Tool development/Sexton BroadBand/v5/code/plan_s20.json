@@ -1,0 +1,4 @@
+[
+ {"name": "pvfp", "splits": ["f0", "f1", "ibl", "allen"], "mix": 1.0, "frame": "physio", "omit": ["steinmetz"],
+  "vcfix": true, "parity": true}
+]

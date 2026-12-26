@@ -1,0 +1,511 @@
+{
+ "set": "thcsd",
+ "columns": 123,
+ "settings": {
+  "loso_shuman": {
+   "pooled": {
+    "probes": 10,
+    "tol1": 0.5157971638198687,
+    "cell_tol1": 0.6393373705757606
+   },
+   "train_rows": 26647,
+   "units": [
+    {
+     "unit": "TS111-1_shank3",
+     "source": "shuman_000638",
+     "n": 53,
+     "tol1": 0.5471698113207547,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "TS114-0_shank4",
+     "source": "shuman_000638",
+     "n": 56,
+     "tol1": 0.7321428571428571,
+     "cell_tol1": 0.7894736842105263
+    },
+    {
+     "unit": "TS115-2_shank3",
+     "source": "shuman_000638",
+     "n": 62,
+     "tol1": 0.532258064516129,
+     "cell_tol1": 0.7647058823529411
+    },
+    {
+     "unit": "TS116-2_shank3",
+     "source": "shuman_000638",
+     "n": 56,
+     "tol1": 0.5178571428571429,
+     "cell_tol1": 0.5833333333333334
+    },
+    {
+     "unit": "TS118-0_shank3",
+     "source": "shuman_000638",
+     "n": 51,
+     "tol1": 0.5490196078431373,
+     "cell_tol1": 0.38461538461538464
+    },
+    {
+     "unit": "TS86-1_shank3",
+     "source": "shuman_000638",
+     "n": 57,
+     "tol1": 0.5087719298245614,
+     "cell_tol1": 0.75
+    },
+    {
+     "unit": "TS88-3_shank3",
+     "source": "shuman_000638",
+     "n": 62,
+     "tol1": 0.45161290322580644,
+     "cell_tol1": 0.6428571428571429
+    },
+    {
+     "unit": "TS89-1_shank4",
+     "source": "shuman_000638",
+     "n": 62,
+     "tol1": 0.41935483870967744,
+     "cell_tol1": 0.5333333333333333
+    },
+    {
+     "unit": "TS90-0_shank4",
+     "source": "shuman_000638",
+     "n": 58,
+     "tol1": 0.43103448275862066,
+     "cell_tol1": 0.6153846153846154
+    },
+    {
+     "unit": "TS91-1_shank3",
+     "source": "shuman_000638",
+     "n": 64,
+     "tol1": 0.46875,
+     "cell_tol1": 0.6153846153846154
+    }
+   ]
+  },
+  "loso_aery": {
+   "pooled": {
+    "probes": 24,
+    "tol1": 0.8353914650537635,
+    "cell_tol1": 0.6985119047619047
+   },
+   "train_rows": 21419,
+   "units": [
+    {
+     "unit": "Aphid01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.90625,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Aphid03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.84375,
+     "cell_tol1": 0.8571428571428571
+    },
+    {
+     "unit": "Aphid05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.875,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Cricket01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.84375,
+     "cell_tol1": 0.6
+    },
+    {
+     "unit": "Cricket03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.84375,
+     "cell_tol1": 0.6
+    },
+    {
+     "unit": "Cricket05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.9375,
+     "cell_tol1": 0.6
+    },
+    {
+     "unit": "Fruitfly01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Fruitfly03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.9375,
+     "cell_tol1": 0.5
+    },
+    {
+     "unit": "Fruitfly05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.84375,
+     "cell_tol1": 0.5
+    },
+    {
+     "unit": "Grasshopper01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.6129032258064516,
+     "cell_tol1": 0.42857142857142855
+    },
+    {
+     "unit": "Grasshopper03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.8064516129032258,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Grasshopper05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.8064516129032258,
+     "cell_tol1": 0.8571428571428571
+    },
+    {
+     "unit": "Honeybee01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.90625,
+     "cell_tol1": 0.75
+    },
+    {
+     "unit": "Honeybee03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.8125,
+     "cell_tol1": 0.5
+    },
+    {
+     "unit": "Honeybee05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Ladybug01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Ladybug03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.9375,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Ladybug05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Mantis01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.7419354838709677,
+     "cell_tol1": 0.5714285714285714
+    },
+    {
+     "unit": "Mantis03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.7741935483870968,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Mantis05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.7741935483870968,
+     "cell_tol1": 0.5714285714285714
+    },
+    {
+     "unit": "Rolypoly01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.7096774193548387,
+     "cell_tol1": 0.42857142857142855
+    },
+    {
+     "unit": "Rolypoly03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.6774193548387096,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Rolypoly05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.6774193548387096,
+     "cell_tol1": 0.42857142857142855
+    }
+   ]
+  },
+  "folds": {
+   "pooled": {
+    "probes": 34,
+    "tol1": 0.900473450201764,
+    "cell_tol1": 0.8623157407759485
+   },
+   "units": [
+    {
+     "unit": "Aphid01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Aphid03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Aphid05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.90625,
+     "cell_tol1": 0.8571428571428571
+    },
+    {
+     "unit": "Rolypoly01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.8709677419354839,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Rolypoly03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.8709677419354839,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Rolypoly05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.8064516129032258,
+     "cell_tol1": 0.5714285714285714
+    },
+    {
+     "unit": "TS111-1_shank3",
+     "source": "shuman_000638",
+     "n": 53,
+     "tol1": 0.7924528301886793,
+     "cell_tol1": 0.9285714285714286
+    },
+    {
+     "unit": "TS86-1_shank3",
+     "source": "shuman_000638",
+     "n": 57,
+     "tol1": 0.8245614035087719,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "TS89-1_shank4",
+     "source": "shuman_000638",
+     "n": 62,
+     "tol1": 0.8548387096774194,
+     "cell_tol1": 0.8666666666666667
+    },
+    {
+     "unit": "TS91-1_shank3",
+     "source": "shuman_000638",
+     "n": 64,
+     "tol1": 0.8125,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Cricket01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.90625,
+     "cell_tol1": 0.8
+    },
+    {
+     "unit": "Cricket03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Cricket05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Grasshopper01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.9032258064516129,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Grasshopper03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.9032258064516129,
+     "cell_tol1": 0.8571428571428571
+    },
+    {
+     "unit": "Grasshopper05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.9032258064516129,
+     "cell_tol1": 0.8571428571428571
+    },
+    {
+     "unit": "TS114-0_shank4",
+     "source": "shuman_000638",
+     "n": 56,
+     "tol1": 0.9642857142857143,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "TS116-2_shank3",
+     "source": "shuman_000638",
+     "n": 56,
+     "tol1": 0.9821428571428571,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "TS88-3_shank3",
+     "source": "shuman_000638",
+     "n": 62,
+     "tol1": 0.9354838709677419,
+     "cell_tol1": 0.8571428571428571
+    },
+    {
+     "unit": "Honeybee01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.9375,
+     "cell_tol1": 0.75
+    },
+    {
+     "unit": "Honeybee03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.9375,
+     "cell_tol1": 0.75
+    },
+    {
+     "unit": "Honeybee05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.90625,
+     "cell_tol1": 0.75
+    },
+    {
+     "unit": "Ladybug01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Ladybug03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Ladybug05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.96875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "TS115-2_shank3",
+     "source": "shuman_000638",
+     "n": 62,
+     "tol1": 0.9354838709677419,
+     "cell_tol1": 0.7647058823529411
+    },
+    {
+     "unit": "TS90-0_shank4",
+     "source": "shuman_000638",
+     "n": 58,
+     "tol1": 0.9310344827586207,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Fruitfly01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.9375,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Fruitfly03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.90625,
+     "cell_tol1": 0.5
+    },
+    {
+     "unit": "Fruitfly05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 32,
+     "tol1": 0.875,
+     "cell_tol1": 1.0
+    },
+    {
+     "unit": "Mantis01_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.6774193548387096,
+     "cell_tol1": 0.5714285714285714
+    },
+    {
+     "unit": "Mantis03_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.8387096774193549,
+     "cell_tol1": 0.7142857142857143
+    },
+    {
+     "unit": "Mantis05_HomeCage_shank1",
+     "source": "aeryjones2021_000165",
+     "n": 31,
+     "tol1": 0.7741935483870968,
+     "cell_tol1": 0.5714285714285714
+    },
+    {
+     "unit": "TS118-0_shank3",
+     "source": "shuman_000638",
+     "n": 51,
+     "tol1": 0.9411764705882353,
+     "cell_tol1": 0.9230769230769231
+    }
+   ]
+  }
+ }
+}

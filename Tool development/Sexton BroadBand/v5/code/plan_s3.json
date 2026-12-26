@@ -1,0 +1,10 @@
+[
+ {"name": "pl7", "splits": ["f0", "f1", "ibl", "allen"], "pseudo": "base@0,1,2", "ptau": 0.7},
+ {"name": "pl9", "splits": ["f0", "f1", "ibl", "allen"], "pseudo": "base@0,1,2", "ptau": 0.9},
+ {"name": "few2d0", "splits": ["ibl", "allen"], "fewshot": 2, "draw": 0},
+ {"name": "few2d1", "splits": ["ibl", "allen"], "fewshot": 2, "draw": 1},
+ {"name": "few2d2", "splits": ["ibl", "allen"], "fewshot": 2, "draw": 2},
+ {"name": "few8d0", "splits": ["ibl", "allen"], "fewshot": 8, "draw": 0},
+ {"name": "few8d1", "splits": ["ibl", "allen"], "fewshot": 8, "draw": 1},
+ {"name": "few8d2", "splits": ["ibl", "allen"], "fewshot": 8, "draw": 2}
+]

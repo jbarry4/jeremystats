@@ -1,0 +1,10 @@
+{
+ "m26": "m26: 19 DS1s and 203 DS2s; the 51 removed DSs are shaped unlike the other controls' (separation 0.82 to 0.87)",
+ "m61": "m61: clean from the start; all 16 DS1s kept, 3 DS2s removed (separation 0.91 to 0.92)",
+ "m60": "m60: ICA rescues it (0.54 to 0.84) and the cells confirm 16 DS1s (0.87)",
+ "m21": "m21: its one DS1 looks like no other control's DS1, so m21 ends with DS2s only",
+ "m59": "m59: ICA picks the wrong generator (0.28); the cells pick the right one, 5 DS1s (0.93)",
+ "m22": "m22: one DS1 (event 215) and 211 DS2s; no clean split exists without discarding most of it",
+ "m2": "m2: its 2 DS1-like DSs look like no other control's DS1s, so m2 ends with DS2s only",
+ "m6": "m6: noisy, but it splits: 6 DS1s whose sinks sit 75 \u00b5m (upper) and 36 \u00b5m (lower) further out than its DS2s (separation index 0.07)"
+}

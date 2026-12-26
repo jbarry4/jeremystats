@@ -1,0 +1,74 @@
+{
+ "drift": {
+  "probe drift (spike registration)": 2.5,
+  "units' depth (median unit)": 1.5,
+  "granule-layer source": 22.2,
+  "DS2 sink, upper blade": 24.8,
+  "DS2 sink, lower blade": 32.8,
+  "DS1 vs DS2 sink, upper blade": 85.0,
+  "DS1 vs DS2 sink, lower blade": 69.0
+ },
+ "ica": {
+  "k": 4,
+  "map_check": 1.0,
+  "e_mixed": 71
+ },
+ "cands": [
+  {
+   "k": 1,
+   "um": [
+    259.0,
+    167.0
+   ],
+   "llr": 33.6,
+   "ica": false,
+   "n1": 5
+  },
+  {
+   "k": 4,
+   "um": [
+    157.0,
+    115.0
+   ],
+   "llr": 21.1,
+   "ica": true,
+   "n1": 15
+  }
+ ],
+ "m59_vs": {
+  "ICA alone": {
+   "n1": 18,
+   "z1": 0.20286488014765688,
+   "p": 0.4780586201087404,
+   "cos1": -0.030771081294069556,
+   "sink": [
+    164.0,
+    109.0
+   ]
+  },
+  "ICA + the cells (final)": {
+   "n1": 5,
+   "z1": -2.518949483479588,
+   "p": 2.3648512117301553e-06,
+   "cos1": 0.5074961726045689,
+   "sink": [
+    253.0,
+    156.0
+   ]
+  }
+ },
+ "ref_ds1_sinks": {
+  "m26": [
+   210.0,
+   197.0
+  ],
+  "m61": [
+   244.0,
+   197.0
+  ],
+  "m60": [
+   233.0,
+   203.0
+  ]
+ }
+}

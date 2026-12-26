@@ -1,0 +1,111 @@
+{
+ "sources": {
+  "ibl": {
+   "shanks": 1038,
+   "bins": 100686,
+   "labelled_bins": 99891,
+   "with_ap": 1038,
+   "with_track": 1038,
+   "no_track": 0,
+   "mice": 162
+  },
+  "allen_vc": {
+   "shanks": 277,
+   "bins": 25159,
+   "labelled_bins": 24948,
+   "with_ap": 276,
+   "with_track": 277,
+   "no_track": 0,
+   "mice": 51
+  },
+  "allen_vbn": {
+   "shanks": 869,
+   "bins": 76624,
+   "labelled_bins": 75532,
+   "with_ap": 0,
+   "with_track": 828,
+   "no_track": 41,
+   "mice": 81
+  },
+  "openscope": {
+   "shanks": 716,
+   "bins": 66764,
+   "labelled_bins": 62213,
+   "with_ap": 0,
+   "with_track": 716,
+   "no_track": 0,
+   "mice": 87
+  },
+  "shield": {
+   "shanks": 458,
+   "bins": 41467,
+   "labelled_bins": 38027,
+   "with_ap": 0,
+   "with_track": 447,
+   "no_track": 11,
+   "mice": 23
+  },
+  "steinmetz": {
+   "shanks": 91,
+   "bins": 8827,
+   "labelled_bins": 6960,
+   "with_ap": 0,
+   "with_track": 91,
+   "no_track": 0,
+   "mice": 10
+  },
+  "pfcmap": {
+   "shanks": 74,
+   "bins": 6263,
+   "labelled_bins": 6254,
+   "with_ap": 0,
+   "with_track": 0,
+   "no_track": 74,
+   "mice": 43
+  }
+ },
+ "shanks": 3523,
+ "mice": 457,
+ "beryl_regions_seen": 290,
+ "beryl_regions_with_5_mice": 228,
+ "beryl_classes": 308,
+ "theta_deg_quantiles": {
+  "5": 5.428,
+  "25": 11.96,
+  "50": 18.81,
+  "75": 29.95,
+  "95": 40.684
+ },
+ "theta_by_source": {
+  "allen_vbn": {
+   "5": 4.364,
+   "50": 23.655,
+   "95": 41.2885
+  },
+  "allen_vc": {
+   "5": 4.798,
+   "50": 29.43,
+   "95": 48.242
+  },
+  "ibl": {
+   "5": 5.7965,
+   "50": 13.370000000000001,
+   "95": 23.853499999999997
+  },
+  "openscope": {
+   "5": 6.4575,
+   "50": 22.025,
+   "95": 35.735
+  },
+  "shield": {
+   "5": 6.655,
+   "50": 28.54,
+   "95": 44.257999999999996
+  },
+  "steinmetz": {
+   "5": 8.09,
+   "50": 17.51,
+   "95": 30.0
+  }
+ }
+}

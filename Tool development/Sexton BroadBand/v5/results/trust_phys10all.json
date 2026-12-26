@@ -1,0 +1,2771 @@
+{
+ "made_by": "trust5.py",
+ "bench": "phys10all",
+ "frame": "physio",
+ "physio_offsets": {
+  "allen_vbn": -50.0,
+  "allen_vc_raw": -150.0,
+  "openscope_dandi": -40.0
+ },
+ "splits": {
+  "ibl": {
+   "all": {
+    "ibl": {
+     "every": {
+      "probes": 103,
+      "mice": 75,
+      "within1": 69.09,
+      "within40": 75.04
+     },
+     "trusted": {
+      "probes": 50,
+      "mice": 43,
+      "within1": 76.23,
+      "within40": 82.59
+     },
+     "agree": {
+      "probes": 37,
+      "mice": 33,
+      "within1": 79.41,
+      "within40": 85.71
+     },
+     "partial": {
+      "probes": 13,
+      "mice": 12,
+      "within1": 67.18,
+      "within40": 73.71
+     },
+     "gross": {
+      "probes": 53,
+      "mice": 40,
+      "within1": 62.35,
+      "within40": 67.92
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 103,
+      "mice": 75,
+      "within1": 69.09,
+      "within40": 75.04
+     },
+     "trusted": {
+      "probes": 50,
+      "mice": 43,
+      "within1": 76.23,
+      "within40": 82.59
+     },
+     "agree": {
+      "probes": 37,
+      "mice": 33,
+      "within1": 79.41,
+      "within40": 85.71
+     },
+     "partial": {
+      "probes": 13,
+      "mice": 12,
+      "within1": 67.18,
+      "within40": 73.71
+     },
+     "gross": {
+      "probes": 53,
+      "mice": 40,
+      "within1": 62.35,
+      "within40": 67.92
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "ibl": {
+     "every": {
+      "probes": 34,
+      "mice": 24,
+      "within1": 70.74,
+      "within40": 77.02
+     },
+     "trusted": {
+      "probes": 20,
+      "mice": 16,
+      "within1": 75.49,
+      "within40": 81.83
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 14,
+      "within1": 78.02,
+      "within40": 84.69
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 65.36,
+      "within40": 70.39
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 10,
+      "within1": 63.95,
+      "within40": 70.14
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 34,
+      "mice": 24,
+      "within1": 70.74,
+      "within40": 77.02
+     },
+     "trusted": {
+      "probes": 20,
+      "mice": 16,
+      "within1": 75.49,
+      "within40": 81.83
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 14,
+      "within1": 78.02,
+      "within40": 84.69
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 65.36,
+      "within40": 70.39
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 10,
+      "within1": 63.95,
+      "within40": 70.14
+     },
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "ibl": {
+     "every": {
+      "probes": 69,
+      "mice": 51,
+      "within1": 68.27,
+      "within40": 74.07
+     },
+     "trusted": {
+      "probes": 30,
+      "mice": 27,
+      "within1": 76.73,
+      "within40": 83.09
+     },
+     "agree": {
+      "probes": 21,
+      "mice": 19,
+      "within1": 80.47,
+      "within40": 86.48
+     },
+     "partial": {
+      "probes": 9,
+      "mice": 9,
+      "within1": 67.99,
+      "within40": 75.19
+     },
+     "gross": {
+      "probes": 39,
+      "mice": 30,
+      "within1": 61.77,
+      "within40": 67.12
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 69,
+      "mice": 51,
+      "within1": 68.27,
+      "within40": 74.07
+     },
+     "trusted": {
+      "probes": 30,
+      "mice": 27,
+      "within1": 76.73,
+      "within40": 83.09
+     },
+     "agree": {
+      "probes": 21,
+      "mice": 19,
+      "within1": 80.47,
+      "within40": 86.48
+     },
+     "partial": {
+      "probes": 9,
+      "mice": 9,
+      "within1": 67.99,
+      "within40": 75.19
+     },
+     "gross": {
+      "probes": 39,
+      "mice": 30,
+      "within1": 61.77,
+      "within40": 67.12
+     },
+     "unmeasured": null
+    }
+   }
+  },
+  "allen": {
+   "all": {
+    "allen_vbn": {
+     "every": {
+      "probes": 383,
+      "mice": 70,
+      "within1": 82.59,
+      "within40": 82.59
+     },
+     "trusted": {
+      "probes": 306,
+      "mice": 69,
+      "within1": 84.64,
+      "within40": 84.64
+     },
+     "agree": {
+      "probes": 265,
+      "mice": 69,
+      "within1": 85.52,
+      "within40": 85.52
+     },
+     "partial": {
+      "probes": 41,
+      "mice": 32,
+      "within1": 78.97,
+      "within40": 78.97
+     },
+     "gross": {
+      "probes": 77,
+      "mice": 42,
+      "within1": 74.45,
+      "within40": 74.45
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 124,
+      "mice": 44,
+      "within1": 63.33,
+      "within40": 70.46
+     },
+     "trusted": {
+      "probes": 85,
+      "mice": 40,
+      "within1": 66.44,
+      "within40": 73.76
+     },
+     "agree": {
+      "probes": 65,
+      "mice": 36,
+      "within1": 68.91,
+      "within40": 76.13
+     },
+     "partial": {
+      "probes": 20,
+      "mice": 16,
+      "within1": 58.4,
+      "within40": 66.07
+     },
+     "gross": {
+      "probes": 39,
+      "mice": 24,
+      "within1": 56.54,
+      "within40": 63.27
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 168,
+      "mice": 63,
+      "within1": 74.19,
+      "within40": 74.19
+     },
+     "trusted": {
+      "probes": 98,
+      "mice": 48,
+      "within1": 81.23,
+      "within40": 81.23
+     },
+     "agree": {
+      "probes": 65,
+      "mice": 35,
+      "within1": 83.18,
+      "within40": 83.18
+     },
+     "partial": {
+      "probes": 33,
+      "mice": 24,
+      "within1": 77.41,
+      "within40": 77.41
+     },
+     "gross": {
+      "probes": 70,
+      "mice": 43,
+      "within1": 64.32,
+      "within40": 64.32
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 39,
+      "mice": 19,
+      "within1": 75.19,
+      "within40": 75.19
+     },
+     "trusted": {
+      "probes": 27,
+      "mice": 16,
+      "within1": 73.37,
+      "within40": 73.37
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 10,
+      "within1": 77.6,
+      "within40": 77.6
+     },
+     "partial": {
+      "probes": 11,
+      "mice": 9,
+      "within1": 67.21,
+      "within40": 67.21
+     },
+     "gross": {
+      "probes": 12,
+      "mice": 10,
+      "within1": 79.29,
+      "within40": 79.29
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 714,
+      "mice": 196,
+      "within1": 76.86,
+      "within40": 78.1
+     },
+     "trusted": {
+      "probes": 516,
+      "mice": 173,
+      "within1": 80.41,
+      "within40": 81.61
+     },
+     "agree": {
+      "probes": 411,
+      "mice": 150,
+      "within1": 82.21,
+      "within40": 83.35
+     },
+     "partial": {
+      "probes": 105,
+      "mice": 81,
+      "within1": 73.33,
+      "within40": 74.79
+     },
+     "gross": {
+      "probes": 198,
+      "mice": 119,
+      "within1": 67.63,
+      "within40": 68.96
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "allen_vbn": {
+     "every": {
+      "probes": 120,
+      "mice": 22,
+      "within1": 79.39,
+      "within40": 79.39
+     },
+     "trusted": {
+      "probes": 95,
+      "mice": 22,
+      "within1": 83.95,
+      "within40": 83.95
+     },
+     "agree": {
+      "probes": 79,
+      "mice": 22,
+      "within1": 84.93,
+      "within40": 84.93
+     },
+     "partial": {
+      "probes": 16,
+      "mice": 11,
+      "within1": 79.08,
+      "within40": 79.08
+     },
+     "gross": {
+      "probes": 25,
+      "mice": 13,
+      "within1": 62.07,
+      "within40": 62.07
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 45,
+      "mice": 15,
+      "within1": 65.77,
+      "within40": 72.52
+     },
+     "trusted": {
+      "probes": 30,
+      "mice": 14,
+      "within1": 68.02,
+      "within40": 74.85
+     },
+     "agree": {
+      "probes": 25,
+      "mice": 13,
+      "within1": 70.34,
+      "within40": 77.14
+     },
+     "partial": {
+      "probes": 5,
+      "mice": 5,
+      "within1": 56.44,
+      "within40": 63.38
+     },
+     "gross": {
+      "probes": 15,
+      "mice": 9,
+      "within1": 61.28,
+      "within40": 67.86
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 58,
+      "mice": 22,
+      "within1": 74.72,
+      "within40": 74.72
+     },
+     "trusted": {
+      "probes": 35,
+      "mice": 16,
+      "within1": 81.37,
+      "within40": 81.37
+     },
+     "agree": {
+      "probes": 21,
+      "mice": 11,
+      "within1": 86.19,
+      "within40": 86.19
+     },
+     "partial": {
+      "probes": 14,
+      "mice": 10,
+      "within1": 74.14,
+      "within40": 74.14
+     },
+     "gross": {
+      "probes": 23,
+      "mice": 14,
+      "within1": 64.61,
+      "within40": 64.61
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 19,
+      "mice": 8,
+      "within1": 75.71,
+      "within40": 75.71
+     },
+     "trusted": {
+      "probes": 12,
+      "mice": 7,
+      "within1": 72.48,
+      "within40": 72.48
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 76.02,
+      "within40": 76.02
+     },
+     "partial": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 69.96,
+      "within40": 69.96
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 81.26,
+      "within40": 81.26
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 242,
+      "mice": 67,
+      "within1": 75.45,
+      "within40": 76.7
+     },
+     "trusted": {
+      "probes": 172,
+      "mice": 59,
+      "within1": 79.84,
+      "within40": 81.04
+     },
+     "agree": {
+      "probes": 130,
+      "mice": 50,
+      "within1": 81.99,
+      "within40": 83.29
+     },
+     "partial": {
+      "probes": 42,
+      "mice": 31,
+      "within1": 73.22,
+      "within40": 74.04
+     },
+     "gross": {
+      "probes": 70,
+      "mice": 41,
+      "within1": 64.65,
+      "within40": 66.06
+     },
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "allen_vbn": {
+     "every": {
+      "probes": 263,
+      "mice": 48,
+      "within1": 84.05,
+      "within40": 84.05
+     },
+     "trusted": {
+      "probes": 211,
+      "mice": 47,
+      "within1": 84.95,
+      "within40": 84.95
+     },
+     "agree": {
+      "probes": 186,
+      "mice": 47,
+      "within1": 85.76,
+      "within40": 85.76
+     },
+     "partial": {
+      "probes": 25,
+      "mice": 21,
+      "within1": 78.9,
+      "within40": 78.9
+     },
+     "gross": {
+      "probes": 52,
+      "mice": 29,
+      "within1": 80.4,
+      "within40": 80.4
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 79,
+      "mice": 29,
+      "within1": 61.93,
+      "within40": 69.29
+     },
+     "trusted": {
+      "probes": 55,
+      "mice": 26,
+      "within1": 65.58,
+      "within40": 73.17
+     },
+     "agree": {
+      "probes": 40,
+      "mice": 23,
+      "within1": 68.02,
+      "within40": 75.49
+     },
+     "partial": {
+      "probes": 15,
+      "mice": 11,
+      "within1": 59.06,
+      "within40": 66.97
+     },
+     "gross": {
+      "probes": 24,
+      "mice": 15,
+      "within1": 53.57,
+      "within40": 60.41
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 110,
+      "mice": 41,
+      "within1": 73.91,
+      "within40": 73.91
+     },
+     "trusted": {
+      "probes": 63,
+      "mice": 32,
+      "within1": 81.16,
+      "within40": 81.16
+     },
+     "agree": {
+      "probes": 44,
+      "mice": 24,
+      "within1": 81.74,
+      "within40": 81.74
+     },
+     "partial": {
+      "probes": 19,
+      "mice": 14,
+      "within1": 79.82,
+      "within40": 79.82
+     },
+     "gross": {
+      "probes": 47,
+      "mice": 29,
+      "within1": 64.18,
+      "within40": 64.18
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 20,
+      "mice": 11,
+      "within1": 74.69,
+      "within40": 74.69
+     },
+     "trusted": {
+      "probes": 15,
+      "mice": 9,
+      "within1": 74.08,
+      "within40": 74.08
+     },
+     "agree": {
+      "probes": 11,
+      "mice": 6,
+      "within1": 78.32,
+      "within40": 78.32
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 4,
+      "within1": 62.42,
+      "within40": 62.42
+     },
+     "gross": {
+      "probes": 5,
+      "mice": 5,
+      "within1": 76.53,
+      "within40": 76.53
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 472,
+      "mice": 129,
+      "within1": 77.59,
+      "within40": 78.82
+     },
+     "trusted": {
+      "probes": 344,
+      "mice": 114,
+      "within1": 80.69,
+      "within40": 81.9
+     },
+     "agree": {
+      "probes": 281,
+      "mice": 100,
+      "within1": 82.32,
+      "within40": 83.38
+     },
+     "partial": {
+      "probes": 63,
+      "mice": 50,
+      "within1": 73.41,
+      "within40": 75.29
+     },
+     "gross": {
+      "probes": 128,
+      "mice": 78,
+      "within1": 69.26,
+      "within40": 70.55
+     },
+     "unmeasured": null
+    }
+   }
+  },
+  "f0": {
+   "all": {
+    "allen_vbn": {
+     "every": {
+      "probes": 48,
+      "mice": 9,
+      "within1": 89.15,
+      "within40": 89.15
+     },
+     "trusted": {
+      "probes": 41,
+      "mice": 9,
+      "within1": 90.96,
+      "within40": 90.96
+     },
+     "agree": {
+      "probes": 33,
+      "mice": 9,
+      "within1": 92.07,
+      "within40": 92.07
+     },
+     "partial": {
+      "probes": 8,
+      "mice": 5,
+      "within1": 86.37,
+      "within40": 86.37
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 78.53,
+      "within40": 78.53
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 13,
+      "mice": 6,
+      "within1": 79.44,
+      "within40": 85.22
+     },
+     "trusted": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 85.67,
+      "within40": 91.4
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 5,
+      "within1": 84.4,
+      "within40": 90.32
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 88.82,
+      "within40": 94.1
+     },
+     "gross": {
+      "probes": 6,
+      "mice": 4,
+      "within1": 72.17,
+      "within40": 78.02
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 12,
+      "mice": 9,
+      "within1": 79.56,
+      "within40": 85.26
+     },
+     "trusted": {
+      "probes": 7,
+      "mice": 6,
+      "within1": 90.53,
+      "within40": 95.75
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 91.31,
+      "within40": 96.03
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 88.58,
+      "within40": 95.05
+     },
+     "gross": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 64.21,
+      "within40": 70.58
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 21,
+      "mice": 9,
+      "within1": 78.82,
+      "within40": 78.82
+     },
+     "trusted": {
+      "probes": 12,
+      "mice": 6,
+      "within1": 90.36,
+      "within40": 90.36
+     },
+     "agree": {
+      "probes": 7,
+      "mice": 3,
+      "within1": 96.59,
+      "within40": 96.59
+     },
+     "partial": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 81.64,
+      "within40": 81.64
+     },
+     "gross": {
+      "probes": 9,
+      "mice": 6,
+      "within1": 63.42,
+      "within40": 63.42
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 11,
+      "mice": 5,
+      "within1": 76.96,
+      "within40": 76.96
+     },
+     "trusted": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 75.88,
+      "within40": 75.88
+     },
+     "agree": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 86.62,
+      "within40": 86.62
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 67.82,
+      "within40": 67.82
+     },
+     "gross": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 78.86,
+      "within40": 78.86
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 105,
+      "mice": 38,
+      "within1": 83.51,
+      "within40": 84.87
+     },
+     "trusted": {
+      "probes": 74,
+      "mice": 31,
+      "within1": 88.89,
+      "within40": 89.93
+     },
+     "agree": {
+      "probes": 53,
+      "mice": 24,
+      "within1": 91.56,
+      "within40": 92.57
+     },
+     "partial": {
+      "probes": 21,
+      "mice": 16,
+      "within1": 82.15,
+      "within40": 83.27
+     },
+     "gross": {
+      "probes": 31,
+      "mice": 22,
+      "within1": 70.65,
+      "within40": 72.81
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "allen_vbn": {
+     "every": {
+      "probes": 48,
+      "mice": 9,
+      "within1": 89.15,
+      "within40": 89.15
+     },
+     "trusted": {
+      "probes": 41,
+      "mice": 9,
+      "within1": 90.96,
+      "within40": 90.96
+     },
+     "agree": {
+      "probes": 33,
+      "mice": 9,
+      "within1": 92.07,
+      "within40": 92.07
+     },
+     "partial": {
+      "probes": 8,
+      "mice": 5,
+      "within1": 86.37,
+      "within40": 86.37
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 78.53,
+      "within40": 78.53
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 13,
+      "mice": 6,
+      "within1": 79.44,
+      "within40": 85.22
+     },
+     "trusted": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 85.67,
+      "within40": 91.4
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 5,
+      "within1": 84.4,
+      "within40": 90.32
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 88.82,
+      "within40": 94.1
+     },
+     "gross": {
+      "probes": 6,
+      "mice": 4,
+      "within1": 72.17,
+      "within40": 78.02
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 12,
+      "mice": 9,
+      "within1": 79.56,
+      "within40": 85.26
+     },
+     "trusted": {
+      "probes": 7,
+      "mice": 6,
+      "within1": 90.53,
+      "within40": 95.75
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 91.31,
+      "within40": 96.03
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 88.58,
+      "within40": 95.05
+     },
+     "gross": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 64.21,
+      "within40": 70.58
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 21,
+      "mice": 9,
+      "within1": 78.82,
+      "within40": 78.82
+     },
+     "trusted": {
+      "probes": 12,
+      "mice": 6,
+      "within1": 90.36,
+      "within40": 90.36
+     },
+     "agree": {
+      "probes": 7,
+      "mice": 3,
+      "within1": 96.59,
+      "within40": 96.59
+     },
+     "partial": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 81.64,
+      "within40": 81.64
+     },
+     "gross": {
+      "probes": 9,
+      "mice": 6,
+      "within1": 63.42,
+      "within40": 63.42
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 11,
+      "mice": 5,
+      "within1": 76.96,
+      "within40": 76.96
+     },
+     "trusted": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 75.88,
+      "within40": 75.88
+     },
+     "agree": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 86.62,
+      "within40": 86.62
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 67.82,
+      "within40": 67.82
+     },
+     "gross": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 78.86,
+      "within40": 78.86
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 105,
+      "mice": 38,
+      "within1": 83.51,
+      "within40": 84.87
+     },
+     "trusted": {
+      "probes": 74,
+      "mice": 31,
+      "within1": 88.89,
+      "within40": 89.93
+     },
+     "agree": {
+      "probes": 53,
+      "mice": 24,
+      "within1": 91.56,
+      "within40": 92.57
+     },
+     "partial": {
+      "probes": 21,
+      "mice": 16,
+      "within1": 82.15,
+      "within40": 83.27
+     },
+     "gross": {
+      "probes": 31,
+      "mice": 22,
+      "within1": 70.65,
+      "within40": 72.81
+     },
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "all": {
+     "every": null,
+     "trusted": null,
+     "agree": null,
+     "partial": null,
+     "gross": null,
+     "unmeasured": null
+    }
+   }
+  },
+  "f1": {
+   "all": {
+    "allen_vbn": {
+     "every": {
+      "probes": 72,
+      "mice": 13,
+      "within1": 88.66,
+      "within40": 88.66
+     },
+     "trusted": {
+      "probes": 54,
+      "mice": 13,
+      "within1": 91.65,
+      "within40": 91.65
+     },
+     "agree": {
+      "probes": 46,
+      "mice": 13,
+      "within1": 92.75,
+      "within40": 92.75
+     },
+     "partial": {
+      "probes": 8,
+      "mice": 6,
+      "within1": 85.32,
+      "within40": 85.32
+     },
+     "gross": {
+      "probes": 18,
+      "mice": 8,
+      "within1": 79.7,
+      "within40": 79.7
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 32,
+      "mice": 9,
+      "within1": 76.03,
+      "within40": 82.43
+     },
+     "trusted": {
+      "probes": 23,
+      "mice": 9,
+      "within1": 79.45,
+      "within40": 85.67
+     },
+     "agree": {
+      "probes": 20,
+      "mice": 8,
+      "within1": 81.02,
+      "within40": 87.02
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 69.0,
+      "within40": 76.69
+     },
+     "gross": {
+      "probes": 9,
+      "mice": 5,
+      "within1": 67.28,
+      "within40": 74.14
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 22,
+      "mice": 15,
+      "within1": 78.07,
+      "within40": 83.96
+     },
+     "trusted": {
+      "probes": 13,
+      "mice": 10,
+      "within1": 77.81,
+      "within40": 83.59
+     },
+     "agree": {
+      "probes": 11,
+      "mice": 10,
+      "within1": 83.03,
+      "within40": 89.14
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 49.08,
+      "within40": 53.06
+     },
+     "gross": {
+      "probes": 9,
+      "mice": 6,
+      "within1": 78.44,
+      "within40": 84.5
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 37,
+      "mice": 13,
+      "within1": 85.39,
+      "within40": 85.39
+     },
+     "trusted": {
+      "probes": 23,
+      "mice": 10,
+      "within1": 88.36,
+      "within40": 88.36
+     },
+     "agree": {
+      "probes": 14,
+      "mice": 8,
+      "within1": 91.02,
+      "within40": 91.02
+     },
+     "partial": {
+      "probes": 9,
+      "mice": 6,
+      "within1": 84.23,
+      "within40": 84.23
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 8,
+      "within1": 80.5,
+      "within40": 80.5
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 8,
+      "mice": 3,
+      "within1": 88.47,
+      "within40": 88.47
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 2,
+      "within1": 89.28,
+      "within40": 89.28
+     },
+     "agree": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 93.07,
+      "within40": 93.07
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 86.76,
+      "within40": 86.76
+     },
+     "gross": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 87.1,
+      "within40": 87.1
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 171,
+      "mice": 53,
+      "within1": 84.22,
+      "within40": 86.17
+     },
+     "trusted": {
+      "probes": 118,
+      "mice": 44,
+      "within1": 87.0,
+      "within40": 88.85
+     },
+     "agree": {
+      "probes": 93,
+      "mice": 40,
+      "within1": 88.82,
+      "within40": 90.83
+     },
+     "partial": {
+      "probes": 25,
+      "mice": 18,
+      "within1": 80.24,
+      "within40": 81.48
+     },
+     "gross": {
+      "probes": 53,
+      "mice": 29,
+      "within1": 78.01,
+      "within40": 80.2
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "allen_vbn": {
+     "every": {
+      "probes": 72,
+      "mice": 13,
+      "within1": 88.66,
+      "within40": 88.66
+     },
+     "trusted": {
+      "probes": 54,
+      "mice": 13,
+      "within1": 91.65,
+      "within40": 91.65
+     },
+     "agree": {
+      "probes": 46,
+      "mice": 13,
+      "within1": 92.75,
+      "within40": 92.75
+     },
+     "partial": {
+      "probes": 8,
+      "mice": 6,
+      "within1": 85.32,
+      "within40": 85.32
+     },
+     "gross": {
+      "probes": 18,
+      "mice": 8,
+      "within1": 79.7,
+      "within40": 79.7
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 32,
+      "mice": 9,
+      "within1": 76.03,
+      "within40": 82.43
+     },
+     "trusted": {
+      "probes": 23,
+      "mice": 9,
+      "within1": 79.45,
+      "within40": 85.67
+     },
+     "agree": {
+      "probes": 20,
+      "mice": 8,
+      "within1": 81.02,
+      "within40": 87.02
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 69.0,
+      "within40": 76.69
+     },
+     "gross": {
+      "probes": 9,
+      "mice": 5,
+      "within1": 67.28,
+      "within40": 74.14
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 22,
+      "mice": 15,
+      "within1": 78.07,
+      "within40": 83.96
+     },
+     "trusted": {
+      "probes": 13,
+      "mice": 10,
+      "within1": 77.81,
+      "within40": 83.59
+     },
+     "agree": {
+      "probes": 11,
+      "mice": 10,
+      "within1": 83.03,
+      "within40": 89.14
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 49.08,
+      "within40": 53.06
+     },
+     "gross": {
+      "probes": 9,
+      "mice": 6,
+      "within1": 78.44,
+      "within40": 84.5
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 37,
+      "mice": 13,
+      "within1": 85.39,
+      "within40": 85.39
+     },
+     "trusted": {
+      "probes": 23,
+      "mice": 10,
+      "within1": 88.36,
+      "within40": 88.36
+     },
+     "agree": {
+      "probes": 14,
+      "mice": 8,
+      "within1": 91.02,
+      "within40": 91.02
+     },
+     "partial": {
+      "probes": 9,
+      "mice": 6,
+      "within1": 84.23,
+      "within40": 84.23
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 8,
+      "within1": 80.5,
+      "within40": 80.5
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 8,
+      "mice": 3,
+      "within1": 88.47,
+      "within40": 88.47
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 2,
+      "within1": 89.28,
+      "within40": 89.28
+     },
+     "agree": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 93.07,
+      "within40": 93.07
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 86.76,
+      "within40": 86.76
+     },
+     "gross": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 87.1,
+      "within40": 87.1
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 171,
+      "mice": 53,
+      "within1": 84.22,
+      "within40": 86.17
+     },
+     "trusted": {
+      "probes": 118,
+      "mice": 44,
+      "within1": 87.0,
+      "within40": 88.85
+     },
+     "agree": {
+      "probes": 93,
+      "mice": 40,
+      "within1": 88.82,
+      "within40": 90.83
+     },
+     "partial": {
+      "probes": 25,
+      "mice": 18,
+      "within1": 80.24,
+      "within40": 81.48
+     },
+     "gross": {
+      "probes": 53,
+      "mice": 29,
+      "within1": 78.01,
+      "within40": 80.2
+     },
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "all": {
+     "every": null,
+     "trusted": null,
+     "agree": null,
+     "partial": null,
+     "gross": null,
+     "unmeasured": null
+    }
+   }
+  },
+  "f2": {
+   "all": {
+    "allen_vbn": {
+     "every": {
+      "probes": 105,
+      "mice": 22,
+      "within1": 92.9,
+      "within40": 92.9
+     },
+     "trusted": {
+      "probes": 80,
+      "mice": 21,
+      "within1": 93.84,
+      "within40": 93.84
+     },
+     "agree": {
+      "probes": 71,
+      "mice": 21,
+      "within1": 94.37,
+      "within40": 94.37
+     },
+     "partial": {
+      "probes": 9,
+      "mice": 8,
+      "within1": 89.58,
+      "within40": 89.58
+     },
+     "gross": {
+      "probes": 25,
+      "mice": 16,
+      "within1": 89.89,
+      "within40": 89.89
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 18,
+      "mice": 6,
+      "within1": 76.32,
+      "within40": 81.99
+     },
+     "trusted": {
+      "probes": 11,
+      "mice": 5,
+      "within1": 78.85,
+      "within40": 84.71
+     },
+     "agree": {
+      "probes": 9,
+      "mice": 5,
+      "within1": 79.54,
+      "within40": 85.28
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 75.74,
+      "within40": 82.16
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 4,
+      "within1": 72.35,
+      "within40": 77.72
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 32,
+      "mice": 23,
+      "within1": 72.5,
+      "within40": 77.93
+     },
+     "trusted": {
+      "probes": 12,
+      "mice": 11,
+      "within1": 79.72,
+      "within40": 85.17
+     },
+     "agree": {
+      "probes": 8,
+      "mice": 8,
+      "within1": 87.29,
+      "within40": 92.82
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 4,
+      "within1": 64.6,
+      "within40": 69.89
+     },
+     "gross": {
+      "probes": 20,
+      "mice": 14,
+      "within1": 68.17,
+      "within40": 73.58
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 39,
+      "mice": 16,
+      "within1": 80.94,
+      "within40": 80.94
+     },
+     "trusted": {
+      "probes": 25,
+      "mice": 12,
+      "within1": 83.26,
+      "within40": 83.26
+     },
+     "agree": {
+      "probes": 12,
+      "mice": 6,
+      "within1": 81.37,
+      "within40": 81.37
+     },
+     "partial": {
+      "probes": 13,
+      "mice": 10,
+      "within1": 85.01,
+      "within40": 85.01
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 11,
+      "within1": 76.79,
+      "within40": 76.79
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 6,
+      "mice": 3,
+      "within1": 86.12,
+      "within40": 86.12
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 2,
+      "within1": 85.34,
+      "within40": 85.34
+     },
+     "agree": {
+      "probes": 4,
+      "mice": 2,
+      "within1": 82.08,
+      "within40": 82.08
+     },
+     "partial": {
+      "probes": 1,
+      "mice": 1,
+      "within1": 98.39,
+      "within40": 98.39
+     },
+     "gross": {
+      "probes": 1,
+      "mice": 1,
+      "within1": 90.0,
+      "within40": 90.0
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 200,
+      "mice": 70,
+      "within1": 85.61,
+      "within40": 86.98
+     },
+     "trusted": {
+      "probes": 133,
+      "mice": 51,
+      "within1": 89.02,
+      "within40": 89.99
+     },
+     "agree": {
+      "probes": 104,
+      "mice": 42,
+      "within1": 90.57,
+      "within40": 91.49
+     },
+     "partial": {
+      "probes": 29,
+      "mice": 25,
+      "within1": 83.43,
+      "within40": 84.61
+     },
+     "gross": {
+      "probes": 67,
+      "mice": 46,
+      "within1": 78.84,
+      "within40": 81.01
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "all": {
+     "every": null,
+     "trusted": null,
+     "agree": null,
+     "partial": null,
+     "gross": null,
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "allen_vbn": {
+     "every": {
+      "probes": 105,
+      "mice": 22,
+      "within1": 92.9,
+      "within40": 92.9
+     },
+     "trusted": {
+      "probes": 80,
+      "mice": 21,
+      "within1": 93.84,
+      "within40": 93.84
+     },
+     "agree": {
+      "probes": 71,
+      "mice": 21,
+      "within1": 94.37,
+      "within40": 94.37
+     },
+     "partial": {
+      "probes": 9,
+      "mice": 8,
+      "within1": 89.58,
+      "within40": 89.58
+     },
+     "gross": {
+      "probes": 25,
+      "mice": 16,
+      "within1": 89.89,
+      "within40": 89.89
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 18,
+      "mice": 6,
+      "within1": 76.32,
+      "within40": 81.99
+     },
+     "trusted": {
+      "probes": 11,
+      "mice": 5,
+      "within1": 78.85,
+      "within40": 84.71
+     },
+     "agree": {
+      "probes": 9,
+      "mice": 5,
+      "within1": 79.54,
+      "within40": 85.28
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 75.74,
+      "within40": 82.16
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 4,
+      "within1": 72.35,
+      "within40": 77.72
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 32,
+      "mice": 23,
+      "within1": 72.5,
+      "within40": 77.93
+     },
+     "trusted": {
+      "probes": 12,
+      "mice": 11,
+      "within1": 79.72,
+      "within40": 85.17
+     },
+     "agree": {
+      "probes": 8,
+      "mice": 8,
+      "within1": 87.29,
+      "within40": 92.82
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 4,
+      "within1": 64.6,
+      "within40": 69.89
+     },
+     "gross": {
+      "probes": 20,
+      "mice": 14,
+      "within1": 68.17,
+      "within40": 73.58
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 39,
+      "mice": 16,
+      "within1": 80.94,
+      "within40": 80.94
+     },
+     "trusted": {
+      "probes": 25,
+      "mice": 12,
+      "within1": 83.26,
+      "within40": 83.26
+     },
+     "agree": {
+      "probes": 12,
+      "mice": 6,
+      "within1": 81.37,
+      "within40": 81.37
+     },
+     "partial": {
+      "probes": 13,
+      "mice": 10,
+      "within1": 85.01,
+      "within40": 85.01
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 11,
+      "within1": 76.79,
+      "within40": 76.79
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 6,
+      "mice": 3,
+      "within1": 86.12,
+      "within40": 86.12
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 2,
+      "within1": 85.34,
+      "within40": 85.34
+     },
+     "agree": {
+      "probes": 4,
+      "mice": 2,
+      "within1": 82.08,
+      "within40": 82.08
+     },
+     "partial": {
+      "probes": 1,
+      "mice": 1,
+      "within1": 98.39,
+      "within40": 98.39
+     },
+     "gross": {
+      "probes": 1,
+      "mice": 1,
+      "within1": 90.0,
+      "within40": 90.0
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 200,
+      "mice": 70,
+      "within1": 85.61,
+      "within40": 86.98
+     },
+     "trusted": {
+      "probes": 133,
+      "mice": 51,
+      "within1": 89.02,
+      "within40": 89.99
+     },
+     "agree": {
+      "probes": 104,
+      "mice": 42,
+      "within1": 90.57,
+      "within40": 91.49
+     },
+     "partial": {
+      "probes": 29,
+      "mice": 25,
+      "within1": 83.43,
+      "within40": 84.61
+     },
+     "gross": {
+      "probes": 67,
+      "mice": 46,
+      "within1": 78.84,
+      "within40": 81.01
+     },
+     "unmeasured": null
+    }
+   }
+  },
+  "f3": {
+   "all": {
+    "allen_vbn": {
+     "every": {
+      "probes": 48,
+      "mice": 9,
+      "within1": 92.16,
+      "within40": 92.16
+     },
+     "trusted": {
+      "probes": 37,
+      "mice": 9,
+      "within1": 92.96,
+      "within40": 92.96
+     },
+     "agree": {
+      "probes": 31,
+      "mice": 9,
+      "within1": 92.66,
+      "within40": 92.66
+     },
+     "partial": {
+      "probes": 6,
+      "mice": 5,
+      "within1": 94.52,
+      "within40": 94.52
+     },
+     "gross": {
+      "probes": 11,
+      "mice": 6,
+      "within1": 89.44,
+      "within40": 89.44
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 40,
+      "mice": 16,
+      "within1": 71.97,
+      "within40": 78.54
+     },
+     "trusted": {
+      "probes": 26,
+      "mice": 14,
+      "within1": 75.71,
+      "within40": 82.03
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 12,
+      "within1": 79.64,
+      "within40": 85.88
+     },
+     "partial": {
+      "probes": 10,
+      "mice": 7,
+      "within1": 69.41,
+      "within40": 75.88
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 9,
+      "within1": 65.03,
+      "within40": 72.05
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 21,
+      "mice": 15,
+      "within1": 76.61,
+      "within40": 82.06
+     },
+     "trusted": {
+      "probes": 9,
+      "mice": 7,
+      "within1": 82.04,
+      "within40": 88.03
+     },
+     "agree": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 84.35,
+      "within40": 89.79
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 73.94,
+      "within40": 81.88
+     },
+     "gross": {
+      "probes": 12,
+      "mice": 9,
+      "within1": 72.54,
+      "within40": 77.59
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 30,
+      "mice": 13,
+      "within1": 80.2,
+      "within40": 80.2
+     },
+     "trusted": {
+      "probes": 18,
+      "mice": 10,
+      "within1": 86.01,
+      "within40": 86.01
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 10,
+      "within1": 86.65,
+      "within40": 86.65
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 80.91,
+      "within40": 80.91
+     },
+     "gross": {
+      "probes": 12,
+      "mice": 8,
+      "within1": 71.49,
+      "within40": 71.49
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 7,
+      "mice": 4,
+      "within1": 84.32,
+      "within40": 84.32
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 86.85,
+      "within40": 86.85
+     },
+     "agree": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 91.59,
+      "within40": 91.59
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 83.69,
+      "within40": 83.69
+     },
+     "gross": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 78.0,
+      "within40": 78.0
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 146,
+      "mice": 57,
+      "within1": 81.56,
+      "within40": 84.14
+     },
+     "trusted": {
+      "probes": 95,
+      "mice": 44,
+      "within1": 85.57,
+      "within40": 87.87
+     },
+     "agree": {
+      "probes": 72,
+      "mice": 37,
+      "within1": 87.59,
+      "within40": 89.51
+     },
+     "partial": {
+      "probes": 23,
+      "mice": 18,
+      "within1": 79.22,
+      "within40": 82.72
+     },
+     "gross": {
+      "probes": 51,
+      "mice": 34,
+      "within1": 74.09,
+      "within40": 77.21
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "all": {
+     "every": null,
+     "trusted": null,
+     "agree": null,
+     "partial": null,
+     "gross": null,
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "allen_vbn": {
+     "every": {
+      "probes": 48,
+      "mice": 9,
+      "within1": 92.16,
+      "within40": 92.16
+     },
+     "trusted": {
+      "probes": 37,
+      "mice": 9,
+      "within1": 92.96,
+      "within40": 92.96
+     },
+     "agree": {
+      "probes": 31,
+      "mice": 9,
+      "within1": 92.66,
+      "within40": 92.66
+     },
+     "partial": {
+      "probes": 6,
+      "mice": 5,
+      "within1": 94.52,
+      "within40": 94.52
+     },
+     "gross": {
+      "probes": 11,
+      "mice": 6,
+      "within1": 89.44,
+      "within40": 89.44
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 40,
+      "mice": 16,
+      "within1": 71.97,
+      "within40": 78.54
+     },
+     "trusted": {
+      "probes": 26,
+      "mice": 14,
+      "within1": 75.71,
+      "within40": 82.03
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 12,
+      "within1": 79.64,
+      "within40": 85.88
+     },
+     "partial": {
+      "probes": 10,
+      "mice": 7,
+      "within1": 69.41,
+      "within40": 75.88
+     },
+     "gross": {
+      "probes": 14,
+      "mice": 9,
+      "within1": 65.03,
+      "within40": 72.05
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 21,
+      "mice": 15,
+      "within1": 76.61,
+      "within40": 82.06
+     },
+     "trusted": {
+      "probes": 9,
+      "mice": 7,
+      "within1": 82.04,
+      "within40": 88.03
+     },
+     "agree": {
+      "probes": 7,
+      "mice": 5,
+      "within1": 84.35,
+      "within40": 89.79
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 73.94,
+      "within40": 81.88
+     },
+     "gross": {
+      "probes": 12,
+      "mice": 9,
+      "within1": 72.54,
+      "within40": 77.59
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 30,
+      "mice": 13,
+      "within1": 80.2,
+      "within40": 80.2
+     },
+     "trusted": {
+      "probes": 18,
+      "mice": 10,
+      "within1": 86.01,
+      "within40": 86.01
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 10,
+      "within1": 86.65,
+      "within40": 86.65
+     },
+     "partial": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 80.91,
+      "within40": 80.91
+     },
+     "gross": {
+      "probes": 12,
+      "mice": 8,
+      "within1": 71.49,
+      "within40": 71.49
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 7,
+      "mice": 4,
+      "within1": 84.32,
+      "within40": 84.32
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 4,
+      "within1": 86.85,
+      "within40": 86.85
+     },
+     "agree": {
+      "probes": 2,
+      "mice": 1,
+      "within1": 91.59,
+      "within40": 91.59
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 83.69,
+      "within40": 83.69
+     },
+     "gross": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 78.0,
+      "within40": 78.0
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 146,
+      "mice": 57,
+      "within1": 81.56,
+      "within40": 84.14
+     },
+     "trusted": {
+      "probes": 95,
+      "mice": 44,
+      "within1": 85.57,
+      "within40": 87.87
+     },
+     "agree": {
+      "probes": 72,
+      "mice": 37,
+      "within1": 87.59,
+      "within40": 89.51
+     },
+     "partial": {
+      "probes": 23,
+      "mice": 18,
+      "within1": 79.22,
+      "within40": 82.72
+     },
+     "gross": {
+      "probes": 51,
+      "mice": 34,
+      "within1": 74.09,
+      "within40": 77.21
+     },
+     "unmeasured": null
+    }
+   }
+  },
+  "f4": {
+   "all": {
+    "allen_vbn": {
+     "every": {
+      "probes": 110,
+      "mice": 17,
+      "within1": 91.46,
+      "within40": 91.46
+     },
+     "trusted": {
+      "probes": 94,
+      "mice": 17,
+      "within1": 91.95,
+      "within40": 91.95
+     },
+     "agree": {
+      "probes": 84,
+      "mice": 17,
+      "within1": 92.71,
+      "within40": 92.71
+     },
+     "partial": {
+      "probes": 10,
+      "mice": 8,
+      "within1": 85.51,
+      "within40": 85.51
+     },
+     "gross": {
+      "probes": 16,
+      "mice": 7,
+      "within1": 88.56,
+      "within40": 88.56
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 21,
+      "mice": 7,
+      "within1": 75.43,
+      "within40": 82.42
+     },
+     "trusted": {
+      "probes": 18,
+      "mice": 7,
+      "within1": 79.18,
+      "within40": 86.18
+     },
+     "agree": {
+      "probes": 15,
+      "mice": 6,
+      "within1": 80.44,
+      "within40": 87.35
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 72.85,
+      "within40": 80.3
+     },
+     "gross": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 52.93,
+      "within40": 59.88
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 16,
+      "mice": 13,
+      "within1": 74.98,
+      "within40": 81.86
+     },
+     "trusted": {
+      "probes": 9,
+      "mice": 9,
+      "within1": 85.33,
+      "within40": 92.79
+     },
+     "agree": {
+      "probes": 6,
+      "mice": 6,
+      "within1": 85.92,
+      "within40": 93.23
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 84.14,
+      "within40": 91.91
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 7,
+      "within1": 61.67,
+      "within40": 67.8
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 41,
+      "mice": 12,
+      "within1": 77.94,
+      "within40": 77.94
+     },
+     "trusted": {
+      "probes": 20,
+      "mice": 10,
+      "within1": 88.36,
+      "within40": 88.36
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 8,
+      "within1": 89.19,
+      "within40": 89.19
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 85.05,
+      "within40": 85.05
+     },
+     "gross": {
+      "probes": 21,
+      "mice": 10,
+      "within1": 68.01,
+      "within40": 68.01
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 7,
+      "mice": 4,
+      "within1": 85.88,
+      "within40": 85.88
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 3,
+      "within1": 88.57,
+      "within40": 88.57
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 3,
+      "within1": 88.57,
+      "within40": 88.57
+     },
+     "partial": null,
+     "gross": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 79.17,
+      "within40": 79.17
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 195,
+      "mice": 53,
+      "within1": 85.33,
+      "within40": 86.65
+     },
+     "trusted": {
+      "probes": 146,
+      "mice": 46,
+      "within1": 89.36,
+      "within40": 90.68
+     },
+     "agree": {
+      "probes": 126,
+      "mice": 40,
+      "within1": 90.32,
+      "within40": 91.49
+     },
+     "partial": {
+      "probes": 20,
+      "mice": 16,
+      "within1": 83.31,
+      "within40": 85.6
+     },
+     "gross": {
+      "probes": 49,
+      "mice": 28,
+      "within1": 73.35,
+      "within40": 74.65
+     },
+     "unmeasured": null
+    }
+   },
+   "tune": {
+    "all": {
+     "every": null,
+     "trusted": null,
+     "agree": null,
+     "partial": null,
+     "gross": null,
+     "unmeasured": null
+    }
+   },
+   "report": {
+    "allen_vbn": {
+     "every": {
+      "probes": 110,
+      "mice": 17,
+      "within1": 91.46,
+      "within40": 91.46
+     },
+     "trusted": {
+      "probes": 94,
+      "mice": 17,
+      "within1": 91.95,
+      "within40": 91.95
+     },
+     "agree": {
+      "probes": 84,
+      "mice": 17,
+      "within1": 92.71,
+      "within40": 92.71
+     },
+     "partial": {
+      "probes": 10,
+      "mice": 8,
+      "within1": 85.51,
+      "within40": 85.51
+     },
+     "gross": {
+      "probes": 16,
+      "mice": 7,
+      "within1": 88.56,
+      "within40": 88.56
+     },
+     "unmeasured": null
+    },
+    "allen_vc_raw": {
+     "every": {
+      "probes": 21,
+      "mice": 7,
+      "within1": 75.43,
+      "within40": 82.42
+     },
+     "trusted": {
+      "probes": 18,
+      "mice": 7,
+      "within1": 79.18,
+      "within40": 86.18
+     },
+     "agree": {
+      "probes": 15,
+      "mice": 6,
+      "within1": 80.44,
+      "within40": 87.35
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 72.85,
+      "within40": 80.3
+     },
+     "gross": {
+      "probes": 3,
+      "mice": 2,
+      "within1": 52.93,
+      "within40": 59.88
+     },
+     "unmeasured": null
+    },
+    "ibl": {
+     "every": {
+      "probes": 16,
+      "mice": 13,
+      "within1": 74.98,
+      "within40": 81.86
+     },
+     "trusted": {
+      "probes": 9,
+      "mice": 9,
+      "within1": 85.33,
+      "within40": 92.79
+     },
+     "agree": {
+      "probes": 6,
+      "mice": 6,
+      "within1": 85.92,
+      "within40": 93.23
+     },
+     "partial": {
+      "probes": 3,
+      "mice": 3,
+      "within1": 84.14,
+      "within40": 91.91
+     },
+     "gross": {
+      "probes": 7,
+      "mice": 7,
+      "within1": 61.67,
+      "within40": 67.8
+     },
+     "unmeasured": null
+    },
+    "openscope_dandi": {
+     "every": {
+      "probes": 41,
+      "mice": 12,
+      "within1": 77.94,
+      "within40": 77.94
+     },
+     "trusted": {
+      "probes": 20,
+      "mice": 10,
+      "within1": 88.36,
+      "within40": 88.36
+     },
+     "agree": {
+      "probes": 16,
+      "mice": 8,
+      "within1": 89.19,
+      "within40": 89.19
+     },
+     "partial": {
+      "probes": 4,
+      "mice": 3,
+      "within1": 85.05,
+      "within40": 85.05
+     },
+     "gross": {
+      "probes": 21,
+      "mice": 10,
+      "within1": 68.01,
+      "within40": 68.01
+     },
+     "unmeasured": null
+    },
+    "shield_001051": {
+     "every": {
+      "probes": 7,
+      "mice": 4,
+      "within1": 85.88,
+      "within40": 85.88
+     },
+     "trusted": {
+      "probes": 5,
+      "mice": 3,
+      "within1": 88.57,
+      "within40": 88.57
+     },
+     "agree": {
+      "probes": 5,
+      "mice": 3,
+      "within1": 88.57,
+      "within40": 88.57
+     },
+     "partial": null,
+     "gross": {
+      "probes": 2,
+      "mice": 2,
+      "within1": 79.17,
+      "within40": 79.17
+     },
+     "unmeasured": null
+    },
+    "all": {
+     "every": {
+      "probes": 195,
+      "mice": 53,
+      "within1": 85.33,
+      "within40": 86.65
+     },
+     "trusted": {
+      "probes": 146,
+      "mice": 46,
+      "within1": 89.36,
+      "within40": 90.68
+     },
+     "agree": {
+      "probes": 126,
+      "mice": 40,
+      "within1": 90.32,
+      "within40": 91.49
+     },
+     "partial": {
+      "probes": 20,
+      "mice": 16,
+      "within1": 83.31,
+      "within40": 85.6
+     },
+     "gross": {
+      "probes": 49,
+      "mice": 28,
+      "within1": 73.35,
+      "within40": 74.65
+     },
+     "unmeasured": null
+    }
+   }
+  }
+ }
+}

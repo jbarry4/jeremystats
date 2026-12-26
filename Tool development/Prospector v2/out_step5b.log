@@ -1,0 +1,25 @@
+[    78 s] 40 of 40 recordings already read
+[   169 s] embeddings: 256 numbers per event
+[  1609 s]   hgb_emb     held out KCNT1 m1603 s2 2026-06-24    AUC 0.897 (1440 s)
+[  2275 s]   hgb_emb     held out KCNT1 m1604 s2 2026-06-29    AUC 0.908 (666 s)
+[  2454 s]   hgb_emb     held out KCNT1 m1606 s1 2026-08-04    AUC 0.902 (179 s)
+[  2633 s]   hgb_emb     held out KCNT1 m1609 s1 2026-07-15    AUC 0.979 (179 s)
+[  2794 s]   hgb_emb     held out KCNT1 m1619 s1 2026-08-18    AUC 0.898 (160 s)
+[  2987 s]   hgb_emb     held out KCNT1 m306 s1 2026-02-24     AUC 0.912 (193 s)
+[  3144 s]   hgb_emb     held out KCNT1 m526 s1 2026-03-26     AUC 0.927 (157 s)
+[  3295 s]   hgb_emb     held out KCNT1 m530 s1 2026-04-07     AUC 0.942 (152 s)
+[  3460 s]   hgb_emb     held out KCNT1 m531 s1 2026-07-22     AUC 0.791 (165 s)
+[  3641 s]   hgb_emb     held out KCNT1 m576 s1 2026-07-23     AUC 0.904 (181 s)
+[  3642 s] hgb_emb     AUC 0.885 (median 0.906) | zero-garbage: 12.0%, 1 through | 99%: 48.8%, 38 through | unprimed AUC 0.840
+[  3738 s]   hgb_embonly held out KCNT1 m1603 s2 2026-06-24    AUC 0.742 (96 s)
+[  3853 s]   hgb_embonly held out KCNT1 m1604 s2 2026-06-29    AUC 0.729 (115 s)
+[  3992 s]   hgb_embonly held out KCNT1 m1606 s1 2026-08-04    AUC 0.733 (139 s)
+[  4128 s]   hgb_embonly held out KCNT1 m1609 s1 2026-07-15    AUC 0.837 (136 s)
+[  4236 s]   hgb_embonly held out KCNT1 m1619 s1 2026-08-18    AUC 0.730 (108 s)
+[  4373 s]   hgb_embonly held out KCNT1 m306 s1 2026-02-24     AUC 0.784 (137 s)
+[  4574 s]   hgb_embonly held out KCNT1 m526 s1 2026-03-26     AUC 0.834 (201 s)
+[  4710 s]   hgb_embonly held out KCNT1 m530 s1 2026-04-07     AUC 0.804 (136 s)
+[  4927 s]   hgb_embonly held out KCNT1 m531 s1 2026-07-22     AUC 0.654 (217 s)
+[  5085 s]   hgb_embonly held out KCNT1 m576 s1 2026-07-23     AUC 0.798 (158 s)
+[  5085 s] hgb_embonly AUC 0.751 (median 0.763) | zero-garbage: 0.9%, 4 through | 99%: 8.0%, 25 through | unprimed AUC 0.695
+[  5085 s] done

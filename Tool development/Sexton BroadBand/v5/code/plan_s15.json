@@ -1,0 +1,6 @@
+[
+ {"name": "pcr5", "splits": ["f0", "f1", "ibl", "allen"], "mix": 1.0, "frame": "physio", "omit": ["steinmetz"],
+  "crop": 0.5, "cropmax": 600.0},
+ {"name": "pcr9", "splits": ["f0", "f1", "ibl", "allen"], "mix": 1.0, "frame": "physio", "omit": ["steinmetz"],
+  "crop": 0.9, "cropmax": 1000.0}
+]

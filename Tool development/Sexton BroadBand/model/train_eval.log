@@ -1,0 +1,38 @@
+19:28:52 IBL Absolute 270 shanks in 12 labs; IBL Accurate 110 ; Steinmetz 21
+19:28:53 ceiling (agreement vs histology depth error SD): {0: 1.0, 20: 0.911269744835966, 40: 0.8348825435398947, 60: 0.7639631429728635, 75: 0.7182563791008505, 90: 0.6735722964763062, 100: 0.650931551235318, 120: 0.605963953017416, 150: 0.5635479951397326, 200: 0.47895909275010123, 250: 0.42594167679222356}
+19:28:53 round 0 (training labels: raw histology)
+19:29:55   held out angelakilab          trained on 252 shanks ( 96576 rows), scored  21 shanks
+19:30:53   held out churchlandlab        trained on 246 shanks ( 93824 rows), scored  24 shanks
+19:31:48   held out churchlandlab_ucla   trained on 240 shanks ( 93184 rows), scored  30 shanks
+19:32:43   held out cortexlab            trained on 241 shanks ( 92352 rows), scored  30 shanks
+19:33:39   held out danlab               trained on 245 shanks ( 94080 rows), scored  25 shanks
+19:34:32   held out hausserlab           trained on 244 shanks ( 97600 rows), scored  26 shanks
+19:35:22   held out hoferlab             trained on 257 shanks ( 98048 rows), scored  14 shanks
+19:36:10   held out mainenlab            trained on 240 shanks ( 92928 rows), scored  31 shanks
+19:37:01   held out mrsicflogellab       trained on 257 shanks ( 99008 rows), scored  14 shanks
+19:37:49   held out steinmetzlab         trained on 242 shanks ( 94656 rows), scored  28 shanks
+19:38:37   held out wittenlab            trained on 259 shanks ( 99776 rows), scored  11 shanks
+19:39:28   held out zadorlab             trained on 247 shanks ( 94080 rows), scored  23 shanks
+19:40:24   held out steinmetz            trained on 270 shanks (104192 rows), scored  21 shanks
+19:40:29 round 0  IBL held-out labs, hippocampal rows: layers exact 0.603 (argmax 0.414, HMM 0.407), +/-20um 0.671, +/-40um 0.721; depth |err| median 80 um, within 100 um 0.58
+19:40:29          implied total error 122 um -> model error 96 um (histology 75 um)
+19:40:29          IBL Accurate 0.340 | Steinmetz raw 0.187, after one +200 um frame offset 0.471
+19:40:33 refined: IBL |shift| median 60 um (SD 99); Steinmetz shift median +200 um (SD 210)
+19:40:33 round 1 (training labels: refined)
+19:41:34   held out angelakilab          trained on 273 shanks (106176 rows), scored  21 shanks
+19:42:32   held out churchlandlab        trained on 267 shanks (103424 rows), scored  24 shanks
+19:43:56   held out churchlandlab_ucla   trained on 261 shanks (102784 rows), scored  30 shanks
+19:45:22   held out cortexlab            trained on 262 shanks (101952 rows), scored  30 shanks
+19:46:19   held out danlab               trained on 266 shanks (103680 rows), scored  25 shanks
+19:47:17   held out hausserlab           trained on 265 shanks (107200 rows), scored  26 shanks
+19:48:12   held out hoferlab             trained on 278 shanks (107648 rows), scored  14 shanks
+19:49:04   held out mainenlab            trained on 261 shanks (102528 rows), scored  31 shanks
+19:50:00   held out mrsicflogellab       trained on 278 shanks (108608 rows), scored  14 shanks
+19:50:54   held out steinmetzlab         trained on 263 shanks (104256 rows), scored  28 shanks
+19:51:49   held out wittenlab            trained on 280 shanks (109376 rows), scored  11 shanks
+19:52:43   held out zadorlab             trained on 268 shanks (103680 rows), scored  23 shanks
+19:53:36   held out steinmetz            trained on 270 shanks (104192 rows), scored  21 shanks
+19:53:41 round 1  IBL held-out labs, hippocampal rows: layers exact 0.610 (argmax 0.427, HMM 0.414), +/-20um 0.682, +/-40um 0.734; depth |err| median 80 um, within 100 um 0.58
+19:53:41          implied total error 118 um -> model error 91 um (histology 75 um)
+19:53:41          IBL Accurate 0.346 | Steinmetz raw 0.186, after one +200 um frame offset 0.494
+19:57:07 done

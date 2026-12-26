@@ -1,0 +1,211 @@
+measure,family,words,unit,scale
+deep_amp|all|median,strength,"deepest DS sink anywhere in the dentate (the poster's 6A number), all",uA/mm^2,log
+deep_amp|all|p90,strength,"deepest DS sink anywhere in the dentate (the poster's 6A number), all, the biggest 10% (90th percentile)",uA/mm^2,log
+deep_amp|all|spread,uniformity,"deepest DS sink anywhere in the dentate (the poster's 6A number), all: spread from DS to DS (IQR / median)",,lin
+up_amp|all|median,strength,"upper-blade sink peak, all",uA/mm^2,log
+up_amp|all|p90,strength,"upper-blade sink peak, all, the biggest 10% (90th percentile)",uA/mm^2,log
+up_amp|all|spread,uniformity,"upper-blade sink peak, all: spread from DS to DS (IQR / median)",,lin
+lo_amp|all|median,strength,"lower-blade sink peak, all",uA/mm^2,log
+lo_amp|all|p90,strength,"lower-blade sink peak, all, the biggest 10% (90th percentile)",uA/mm^2,log
+lo_amp|all|spread,uniformity,"lower-blade sink peak, all: spread from DS to DS (IQR / median)",,lin
+up_area|all|median,strength,"upper-blade total sink (area of the sink lobe), all",uA/mm^2,log
+up_area|all|p90,strength,"upper-blade total sink (area of the sink lobe), all, the biggest 10% (90th percentile)",uA/mm^2,log
+up_area|all|spread,uniformity,"upper-blade total sink (area of the sink lobe), all: spread from DS to DS (IQR / median)",,lin
+lo_area|all|median,strength,"lower-blade total sink (area of the sink lobe), all",uA/mm^2,log
+lo_area|all|p90,strength,"lower-blade total sink (area of the sink lobe), all, the biggest 10% (90th percentile)",uA/mm^2,log
+lo_area|all|spread,uniformity,"lower-blade total sink (area of the sink lobe), all: spread from DS to DS (IQR / median)",,lin
+mid_src|all|median,strength,"source between the blades, all",uA/mm^2,log
+mid_src|all|p90,strength,"source between the blades, all, the biggest 10% (90th percentile)",uA/mm^2,log
+mid_src|all|spread,uniformity,"source between the blades, all: spread from DS to DS (IQR / median)",,lin
+total_area|all|median,strength,"total sink, both blades, all",uA/mm^2 x mm,log
+balance|all|median,place,"blade balance log2(lower / upper sink peak), all",log2,lin
+balance_area|all|median,place,"blade balance log2(lower / upper total sink), all",log2,lin
+balance|all|spread,place,"blade balance, spread from DS to DS (SD of log2 lower / upper), all",log2,lin
+srcsink|all|median,strength,"source between the blades / mean of the two sink peaks, all",ratio,log
+up_fw_u|all|median,shape,"upper-blade sink width at half peak, share of the sink-to-sink span, all",u,log
+up_fw_um|all|median,adjustment,"upper-blade sink width at half peak in um (not used for stories), all",um,log
+up_effw|all|median,shape,"upper-blade sink effective width (total / peak), share of span, all",u,log
+up_pos_sd|all,shape,"upper-blade sink depth, scatter from DS to DS (SD, share of span), all",u,log
+up_rise|all|median,timing,"upper-blade sink 10-90% rise, all",ms,log
+up_decay|all|median,timing,"upper-blade sink 90-10% decay, all",ms,log
+up_tfw|all|median,timing,"upper-blade sink duration at half peak, all",ms,log
+lo_fw_u|all|median,shape,"lower-blade sink width at half peak, share of the sink-to-sink span, all",u,log
+lo_fw_um|all|median,adjustment,"lower-blade sink width at half peak in um (not used for stories), all",um,log
+lo_effw|all|median,shape,"lower-blade sink effective width (total / peak), share of span, all",u,log
+lo_pos_sd|all,shape,"lower-blade sink depth, scatter from DS to DS (SD, share of span), all",u,log
+lo_rise|all|median,timing,"lower-blade sink 10-90% rise, all",ms,log
+lo_decay|all|median,timing,"lower-blade sink 90-10% decay, all",ms,log
+lo_tfw|all|median,timing,"lower-blade sink duration at half peak, all",ms,log
+mid_src_pos|all|median,shape,"where the source sits between the two sinks (0 upper, 1 lower), all",u,lin
+lag|all|median,timing,"lower-blade sink peak minus upper-blade, all",ms,lin
+lag|all|spread,timing,"lower minus upper sink peak time, spread from DS to DS (SD), all",ms,log
+hf|all|median,fast power,"fast (240-420 Hz) power at the DS, all",dB,lin
+mua_rec|all|median,cells,"cell recruitment (crossings in the DS window over baseline, log2), all",log2,lin
+mua_u|all|median,cells,"where the cells fire during the DS (u; 0 upper sink, 1 lower sink), all",u,lin
+ks_burst_share|all,cells,"share of the DS window's Kilosort spikes that are bursts, all",share,lin
+ks_burst_gain|all,cells,"burst spikes per DS window over baseline (log2), all",log2,lin
+ks_units_fire|all,cells,"share of the dentate Kilosort units that fire in a DS window, all",share,lin
+deep_amp|DS1|median,strength,"deepest DS sink anywhere in the dentate (the poster's 6A number), DS1",uA/mm^2,log
+deep_amp|DS1|p90,strength,"deepest DS sink anywhere in the dentate (the poster's 6A number), DS1, the biggest 10% (90th percentile)",uA/mm^2,log
+deep_amp|DS1|spread,uniformity,"deepest DS sink anywhere in the dentate (the poster's 6A number), DS1: spread from DS to DS (IQR / median)",,lin
+up_amp|DS1|median,strength,"upper-blade sink peak, DS1",uA/mm^2,log
+up_amp|DS1|p90,strength,"upper-blade sink peak, DS1, the biggest 10% (90th percentile)",uA/mm^2,log
+up_amp|DS1|spread,uniformity,"upper-blade sink peak, DS1: spread from DS to DS (IQR / median)",,lin
+lo_amp|DS1|median,strength,"lower-blade sink peak, DS1",uA/mm^2,log
+lo_amp|DS1|p90,strength,"lower-blade sink peak, DS1, the biggest 10% (90th percentile)",uA/mm^2,log
+lo_amp|DS1|spread,uniformity,"lower-blade sink peak, DS1: spread from DS to DS (IQR / median)",,lin
+up_area|DS1|median,strength,"upper-blade total sink (area of the sink lobe), DS1",uA/mm^2,log
+up_area|DS1|p90,strength,"upper-blade total sink (area of the sink lobe), DS1, the biggest 10% (90th percentile)",uA/mm^2,log
+up_area|DS1|spread,uniformity,"upper-blade total sink (area of the sink lobe), DS1: spread from DS to DS (IQR / median)",,lin
+lo_area|DS1|median,strength,"lower-blade total sink (area of the sink lobe), DS1",uA/mm^2,log
+lo_area|DS1|p90,strength,"lower-blade total sink (area of the sink lobe), DS1, the biggest 10% (90th percentile)",uA/mm^2,log
+lo_area|DS1|spread,uniformity,"lower-blade total sink (area of the sink lobe), DS1: spread from DS to DS (IQR / median)",,lin
+mid_src|DS1|median,strength,"source between the blades, DS1",uA/mm^2,log
+mid_src|DS1|p90,strength,"source between the blades, DS1, the biggest 10% (90th percentile)",uA/mm^2,log
+mid_src|DS1|spread,uniformity,"source between the blades, DS1: spread from DS to DS (IQR / median)",,lin
+total_area|DS1|median,strength,"total sink, both blades, DS1",uA/mm^2 x mm,log
+balance|DS1|median,place,"blade balance log2(lower / upper sink peak), DS1",log2,lin
+balance_area|DS1|median,place,"blade balance log2(lower / upper total sink), DS1",log2,lin
+balance|DS1|spread,place,"blade balance, spread from DS to DS (SD of log2 lower / upper), DS1",log2,lin
+srcsink|DS1|median,strength,"source between the blades / mean of the two sink peaks, DS1",ratio,log
+up_fw_u|DS1|median,shape,"upper-blade sink width at half peak, share of the sink-to-sink span, DS1",u,log
+up_fw_um|DS1|median,adjustment,"upper-blade sink width at half peak in um (not used for stories), DS1",um,log
+up_effw|DS1|median,shape,"upper-blade sink effective width (total / peak), share of span, DS1",u,log
+up_pos_sd|DS1,shape,"upper-blade sink depth, scatter from DS to DS (SD, share of span), DS1",u,log
+up_rise|DS1|median,timing,"upper-blade sink 10-90% rise, DS1",ms,log
+up_decay|DS1|median,timing,"upper-blade sink 90-10% decay, DS1",ms,log
+up_tfw|DS1|median,timing,"upper-blade sink duration at half peak, DS1",ms,log
+lo_fw_u|DS1|median,shape,"lower-blade sink width at half peak, share of the sink-to-sink span, DS1",u,log
+lo_fw_um|DS1|median,adjustment,"lower-blade sink width at half peak in um (not used for stories), DS1",um,log
+lo_effw|DS1|median,shape,"lower-blade sink effective width (total / peak), share of span, DS1",u,log
+lo_pos_sd|DS1,shape,"lower-blade sink depth, scatter from DS to DS (SD, share of span), DS1",u,log
+lo_rise|DS1|median,timing,"lower-blade sink 10-90% rise, DS1",ms,log
+lo_decay|DS1|median,timing,"lower-blade sink 90-10% decay, DS1",ms,log
+lo_tfw|DS1|median,timing,"lower-blade sink duration at half peak, DS1",ms,log
+mid_src_pos|DS1|median,shape,"where the source sits between the two sinks (0 upper, 1 lower), DS1",u,lin
+lag|DS1|median,timing,"lower-blade sink peak minus upper-blade, DS1",ms,lin
+lag|DS1|spread,timing,"lower minus upper sink peak time, spread from DS to DS (SD), DS1",ms,log
+hf|DS1|median,fast power,"fast (240-420 Hz) power at the DS, DS1",dB,lin
+mua_rec|DS1|median,cells,"cell recruitment (crossings in the DS window over baseline, log2), DS1",log2,lin
+mua_u|DS1|median,cells,"where the cells fire during the DS (u; 0 upper sink, 1 lower sink), DS1",u,lin
+ks_burst_share|DS1,cells,"share of the DS window's Kilosort spikes that are bursts, DS1",share,lin
+ks_burst_gain|DS1,cells,"burst spikes per DS window over baseline (log2), DS1",log2,lin
+ks_units_fire|DS1,cells,"share of the dentate Kilosort units that fire in a DS window, DS1",share,lin
+deep_amp|DS2|median,strength,"deepest DS sink anywhere in the dentate (the poster's 6A number), DS2",uA/mm^2,log
+deep_amp|DS2|p90,strength,"deepest DS sink anywhere in the dentate (the poster's 6A number), DS2, the biggest 10% (90th percentile)",uA/mm^2,log
+deep_amp|DS2|spread,uniformity,"deepest DS sink anywhere in the dentate (the poster's 6A number), DS2: spread from DS to DS (IQR / median)",,lin
+up_amp|DS2|median,strength,"upper-blade sink peak, DS2",uA/mm^2,log
+up_amp|DS2|p90,strength,"upper-blade sink peak, DS2, the biggest 10% (90th percentile)",uA/mm^2,log
+up_amp|DS2|spread,uniformity,"upper-blade sink peak, DS2: spread from DS to DS (IQR / median)",,lin
+lo_amp|DS2|median,strength,"lower-blade sink peak, DS2",uA/mm^2,log
+lo_amp|DS2|p90,strength,"lower-blade sink peak, DS2, the biggest 10% (90th percentile)",uA/mm^2,log
+lo_amp|DS2|spread,uniformity,"lower-blade sink peak, DS2: spread from DS to DS (IQR / median)",,lin
+up_area|DS2|median,strength,"upper-blade total sink (area of the sink lobe), DS2",uA/mm^2,log
+up_area|DS2|p90,strength,"upper-blade total sink (area of the sink lobe), DS2, the biggest 10% (90th percentile)",uA/mm^2,log
+up_area|DS2|spread,uniformity,"upper-blade total sink (area of the sink lobe), DS2: spread from DS to DS (IQR / median)",,lin
+lo_area|DS2|median,strength,"lower-blade total sink (area of the sink lobe), DS2",uA/mm^2,log
+lo_area|DS2|p90,strength,"lower-blade total sink (area of the sink lobe), DS2, the biggest 10% (90th percentile)",uA/mm^2,log
+lo_area|DS2|spread,uniformity,"lower-blade total sink (area of the sink lobe), DS2: spread from DS to DS (IQR / median)",,lin
+mid_src|DS2|median,strength,"source between the blades, DS2",uA/mm^2,log
+mid_src|DS2|p90,strength,"source between the blades, DS2, the biggest 10% (90th percentile)",uA/mm^2,log
+mid_src|DS2|spread,uniformity,"source between the blades, DS2: spread from DS to DS (IQR / median)",,lin
+total_area|DS2|median,strength,"total sink, both blades, DS2",uA/mm^2 x mm,log
+balance|DS2|median,place,"blade balance log2(lower / upper sink peak), DS2",log2,lin
+balance_area|DS2|median,place,"blade balance log2(lower / upper total sink), DS2",log2,lin
+balance|DS2|spread,place,"blade balance, spread from DS to DS (SD of log2 lower / upper), DS2",log2,lin
+srcsink|DS2|median,strength,"source between the blades / mean of the two sink peaks, DS2",ratio,log
+up_fw_u|DS2|median,shape,"upper-blade sink width at half peak, share of the sink-to-sink span, DS2",u,log
+up_fw_um|DS2|median,adjustment,"upper-blade sink width at half peak in um (not used for stories), DS2",um,log
+up_effw|DS2|median,shape,"upper-blade sink effective width (total / peak), share of span, DS2",u,log
+up_pos_sd|DS2,shape,"upper-blade sink depth, scatter from DS to DS (SD, share of span), DS2",u,log
+up_rise|DS2|median,timing,"upper-blade sink 10-90% rise, DS2",ms,log
+up_decay|DS2|median,timing,"upper-blade sink 90-10% decay, DS2",ms,log
+up_tfw|DS2|median,timing,"upper-blade sink duration at half peak, DS2",ms,log
+lo_fw_u|DS2|median,shape,"lower-blade sink width at half peak, share of the sink-to-sink span, DS2",u,log
+lo_fw_um|DS2|median,adjustment,"lower-blade sink width at half peak in um (not used for stories), DS2",um,log
+lo_effw|DS2|median,shape,"lower-blade sink effective width (total / peak), share of span, DS2",u,log
+lo_pos_sd|DS2,shape,"lower-blade sink depth, scatter from DS to DS (SD, share of span), DS2",u,log
+lo_rise|DS2|median,timing,"lower-blade sink 10-90% rise, DS2",ms,log
+lo_decay|DS2|median,timing,"lower-blade sink 90-10% decay, DS2",ms,log
+lo_tfw|DS2|median,timing,"lower-blade sink duration at half peak, DS2",ms,log
+mid_src_pos|DS2|median,shape,"where the source sits between the two sinks (0 upper, 1 lower), DS2",u,lin
+lag|DS2|median,timing,"lower-blade sink peak minus upper-blade, DS2",ms,lin
+lag|DS2|spread,timing,"lower minus upper sink peak time, spread from DS to DS (SD), DS2",ms,log
+hf|DS2|median,fast power,"fast (240-420 Hz) power at the DS, DS2",dB,lin
+mua_rec|DS2|median,cells,"cell recruitment (crossings in the DS window over baseline, log2), DS2",log2,lin
+mua_u|DS2|median,cells,"where the cells fire during the DS (u; 0 upper sink, 1 lower sink), DS2",u,lin
+ks_burst_share|DS2,cells,"share of the DS window's Kilosort spikes that are bursts, DS2",share,lin
+ks_burst_gain|DS2,cells,"burst spikes per DS window over baseline (log2), DS2",log2,lin
+ks_units_fire|DS2,cells,"share of the dentate Kilosort units that fire in a DS window, DS2",share,lin
+n_rate,types,DSs per minute,/min,log
+ds1_rate,types,DS1s per minute,/min,lin
+ds1_share,types,DS1 share of typed DSs,share,lin
+ds3_share,types,DS3 (in between) share of DSs,share,lin
+conflict,types,waveform and cells name different types (both confident),share,lin
+conflict_ds1shape,types,DS1-shaped sinks the cells call DS2,share,lin
+agree_tC_tB,types,step 3 type = the sinks-only type,share,lin
+up_offset12,types,"upper blade: DS1 sink beyond DS2 sink, outward, share of span",u,lin
+up_auc12,types,"upper blade: DS1 and DS2 sink depths apart (AUC, 1 = no overlap)",AUC,lin
+up_ds2_out,types,upper blade: DS2s whose sink reaches 2 SD outward of the mouse's own DS2s,share,lin
+lo_offset12,types,"lower blade: DS1 sink beyond DS2 sink, outward, share of span",u,lin
+lo_auc12,types,"lower blade: DS1 and DS2 sink depths apart (AUC, 1 = no overlap)",AUC,lin
+lo_ds2_out,types,lower blade: DS2s whose sink reaches 2 SD outward of the mouse's own DS2s,share,lin
+discord,types,"DSs whose blades disagree (one blade at its own DS1 depth, the other at its DS2 depth)",share,lin
+discord_upDS1,types,DSs at DS1 depth on the upper blade only,share,lin
+discord_loDS1,types,DSs at DS1 depth on the lower blade only,share,lin
+separation,types,DS1-DS2 separation index (step 3; 1 = no overlap),index,lin
+cells_auc12,cells,"cells tell DS1 from DS2 (AUC of recruitment, 1 = every DS1 quieter)",AUC,lin
+cells_d12,cells,DS2 minus DS1 recruitment (log2),log2,lin
+ks_burst_d12,cells,DS2 minus DS1 burst share,share,lin
+mua_gain,cells,recruitment per doubling of the DS sink (Theil-Sen slope within the mouse),log2/doubling,lin
+hf_gain,fast power,fast power per doubling of the DS sink (Theil-Sen within the mouse),dB/doubling,lin
+hf_std|all,fast power,fast power for a standard sink (the poster's 6B number),dB,lin
+hf_std_up|all,fast power,fast power for a standard upper-blade sink,dB,lin
+hf_std_lo|all,fast power,fast power for a standard lower-blade sink,dB,lin
+mua_psth_lat|all,cells,"crossings: time of peak firing after the DS peak, all",ms,lin
+mua_psth_dur|all,cells,"crossings: firing burst duration (width at half height), all",ms,lin
+mua_psth_peak|all,cells,"crossings: peak firing over baseline (log2), all",log2,lin
+mua_psth_pre|all,cells,"crossings: firing in the 30 ms before the DS over baseline (log2), all",log2,lin
+mua_psth_lat|DS1,cells,"crossings: time of peak firing after the DS peak, DS1",ms,lin
+mua_psth_dur|DS1,cells,"crossings: firing burst duration (width at half height), DS1",ms,lin
+mua_psth_peak|DS1,cells,"crossings: peak firing over baseline (log2), DS1",log2,lin
+mua_psth_pre|DS1,cells,"crossings: firing in the 30 ms before the DS over baseline (log2), DS1",log2,lin
+mua_psth_lat|DS2,cells,"crossings: time of peak firing after the DS peak, DS2",ms,lin
+mua_psth_dur|DS2,cells,"crossings: firing burst duration (width at half height), DS2",ms,lin
+mua_psth_peak|DS2,cells,"crossings: peak firing over baseline (log2), DS2",log2,lin
+mua_psth_pre|DS2,cells,"crossings: firing in the 30 ms before the DS over baseline (log2), DS2",log2,lin
+ks_psth_lat|all,cells,"Kilosort spikes: time of peak firing after the DS peak, all",ms,lin
+ks_psth_dur|all,cells,"Kilosort spikes: firing burst duration (width at half height), all",ms,lin
+ks_psth_peak|all,cells,"Kilosort spikes: peak firing over baseline (log2), all",log2,lin
+ks_psth_pre|all,cells,"Kilosort spikes: firing in the 30 ms before the DS over baseline (log2), all",log2,lin
+ks_psth_lat|DS1,cells,"Kilosort spikes: time of peak firing after the DS peak, DS1",ms,lin
+ks_psth_dur|DS1,cells,"Kilosort spikes: firing burst duration (width at half height), DS1",ms,lin
+ks_psth_peak|DS1,cells,"Kilosort spikes: peak firing over baseline (log2), DS1",log2,lin
+ks_psth_pre|DS1,cells,"Kilosort spikes: firing in the 30 ms before the DS over baseline (log2), DS1",log2,lin
+ks_psth_lat|DS2,cells,"Kilosort spikes: time of peak firing after the DS peak, DS2",ms,lin
+ks_psth_dur|DS2,cells,"Kilosort spikes: firing burst duration (width at half height), DS2",ms,lin
+ks_psth_peak|DS2,cells,"Kilosort spikes: peak firing over baseline (log2), DS2",log2,lin
+ks_psth_pre|DS2,cells,"Kilosort spikes: firing in the 30 ms before the DS over baseline (log2), DS2",log2,lin
+unit_part|DS1,cells,median dentate unit: chance of a spike in a DS1 window minus its baseline chance,share,lin
+unit_part|DS2,cells,median dentate unit: chance of a spike in a DS2 window minus its baseline chance,share,lin
+units_per_100um,cells,dentate Kilosort units per 100 um of probe inside u -0.6..1.6,n,lin
+ushape_match|DS2,shape,DS2 depth profile in the mouse's own frame: match to the other controls' DS2 (cosine),cos,lin
+ushape_odd,shape,DSs whose own-frame profile matches the controls' worse than 95% of control DS2s do,share,lin
+iei_cv,sequence,irregularity of the intervals between DSs (CV),CV,lin
+doublets,sequence,DSs within 0.5 s of the previous DS,share,lin
+iei_median,sequence,median interval between DSs,s,log
+ds1_clustering,sequence,"a DS1 followed by another DS1, over chance",ratio,log
+giant|deep_amp,strength,DSs whose deepest sink is beyond 95% of the controls' DSs (each control weighted equally),share,lin
+tiny|deep_amp,strength,DSs whose deepest sink is below 95% of the controls' DSs,share,lin
+giant|up_amp,strength,DSs whose upper-blade sink is beyond 95% of the controls' DSs (each control weighted equally),share,lin
+tiny|up_amp,strength,DSs whose upper-blade sink is below 95% of the controls' DSs,share,lin
+giant|lo_amp,strength,DSs whose lower-blade sink is beyond 95% of the controls' DSs (each control weighted equally),share,lin
+tiny|lo_amp,strength,DSs whose lower-blade sink is below 95% of the controls' DSs,share,lin
+giant|up_area,strength,DSs whose upper-blade total sink is beyond 95% of the controls' DSs (each control weighted equally),share,lin
+tiny|up_area,strength,DSs whose upper-blade total sink is below 95% of the controls' DSs,share,lin
+giant|lo_area,strength,DSs whose lower-blade total sink is beyond 95% of the controls' DSs (each control weighted equally),share,lin
+tiny|lo_area,strength,DSs whose lower-blade total sink is below 95% of the controls' DSs,share,lin
+unit_recruited|DS2,cells,share of dentate units with a spike in 2x their baseline chance of DS2 windows,share,lin
+unit_burstiness,cells,median dentate unit's share of spikes in bursts (whole session),share,lin
+n_units,cells,dentate Kilosort units,n,lin
+span_um,adjustment,"the recording's own sink-to-sink span (um), the ruler for every unitless depth",um,log

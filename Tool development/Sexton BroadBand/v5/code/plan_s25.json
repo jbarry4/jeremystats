@@ -1,0 +1,50 @@
+[
+ {
+  "name": "pst72",
+  "retoken": "state72",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "pqu72",
+  "retoken": "statequiet72",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "pthe72",
+  "retoken": "statetheta72",
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ }
+]

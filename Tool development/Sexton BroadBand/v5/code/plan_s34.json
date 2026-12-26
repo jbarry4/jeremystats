@@ -1,0 +1,46 @@
+[
+ {
+  "name": "psp",
+  "spantok": 4,
+  "spanweight": 0.25,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ]
+ },
+ {
+  "name": "psph",
+  "spantok": 4,
+  "spanweight": 0.75,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ]
+ }
+]

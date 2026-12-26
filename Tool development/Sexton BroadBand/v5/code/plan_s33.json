@@ -1,0 +1,46 @@
+[
+ {
+  "name": "pag",
+  "augtok": 2,
+  "augweight": 0.5,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ]
+ },
+ {
+  "name": "pagw",
+  "augtok": 2,
+  "augweight": 1.0,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ]
+ }
+]

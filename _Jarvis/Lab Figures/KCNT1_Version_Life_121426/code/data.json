@@ -1,0 +1,7711 @@
+{
+ "mice": [
+  {
+   "mouse": "m1619",
+   "session": "s1",
+   "genotype": "WT",
+   "gid": "sdcedca6715fb",
+   "entry": {
+    "id": "ac407abaa569",
+    "name": "KCNT1 m1619 s1 2026-08-18 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-04T16:03:31-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "81938067ba49",
+      "ds_name": "KCNT1 m1619 s1 2026-08-18  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "1",
+      "ied_aligned": false,
+      "ied_entry": "500bc49e1bb3",
+      "ied_name": "KCNT1 m1619 s1 2026-08-18  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "1",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 129,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 724,
+       "keep": "incisor",
+       "merged": 162,
+       "n": 1015,
+       "n_ds": 886,
+       "n_ied": 291,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "75e2f48f8ccf",
+      "v": 0,
+      "at": "2026-11-04T16:03:31-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1015,
+      "by_label": {
+       "unspecified": 1015
+      },
+      "note": "Junction's pool: 724 from Incisor, 129 from Doppler, 162 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "c03a313b8602",
+      "v": 1,
+      "at": "2026-11-04T17:12:17-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 1015,
+      "by_label": {
+       "likely_garbage": 597,
+       "likely_spike": 250,
+       "spike": 168
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 168 Spike, 250 Flag \u00b7 likely spike, 597 Flag \u00b7 likely garbage. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "v0-f2fd23dc",
+      "v": 0,
+      "at": "2026-11-05T10:08:05-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1015,
+      "by_label": {
+       "unspecified": 1015
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1015 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "6eaf8ac06321",
+      "v": 1,
+      "at": "2026-11-05T10:08:05-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1015,
+      "by_label": {
+       "Flag \u00b7 likely garbage": 597,
+       "Flag \u00b7 likely spike": 250,
+       "Spike": 168
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "ee185b367902",
+      "v": 2,
+      "at": "2026-11-20T14:00:19-05:00",
+      "by": "Isabella Piatek",
+      "machine": "BarryLab",
+      "n": 1015,
+      "by_label": {
+       "garbage": 381,
+       "spike": 634
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-f33e30b98b",
+      "v": 3,
+      "at": "2026-11-24T18:40:53-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 168,
+      "by_label": {
+       "Spike": 168
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v1. 87 stamp(s) moved by -3.3 to 6.3 ms; 928 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:12:17-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-20T14:00:19-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:17-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:17-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-20T14:00:19-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:17-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-20T14:00:19-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:17-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-20T14:00:19-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1015,
+      "was_n": 1015,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "81938067ba49",
+    "ds_version": "1",
+    "ied_entry": "500bc49e1bb3",
+    "ied_version": "1",
+    "stats": {
+     "doppler_only": 129,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 724,
+     "keep": "incisor",
+     "merged": 162,
+     "n": 1015,
+     "n_ds": 886,
+     "n_ied": 291,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "81938067ba49",
+    "name": "KCNT1 m1619 s1 2026-08-18  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-04T15:03:24-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 44,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 49,
+        "10": 56,
+        "11": 53,
+        "12": 45,
+        "13": 20,
+        "14": 32,
+        "15": 12,
+        "16": 12,
+        "17": 10,
+        "18": 9,
+        "19": 10,
+        "2": 61,
+        "20": 9,
+        "21": 4,
+        "22": 2,
+        "23": 4,
+        "24": 4,
+        "26": 2,
+        "27": 1,
+        "29": 1,
+        "3": 62,
+        "30": 2,
+        "31": 2,
+        "32": 1,
+        "33": 1,
+        "4": 89,
+        "42": 1,
+        "43": 1,
+        "5": 74,
+        "6": 53,
+        "7": 71,
+        "8": 61,
+        "9": 72
+       },
+       "n": 886,
+       "n_detections": 7195,
+       "n_hilus": 356,
+       "only_off_hilus": 530,
+       "sole_by_channel": {
+        "0": 6,
+        "11": 3,
+        "12": 1,
+        "2": 2,
+        "23": 1,
+        "24": 1,
+        "3": 5,
+        "38": 1,
+        "4": 6,
+        "42": 2,
+        "43": 4,
+        "44": 3,
+        "47": 1,
+        "48": 3,
+        "49": 2,
+        "5": 1,
+        "50": 2,
+        "51": 2,
+        "53": 1,
+        "6": 1,
+        "9": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "7971fee16baa",
+      "v": 0,
+      "at": "2026-11-04T15:03:24-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 886,
+      "by_label": {
+       "unspecified": 886
+      },
+      "note": "Imported from Incisor (dentate spike). 886 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "dcb70cb2c1f3",
+      "v": 0,
+      "at": "2026-11-04T15:12:51-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 886,
+      "by_label": {
+       "unspecified": 886
+      },
+      "note": "Imported from Incisor (dentate spike). 886 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "500bc49e1bb3",
+    "name": "KCNT1 m1619 s1 2026-08-18  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-04T15:20:03-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "a36de1fdc883f081",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "78c15fc8adca8f27",
+      "stamp": "peak",
+      "threshold": 1576.190333
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "1b84aefad70c",
+      "v": 0,
+      "at": "2026-11-04T15:20:03-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 291,
+      "by_label": {
+       "unspecified": 291
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "3f0f80db87fb",
+      "v": 0,
+      "at": "2026-11-04T15:22:24-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 291,
+      "by_label": {
+       "unspecified": 291
+      },
+      "note": "Imported from Doppler (line length). 291 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br27a74fc321",
+     "created": {
+      "at": "2026-11-24T18:34:18-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "c03a313b8602",
+     "n": 168,
+     "name": "KCNT1 m1619 s1 2026-08-18 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T17:03:52-05:00",
+     "commit": "471e785d",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 168,
+    "entry_id": "ac407abaa569",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m526",
+   "session": "s1",
+   "genotype": "WT",
+   "gid": "s44851809ecd5",
+   "entry": {
+    "id": "22749a284641",
+    "name": "KCNT1 m526 s1 2026-03-26 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-04T16:02:51-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "ae95e87a4589",
+      "ds_name": "KCNT1 m526 s1 2026-03-26  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "1",
+      "ied_aligned": false,
+      "ied_entry": "bdf5784151f8",
+      "ied_name": "KCNT1 m526 s1 2026-03-26  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "1",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 126,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 1057,
+       "keep": "incisor",
+       "merged": 189,
+       "n": 1372,
+       "n_ds": 1246,
+       "n_ied": 315,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "a22d71d85830",
+      "v": 0,
+      "at": "2026-11-04T16:02:51-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1372,
+      "by_label": {
+       "unspecified": 1372
+      },
+      "note": "Junction's pool: 1057 from Incisor, 126 from Doppler, 189 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "81c7db525df6",
+      "v": 1,
+      "at": "2026-11-04T17:11:43-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 1372,
+      "by_label": {
+       "likely_garbage": 810,
+       "likely_spike": 351,
+       "spike": 211
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 211 Spike, 351 Flag \u00b7 likely spike, 810 Flag \u00b7 likely garbage. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "v0-87994327",
+      "v": 0,
+      "at": "2026-11-05T10:07:43-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1372,
+      "by_label": {
+       "unspecified": 1372
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1372 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "1c6356a183b0",
+      "v": 1,
+      "at": "2026-11-05T10:07:43-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1372,
+      "by_label": {
+       "Flag \u00b7 likely garbage": 810,
+       "Flag \u00b7 likely spike": 351,
+       "Spike": 211
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "541c360892c7",
+      "v": 2,
+      "at": "2026-11-21T19:23:37-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-AH45FAE",
+      "n": 1353,
+      "by_label": {
+       "garbage": 551,
+       "spike": 802
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-f0abba701a",
+      "v": 3,
+      "at": "2026-11-25T12:17:32-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 802,
+      "by_label": {
+       "Spike": 802
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 398 stamp(s) moved by -196.6 to 199.3 ms; 955 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:11:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-21T19:23:37-05:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1353,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-21T19:23:37-05:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1353,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-21T19:23:37-05:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1353,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "ae95e87a4589",
+    "ds_version": "1",
+    "ied_entry": "bdf5784151f8",
+    "ied_version": "1",
+    "stats": {
+     "doppler_only": 126,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 1057,
+     "keep": "incisor",
+     "merged": 189,
+     "n": 1372,
+     "n_ds": 1246,
+     "n_ied": 315,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "ae95e87a4589",
+    "name": "KCNT1 m526 s1 2026-03-26  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-04T15:30:22-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 45,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 62,
+        "10": 54,
+        "11": 70,
+        "12": 74,
+        "13": 89,
+        "14": 46,
+        "15": 40,
+        "16": 22,
+        "17": 21,
+        "18": 9,
+        "19": 8,
+        "2": 86,
+        "20": 11,
+        "21": 5,
+        "22": 4,
+        "23": 4,
+        "24": 6,
+        "25": 3,
+        "26": 1,
+        "27": 3,
+        "28": 1,
+        "3": 103,
+        "31": 1,
+        "4": 94,
+        "40": 1,
+        "42": 1,
+        "5": 116,
+        "6": 79,
+        "63": 1,
+        "7": 92,
+        "8": 85,
+        "9": 54
+       },
+       "n": 1246,
+       "n_detections": 10440,
+       "n_hilus": 486,
+       "only_off_hilus": 760,
+       "sole_by_channel": {
+        "0": 8,
+        "1": 3,
+        "3": 6,
+        "33": 1,
+        "34": 1,
+        "37": 1,
+        "39": 1,
+        "4": 8,
+        "40": 2,
+        "41": 1,
+        "42": 8,
+        "43": 1,
+        "44": 2,
+        "48": 1,
+        "5": 2,
+        "50": 1,
+        "51": 2,
+        "52": 2,
+        "53": 2,
+        "54": 1,
+        "56": 2,
+        "57": 2,
+        "59": 1,
+        "6": 1,
+        "63": 1,
+        "9": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "a9526e878289",
+      "v": 0,
+      "at": "2026-11-04T15:30:22-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1246,
+      "by_label": {
+       "unspecified": 1246
+      },
+      "note": "Imported from Incisor (dentate spike). 1246 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "d83ad4da8c25",
+      "v": 0,
+      "at": "2026-11-04T15:30:54-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1246,
+      "by_label": {
+       "unspecified": 1246
+      },
+      "note": "Imported from Incisor (dentate spike). 1246 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "bdf5784151f8",
+    "name": "KCNT1 m526 s1 2026-03-26  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-04T15:21:22-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "403bee66a0d09de9",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "6c0af7d02992ddb7",
+      "stamp": "peak",
+      "threshold": 1401.743729
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "d9f80ee611cc",
+      "v": 0,
+      "at": "2026-11-04T15:21:22-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 315,
+      "by_label": {
+       "unspecified": 315
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "f730b9d92b24",
+      "v": 0,
+      "at": "2026-11-04T15:23:45-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 315,
+      "by_label": {
+       "unspecified": 315
+      },
+      "note": "Imported from Doppler (line length). 315 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br0c79fe79b6",
+     "created": {
+      "at": "2026-11-24T18:31:03-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "541c360892c7",
+     "n": 802,
+     "name": "KCNT1 m526 s1 2026-03-26 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T17:08:15-05:00",
+     "commit": "471e785d",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 802,
+    "entry_id": "22749a284641",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m531",
+   "session": "s1",
+   "genotype": "WT",
+   "gid": "s69cf561a98cf",
+   "entry": {
+    "id": "41ef63b03da9",
+    "name": "KCNT1 m531 s1 2026-07-22 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-04T16:17:00-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "e6312395bece",
+      "ds_name": "KCNT1 m531 s1 2026-07-22  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "0",
+      "ied_aligned": false,
+      "ied_entry": "ad386629d388",
+      "ied_name": "KCNT1 m531 s1 2026-07-22  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "0",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 144,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 587,
+       "keep": "incisor",
+       "merged": 117,
+       "n": 848,
+       "n_ds": 704,
+       "n_ied": 261,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "e4c5c0d93b2d",
+      "v": 0,
+      "at": "2026-11-04T16:17:00-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 848,
+      "by_label": {
+       "unspecified": 848
+      },
+      "note": "Junction's pool: 587 from Incisor, 144 from Doppler, 117 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "76c20e5bce67",
+      "v": 1,
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 848,
+      "by_label": {
+       "likely_garbage": 686,
+       "likely_spike": 152,
+       "spike": 10
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 10 Spike, 152 Flag \u00b7 likely spike, 686 Flag \u00b7 likely garbage. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "v0-66462224",
+      "v": 0,
+      "at": "2026-11-05T10:08:21-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 848,
+      "by_label": {
+       "unspecified": 848
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 848 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "18b3a97712db",
+      "v": 1,
+      "at": "2026-11-05T10:08:21-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 848,
+      "by_label": {
+       "Flag \u00b7 likely garbage": 686,
+       "Flag \u00b7 likely spike": 152,
+       "Spike": 10
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "ead7ed6c1580",
+      "v": 2,
+      "at": "2026-11-18T13:52:25-05:00",
+      "by": "Isabella Piatek",
+      "machine": "LCOM549913",
+      "n": 847,
+      "by_label": {
+       "garbage": 389,
+       "spike": 458
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-a6276dca82",
+      "v": 3,
+      "at": "2026-11-24T19:25:09-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 10,
+      "by_label": {
+       "Spike": 10
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v1. 4 stamp(s) moved by -1.6 to 1.2 ms; 844 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 848,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 848,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T13:52:25-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 847,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 848,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 848,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T13:52:25-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 847,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 848,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T13:52:25-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 847,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:43-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 848,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T13:52:25-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 847,
+      "was_n": 848,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "e6312395bece",
+    "ds_version": "0",
+    "ied_entry": "ad386629d388",
+    "ied_version": "0",
+    "stats": {
+     "doppler_only": 144,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 587,
+     "keep": "incisor",
+     "merged": 117,
+     "n": 848,
+     "n_ds": 704,
+     "n_ied": 261,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "e6312395bece",
+    "name": "KCNT1 m531 s1 2026-07-22  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-04T16:16:22-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 2,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 49,
+        "10": 50,
+        "11": 27,
+        "12": 30,
+        "13": 18,
+        "14": 14,
+        "15": 13,
+        "16": 5,
+        "17": 6,
+        "18": 4,
+        "19": 2,
+        "2": 76,
+        "24": 1,
+        "26": 1,
+        "3": 55,
+        "36": 1,
+        "4": 85,
+        "5": 74,
+        "6": 67,
+        "7": 45,
+        "8": 38,
+        "9": 43
+       },
+       "n": 704,
+       "n_detections": 4644,
+       "n_hilus": 380,
+       "only_off_hilus": 324,
+       "sole_by_channel": {
+        "0": 8,
+        "16": 1,
+        "2": 1,
+        "3": 2,
+        "36": 1,
+        "39": 10,
+        "4": 6,
+        "40": 3,
+        "41": 1,
+        "42": 4,
+        "43": 2,
+        "44": 4,
+        "46": 1,
+        "5": 3,
+        "51": 1,
+        "7": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "e78201490813",
+      "v": 0,
+      "at": "2026-11-04T16:16:22-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 704,
+      "by_label": {
+       "unspecified": 704
+      },
+      "note": "Imported from Incisor (dentate spike). 704 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "b3d9c3a2a68d",
+      "v": 0,
+      "at": "2026-11-05T10:07:15-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 704,
+      "by_label": {
+       "unspecified": 704
+      },
+      "note": "Imported from Incisor (dentate spike). 704 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "ad386629d388",
+    "name": "KCNT1 m531 s1 2026-07-22  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-04T16:13:32-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "6f81f885dad2308b",
+      "left_out": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": "custom",
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "2bd9e18e43eece57",
+      "stamp": "peak",
+      "threshold": 838.403907
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "6cc3cfc119bc",
+      "v": 0,
+      "at": "2026-11-04T16:13:32-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 261,
+      "by_label": {
+       "unspecified": 261
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "d1057a7c042d",
+      "v": 0,
+      "at": "2026-11-05T10:07:10-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 261,
+      "by_label": {
+       "unspecified": 261
+      },
+      "note": "Imported from Doppler (line length). 261 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "brc97e29b61b",
+     "created": {
+      "at": "2026-11-24T18:31:31-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "76c20e5bce67",
+     "n": 10,
+     "name": "KCNT1 m531 s1 2026-07-22 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T23:25:09-05:00",
+     "commit": "63701799",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 10,
+    "entry_id": "41ef63b03da9",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m1609",
+   "session": "s1",
+   "genotype": "Het",
+   "gid": "se0c7b6ba6d5a",
+   "entry": {
+    "id": "aa1d581d5f7e",
+    "name": "KCNT1 m1609 s1 2026-07-15 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-04T14:35:06-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": true,
+      "ds_entry": "4fad818d807e",
+      "ds_name": "KCNT1 m1609 s1 2026-07-15  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "4",
+      "ied_aligned": false,
+      "ied_entry": "36968d9cc394",
+      "ied_name": "KCNT1 m1609 s1 2026-07-15  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "1",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 68,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 586,
+       "keep": "incisor",
+       "merged": 207,
+       "n": 861,
+       "n_ds": 793,
+       "n_ied": 275,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "ce266646e381",
+      "v": 0,
+      "at": "2026-11-04T14:35:06-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 861,
+      "by_label": {
+       "unspecified": 861
+      },
+      "note": "Junction's pool: 586 from Incisor, 68 from Doppler, 207 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "6e60c8502111",
+      "v": 0,
+      "at": "2026-11-04T15:12:46-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 861,
+      "by_label": {
+       "unspecified": 861
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 861 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "6ad75cc0c5a8",
+      "v": 1,
+      "at": "2026-11-04T17:12:35-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 861,
+      "by_label": {
+       "likely_garbage": 92,
+       "likely_spike": 281,
+       "spike": 488
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 488 Spike, 281 Flag \u00b7 likely spike, 92 Flag \u00b7 likely garbage. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "6705ff0f658b",
+      "v": 2,
+      "at": "2026-11-13T13:47:39-05:00",
+      "by": "Isabella Piatek",
+      "machine": "LCOM549913",
+      "n": 860,
+      "by_label": {
+       "flag": 4,
+       "garbage": 45,
+       "spike": 811
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "c4590cf72fad",
+      "v": 3,
+      "at": "2026-11-13T13:48:31-05:00",
+      "by": "Isabella Piatek",
+      "machine": "LCOM549913",
+      "n": 860,
+      "by_label": {
+       "garbage": 46,
+       "spike": 814
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-3b365ecf8c",
+      "v": 4,
+      "at": "2026-11-24T19:14:54-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 811,
+      "by_label": {
+       "Spike": 811
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 149 stamp(s) moved by -196.0 to 181.5 ms; 711 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:12:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 861,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 861,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 861,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T13:47:39-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 860,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T13:48:31-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 860,
+      "was_n": 860,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 861,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T13:47:39-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 860,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T13:48:31-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 860,
+      "was_n": 860,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 861,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T13:47:39-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 860,
+      "was_n": 861,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T13:48:31-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 860,
+      "was_n": 860,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "4fad818d807e",
+    "ds_version": "4",
+    "ied_entry": "36968d9cc394",
+    "ied_version": "1",
+    "stats": {
+     "doppler_only": 68,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 586,
+     "keep": "incisor",
+     "merged": 207,
+     "n": 861,
+     "n_ds": 793,
+     "n_ied": 275,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "4fad818d807e",
+    "name": "KCNT1 m1609 s1 2026-07-15  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-10-01T12:46:57-04:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "even_only": false,
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 46,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 71,
+        "10": 141,
+        "11": 122,
+        "12": 134,
+        "13": 40,
+        "14": 32,
+        "15": 24,
+        "16": 12,
+        "17": 22,
+        "18": 5,
+        "19": 4,
+        "2": 52,
+        "20": 3,
+        "21": 4,
+        "22": 2,
+        "23": 3,
+        "24": 2,
+        "25": 1,
+        "26": 1,
+        "27": 1,
+        "29": 2,
+        "3": 75,
+        "31": 1,
+        "4": 76,
+        "5": 137,
+        "6": 156,
+        "7": 123,
+        "8": 100,
+        "9": 79
+       },
+       "n": 1425,
+       "n_detections": 11589,
+       "n_hilus": 581,
+       "only_off_hilus": 844,
+       "sole_by_channel": {
+        "0": 11,
+        "1": 1,
+        "10": 1,
+        "13": 2,
+        "14": 1,
+        "16": 2,
+        "2": 1,
+        "3": 3,
+        "4": 15,
+        "42": 1,
+        "43": 1,
+        "46": 3,
+        "48": 1,
+        "49": 2,
+        "5": 8,
+        "50": 4,
+        "51": 2,
+        "52": 2,
+        "53": 1,
+        "54": 1,
+        "57": 5,
+        "6": 1,
+        "61": 1,
+        "7": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "5d6dd1247cb0",
+      "v": 0,
+      "at": "2026-10-01T12:46:57-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1425,
+      "by_label": {
+       "unspecified": 1425
+      },
+      "note": "Imported from Incisor (dentate spike). 1425 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "b6106ada42b3",
+      "v": 1,
+      "at": "2026-10-05T16:48:18-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1425,
+      "by_label": {
+       "garbage": 629,
+       "spike": 796
+      },
+      "note": "Final curation",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": null,
+      "v": 1,
+      "at": "2026-10-05T16:48:18-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1425,
+      "by_label": {
+       "garbage": 629,
+       "spike": 796
+      },
+      "note": "Final curation",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-6984264344",
+      "v": 2,
+      "at": "2026-10-05T17:27:20-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 793,
+      "by_label": {
+       "Dentate Spike": 793
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1100 ms, reading v1. 504 stamp(s) moved by -206.4 to 245.8 ms; 921 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-10-05T16:48:18-04:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1425,
+      "was_n": 1425,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "doppler": {
+    "id": "36968d9cc394",
+    "name": "KCNT1 m1609 s1 2026-07-15  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-03T15:00:08-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "48865f49c7870940",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "43454159756ad0aa",
+      "stamp": "peak",
+      "threshold": 1705.126436
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "2419b432c474",
+      "v": 0,
+      "at": "2026-11-03T15:00:08-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 275,
+      "by_label": {
+       "unspecified": 275
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "41595905f5a7",
+      "v": 0,
+      "at": "2026-11-03T15:54:33-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 275,
+      "by_label": {
+       "unspecified": 275
+      },
+      "note": "Imported from Doppler (line length). 275 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br5fa760a32b",
+     "created": {
+      "at": "2026-11-24T18:32:57-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "6705ff0f658b",
+     "n": 811,
+     "name": "KCNT1 m1609 s1 2026-07-15 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T17:06:56-05:00",
+     "commit": "471e785d",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 811,
+    "entry_id": "aa1d581d5f7e",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m576",
+   "session": "s1",
+   "genotype": "Het",
+   "gid": "s6d234609d2c2",
+   "entry": {
+    "id": "ef5031882809",
+    "name": "KCNT1 m576 s1 2026-07-23 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-03T14:53:58-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "b7d564252a81",
+      "ds_name": "KCNT1 m576 s1 2026-07-23  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "0",
+      "ied_aligned": false,
+      "ied_entry": "ca59bbcf9c97",
+      "ied_name": "KCNT1 m576 s1 2026-07-23  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "0",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 97,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 1122,
+       "keep": "incisor",
+       "merged": 153,
+       "n": 1372,
+       "n_ds": 1275,
+       "n_ied": 250,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "dc8e8675462f",
+      "v": 0,
+      "at": "2026-11-03T14:53:58-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1372,
+      "by_label": {
+       "unspecified": 1372
+      },
+      "note": "Junction's pool: 1122 from Incisor, 97 from Doppler, 153 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "102cfb9cdd03",
+      "v": 0,
+      "at": "2026-11-03T15:54:13-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1372,
+      "by_label": {
+       "unspecified": 1372
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1372 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "efabdbc60315",
+      "v": 1,
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 1372,
+      "by_label": {
+       "likely_garbage": 971,
+       "likely_spike": 247,
+       "spike": 153,
+       "unspecified": 1
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 153 Spike, 247 Flag \u00b7 likely spike, 971 Flag \u00b7 likely garbage, 1 could not be read. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "b1f645e53f19",
+      "v": 2,
+      "at": "2026-11-24T17:47:07-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-AH45FAE",
+      "n": 1361,
+      "by_label": {
+       "garbage": 823,
+       "spike": 538
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-f743a21cf1",
+      "v": 3,
+      "at": "2026-11-24T19:35:26-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 538,
+      "by_label": {
+       "Spike": 538
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 321 stamp(s) moved by -193.8 to 199.7 ms; 1040 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-24T17:47:07-05:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1361,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-24T17:47:07-05:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1361,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1372,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-24T17:47:07-05:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1361,
+      "was_n": 1372,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "b7d564252a81",
+    "ds_version": "0",
+    "ied_entry": "ca59bbcf9c97",
+    "ied_version": "0",
+    "stats": {
+     "doppler_only": 97,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 1122,
+     "keep": "incisor",
+     "merged": 153,
+     "n": 1372,
+     "n_ds": 1275,
+     "n_ied": 250,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "b7d564252a81",
+    "name": "KCNT1 m576 s1 2026-07-23  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-03T14:48:10-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 47,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 37,
+        "10": 76,
+        "11": 79,
+        "12": 66,
+        "13": 57,
+        "14": 35,
+        "15": 18,
+        "16": 17,
+        "17": 7,
+        "18": 11,
+        "19": 9,
+        "2": 72,
+        "20": 4,
+        "21": 12,
+        "22": 5,
+        "23": 4,
+        "24": 2,
+        "26": 1,
+        "27": 1,
+        "3": 80,
+        "31": 1,
+        "32": 1,
+        "4": 87,
+        "5": 150,
+        "6": 105,
+        "7": 94,
+        "8": 137,
+        "9": 107
+       },
+       "n": 1275,
+       "n_detections": 10246,
+       "n_hilus": 385,
+       "only_off_hilus": 890,
+       "sole_by_channel": {
+        "0": 3,
+        "14": 1,
+        "17": 1,
+        "18": 2,
+        "19": 1,
+        "23": 1,
+        "29": 1,
+        "31": 1,
+        "32": 1,
+        "33": 1,
+        "35": 1,
+        "36": 1,
+        "4": 3,
+        "40": 1,
+        "42": 1,
+        "47": 1,
+        "48": 1,
+        "49": 1,
+        "5": 1,
+        "50": 1,
+        "51": 1,
+        "52": 1,
+        "53": 1,
+        "55": 1,
+        "56": 5,
+        "57": 2,
+        "60": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "0e1f71924674",
+      "v": 0,
+      "at": "2026-11-03T14:48:10-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1275,
+      "by_label": {
+       "unspecified": 1275
+      },
+      "note": "Imported from Incisor (dentate spike). 1275 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "425db3269a27",
+      "v": 0,
+      "at": "2026-11-03T15:53:06-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1275,
+      "by_label": {
+       "unspecified": 1275
+      },
+      "note": "Imported from Incisor (dentate spike). 1275 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "ca59bbcf9c97",
+    "name": "KCNT1 m576 s1 2026-07-23  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-03T14:49:22-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "df0d3aa91c3aacc3",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "759a9cf90da99c66",
+      "stamp": "peak",
+      "threshold": 1138.629527
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "4e1202a00e80",
+      "v": 0,
+      "at": "2026-11-03T14:49:22-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 250,
+      "by_label": {
+       "unspecified": 250
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "978112e99a81",
+      "v": 0,
+      "at": "2026-11-03T15:53:31-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 250,
+      "by_label": {
+       "unspecified": 250
+      },
+      "note": "Imported from Doppler (line length). 250 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br299b6a5472",
+     "created": {
+      "at": "2026-11-24T18:30:26-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "b1f645e53f19",
+     "n": 538,
+     "name": "KCNT1 m576 s1 2026-07-23 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T17:05:55-05:00",
+     "commit": "471e785d",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 538,
+    "entry_id": "ef5031882809",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m1606",
+   "session": "s1",
+   "genotype": "Het",
+   "gid": "s9a8f6138b49e",
+   "entry": {
+    "id": "eda040008abc",
+    "name": "KCNT1 m1606 s1 2026-08-04 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-10-21T13:20:40-04:00",
+     "by": "Shahriar Tafti",
+     "machine": "DESKTOP-4H65AI7"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": true,
+      "ds_entry": "601f8b7b3fbd",
+      "ds_name": "KCNT1 m1606 s1 2026-08-04  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "4",
+      "ied_aligned": false,
+      "ied_entry": "331f22294717",
+      "ied_name": "KCNT1 m1606 s1 2026-08-04  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "1",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 194,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 217,
+       "keep": "incisor",
+       "merged": 109,
+       "n": 520,
+       "n_ds": 326,
+       "n_ied": 303,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "0bb293ea760f",
+      "v": 0,
+      "at": "2026-10-21T13:20:40-04:00",
+      "by": "Shahriar Tafti",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 520,
+      "by_label": {
+       "unspecified": 520
+      },
+      "note": "Junction's pool: 217 from Incisor, 194 from Doppler, 109 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "1e0828c64571",
+      "v": 0,
+      "at": "2026-10-21T13:21:59-04:00",
+      "by": "Shahriar Tafti",
+      "machine": "BarryLab",
+      "n": 520,
+      "by_label": {
+       "unspecified": 520
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 520 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "952645c6f604",
+      "v": 1,
+      "at": "2026-11-04T17:13:15-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 518,
+      "by_label": {
+       "likely_garbage": 216,
+       "likely_spike": 159,
+       "spike": 142,
+       "unspecified": 1
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 142 Spike, 159 Flag \u00b7 likely spike, 216 Flag \u00b7 likely garbage, 1 could not be read. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "4845c36c56d3",
+      "v": 2,
+      "at": "2026-11-09T12:05:47-05:00",
+      "by": "Prospector (AI)",
+      "machine": "LCOM549913",
+      "n": 1038,
+      "by_label": {
+       "likely_garbage": 534,
+       "likely_spike": 313,
+       "spike": 189,
+       "unspecified": 2
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 189 Spike, 313 Flag \u00b7 likely spike, 534 Flag \u00b7 likely garbage, 2 could not be read. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "03249add70d5",
+      "v": 3,
+      "at": "2026-11-10T16:04:26-05:00",
+      "by": "Isabella Piatek",
+      "machine": "LCOM549913",
+      "n": 1031,
+      "by_label": {
+       "garbage": 110,
+       "spike": 921
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "dc001fccf6ce",
+      "v": 4,
+      "at": "2026-11-10T16:04:50-05:00",
+      "by": "Isabella Piatek",
+      "machine": "LCOM549913",
+      "n": 1031,
+      "by_label": {
+       "garbage": 110,
+       "spike": 921
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-2e1755c0d9",
+      "v": 5,
+      "at": "2026-11-27T13:45:55-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-AH45FAE",
+      "n": 145,
+      "by_label": {
+       "Spike": 145
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 34 stamp(s) moved by -231.2 to 238.5 ms; 1004 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:13:15-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 518,
+      "was_n": 520,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:15-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 518,
+      "was_n": 520,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-09T12:05:47-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1038,
+      "was_n": 518,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-10T16:04:26-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1031,
+      "was_n": 1038,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:15-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 518,
+      "was_n": 520,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:15-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 518,
+      "was_n": 520,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-09T12:05:47-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1038,
+      "was_n": 518,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-10T16:04:26-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1031,
+      "was_n": 1038,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:15-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 518,
+      "was_n": 520,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-09T12:05:47-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1038,
+      "was_n": 518,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-10T16:04:26-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1031,
+      "was_n": 1038,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "601f8b7b3fbd",
+    "ds_version": "4",
+    "ied_entry": "331f22294717",
+    "ied_version": "1",
+    "stats": {
+     "doppler_only": 194,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 217,
+     "keep": "incisor",
+     "merged": 109,
+     "n": 520,
+     "n_ds": 326,
+     "n_ied": 303,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "601f8b7b3fbd",
+    "name": "KCNT1 m1606 s1 2026-08-04  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-10-01T12:57:47-04:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "even_only": false,
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 41,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 45,
+        "10": 14,
+        "11": 32,
+        "12": 46,
+        "13": 37,
+        "14": 24,
+        "15": 25,
+        "16": 17,
+        "17": 16,
+        "18": 11,
+        "19": 7,
+        "2": 38,
+        "20": 8,
+        "21": 3,
+        "22": 1,
+        "23": 5,
+        "24": 3,
+        "25": 4,
+        "26": 4,
+        "27": 2,
+        "3": 55,
+        "30": 2,
+        "4": 42,
+        "5": 44,
+        "6": 36,
+        "7": 21,
+        "8": 21,
+        "9": 23
+       },
+       "n": 586,
+       "n_detections": 5273,
+       "n_hilus": 240,
+       "only_off_hilus": 346,
+       "sole_by_channel": {
+        "0": 3,
+        "1": 2,
+        "12": 1,
+        "15": 2,
+        "16": 2,
+        "26": 2,
+        "29": 2,
+        "31": 1,
+        "34": 1,
+        "42": 1,
+        "43": 2,
+        "50": 1,
+        "51": 4,
+        "52": 3,
+        "53": 1,
+        "55": 2,
+        "56": 2,
+        "57": 4,
+        "60": 1,
+        "61": 2,
+        "7": 5,
+        "8": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "3bb00bec3473",
+      "v": 0,
+      "at": "2026-10-01T12:57:47-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 586,
+      "by_label": {
+       "unspecified": 586
+      },
+      "note": "Imported from Incisor (dentate spike). 586 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "0072ea78a8fd",
+      "v": 1,
+      "at": "2026-10-02T14:17:31-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 586,
+      "by_label": {
+       "garbage": 260,
+       "spike": 326
+      },
+      "note": "Gui final curation",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "v0-04a3db99",
+      "v": 0,
+      "at": "2026-10-02T15:55:37-04:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 586,
+      "by_label": {
+       "unspecified": 586
+      },
+      "note": "Imported from Incisor (dentate spike). 586 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "d16b3d6e8dbd",
+      "v": 1,
+      "at": "2026-10-02T15:55:37-04:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 586,
+      "by_label": {
+       "Dentate Spike": 326,
+       "Garbage": 260
+      },
+      "note": "",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-3ceec19b1c",
+      "v": 2,
+      "at": "2026-10-02T17:07:42-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 326,
+      "by_label": {
+       "Dentate Spike": 326
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1100 ms. 305 stamp(s) moved by -119.8 to 99.9 ms; 281 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-10-02T14:17:31-04:00",
+      "by": "Rain Younger",
+      "changed": [
+       "events"
+      ],
+      "now_n": 586,
+      "was_n": 586,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "doppler": {
+    "id": "331f22294717",
+    "name": "KCNT1 m1606 s1 2026-08-04  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-10-20T12:39:44-04:00",
+     "by": "Shahriar Tafti",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "f42e295df04ac782",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "96117d1d044dde65",
+      "stamp": "peak",
+      "threshold": 997.264634
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "d6ec3bffe159",
+      "v": 0,
+      "at": "2026-10-20T11:19:25-04:00",
+      "by": "Shahriar Tafti",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 303,
+      "by_label": {
+       "unspecified": 303
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "001ab0885965",
+      "v": 0,
+      "at": "2026-10-20T11:57:47-04:00",
+      "by": "Shahriar Tafti",
+      "machine": "DESKTOP-NR2H5O7",
+      "n": 303,
+      "by_label": {
+       "unspecified": 303
+      },
+      "note": "Imported from Doppler (line length). 303 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "079e795176a8",
+      "v": 0,
+      "at": "2026-10-20T12:39:44-04:00",
+      "by": "Shahriar Tafti",
+      "machine": "BarryLab",
+      "n": 303,
+      "by_label": {
+       "unspecified": 303
+      },
+      "note": "Imported from Doppler (line length). 303 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br916c459ccc",
+     "created": {
+      "at": "2026-11-24T18:33:09-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "4845c36c56d3",
+     "n": 189,
+     "name": "KCNT1 m1606 s1 2026-08-04 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T23:26:39-05:00",
+     "commit": "63701799",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 145,
+    "entry_id": "eda040008abc",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m530",
+   "session": "s1",
+   "genotype": "Het",
+   "gid": "sbe6942b19db2",
+   "entry": {
+    "id": "9a278b61c252",
+    "name": "KCNT1 m530 s1 2026-04-07 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-03T14:53:54-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "9ad4eecadb0c",
+      "ds_name": "KCNT1 m530 s1 2026-04-07  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "0",
+      "ied_aligned": false,
+      "ied_entry": "8a24103209e6",
+      "ied_name": "KCNT1 m530 s1 2026-04-07  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "0",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 72,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 1071,
+       "keep": "incisor",
+       "merged": 172,
+       "n": 1315,
+       "n_ds": 1243,
+       "n_ied": 244,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "7b56e166e6c2",
+      "v": 0,
+      "at": "2026-11-03T14:53:54-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1315,
+      "by_label": {
+       "unspecified": 1315
+      },
+      "note": "Junction's pool: 1071 from Incisor, 72 from Doppler, 172 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "f29f6d88e9f1",
+      "v": 0,
+      "at": "2026-11-03T15:54:07-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1315,
+      "by_label": {
+       "unspecified": 1315
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1315 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "1a1bb1bc5329",
+      "v": 1,
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 1315,
+      "by_label": {
+       "likely_garbage": 748,
+       "likely_spike": 368,
+       "spike": 199
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 199 Spike, 368 Flag \u00b7 likely spike, 748 Flag \u00b7 likely garbage. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "a223b2153f4e",
+      "v": 2,
+      "at": "2026-11-23T22:36:58-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 1315,
+      "by_label": {
+       "garbage": 658,
+       "spike": 657
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-d05cb14a29",
+      "v": 3,
+      "at": "2026-11-25T16:14:34-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 657,
+      "by_label": {
+       "Spike": 657
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 380 stamp(s) moved by -190.7 to 198.9 ms; 935 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T22:36:58-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T22:36:58-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T22:36:58-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:08-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T22:36:58-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1315,
+      "was_n": 1315,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "9ad4eecadb0c",
+    "ds_version": "0",
+    "ied_entry": "8a24103209e6",
+    "ied_version": "0",
+    "stats": {
+     "doppler_only": 72,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 1071,
+     "keep": "incisor",
+     "merged": 172,
+     "n": 1315,
+     "n_ds": 1243,
+     "n_ied": 244,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "9ad4eecadb0c",
+    "name": "KCNT1 m530 s1 2026-04-07  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-03T14:44:50-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 41,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 86,
+        "10": 40,
+        "11": 47,
+        "12": 58,
+        "13": 58,
+        "14": 48,
+        "15": 54,
+        "16": 35,
+        "17": 21,
+        "18": 9,
+        "19": 10,
+        "2": 117,
+        "20": 14,
+        "21": 5,
+        "22": 7,
+        "23": 9,
+        "24": 5,
+        "25": 3,
+        "26": 1,
+        "27": 1,
+        "3": 147,
+        "32": 1,
+        "37": 1,
+        "4": 156,
+        "46": 1,
+        "5": 100,
+        "51": 1,
+        "6": 63,
+        "7": 62,
+        "8": 39,
+        "9": 44
+       },
+       "n": 1243,
+       "n_detections": 9683,
+       "n_hilus": 455,
+       "only_off_hilus": 788,
+       "sole_by_channel": {
+        "0": 16,
+        "1": 2,
+        "2": 9,
+        "3": 8,
+        "30": 2,
+        "32": 1,
+        "38": 1,
+        "4": 4,
+        "40": 2,
+        "42": 4,
+        "43": 2,
+        "46": 1,
+        "47": 1,
+        "48": 15,
+        "49": 2,
+        "5": 2,
+        "52": 1,
+        "53": 2,
+        "54": 1,
+        "56": 1,
+        "57": 1,
+        "6": 1,
+        "62": 5,
+        "63": 1,
+        "7": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "be3ec001d7c1",
+      "v": 0,
+      "at": "2026-11-03T14:44:50-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1243,
+      "by_label": {
+       "unspecified": 1243
+      },
+      "note": "Imported from Incisor (dentate spike). 1243 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "7b808c9ca680",
+      "v": 0,
+      "at": "2026-11-03T15:52:49-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1243,
+      "by_label": {
+       "unspecified": 1243
+      },
+      "note": "Imported from Incisor (dentate spike). 1243 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "8a24103209e6",
+    "name": "KCNT1 m530 s1 2026-04-07  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-03T14:49:05-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "b9012f0c3eac9f49",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "b7602705f3153e20",
+      "stamp": "peak",
+      "threshold": 1480.912227
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "c4f4ad07ca5e",
+      "v": 0,
+      "at": "2026-11-03T14:49:05-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 244,
+      "by_label": {
+       "unspecified": 244
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "79c2db44b9d3",
+      "v": 0,
+      "at": "2026-11-03T15:53:20-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 244,
+      "by_label": {
+       "unspecified": 244
+      },
+      "note": "Imported from Doppler (line length). 244 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br574101c9ce",
+     "created": {
+      "at": "2026-11-24T18:29:27-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "a223b2153f4e",
+     "n": 657,
+     "name": "KCNT1 m530 s1 2026-04-07 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T23:28:47-05:00",
+     "commit": "63701799",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 657,
+    "entry_id": "9a278b61c252",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m1603",
+   "session": "s2",
+   "genotype": "Hom",
+   "gid": "s655a06b22296",
+   "entry": {
+    "id": "9a12a5c1afaa",
+    "name": "KCNT1 m1603 s2 2026-06-24 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-03T14:54:10-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "53cb2d445978",
+      "ds_name": "KCNT1 m1603 s2 2026-06-24  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "0",
+      "ied_aligned": false,
+      "ied_entry": "9ac792ed69f5",
+      "ied_name": "KCNT1 m1603 s2 2026-06-24  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "0",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 26,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 352,
+       "keep": "incisor",
+       "merged": 67,
+       "n": 445,
+       "n_ds": 419,
+       "n_ied": 93,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "ea8a8f62c2c1",
+      "v": 0,
+      "at": "2026-11-03T14:54:10-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 445,
+      "by_label": {
+       "unspecified": 445
+      },
+      "note": "Junction's pool: 352 from Incisor, 26 from Doppler, 67 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "3ceb2c1d00ef",
+      "v": 0,
+      "at": "2026-11-03T15:54:28-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 445,
+      "by_label": {
+       "unspecified": 445
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 445 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "b14bece5b1e7",
+      "v": 1,
+      "at": "2026-11-04T17:13:00-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 445,
+      "by_label": {
+       "likely_garbage": 189,
+       "likely_spike": 109,
+       "spike": 146,
+       "unspecified": 1
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 146 Spike, 109 Flag \u00b7 likely spike, 189 Flag \u00b7 likely garbage, 1 could not be read. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "c61ec88d5f39",
+      "v": 2,
+      "at": "2026-11-13T12:54:08-05:00",
+      "by": "Isabella Piatek",
+      "machine": "LCOM549913",
+      "n": 442,
+      "by_label": {
+       "garbage": 61,
+       "spike": 381
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-da48bcb00b",
+      "v": 3,
+      "at": "2026-11-24T19:23:35-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 146,
+      "by_label": {
+       "Spike": 146
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v1. 55 stamp(s) moved by -2.7 to 7.7 ms; 390 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:13:00-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 445,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:00-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 445,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:00-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 445,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T12:54:08-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 442,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:00-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 445,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T12:54:08-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 442,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:13:00-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 445,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-13T12:54:08-05:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 442,
+      "was_n": 445,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "53cb2d445978",
+    "ds_version": "0",
+    "ied_entry": "9ac792ed69f5",
+    "ied_version": "0",
+    "stats": {
+     "doppler_only": 26,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 352,
+     "keep": "incisor",
+     "merged": 67,
+     "n": 445,
+     "n_ds": 419,
+     "n_ied": 93,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "53cb2d445978",
+    "name": "KCNT1 m1603 s2 2026-06-24  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-03T14:49:29-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 49,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 26,
+        "10": 33,
+        "11": 16,
+        "12": 14,
+        "13": 3,
+        "14": 6,
+        "15": 2,
+        "16": 2,
+        "17": 1,
+        "18": 1,
+        "2": 41,
+        "3": 45,
+        "4": 20,
+        "5": 28,
+        "6": 44,
+        "7": 47,
+        "8": 48,
+        "9": 42
+       },
+       "n": 419,
+       "n_detections": 2712,
+       "n_hilus": 234,
+       "only_off_hilus": 185,
+       "sole_by_channel": {
+        "0": 1,
+        "11": 1,
+        "16": 1,
+        "4": 3,
+        "50": 2,
+        "52": 4,
+        "53": 4,
+        "54": 2,
+        "55": 3,
+        "56": 1,
+        "7": 4
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "464b3c9b526d",
+      "v": 0,
+      "at": "2026-11-03T14:49:29-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 419,
+      "by_label": {
+       "unspecified": 419
+      },
+      "note": "Imported from Incisor (dentate spike). 419 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "a3ec759f71e9",
+      "v": 0,
+      "at": "2026-11-03T15:53:36-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 419,
+      "by_label": {
+       "unspecified": 419
+      },
+      "note": "Imported from Incisor (dentate spike). 419 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "9ac792ed69f5",
+    "name": "KCNT1 m1603 s2 2026-06-24  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-03T14:46:57-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "a203983930cc47f8",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "5d7a95bc0d97e9d3",
+      "stamp": "peak",
+      "threshold": 1698.220312
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "ab59d845c7c3",
+      "v": 0,
+      "at": "2026-11-03T14:46:57-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 93,
+      "by_label": {
+       "unspecified": 93
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "2d0ba8081639",
+      "v": 0,
+      "at": "2026-11-03T15:53:00-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 93,
+      "by_label": {
+       "unspecified": 93
+      },
+      "note": "Imported from Doppler (line length). 93 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "breeed991f37",
+     "created": {
+      "at": "2026-11-24T18:29:28-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "b14bece5b1e7",
+     "n": 146,
+     "name": "KCNT1 m1603 s2 2026-06-24 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T17:04:04-05:00",
+     "commit": "471e785d",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 146,
+    "entry_id": "9a12a5c1afaa",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m306",
+   "session": "s1",
+   "genotype": "Hom",
+   "gid": "s9619387fd35c",
+   "entry": {
+    "id": "a1eb8aa0f5d1",
+    "name": "KCNT1 m306 s1 2026-02-24 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-11-03T14:53:48-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "23ed3781f04b",
+      "ds_name": "KCNT1 m306 s1 2026-02-24  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "0",
+      "ied_aligned": false,
+      "ied_entry": "0da473da8d83",
+      "ied_name": "KCNT1 m306 s1 2026-02-24  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "0",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 74,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 1189,
+       "keep": "incisor",
+       "merged": 190,
+       "n": 1453,
+       "n_ds": 1379,
+       "n_ied": 264,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "fa9cb55451f3",
+      "v": 0,
+      "at": "2026-11-03T14:53:48-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1453,
+      "by_label": {
+       "unspecified": 1453
+      },
+      "note": "Junction's pool: 1189 from Incisor, 74 from Doppler, 190 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "ac975e46fa6a",
+      "v": 0,
+      "at": "2026-11-03T15:53:57-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1453,
+      "by_label": {
+       "unspecified": 1453
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1453 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "4082d093b54f",
+      "v": 1,
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 1453,
+      "by_label": {
+       "likely_garbage": 994,
+       "likely_spike": 336,
+       "spike": 123
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 123 Spike, 336 Flag \u00b7 likely spike, 994 Flag \u00b7 likely garbage. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "64cd2af0aa1f",
+      "v": 2,
+      "at": "2026-11-23T14:49:40-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 1452,
+      "by_label": {
+       "garbage": 914,
+       "spike": 538
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-bb1a3097a9",
+      "v": 3,
+      "at": "2026-11-25T12:07:01-06:00",
+      "by": "Isabella Piatek",
+      "machine": "Isabellas-MacBook-Air.local",
+      "n": 534,
+      "by_label": {
+       "Spike": 534
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 392 stamp(s) moved by -155.1 to 198.2 ms; 1060 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1453,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1453,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1453,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T14:49:40-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1452,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1453,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1453,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T14:49:40-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1452,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:11:35-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1453,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-23T14:49:40-06:00",
+      "by": "Isabella Piatek",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1452,
+      "was_n": 1453,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "23ed3781f04b",
+    "ds_version": "0",
+    "ied_entry": "0da473da8d83",
+    "ied_version": "0",
+    "stats": {
+     "doppler_only": 74,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 1189,
+     "keep": "incisor",
+     "merged": 190,
+     "n": 1453,
+     "n_ds": 1379,
+     "n_ied": 264,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "23ed3781f04b",
+    "name": "KCNT1 m306 s1 2026-02-24  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-11-03T14:44:06-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 50,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 71,
+        "10": 68,
+        "11": 46,
+        "12": 33,
+        "13": 40,
+        "14": 50,
+        "15": 35,
+        "16": 53,
+        "17": 43,
+        "18": 33,
+        "19": 30,
+        "2": 67,
+        "20": 23,
+        "21": 22,
+        "22": 5,
+        "23": 5,
+        "24": 2,
+        "3": 116,
+        "37": 1,
+        "4": 103,
+        "5": 119,
+        "6": 127,
+        "7": 108,
+        "8": 112,
+        "9": 67
+       },
+       "n": 1379,
+       "n_detections": 11879,
+       "n_hilus": 411,
+       "only_off_hilus": 968,
+       "sole_by_channel": {
+        "0": 1,
+        "10": 2,
+        "11": 3,
+        "12": 1,
+        "14": 1,
+        "15": 1,
+        "18": 1,
+        "24": 1,
+        "42": 4,
+        "45": 1,
+        "49": 15,
+        "5": 4,
+        "51": 1,
+        "52": 3,
+        "53": 1,
+        "54": 1,
+        "55": 4,
+        "56": 1,
+        "59": 2,
+        "60": 1,
+        "8": 1,
+        "9": 21
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "f22aa1e105b9",
+      "v": 0,
+      "at": "2026-11-03T14:44:06-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1379,
+      "by_label": {
+       "unspecified": 1379
+      },
+      "note": "Imported from Incisor (dentate spike). 1379 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "59f42447b7e2",
+      "v": 0,
+      "at": "2026-11-03T15:52:44-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1379,
+      "by_label": {
+       "unspecified": 1379
+      },
+      "note": "Imported from Incisor (dentate spike). 1379 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "0da473da8d83",
+    "name": "KCNT1 m306 s1 2026-02-24  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-11-03T14:48:40-05:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "ca7e0b52cf06de8b",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "5ecb78879b930499",
+      "stamp": "peak",
+      "threshold": 1060.299653
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "960e393a4c4d",
+      "v": 0,
+      "at": "2026-11-03T14:48:40-05:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 264,
+      "by_label": {
+       "unspecified": 264
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "87a5a3b08ad1",
+      "v": 0,
+      "at": "2026-11-03T15:53:16-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 264,
+      "by_label": {
+       "unspecified": 264
+      },
+      "note": "Imported from Doppler (line length). 264 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "br6980af8388",
+     "created": {
+      "at": "2026-11-24T18:32:27-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "64cd2af0aa1f",
+     "n": 538,
+     "name": "KCNT1 m306 s1 2026-02-24 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T17:07:29-05:00",
+     "commit": "471e785d",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 534,
+    "entry_id": "a1eb8aa0f5d1",
+    "computed_on": null
+   }
+  },
+  {
+   "mouse": "m1604",
+   "session": "s2",
+   "genotype": "Hom",
+   "gid": "s7581e004cecd",
+   "entry": {
+    "id": "8cc894d8c161",
+    "name": "KCNT1 m1604 s2 2026-06-29 \u2014 pooled (Incisor + Doppler, 20 ms)",
+    "type": "pooled",
+    "added": {
+     "at": "2026-10-29T13:44:44-04:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "ds_aligned": false,
+      "ds_entry": "e4091b41d126",
+      "ds_name": "KCNT1 m1604 s2 2026-06-29  \u00b7  Incisor CSC1\u2013CSC64",
+      "ds_version": "0",
+      "ied_aligned": false,
+      "ied_entry": "853d07ded8d0",
+      "ied_name": "KCNT1 m1604 s2 2026-06-29  \u00b7  Doppler 20\u2013300 Hz",
+      "ied_version": "0",
+      "keep": "incisor",
+      "rule": "time only, any channel; one to one, nearest first; Incisor's time kept, Doppler's as pair_t",
+      "stats": {
+       "doppler_only": 22,
+       "ds_left_out": 0,
+       "ied_left_out": 0,
+       "incisor_only": 1029,
+       "keep": "incisor",
+       "merged": 182,
+       "n": 1233,
+       "n_ds": 1211,
+       "n_ied": 204,
+       "window_ms": 20.0
+      },
+      "window_ms": 20.0
+     },
+     "pipeline": "The Confluence: Junction (Incisor + Doppler, 20 ms)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "643f9f522c26",
+      "v": 0,
+      "at": "2026-10-29T13:44:44-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1233,
+      "by_label": {
+       "unspecified": 1233
+      },
+      "note": "Junction's pool: 1029 from Incisor, 22 from Doppler, 182 merged within 20 ms.",
+      "tag": "junction",
+      "imported": true
+     },
+     {
+      "id": "363f482c8cb8",
+      "v": 0,
+      "at": "2026-10-29T13:45:33-04:00",
+      "by": "Rain Younger",
+      "machine": "LCOM549913",
+      "n": 1233,
+      "by_label": {
+       "unspecified": 1233
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1233 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "bdb57567f32f",
+      "v": 0,
+      "at": "2026-10-30T11:43:45-04:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1233,
+      "by_label": {
+       "unspecified": 1233
+      },
+      "note": "Imported from The Confluence: Junction (Incisor + Doppler, 20 ms). 1233 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "051e7208b12a",
+      "v": 1,
+      "at": "2026-11-04T17:12:52-05:00",
+      "by": "Prospector (AI)",
+      "machine": "BarryLab",
+      "n": 1233,
+      "by_label": {
+       "likely_garbage": 510,
+       "likely_spike": 510,
+       "spike": 208,
+       "unspecified": 5
+      },
+      "note": "Prospector sweep, run pr20261104-071200, Spike at 0.9790 (above 99% of the training recordings' garbage): 208 Spike, 510 Flag \u00b7 likely spike, 510 Flag \u00b7 likely garbage, 5 could not be read. Calls by a model -- the AI's first calls, banked for the record -- not a person's pass.",
+      "tag": "prospector",
+      "imported": null
+     },
+     {
+      "id": "3d0b71c53d6b",
+      "v": 2,
+      "at": "2026-11-18T14:13:31-05:00",
+      "by": "Maddie Massad",
+      "machine": "BarryLab",
+      "n": 1232,
+      "by_label": {
+       "flag": 54,
+       "garbage": 278,
+       "spike": 900
+      },
+      "note": "Every event decided in Panning.",
+      "tag": null,
+      "imported": null
+     },
+     {
+      "id": "br-5eb4287fa7",
+      "v": 3,
+      "at": "2026-11-27T14:02:49-05:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-AH45FAE",
+      "n": 897,
+      "by_label": {
+       "Spike": 897
+      },
+      "note": "Aligned to the mean magnitude over 16 channels, \u00b1200 ms, reading v2. 485 stamp(s) moved by -197.9 to 207.7 ms; 747 left where they were. No labels changed.",
+      "tag": null,
+      "imported": null
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-11-04T17:12:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1233,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T14:13:31-05:00",
+      "by": "Maddie Massad",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1232,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1233,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1233,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T14:13:31-05:00",
+      "by": "Maddie Massad",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1232,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-04T17:12:52-05:00",
+      "by": "Prospector (AI)",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1233,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     },
+     {
+      "at": "2026-11-18T14:13:31-05:00",
+      "by": "Maddie Massad",
+      "changed": [
+       "events"
+      ],
+      "now_n": 1232,
+      "was_n": 1233,
+      "why": "re-banked from the curation set"
+     }
+    ]
+   },
+   "junction": {
+    "ds_entry": "e4091b41d126",
+    "ds_version": "0",
+    "ied_entry": "853d07ded8d0",
+    "ied_version": "0",
+    "stats": {
+     "doppler_only": 22,
+     "ds_left_out": 0,
+     "ied_left_out": 0,
+     "incisor_only": 1029,
+     "keep": "incisor",
+     "merged": 182,
+     "n": 1233,
+     "n_ds": 1211,
+     "n_ied": 204,
+     "window_ms": 20.0
+    },
+    "keep": "incisor"
+   },
+   "incisor": {
+    "id": "e4091b41d126",
+    "name": "KCNT1 m1604 s2 2026-06-29  \u00b7  Incisor CSC1\u2013CSC64",
+    "type": "ds",
+    "added": {
+     "at": "2026-10-29T13:27:20-04:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": null,
+     "file": null,
+     "parameters": {
+      "abs_thr_uv": 300,
+      "bad_channels_excluded": [
+       59
+      ],
+      "band_hz": [
+       5,
+       100
+      ],
+      "channel": "union",
+      "channel_label": "CSC1\u2013CSC64",
+      "channel_pick": null,
+      "decimate": 30,
+      "detector": "Incisor",
+      "dist_ms": 100,
+      "estimator": "sd",
+      "filter_order": 3,
+      "height_sd": 4.5,
+      "hilus_channel": 44,
+      "invert": true,
+      "lfp_fs": 1000,
+      "n_channels_scanned": 63,
+      "notes": [
+       "Filtered per segment and pooled for the threshold, so the voltage step at each stitch is excluded; Toothy's np.std spans its concatenated trace and includes it.",
+       "Decimated with scipy.signal.decimate in stages; Toothy uses scipy.signal.resample, an FFT method. Measured against Toothy's own code on 300 s of CSC41: the same dentate spikes to within one sample, a 2% difference in the threshold (an FFT resample is a brick wall and decimate is not, so they leave different variance in band), and one event in 193.",
+       "Times are stamped through the record-level breakpoint map, not from a linear axis.",
+       "Channels marked bad on this session were not read at all, so they cannot win the hilus, theta or ripple pick. Toothy keeps them and nulls them out of the estimates afterwards (ephys.py noise_idx); the three answers are the same either way.",
+       "The hilus, theta and ripple channels are derived FROM the detection, not used to produce it. Every event time here is a sample index put through the record timestamps, so choosing a different channel shows a different set of events and moves none of them."
+      ],
+      "pool": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "pool_labels": [
+       "CSC1",
+       "CSC2",
+       "CSC3",
+       "CSC4",
+       "CSC5",
+       "CSC6",
+       "CSC7",
+       "CSC8",
+       "CSC9",
+       "CSC10",
+       "CSC11",
+       "CSC12",
+       "CSC13",
+       "CSC14",
+       "CSC15",
+       "CSC16",
+       "CSC17",
+       "CSC18",
+       "CSC19",
+       "CSC20",
+       "CSC21",
+       "CSC22",
+       "CSC23",
+       "CSC24",
+       "CSC25",
+       "CSC26",
+       "CSC27",
+       "CSC28",
+       "CSC29",
+       "CSC30",
+       "CSC31",
+       "CSC32",
+       "CSC33",
+       "CSC34",
+       "CSC35",
+       "CSC36",
+       "CSC37",
+       "CSC38",
+       "CSC39",
+       "CSC40",
+       "CSC41",
+       "CSC42",
+       "CSC43",
+       "CSC44",
+       "CSC45",
+       "CSC46",
+       "CSC47",
+       "CSC48",
+       "CSC49",
+       "CSC50",
+       "CSC51",
+       "CSC52",
+       "CSC53",
+       "CSC54",
+       "CSC55",
+       "CSC56",
+       "CSC57",
+       "CSC58",
+       "CSC60",
+       "CSC61",
+       "CSC62",
+       "CSC63",
+       "CSC64"
+      ],
+      "ported_from": "Toothy ephys.get_ds_peaks",
+      "probe": "h3",
+      "prom_uv": 0,
+      "union": {
+       "by_seen_on": {
+        "1": 69,
+        "10": 39,
+        "11": 35,
+        "12": 25,
+        "13": 22,
+        "14": 29,
+        "15": 49,
+        "16": 34,
+        "17": 64,
+        "18": 147,
+        "19": 93,
+        "2": 71,
+        "20": 48,
+        "21": 23,
+        "22": 13,
+        "23": 22,
+        "24": 18,
+        "25": 5,
+        "26": 1,
+        "27": 2,
+        "28": 2,
+        "29": 1,
+        "3": 57,
+        "31": 2,
+        "4": 65,
+        "42": 1,
+        "5": 61,
+        "58": 1,
+        "6": 61,
+        "7": 48,
+        "8": 45,
+        "9": 58
+       },
+       "n": 1211,
+       "n_detections": 14197,
+       "n_hilus": 672,
+       "only_off_hilus": 539,
+       "sole_by_channel": {
+        "0": 7,
+        "10": 1,
+        "40": 6,
+        "41": 8,
+        "42": 1,
+        "43": 3,
+        "45": 1,
+        "50": 1,
+        "53": 1,
+        "57": 3,
+        "59": 7,
+        "6": 1,
+        "60": 2,
+        "61": 2,
+        "63": 3,
+        "7": 11,
+        "8": 10,
+        "9": 1
+       }
+      },
+      "union_tol_ms": 25,
+      "wlen_ms": 125
+     },
+     "pipeline": "Incisor (dentate spike)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "21ccd94c1fa5",
+      "v": 0,
+      "at": "2026-10-29T13:27:20-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 1211,
+      "by_label": {
+       "unspecified": 1211
+      },
+      "note": "Imported from Incisor (dentate spike). 1211 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "2ed87548ae9d",
+      "v": 0,
+      "at": "2026-10-29T13:28:22-04:00",
+      "by": "Rain Younger",
+      "machine": "LCOM549913",
+      "n": 1211,
+      "by_label": {
+       "unspecified": 1211
+      },
+      "note": "Imported from Incisor (dentate spike). 1211 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "90aef3e21bee",
+      "v": 0,
+      "at": "2026-10-30T11:44:22-04:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 1211,
+      "by_label": {
+       "unspecified": 1211
+      },
+      "note": "Imported from Incisor (dentate spike). 1211 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "doppler": {
+    "id": "853d07ded8d0",
+    "name": "KCNT1 m1604 s2 2026-06-29  \u00b7  Doppler 20\u2013300 Hz",
+    "type": "ied",
+    "added": {
+     "at": "2026-10-29T13:33:34-04:00",
+     "by": "Rain Younger",
+     "machine": "BarryLab"
+    },
+    "source": {
+     "detector": "LLspikedetector",
+     "file": null,
+     "parameters": {
+      "bad_channels": [
+       59
+      ],
+      "band": [
+       20.0,
+       300.0
+      ],
+      "car": true,
+      "car_groups": 1,
+      "channel_range": null,
+      "channels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50,
+       52,
+       54,
+       56,
+       58,
+       60,
+       62,
+       64
+      ],
+      "detect_on": "even",
+      "detector": "Storm line length (validated on the PTEN hand-sorts)",
+      "display": "as the detector saw it: common-average referenced, notched, band-passed",
+      "excluded": [
+       {
+        "index": 58,
+        "label": "CSC59",
+        "number": 59
+       }
+      ],
+      "fs": 2000.0,
+      "fs_work": 2000.0,
+      "gap_map_sha": "aeca0fd0d48ad9b3",
+      "left_out": [],
+      "llw_s": 0.015,
+      "merge_s": 0.3,
+      "method": "storm",
+      "min_channels": 7,
+      "min_event_s": 0.0125,
+      "not_connected": [],
+      "notch_hz": 60.0,
+      "out_of_range": [],
+      "prc": 99.9,
+      "preset": null,
+      "read_channels": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "run_key": "4449d8c30c2b7517",
+      "stamp": "peak",
+      "threshold": 1581.74532
+     },
+     "pipeline": "Doppler (line length)",
+     "run_id": null
+    },
+    "versions": [
+     {
+      "id": "f6885c27d85a",
+      "v": 0,
+      "at": "2026-10-29T13:33:34-04:00",
+      "by": "Rain Younger",
+      "machine": "BarryLab",
+      "n": 204,
+      "by_label": {
+       "unspecified": 204
+      },
+      "note": "The detector\u2019s own list, nothing decided about it yet. Banked when the run landed.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "05cb06be4d05",
+      "v": 0,
+      "at": "2026-10-29T13:35:03-04:00",
+      "by": "Rain Younger",
+      "machine": "LCOM549913",
+      "n": 204,
+      "by_label": {
+       "unspecified": 204
+      },
+      "note": "Imported from Doppler (line length). 204 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     },
+     {
+      "id": "d4d3abf5e973",
+      "v": 0,
+      "at": "2026-10-30T11:43:47-04:00",
+      "by": "Rain Younger",
+      "machine": "DESKTOP-4H65AI7",
+      "n": 204,
+      "by_label": {
+       "unspecified": 204
+      },
+      "note": "Imported from Doppler (line length). 204 candidates, none decided yet.",
+      "tag": null,
+      "imported": true
+     }
+    ],
+    "history": []
+   },
+   "lock": [
+    {
+     "set_id": "bre1fa5fb2eb",
+     "created": {
+      "at": "2026-11-24T18:30:38-0500",
+      "by": "Rain Younger",
+      "machine": "Rainberry"
+     },
+     "from_version": "3d0b71c53d6b",
+     "n": 900,
+     "name": "KCNT1 m1604 s2 2026-06-29 \u2014 pooled (Incisor + Doppler, 20 ms)"
+    }
+   ],
+   "rc": {
+    "created": {
+     "app_version": "2026.11.27.1",
+     "at": "2026-11-27T23:29:49-05:00",
+     "commit": "63701799",
+     "email": "Shahriar.Akhavan-Tafti@uvm.edu",
+     "host": "Home",
+     "machine": "Homebarry",
+     "os": "Windows",
+     "user": "Shahriar Tafti"
+    },
+    "n": 897,
+    "entry_id": "8cc894d8c161",
+    "computed_on": null
+   }
+  }
+ ],
+ "artifacts": {
+  "fdfa5c615419": {
+   "id": "fdfa5c615419",
+   "nickname": "KCNT1 prelim WT Baseline (Optimized parameters)",
+   "added": {
+    "at": "2026-11-27T17:14:47-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T17:14:47-05:00",
+     "by": "Shahriar Tafti",
+     "note": "KCNT1 prelim (2 WT, 2 Het, 2 Hom). Reads made on the VACC (Root Canal batch), measured with the PTEN pools' Optimized parameters."
+    }
+   ]
+  },
+  "39840b662391": {
+   "id": "39840b662391",
+   "nickname": "KCNT1 prelim WT, Het and Hom Baseline (Optimized parameters)",
+   "added": {
+    "at": "2026-11-27T17:15:20-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T17:15:20-05:00",
+     "by": "Shahriar Tafti",
+     "note": "KCNT1 prelim (2 WT, 2 Het, 2 Hom). Reads made on the VACC (Root Canal batch), measured with the PTEN pools' Optimized parameters."
+    }
+   ]
+  },
+  "34e475a1f176": {
+   "id": "34e475a1f176",
+   "nickname": "KCNT1 10 mice WT Baseline (Optimized parameters)",
+   "added": {
+    "at": "2026-11-27T23:31:14-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T23:31:14-05:00",
+     "by": "Shahriar Tafti",
+     "note": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom). Reads made on the VACC (Root Canal batch), measured with the PTEN pools' Optimized parameters."
+    }
+   ]
+  },
+  "de9c0c173b91": {
+   "id": "de9c0c173b91",
+   "nickname": "KCNT1 10 mice WT, Het and Hom Baseline (Optimized parameters)",
+   "added": {
+    "at": "2026-11-27T23:31:40-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T23:31:40-05:00",
+     "by": "Shahriar Tafti",
+     "note": "KCNT1 10 mice (3 WT, 4 Het, 3 Hom). Reads made on the VACC (Root Canal batch), measured with the PTEN pools' Optimized parameters."
+    }
+   ]
+  },
+  "da17cac45862": {
+   "id": "da17cac45862",
+   "nickname": "KCNT1 prelim WT DS border (Optimized parameters/Snap/5% grace)",
+   "added": {
+    "at": "2026-11-27T17:15:31-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T17:15:31-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T17:15:36-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    }
+   ]
+  },
+  "7fe4bbb98833": {
+   "id": "7fe4bbb98833",
+   "nickname": "KCNT1 prelim WT DS border (Optimized parameters/Snap/10% grace)",
+   "added": {
+    "at": "2026-11-27T17:15:37-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T17:15:37-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T17:15:42-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    }
+   ]
+  },
+  "3b70472fd070": {
+   "id": "3b70472fd070",
+   "nickname": "KCNT1 prelim Ambiguous Halo set (Optimized Parameters/Snap; PTEN P-spike border)",
+   "added": {
+    "at": "2026-11-27T17:15:47-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T17:15:47-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T17:15:48-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    },
+    {
+     "v": 3,
+     "at": "2026-11-27T17:15:49-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Halo applied (reach 2\u00d7, margin 1.5\u00d7) to the run of v2"
+    }
+   ]
+  },
+  "702bfb1e0a44": {
+   "id": "702bfb1e0a44",
+   "nickname": "KCNT1 prelim Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+   "added": {
+    "at": "2026-11-27T17:15:50-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T17:15:50-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T17:15:51-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    }
+   ]
+  },
+  "e3dd4e2f2259": {
+   "id": "e3dd4e2f2259",
+   "nickname": "KCNT1 10 mice WT DS border (Optimized parameters/Snap/5% grace)",
+   "added": {
+    "at": "2026-11-27T23:31:47-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T23:31:47-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T23:31:56-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    }
+   ]
+  },
+  "1d38d19d9e00": {
+   "id": "1d38d19d9e00",
+   "nickname": "KCNT1 10 mice WT DS border (Optimized parameters/Snap/10% grace)",
+   "added": {
+    "at": "2026-11-27T23:31:58-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T23:31:58-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T23:32:05-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    }
+   ]
+  },
+  "dc508a37b24a": {
+   "id": "dc508a37b24a",
+   "nickname": "KCNT1 10 mice Ambiguous Halo set (Optimized Parameters/Snap; PTEN P-spike border)",
+   "added": {
+    "at": "2026-11-27T23:32:09-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T23:32:09-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T23:32:12-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    },
+    {
+     "v": 3,
+     "at": "2026-11-27T23:32:14-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Halo applied (reach 2\u00d7, margin 1.5\u00d7) to the run of v2"
+    }
+   ]
+  },
+  "5296fb36b6d1": {
+   "id": "5296fb36b6d1",
+   "nickname": "KCNT1 10 mice Ambiguous Strict set (Optimized Parameters/Snap/10% Grace; PTEN P-spike border)",
+   "added": {
+    "at": "2026-11-27T23:32:17-05:00",
+    "by": "Shahriar Tafti",
+    "machine": "Homebarry"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-11-27T23:32:17-05:00",
+     "by": "Shahriar Tafti",
+     "note": null
+    },
+    {
+     "v": 2,
+     "at": "2026-11-27T23:32:20-05:00",
+     "by": "Shahriar Tafti",
+     "note": "Run"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,3830 @@
+{
+ "beryl": [
+  {
+   "beryl_id": 997,
+   "acronym": "root",
+   "division": null,
+   "bins": 52954,
+   "shanks": 3227,
+   "mice": 450,
+   "sources": {
+    "ibl": 959,
+    "allen_vc": 276,
+    "allen_vbn": 828,
+    "openscope": 687,
+    "shield": 328,
+    "steinmetz": 85,
+    "pfcmap": 64
+   }
+  },
+  {
+   "beryl_id": 0,
+   "acronym": "void",
+   "division": "outside",
+   "bins": 24941,
+   "shanks": 1816,
+   "mice": 274,
+   "sources": {
+    "ibl": 290,
+    "allen_vc": 277,
+    "allen_vbn": 868,
+    "openscope": 381
+   }
+  },
+  {
+   "beryl_id": 382,
+   "acronym": "CA1",
+   "division": "HPF",
+   "bins": 24717,
+   "shanks": 1697,
+   "mice": 382,
+   "sources": {
+    "ibl": 258,
+    "allen_vc": 242,
+    "allen_vbn": 615,
+    "openscope": 378,
+    "shield": 172,
+    "steinmetz": 23,
+    "pfcmap": 9
+   }
+  },
+  {
+   "beryl_id": 726,
+   "acronym": "DG",
+   "division": "HPF",
+   "bins": 21228,
+   "shanks": 1709,
+   "mice": 369,
+   "sources": {
+    "ibl": 254,
+    "allen_vc": 216,
+    "allen_vbn": 689,
+    "openscope": 356,
+    "shield": 171,
+    "steinmetz": 20,
+    "pfcmap": 3
+   }
+  },
+  {
+   "beryl_id": 463,
+   "acronym": "CA3",
+   "division": "HPF",
+   "bins": 11839,
+   "shanks": 1014,
+   "mice": 321,
+   "sources": {
+    "ibl": 143,
+    "allen_vc": 105,
+    "allen_vbn": 287,
+    "openscope": 328,
+    "shield": 134,
+    "steinmetz": 11,
+    "pfcmap": 6
+   }
+  },
+  {
+   "beryl_id": 385,
+   "acronym": "VISp",
+   "division": "Isocortex",
+   "bins": 11390,
+   "shanks": 577,
+   "mice": 293,
+   "sources": {
+    "ibl": 97,
+    "allen_vc": 48,
+    "allen_vbn": 180,
+    "openscope": 166,
+    "shield": 74,
+    "steinmetz": 12
+   }
+  },
+  {
+   "beryl_id": 672,
+   "acronym": "CP",
+   "division": "STR",
+   "bins": 9575,
+   "shanks": 283,
+   "mice": 120,
+   "sources": {
+    "ibl": 136,
+    "allen_vc": 1,
+    "openscope": 51,
+    "shield": 79,
+    "steinmetz": 7,
+    "pfcmap": 9
+   }
+  },
+  {
+   "beryl_id": 215,
+   "acronym": "APN",
+   "division": "MB",
+   "bins": 9464,
+   "shanks": 500,
+   "mice": 221,
+   "sources": {
+    "ibl": 80,
+    "allen_vc": 78,
+    "allen_vbn": 263,
+    "openscope": 47,
+    "shield": 29,
+    "steinmetz": 3
+   }
+  },
+  {
+   "beryl_id": 993,
+   "acronym": "MOs",
+   "division": "Isocortex",
+   "bins": 8334,
+   "shanks": 409,
+   "mice": 150,
+   "sources": {
+    "ibl": 100,
+    "openscope": 145,
+    "shield": 95,
+    "steinmetz": 18,
+    "pfcmap": 51
+   }
+  },
+  {
+   "beryl_id": 128,
+   "acronym": "MRN",
+   "division": "MB",
+   "bins": 6150,
+   "shanks": 494,
+   "mice": 216,
+   "sources": {
+    "ibl": 185,
+    "allen_vc": 5,
+    "allen_vbn": 230,
+    "openscope": 30,
+    "shield": 33,
+    "steinmetz": 11
+   }
+  },
+  {
+   "beryl_id": 985,
+   "acronym": "MOp",
+   "division": "Isocortex",
+   "bins": 5913,
+   "shanks": 222,
+   "mice": 83,
+   "sources": {
+    "ibl": 61,
+    "openscope": 90,
+    "shield": 65,
+    "steinmetz": 5,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 409,
+   "acronym": "VISl",
+   "division": "Isocortex",
+   "bins": 5143,
+   "shanks": 319,
+   "mice": 170,
+   "sources": {
+    "ibl": 26,
+    "allen_vc": 19,
+    "allen_vbn": 142,
+    "openscope": 101,
+    "shield": 28,
+    "steinmetz": 3
+   }
+  },
+  {
+   "beryl_id": 394,
+   "acronym": "VISam",
+   "division": "Isocortex",
+   "bins": 5051,
+   "shanks": 322,
+   "mice": 190,
+   "sources": {
+    "ibl": 36,
+    "allen_vc": 73,
+    "allen_vbn": 159,
+    "openscope": 30,
+    "shield": 13,
+    "steinmetz": 11
+   }
+  },
+  {
+   "beryl_id": 294,
+   "acronym": "SCm",
+   "division": "MB",
+   "bins": 5046,
+   "shanks": 275,
+   "mice": 160,
+   "sources": {
+    "ibl": 107,
+    "allen_vc": 15,
+    "allen_vbn": 77,
+    "openscope": 33,
+    "shield": 32,
+    "steinmetz": 11
+   }
+  },
+  {
+   "beryl_id": 218,
+   "acronym": "LP",
+   "division": "TH",
+   "bins": 4554,
+   "shanks": 523,
+   "mice": 271,
+   "sources": {
+    "ibl": 130,
+    "allen_vc": 90,
+    "allen_vbn": 175,
+    "openscope": 61,
+    "shield": 54,
+    "steinmetz": 12,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 329,
+   "acronym": "SSp-bfd",
+   "division": "Isocortex",
+   "bins": 4245,
+   "shanks": 253,
+   "mice": 163,
+   "sources": {
+    "ibl": 44,
+    "allen_vc": 36,
+    "allen_vbn": 102,
+    "openscope": 63,
+    "pfcmap": 8
+   }
+  },
+  {
+   "beryl_id": 533,
+   "acronym": "VISpm",
+   "division": "Isocortex",
+   "bins": 4211,
+   "shanks": 264,
+   "mice": 165,
+   "sources": {
+    "ibl": 33,
+    "allen_vc": 16,
+    "allen_vbn": 157,
+    "openscope": 34,
+    "shield": 20,
+    "steinmetz": 4
+   }
+  },
+  {
+   "beryl_id": 475,
+   "acronym": "MG",
+   "division": "TH",
+   "bins": 4104,
+   "shanks": 355,
+   "mice": 175,
+   "sources": {
+    "ibl": 32,
+    "allen_vc": 19,
+    "allen_vbn": 215,
+    "openscope": 56,
+    "shield": 31,
+    "steinmetz": 2
+   }
+  },
+  {
+   "beryl_id": 502,
+   "acronym": "SUB",
+   "division": "HPF",
+   "bins": 3842,
+   "shanks": 343,
+   "mice": 216,
+   "sources": {
+    "ibl": 66,
+    "allen_vc": 43,
+    "allen_vbn": 128,
+    "openscope": 58,
+    "shield": 39,
+    "steinmetz": 9
+   }
+  },
+  {
+   "beryl_id": 170,
+   "acronym": "LGd",
+   "division": "TH",
+   "bins": 3487,
+   "shanks": 343,
+   "mice": 186,
+   "sources": {
+    "ibl": 48,
+    "allen_vc": 40,
+    "allen_vbn": 77,
+    "openscope": 122,
+    "shield": 45,
+    "steinmetz": 10,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 312782546,
+   "acronym": "VISa",
+   "division": "Isocortex",
+   "bins": 3457,
+   "shanks": 232,
+   "mice": 159,
+   "sources": {
+    "ibl": 85,
+    "allen_vc": 43,
+    "allen_vbn": 33,
+    "openscope": 53,
+    "shield": 11,
+    "steinmetz": 5,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 402,
+   "acronym": "VISal",
+   "division": "Isocortex",
+   "bins": 3282,
+   "shanks": 203,
+   "mice": 148,
+   "sources": {
+    "ibl": 7,
+    "allen_vc": 37,
+    "allen_vbn": 91,
+    "openscope": 36,
+    "shield": 28,
+    "pfcmap": 4
+   }
+  },
+  {
+   "beryl_id": 417,
+   "acronym": "VISrl",
+   "division": "Isocortex",
+   "bins": 2856,
+   "shanks": 189,
+   "mice": 146,
+   "sources": {
+    "ibl": 12,
+    "allen_vc": 23,
+    "allen_vbn": 67,
+    "openscope": 67,
+    "shield": 18,
+    "steinmetz": 2
+   }
+  },
+  {
+   "beryl_id": 972,
+   "acronym": "PL",
+   "division": "Isocortex",
+   "bins": 2720,
+   "shanks": 169,
+   "mice": 90,
+   "sources": {
+    "ibl": 32,
+    "openscope": 76,
+    "shield": 16,
+    "steinmetz": 10,
+    "pfcmap": 35
+   }
+  },
+  {
+   "beryl_id": 1037,
+   "acronym": "POST",
+   "division": "HPF",
+   "bins": 2248,
+   "shanks": 215,
+   "mice": 146,
+   "sources": {
+    "ibl": 32,
+    "allen_vc": 6,
+    "allen_vbn": 111,
+    "openscope": 43,
+    "shield": 19,
+    "steinmetz": 4
+   }
+  },
+  {
+   "beryl_id": 258,
+   "acronym": "LSr",
+   "division": "STR",
+   "bins": 2163,
+   "shanks": 206,
+   "mice": 82,
+   "sources": {
+    "ibl": 48,
+    "openscope": 74,
+    "shield": 67,
+    "steinmetz": 4,
+    "pfcmap": 13
+   }
+  },
+  {
+   "beryl_id": 879,
+   "acronym": "RSPd",
+   "division": "Isocortex",
+   "bins": 2148,
+   "shanks": 175,
+   "mice": 94,
+   "sources": {
+    "ibl": 64,
+    "allen_vc": 1,
+    "allen_vbn": 1,
+    "openscope": 39,
+    "shield": 70
+   }
+  },
+  {
+   "beryl_id": 484682470,
+   "acronym": "ProS",
+   "division": "HPF",
+   "bins": 1927,
+   "shanks": 262,
+   "mice": 169,
+   "sources": {
+    "ibl": 42,
+    "allen_vc": 38,
+    "allen_vbn": 96,
+    "openscope": 64,
+    "shield": 21,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 312782574,
+   "acronym": "VISli",
+   "division": "Isocortex",
+   "bins": 1880,
+   "shanks": 168,
+   "mice": 100,
+   "sources": {
+    "ibl": 16,
+    "allen_vc": 24,
+    "allen_vbn": 118,
+    "openscope": 2,
+    "shield": 6,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 886,
+   "acronym": "RSPv",
+   "division": "Isocortex",
+   "bins": 1847,
+   "shanks": 137,
+   "mice": 81,
+   "sources": {
+    "ibl": 54,
+    "allen_vc": 2,
+    "allen_vbn": 1,
+    "openscope": 31,
+    "shield": 49
+   }
+  },
+  {
+   "beryl_id": 894,
+   "acronym": "RSPagl",
+   "division": "Isocortex",
+   "bins": 1626,
+   "shanks": 150,
+   "mice": 91,
+   "sources": {
+    "ibl": 57,
+    "allen_vc": 1,
+    "allen_vbn": 10,
+    "openscope": 25,
+    "shield": 57
+   }
+  },
+  {
+   "beryl_id": 39,
+   "acronym": "ACAd",
+   "division": "Isocortex",
+   "bins": 1590,
+   "shanks": 229,
+   "mice": 97,
+   "sources": {
+    "ibl": 38,
+    "openscope": 97,
+    "shield": 61,
+    "pfcmap": 33
+   }
+  },
+  {
+   "beryl_id": 1020,
+   "acronym": "PO",
+   "division": "TH",
+   "bins": 1578,
+   "shanks": 135,
+   "mice": 103,
+   "sources": {
+    "ibl": 77,
+    "allen_vc": 14,
+    "openscope": 7,
+    "shield": 30,
+    "steinmetz": 6,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 1029,
+   "acronym": "POL",
+   "division": "TH",
+   "bins": 1455,
+   "shanks": 217,
+   "mice": 134,
+   "sources": {
+    "ibl": 29,
+    "allen_vc": 24,
+    "allen_vbn": 127,
+    "openscope": 25,
+    "shield": 9,
+    "steinmetz": 3
+   }
+  },
+  {
+   "beryl_id": 795,
+   "acronym": "PAG",
+   "division": "MB",
+   "bins": 1415,
+   "shanks": 91,
+   "mice": 57,
+   "sources": {
+    "ibl": 80,
+    "openscope": 3,
+    "shield": 5,
+    "steinmetz": 3
+   }
+  },
+  {
+   "beryl_id": 44,
+   "acronym": "ILA",
+   "division": "Isocortex",
+   "bins": 1395,
+   "shanks": 105,
+   "mice": 63,
+   "sources": {
+    "ibl": 16,
+    "openscope": 55,
+    "shield": 14,
+    "steinmetz": 3,
+    "pfcmap": 17
+   }
+  },
+  {
+   "beryl_id": 155,
+   "acronym": "LD",
+   "division": "TH",
+   "bins": 1349,
+   "shanks": 119,
+   "mice": 69,
+   "sources": {
+    "ibl": 32,
+    "allen_vc": 1,
+    "openscope": 38,
+    "shield": 41,
+    "steinmetz": 6,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 926,
+   "acronym": "ENTm",
+   "division": "HPF",
+   "bins": 1346,
+   "shanks": 49,
+   "mice": 36,
+   "sources": {
+    "ibl": 25,
+    "openscope": 23,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 325,
+   "acronym": "SGN",
+   "division": "TH",
+   "bins": 1308,
+   "shanks": 226,
+   "mice": 123,
+   "sources": {
+    "ibl": 21,
+    "allen_vc": 16,
+    "allen_vbn": 144,
+    "openscope": 32,
+    "shield": 13
+   }
+  },
+  {
+   "beryl_id": 563807435,
+   "acronym": "PoT",
+   "division": "TH",
+   "bins": 1292,
+   "shanks": 217,
+   "mice": 116,
+   "sources": {
+    "ibl": 37,
+    "allen_vc": 3,
+    "allen_vbn": 147,
+    "openscope": 21,
+    "shield": 9
+   }
+  },
+  {
+   "beryl_id": 733,
+   "acronym": "VPM",
+   "division": "TH",
+   "bins": 1277,
+   "shanks": 123,
+   "mice": 89,
+   "sources": {
+    "ibl": 53,
+    "allen_vc": 8,
+    "openscope": 31,
+    "shield": 26,
+    "steinmetz": 4,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 178,
+   "acronym": "LGv",
+   "division": "TH",
+   "bins": 1263,
+   "shanks": 142,
+   "mice": 83,
+   "sources": {
+    "ibl": 21,
+    "allen_vc": 12,
+    "allen_vbn": 26,
+    "openscope": 49,
+    "shield": 32,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 262,
+   "acronym": "RT",
+   "division": "TH",
+   "bins": 1210,
+   "shanks": 110,
+   "mice": 68,
+   "sources": {
+    "ibl": 37,
+    "allen_vc": 1,
+    "openscope": 26,
+    "shield": 42,
+    "steinmetz": 2,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 48,
+   "acronym": "ACAv",
+   "division": "Isocortex",
+   "bins": 1200,
+   "shanks": 130,
+   "mice": 63,
+   "sources": {
+    "ibl": 30,
+    "openscope": 50,
+    "shield": 40,
+    "pfcmap": 10
+   }
+  },
+  {
+   "beryl_id": 797,
+   "acronym": "ZI",
+   "division": "HY",
+   "bins": 1134,
+   "shanks": 150,
+   "mice": 100,
+   "sources": {
+    "ibl": 72,
+    "allen_vc": 6,
+    "allen_vbn": 43,
+    "openscope": 16,
+    "shield": 9,
+    "steinmetz": 4
+   }
+  },
+  {
+   "beryl_id": 56,
+   "acronym": "ACB",
+   "division": "STR",
+   "bins": 1123,
+   "shanks": 65,
+   "mice": 47,
+   "sources": {
+    "ibl": 42,
+    "shield": 3,
+    "steinmetz": 3,
+    "pfcmap": 17
+   }
+  },
+  {
+   "beryl_id": 628,
+   "acronym": "NOT",
+   "division": "MB",
+   "bins": 977,
+   "shanks": 218,
+   "mice": 134,
+   "sources": {
+    "ibl": 34,
+    "allen_vc": 35,
+    "allen_vbn": 104,
+    "openscope": 25,
+    "shield": 20
+   }
+  },
+  {
+   "beryl_id": 560581563,
+   "acronym": "PIL",
+   "division": "TH",
+   "bins": 936,
+   "shanks": 151,
+   "mice": 82,
+   "sources": {
+    "ibl": 12,
+    "allen_vc": 2,
+    "allen_vbn": 117,
+    "openscope": 12,
+    "shield": 8
+   }
+  },
+  {
+   "beryl_id": 302,
+   "acronym": "SCs",
+   "division": "MB",
+   "bins": 928,
+   "shanks": 98,
+   "mice": 68,
+   "sources": {
+    "ibl": 44,
+    "allen_vc": 2,
+    "allen_vbn": 1,
+    "openscope": 17,
+    "shield": 24,
+    "steinmetz": 10
+   }
+  },
+  {
+   "beryl_id": 159,
+   "acronym": "AON",
+   "division": "OLF",
+   "bins": 926,
+   "shanks": 40,
+   "mice": 29,
+   "sources": {
+    "ibl": 24,
+    "shield": 1,
+    "pfcmap": 15
+   }
+  },
+  {
+   "beryl_id": 746,
+   "acronym": "ORBvl",
+   "division": "Isocortex",
+   "bins": 907,
+   "shanks": 41,
+   "mice": 33,
+   "sources": {
+    "ibl": 18,
+    "openscope": 4,
+    "shield": 4,
+    "pfcmap": 15
+   }
+  },
+  {
+   "beryl_id": 1084,
+   "acronym": "PRE",
+   "division": "HPF",
+   "bins": 880,
+   "shanks": 114,
+   "mice": 85,
+   "sources": {
+    "ibl": 16,
+    "allen_vc": 1,
+    "allen_vbn": 59,
+    "openscope": 32,
+    "shield": 6
+   }
+  },
+  {
+   "beryl_id": 1091,
+   "acronym": "CUL4 5",
+   "division": "CB",
+   "bins": 869,
+   "shanks": 49,
+   "mice": 33,
+   "sources": {
+    "ibl": 49
+   }
+  },
+  {
+   "beryl_id": 541,
+   "acronym": "TEa",
+   "division": "Isocortex",
+   "bins": 860,
+   "shanks": 75,
+   "mice": 56,
+   "sources": {
+    "ibl": 13,
+    "allen_vc": 23,
+    "allen_vbn": 35,
+    "openscope": 1,
+    "shield": 1,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 362,
+   "acronym": "MD",
+   "division": "TH",
+   "bins": 843,
+   "shanks": 72,
+   "mice": 45,
+   "sources": {
+    "ibl": 31,
+    "openscope": 21,
+    "shield": 17,
+    "steinmetz": 3
+   }
+  },
+  {
+   "beryl_id": 146,
+   "acronym": "PRNr",
+   "division": "P",
+   "bins": 826,
+   "shanks": 43,
+   "mice": 28,
+   "sources": {
+    "ibl": 43
+   }
+  },
+  {
+   "beryl_id": 814,
+   "acronym": "DP",
+   "division": "OLF",
+   "bins": 826,
+   "shanks": 106,
+   "mice": 62,
+   "sources": {
+    "ibl": 24,
+    "openscope": 50,
+    "shield": 14,
+    "steinmetz": 1,
+    "pfcmap": 17
+   }
+  },
+  {
+   "beryl_id": 961,
+   "acronym": "PIR",
+   "division": "OLF",
+   "bins": 761,
+   "shanks": 58,
+   "mice": 36,
+   "sources": {
+    "ibl": 52,
+    "steinmetz": 1,
+    "pfcmap": 5
+   }
+  },
+  {
+   "beryl_id": 1007,
+   "acronym": "SIM",
+   "division": "CB",
+   "bins": 759,
+   "shanks": 34,
+   "mice": 24,
+   "sources": {
+    "ibl": 34
+   }
+  },
+  {
+   "beryl_id": 1027,
+   "acronym": "AUDpo",
+   "division": "Isocortex",
+   "bins": 749,
+   "shanks": 59,
+   "mice": 47,
+   "sources": {
+    "ibl": 7,
+    "allen_vc": 37,
+    "allen_vbn": 12,
+    "pfcmap": 3
+   }
+  },
+  {
+   "beryl_id": 718,
+   "acronym": "VPL",
+   "division": "TH",
+   "bins": 732,
+   "shanks": 84,
+   "mice": 66,
+   "sources": {
+    "ibl": 34,
+    "allen_vc": 1,
+    "openscope": 21,
+    "shield": 23,
+    "steinmetz": 4,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 4,
+   "acronym": "IC",
+   "division": "MB",
+   "bins": 711,
+   "shanks": 43,
+   "mice": 33,
+   "sources": {
+    "ibl": 38,
+    "allen_vbn": 1,
+    "openscope": 3,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 731,
+   "acronym": "ORBm",
+   "division": "Isocortex",
+   "bins": 682,
+   "shanks": 44,
+   "mice": 37,
+   "sources": {
+    "ibl": 18,
+    "openscope": 7,
+    "shield": 4,
+    "steinmetz": 1,
+    "pfcmap": 14
+   }
+  },
+  {
+   "beryl_id": 597,
+   "acronym": "TTd",
+   "division": "OLF",
+   "bins": 657,
+   "shanks": 78,
+   "mice": 47,
+   "sources": {
+    "ibl": 19,
+    "openscope": 37,
+    "shield": 9,
+    "pfcmap": 13
+   }
+  },
+  {
+   "beryl_id": 423,
+   "acronym": "CA2",
+   "division": "HPF",
+   "bins": 638,
+   "shanks": 245,
+   "mice": 135,
+   "sources": {
+    "ibl": 53,
+    "allen_vc": 31,
+    "allen_vbn": 4,
+    "openscope": 98,
+    "shield": 52,
+    "steinmetz": 1,
+    "pfcmap": 6
+   }
+  },
+  {
+   "beryl_id": 918,
+   "acronym": "ENTl",
+   "division": "HPF",
+   "bins": 636,
+   "shanks": 39,
+   "mice": 29,
+   "sources": {
+    "ibl": 29,
+    "allen_vbn": 1,
+    "openscope": 9
+   }
+  },
+  {
+   "beryl_id": 723,
+   "acronym": "ORBl",
+   "division": "Isocortex",
+   "bins": 627,
+   "shanks": 29,
+   "mice": 22,
+   "sources": {
+    "ibl": 17,
+    "openscope": 1,
+    "shield": 1,
+    "pfcmap": 10
+   }
+  },
+  {
+   "beryl_id": 381,
+   "acronym": "SNr",
+   "division": "MB",
+   "bins": 595,
+   "shanks": 58,
+   "mice": 43,
+   "sources": {
+    "ibl": 30,
+    "allen_vbn": 23,
+    "openscope": 1,
+    "steinmetz": 4
+   }
+  },
+  {
+   "beryl_id": 136,
+   "acronym": "IRN",
+   "division": "MY",
+   "bins": 582,
+   "shanks": 44,
+   "mice": 29,
+   "sources": {
+    "ibl": 44
+   }
+  },
+  {
+   "beryl_id": 250,
+   "acronym": "LSc",
+   "division": "STR",
+   "bins": 573,
+   "shanks": 74,
+   "mice": 37,
+   "sources": {
+    "ibl": 22,
+    "openscope": 6,
+    "shield": 44,
+    "steinmetz": 1,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 361,
+   "acronym": "SSp-tr",
+   "division": "Isocortex",
+   "bins": 568,
+   "shanks": 42,
+   "mice": 31,
+   "sources": {
+    "ibl": 20,
+    "allen_vc": 2,
+    "openscope": 18,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 1025,
+   "acronym": "PRM",
+   "division": "CB",
+   "bins": 568,
+   "shanks": 33,
+   "mice": 15,
+   "sources": {
+    "ibl": 33
+   }
+  },
+  {
+   "beryl_id": 1022,
+   "acronym": "GPe",
+   "division": "PAL",
+   "bins": 560,
+   "shanks": 31,
+   "mice": 26,
+   "sources": {
+    "ibl": 26,
+    "shield": 1,
+    "steinmetz": 3,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 345,
+   "acronym": "SSp-m",
+   "division": "Isocortex",
+   "bins": 541,
+   "shanks": 24,
+   "mice": 18,
+   "sources": {
+    "ibl": 23,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 378,
+   "acronym": "SSs",
+   "division": "Isocortex",
+   "bins": 522,
+   "shanks": 34,
+   "mice": 31,
+   "sources": {
+    "ibl": 16,
+    "allen_vc": 9,
+    "shield": 3,
+    "steinmetz": 1,
+    "pfcmap": 5
+   }
+  },
+  {
+   "beryl_id": 984,
+   "acronym": "CENT3",
+   "division": "CB",
+   "bins": 522,
+   "shanks": 37,
+   "mice": 24,
+   "sources": {
+    "ibl": 37
+   }
+  },
+  {
+   "beryl_id": 1056,
+   "acronym": "ANcr1",
+   "division": "CB",
+   "bins": 518,
+   "shanks": 24,
+   "mice": 17,
+   "sources": {
+    "ibl": 24
+   }
+  },
+  {
+   "beryl_id": 255,
+   "acronym": "AV",
+   "division": "TH",
+   "bins": 517,
+   "shanks": 56,
+   "mice": 33,
+   "sources": {
+    "ibl": 16,
+    "openscope": 18,
+    "shield": 22
+   }
+  },
+  {
+   "beryl_id": 1064,
+   "acronym": "ANcr2",
+   "division": "CB",
+   "bins": 514,
+   "shanks": 34,
+   "mice": 18,
+   "sources": {
+    "ibl": 34
+   }
+  },
+  {
+   "beryl_id": 580,
+   "acronym": "NB",
+   "division": "MB",
+   "bins": 513,
+   "shanks": 71,
+   "mice": 55,
+   "sources": {
+    "ibl": 7,
+    "allen_vbn": 46,
+    "openscope": 15,
+    "shield": 2,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 369,
+   "acronym": "SSp-ul",
+   "division": "Isocortex",
+   "bins": 509,
+   "shanks": 26,
+   "mice": 21,
+   "sources": {
+    "ibl": 23,
+    "allen_vc": 1,
+    "openscope": 1,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 202,
+   "acronym": "MV",
+   "division": "MY",
+   "bins": 499,
+   "shanks": 34,
+   "mice": 23,
+   "sources": {
+    "ibl": 34
+   }
+  },
+  {
+   "beryl_id": 560581551,
+   "acronym": "Eth",
+   "division": "TH",
+   "bins": 486,
+   "shanks": 80,
+   "mice": 69,
+   "sources": {
+    "ibl": 35,
+    "allen_vc": 12,
+    "allen_vbn": 18,
+    "openscope": 4,
+    "shield": 10,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 1033,
+   "acronym": "COPY",
+   "division": "CB",
+   "bins": 471,
+   "shanks": 33,
+   "mice": 18,
+   "sources": {
+    "ibl": 33
+   }
+  },
+  {
+   "beryl_id": 214,
+   "acronym": "RN",
+   "division": "MB",
+   "bins": 455,
+   "shanks": 61,
+   "mice": 49,
+   "sources": {
+    "ibl": 33,
+    "allen_vbn": 26,
+    "openscope": 1,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 342,
+   "acronym": "SI",
+   "division": "PAL",
+   "bins": 448,
+   "shanks": 48,
+   "mice": 31,
+   "sources": {
+    "ibl": 47,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 337,
+   "acronym": "SSp-ll",
+   "division": "Isocortex",
+   "bins": 436,
+   "shanks": 25,
+   "mice": 23,
+   "sources": {
+    "ibl": 20,
+    "openscope": 4,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 91,
+   "acronym": "IP",
+   "division": "CB",
+   "bins": 417,
+   "shanks": 42,
+   "mice": 28,
+   "sources": {
+    "ibl": 42
+   }
+  },
+  {
+   "beryl_id": 976,
+   "acronym": "CENT2",
+   "division": "CB",
+   "bins": 414,
+   "shanks": 23,
+   "mice": 15,
+   "sources": {
+    "ibl": 23
+   }
+  },
+  {
+   "beryl_id": 27,
+   "acronym": "IGL",
+   "division": "TH",
+   "bins": 413,
+   "shanks": 78,
+   "mice": 53,
+   "sources": {
+    "ibl": 14,
+    "allen_vc": 9,
+    "allen_vbn": 2,
+    "openscope": 40,
+    "shield": 13
+   }
+  },
+  {
+   "beryl_id": 1048,
+   "acronym": "GRN",
+   "division": "MY",
+   "bins": 410,
+   "shanks": 25,
+   "mice": 18,
+   "sources": {
+    "ibl": 25
+   }
+  },
+  {
+   "beryl_id": 186,
+   "acronym": "LH",
+   "division": "TH",
+   "bins": 401,
+   "shanks": 49,
+   "mice": 38,
+   "sources": {
+    "ibl": 24,
+    "openscope": 12,
+    "shield": 11,
+    "steinmetz": 2
+   }
+  },
+  {
+   "beryl_id": 647,
+   "acronym": "COAp",
+   "division": "OLF",
+   "bins": 361,
+   "shanks": 31,
+   "mice": 24,
+   "sources": {
+    "ibl": 31
+   }
+  },
+  {
+   "beryl_id": 310,
+   "acronym": "SF",
+   "division": "STR",
+   "bins": 355,
+   "shanks": 57,
+   "mice": 33,
+   "sources": {
+    "ibl": 22,
+    "openscope": 1,
+    "shield": 34
+   }
+  },
+  {
+   "beryl_id": 312782628,
+   "acronym": "VISpor",
+   "division": "Isocortex",
+   "bins": 353,
+   "shanks": 36,
+   "mice": 22,
+   "sources": {
+    "ibl": 11,
+    "allen_vc": 1,
+    "allen_vbn": 21,
+    "openscope": 1,
+    "shield": 2
+   }
+  },
+  {
+   "beryl_id": 852,
+   "acronym": "PARN",
+   "division": "MY",
+   "bins": 349,
+   "shanks": 28,
+   "mice": 22,
+   "sources": {
+    "ibl": 28
+   }
+  },
+  {
+   "beryl_id": 1093,
+   "acronym": "PRNc",
+   "division": "P",
+   "bins": 349,
+   "shanks": 18,
+   "mice": 14,
+   "sources": {
+    "ibl": 18
+   }
+  },
+  {
+   "beryl_id": 319,
+   "acronym": "BMA",
+   "division": "CTXsp",
+   "bins": 345,
+   "shanks": 28,
+   "mice": 20,
+   "sources": {
+    "ibl": 27,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 266,
+   "acronym": "LSv",
+   "division": "STR",
+   "bins": 343,
+   "shanks": 45,
+   "mice": 30,
+   "sources": {
+    "ibl": 23,
+    "openscope": 3,
+    "shield": 16,
+    "pfcmap": 3
+   }
+  },
+  {
+   "beryl_id": 437,
+   "acronym": "SPVI",
+   "division": "MY",
+   "bins": 333,
+   "shanks": 24,
+   "mice": 16,
+   "sources": {
+    "ibl": 24
+   }
+  },
+  {
+   "beryl_id": 295,
+   "acronym": "BLA",
+   "division": "CTXsp",
+   "bins": 331,
+   "shanks": 26,
+   "mice": 21,
+   "sources": {
+    "ibl": 24,
+    "steinmetz": 2
+   }
+  },
+  {
+   "beryl_id": 867,
+   "acronym": "PB",
+   "division": "P",
+   "bins": 327,
+   "shanks": 35,
+   "mice": 25,
+   "sources": {
+    "ibl": 35
+   }
+  },
+  {
+   "beryl_id": 351,
+   "acronym": "BST",
+   "division": "PAL",
+   "bins": 326,
+   "shanks": 24,
+   "mice": 19,
+   "sources": {
+    "ibl": 19,
+    "shield": 5
+   }
+  },
+  {
+   "beryl_id": 1061,
+   "acronym": "PPT",
+   "division": "MB",
+   "bins": 319,
+   "shanks": 85,
+   "mice": 64,
+   "sources": {
+    "ibl": 18,
+    "allen_vc": 15,
+    "allen_vbn": 29,
+    "openscope": 13,
+    "shield": 10
+   }
+  },
+  {
+   "beryl_id": 629,
+   "acronym": "VAL",
+   "division": "TH",
+   "bins": 313,
+   "shanks": 37,
+   "mice": 32,
+   "sources": {
+    "ibl": 14,
+    "openscope": 9,
+    "shield": 13,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 64,
+   "acronym": "AD",
+   "division": "TH",
+   "bins": 307,
+   "shanks": 31,
+   "mice": 16,
+   "sources": {
+    "ibl": 4,
+    "openscope": 16,
+    "shield": 11
+   }
+  },
+  {
+   "beryl_id": 1011,
+   "acronym": "AUDd",
+   "division": "Isocortex",
+   "bins": 304,
+   "shanks": 29,
+   "mice": 24,
+   "sources": {
+    "ibl": 10,
+    "allen_vc": 12,
+    "allen_vbn": 2,
+    "pfcmap": 5
+   }
+  },
+  {
+   "beryl_id": 843,
+   "acronym": "PAR",
+   "division": "HPF",
+   "bins": 303,
+   "shanks": 24,
+   "mice": 22,
+   "sources": {
+    "ibl": 15,
+    "openscope": 8,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 1052,
+   "acronym": "PPN",
+   "division": "MB",
+   "bins": 302,
+   "shanks": 25,
+   "mice": 19,
+   "sources": {
+    "ibl": 25
+   }
+  },
+  {
+   "beryl_id": 104,
+   "acronym": "AId",
+   "division": "Isocortex",
+   "bins": 299,
+   "shanks": 23,
+   "mice": 16,
+   "sources": {
+    "ibl": 20,
+    "pfcmap": 3
+   }
+  },
+  {
+   "beryl_id": 406,
+   "acronym": "SPF",
+   "division": "TH",
+   "bins": 287,
+   "shanks": 72,
+   "mice": 50,
+   "sources": {
+    "ibl": 30,
+    "allen_vbn": 35,
+    "openscope": 2,
+    "shield": 3,
+    "steinmetz": 2
+   }
+  },
+  {
+   "beryl_id": 483,
+   "acronym": "MH",
+   "division": "TH",
+   "bins": 282,
+   "shanks": 40,
+   "mice": 31,
+   "sources": {
+    "ibl": 23,
+    "openscope": 7,
+    "shield": 10
+   }
+  },
+  {
+   "beryl_id": 575,
+   "acronym": "CL",
+   "division": "TH",
+   "bins": 273,
+   "shanks": 37,
+   "mice": 23,
+   "sources": {
+    "ibl": 15,
+    "openscope": 11,
+    "shield": 10,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 403,
+   "acronym": "MEA",
+   "division": "STR",
+   "bins": 271,
+   "shanks": 16,
+   "mice": 13,
+   "sources": {
+    "ibl": 15,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 149,
+   "acronym": "PVT",
+   "division": "TH",
+   "bins": 267,
+   "shanks": 32,
+   "mice": 28,
+   "sources": {
+    "ibl": 22,
+    "openscope": 1,
+    "shield": 9
+   }
+  },
+  {
+   "beryl_id": 225,
+   "acronym": "SPIV",
+   "division": "MY",
+   "bins": 263,
+   "shanks": 25,
+   "mice": 16,
+   "sources": {
+    "ibl": 25
+   }
+  },
+  {
+   "beryl_id": 194,
+   "acronym": "LHA",
+   "division": "HY",
+   "bins": 251,
+   "shanks": 20,
+   "mice": 16,
+   "sources": {
+    "ibl": 20
+   }
+  },
+  {
+   "beryl_id": 395,
+   "acronym": "MDRN",
+   "division": "MY",
+   "bins": 251,
+   "shanks": 15,
+   "mice": 9,
+   "sources": {
+    "ibl": 15
+   }
+  },
+  {
+   "beryl_id": 353,
+   "acronym": "SSp-n",
+   "division": "Isocortex",
+   "bins": 250,
+   "shanks": 14,
+   "mice": 9,
+   "sources": {
+    "ibl": 13,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 754,
+   "acronym": "OT",
+   "division": "STR",
+   "bins": 244,
+   "shanks": 34,
+   "mice": 21,
+   "sources": {
+    "ibl": 32,
+    "steinmetz": 1,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 952,
+   "acronym": "EPd",
+   "division": "CTXsp",
+   "bins": 235,
+   "shanks": 28,
+   "mice": 21,
+   "sources": {
+    "ibl": 25,
+    "steinmetz": 1,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 930,
+   "acronym": "PF",
+   "division": "TH",
+   "bins": 234,
+   "shanks": 23,
+   "mice": 20,
+   "sources": {
+    "ibl": 11,
+    "allen_vc": 1,
+    "openscope": 5,
+    "shield": 6
+   }
+  },
+  {
+   "beryl_id": 536,
+   "acronym": "CEA",
+   "division": "STR",
+   "bins": 230,
+   "shanks": 26,
+   "mice": 20,
+   "sources": {
+    "ibl": 26
+   }
+  },
+  {
+   "beryl_id": 957,
+   "acronym": "UVU",
+   "division": "CB",
+   "bins": 230,
+   "shanks": 15,
+   "mice": 8,
+   "sources": {
+    "ibl": 15
+   }
+  },
+  {
+   "beryl_id": 1002,
+   "acronym": "AUDp",
+   "division": "Isocortex",
+   "bins": 224,
+   "shanks": 16,
+   "mice": 12,
+   "sources": {
+    "ibl": 7,
+    "allen_vc": 8,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 679,
+   "acronym": "CS",
+   "division": "P",
+   "bins": 223,
+   "shanks": 12,
+   "mice": 9,
+   "sources": {
+    "ibl": 12
+   }
+  },
+  {
+   "beryl_id": 127,
+   "acronym": "AM",
+   "division": "TH",
+   "bins": 221,
+   "shanks": 25,
+   "mice": 19,
+   "sources": {
+    "ibl": 13,
+    "openscope": 6,
+    "shield": 6
+   }
+  },
+  {
+   "beryl_id": 507,
+   "acronym": "MOB",
+   "division": "OLF",
+   "bins": 218,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 634,
+   "acronym": "NPC",
+   "division": "MB",
+   "bins": 211,
+   "shanks": 27,
+   "mice": 23,
+   "sources": {
+    "ibl": 21,
+    "openscope": 1,
+    "shield": 5
+   }
+  },
+  {
+   "beryl_id": 96,
+   "acronym": "DCO",
+   "division": "MY",
+   "bins": 210,
+   "shanks": 17,
+   "mice": 15,
+   "sources": {
+    "ibl": 17
+   }
+  },
+  {
+   "beryl_id": 184,
+   "acronym": "FRP",
+   "division": "Isocortex",
+   "bins": 205,
+   "shanks": 36,
+   "mice": 30,
+   "sources": {
+    "ibl": 20,
+    "openscope": 5,
+    "shield": 3,
+    "pfcmap": 8
+   }
+  },
+  {
+   "beryl_id": 581,
+   "acronym": "TRS",
+   "division": "PAL",
+   "bins": 205,
+   "shanks": 27,
+   "mice": 20,
+   "sources": {
+    "ibl": 13,
+    "openscope": 1,
+    "shield": 13
+   }
+  },
+  {
+   "beryl_id": 217,
+   "acronym": "SUV",
+   "division": "MY",
+   "bins": 201,
+   "shanks": 20,
+   "mice": 17,
+   "sources": {
+    "ibl": 20
+   }
+  },
+  {
+   "beryl_id": 1044,
+   "acronym": "PP",
+   "division": "TH",
+   "bins": 192,
+   "shanks": 46,
+   "mice": 37,
+   "sources": {
+    "ibl": 7,
+    "allen_vc": 3,
+    "allen_vbn": 27,
+    "openscope": 5,
+    "shield": 4
+   }
+  },
+  {
+   "beryl_id": 968,
+   "acronym": "NOD",
+   "division": "CB",
+   "bins": 184,
+   "shanks": 17,
+   "mice": 11,
+   "sources": {
+    "ibl": 17
+   }
+  },
+  {
+   "beryl_id": 119,
+   "acronym": "AIv",
+   "division": "Isocortex",
+   "bins": 180,
+   "shanks": 20,
+   "mice": 13,
+   "sources": {
+    "ibl": 17,
+    "pfcmap": 3
+   }
+  },
+  {
+   "beryl_id": 564,
+   "acronym": "MS",
+   "division": "PAL",
+   "bins": 179,
+   "shanks": 17,
+   "mice": 12,
+   "sources": {
+    "ibl": 8,
+    "openscope": 4,
+    "shield": 4,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 612,
+   "acronym": "NLL",
+   "division": "P",
+   "bins": 175,
+   "shanks": 13,
+   "mice": 13,
+   "sources": {
+    "ibl": 12,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 685,
+   "acronym": "VM",
+   "division": "TH",
+   "bins": 170,
+   "shanks": 24,
+   "mice": 15,
+   "sources": {
+    "ibl": 23,
+    "openscope": 1
+   }
+  },
+  {
+   "beryl_id": 651,
+   "acronym": "NTS",
+   "division": "MY",
+   "bins": 162,
+   "shanks": 32,
+   "mice": 18,
+   "sources": {
+    "ibl": 32
+   }
+  },
+  {
+   "beryl_id": 1041,
+   "acronym": "PFL",
+   "division": "CB",
+   "bins": 161,
+   "shanks": 13,
+   "mice": 10,
+   "sources": {
+    "ibl": 13
+   }
+  },
+  {
+   "beryl_id": 66,
+   "acronym": "LT",
+   "division": "MB",
+   "bins": 161,
+   "shanks": 35,
+   "mice": 25,
+   "sources": {
+    "ibl": 1,
+    "allen_vc": 2,
+    "allen_vbn": 26,
+    "openscope": 4,
+    "shield": 2
+   }
+  },
+  {
+   "beryl_id": 898,
+   "acronym": "PCG",
+   "division": "P",
+   "bins": 159,
+   "shanks": 12,
+   "mice": 9,
+   "sources": {
+    "ibl": 12
+   }
+  },
+  {
+   "beryl_id": 936,
+   "acronym": "DEC",
+   "division": "CB",
+   "bins": 151,
+   "shanks": 10,
+   "mice": 7,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 780,
+   "acronym": "PA",
+   "division": "CTXsp",
+   "bins": 151,
+   "shanks": 26,
+   "mice": 22,
+   "sources": {
+    "ibl": 26
+   }
+  },
+  {
+   "beryl_id": 209,
+   "acronym": "LAV",
+   "division": "MY",
+   "bins": 144,
+   "shanks": 19,
+   "mice": 14,
+   "sources": {
+    "ibl": 19
+   }
+  },
+  {
+   "beryl_id": 131,
+   "acronym": "LA",
+   "division": "CTXsp",
+   "bins": 144,
+   "shanks": 13,
+   "mice": 10,
+   "sources": {
+    "ibl": 12,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 574,
+   "acronym": "TRN",
+   "division": "P",
+   "bins": 140,
+   "shanks": 15,
+   "mice": 10,
+   "sources": {
+    "ibl": 15
+   }
+  },
+  {
+   "beryl_id": 445,
+   "acronym": "SPVO",
+   "division": "MY",
+   "bins": 140,
+   "shanks": 13,
+   "mice": 12,
+   "sources": {
+    "ibl": 13
+   }
+  },
+  {
+   "beryl_id": 946,
+   "acronym": "PH",
+   "division": "HY",
+   "bins": 140,
+   "shanks": 10,
+   "mice": 6,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 182305689,
+   "acronym": "SSp-un",
+   "division": "Isocortex",
+   "bins": 138,
+   "shanks": 13,
+   "mice": 12,
+   "sources": {
+    "ibl": 10,
+    "allen_vc": 1,
+    "openscope": 2
+   }
+  },
+  {
+   "beryl_id": 425,
+   "acronym": "VISpl",
+   "division": "Isocortex",
+   "bins": 134,
+   "shanks": 21,
+   "mice": 15,
+   "sources": {
+    "ibl": 18,
+    "allen_vbn": 1,
+    "openscope": 2
+   }
+  },
+  {
+   "beryl_id": 966,
+   "acronym": "EPv",
+   "division": "CTXsp",
+   "bins": 128,
+   "shanks": 20,
+   "mice": 17,
+   "sources": {
+    "ibl": 20
+   }
+  },
+  {
+   "beryl_id": 616,
+   "acronym": "CUN",
+   "division": "MB",
+   "bins": 123,
+   "shanks": 17,
+   "mice": 16,
+   "sources": {
+    "ibl": 17
+   }
+  },
+  {
+   "beryl_id": 19,
+   "acronym": "IG",
+   "division": "HPF",
+   "bins": 120,
+   "shanks": 21,
+   "mice": 14,
+   "sources": {
+    "ibl": 9,
+    "openscope": 10,
+    "shield": 1,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 398,
+   "acronym": "SOC",
+   "division": "P",
+   "bins": 117,
+   "shanks": 13,
+   "mice": 9,
+   "sources": {
+    "ibl": 13
+   }
+  },
+  {
+   "beryl_id": 181,
+   "acronym": "RE",
+   "division": "TH",
+   "bins": 113,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 563807439,
+   "acronym": "IntG",
+   "division": "TH",
+   "bins": 112,
+   "shanks": 25,
+   "mice": 23,
+   "sources": {
+    "ibl": 3,
+    "allen_vc": 4,
+    "allen_vbn": 4,
+    "openscope": 10,
+    "shield": 4
+   }
+  },
+  {
+   "beryl_id": 1018,
+   "acronym": "AUDv",
+   "division": "Isocortex",
+   "bins": 111,
+   "shanks": 11,
+   "mice": 8,
+   "sources": {
+    "ibl": 11
+   }
+  },
+  {
+   "beryl_id": 429,
+   "acronym": "SPVC",
+   "division": "MY",
+   "bins": 108,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 534,
+   "acronym": "SUT",
+   "division": "P",
+   "bins": 107,
+   "shanks": 19,
+   "mice": 15,
+   "sources": {
+    "ibl": 19
+   }
+  },
+  {
+   "beryl_id": 621,
+   "acronym": "V",
+   "division": "P",
+   "bins": 104,
+   "shanks": 10,
+   "mice": 7,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 846,
+   "acronym": "DN",
+   "division": "CB",
+   "bins": 103,
+   "shanks": 11,
+   "mice": 10,
+   "sources": {
+    "ibl": 11
+   }
+  },
+  {
+   "beryl_id": 333,
+   "acronym": "SH",
+   "division": "STR",
+   "bins": 103,
+   "shanks": 22,
+   "mice": 16,
+   "sources": {
+    "ibl": 6,
+    "openscope": 13,
+    "pfcmap": 3
+   }
+  },
+  {
+   "beryl_id": 7,
+   "acronym": "PSV",
+   "division": "P",
+   "bins": 100,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 75,
+   "acronym": "DT",
+   "division": "MB",
+   "bins": 93,
+   "shanks": 27,
+   "mice": 20,
+   "sources": {
+    "ibl": 4,
+    "allen_vbn": 13,
+    "openscope": 6,
+    "shield": 4
+   }
+  },
+  {
+   "beryl_id": 725,
+   "acronym": "VPLpc",
+   "division": "TH",
+   "bins": 92,
+   "shanks": 18,
+   "mice": 18,
+   "sources": {
+    "ibl": 17,
+    "allen_vbn": 1
+   }
+  },
+  {
+   "beryl_id": 1057,
+   "acronym": "GU",
+   "division": "Isocortex",
+   "bins": 92,
+   "shanks": 9,
+   "mice": 6,
+   "sources": {
+    "ibl": 8,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 111,
+   "acronym": "AIp",
+   "division": "Isocortex",
+   "bins": 89,
+   "shanks": 10,
+   "mice": 10,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 484682508,
+   "acronym": "APr",
+   "division": "HPF",
+   "bins": 88,
+   "shanks": 17,
+   "mice": 15,
+   "sources": {
+    "ibl": 13,
+    "allen_vbn": 1,
+    "openscope": 3
+   }
+  },
+  {
+   "beryl_id": 101,
+   "acronym": "VCO",
+   "division": "MY",
+   "bins": 88,
+   "shanks": 7,
+   "mice": 5,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 938,
+   "acronym": "PGRN",
+   "division": "MY",
+   "bins": 86,
+   "shanks": 16,
+   "mice": 11,
+   "sources": {
+    "ibl": 16
+   }
+  },
+  {
+   "beryl_id": 951,
+   "acronym": "PYR",
+   "division": "CB",
+   "bins": 86,
+   "shanks": 9,
+   "mice": 7,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 1031,
+   "acronym": "GPi",
+   "division": "PAL",
+   "bins": 86,
+   "shanks": 10,
+   "mice": 10,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 609,
+   "acronym": "SPA",
+   "division": "TH",
+   "bins": 86,
+   "shanks": 10,
+   "mice": 10,
+   "sources": {
+    "ibl": 8,
+    "shield": 2
+   }
+  },
+  {
+   "beryl_id": 706,
+   "acronym": "OP",
+   "division": "MB",
+   "bins": 83,
+   "shanks": 19,
+   "mice": 19,
+   "sources": {
+    "ibl": 10,
+    "allen_vc": 4,
+    "openscope": 1,
+    "shield": 4
+   }
+  },
+  {
+   "beryl_id": 895,
+   "acronym": "ECT",
+   "division": "Isocortex",
+   "bins": 81,
+   "shanks": 10,
+   "mice": 8,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 907,
+   "acronym": "PCN",
+   "division": "TH",
+   "bins": 80,
+   "shanks": 19,
+   "mice": 12,
+   "sources": {
+    "ibl": 14,
+    "openscope": 4,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 599,
+   "acronym": "CM",
+   "division": "TH",
+   "bins": 80,
+   "shanks": 13,
+   "mice": 12,
+   "sources": {
+    "ibl": 12,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 549009203,
+   "acronym": "RPF",
+   "division": "MB",
+   "bins": 79,
+   "shanks": 12,
+   "mice": 10,
+   "sources": {
+    "ibl": 6,
+    "allen_vc": 1,
+    "openscope": 2,
+    "shield": 3
+   }
+  },
+  {
+   "beryl_id": 1113,
+   "acronym": "IAD",
+   "division": "TH",
+   "bins": 79,
+   "shanks": 18,
+   "mice": 13,
+   "sources": {
+    "ibl": 3,
+    "openscope": 7,
+    "shield": 8
+   }
+  },
+  {
+   "beryl_id": 596,
+   "acronym": "NDB",
+   "division": "PAL",
+   "bins": 78,
+   "shanks": 10,
+   "mice": 9,
+   "sources": {
+    "ibl": 9,
+    "pfcmap": 1
+   }
+  },
+  {
+   "beryl_id": 589508447,
+   "acronym": "HATA",
+   "division": "HPF",
+   "bins": 77,
+   "shanks": 13,
+   "mice": 12,
+   "sources": {
+    "ibl": 13
+   }
+  },
+  {
+   "beryl_id": 298,
+   "acronym": "MA",
+   "division": "PAL",
+   "bins": 77,
+   "shanks": 10,
+   "mice": 10,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 830,
+   "acronym": "DMH",
+   "division": "HY",
+   "bins": 77,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 566,
+   "acronym": "TR",
+   "division": "OLF",
+   "bins": 76,
+   "shanks": 12,
+   "mice": 9,
+   "sources": {
+    "ibl": 12
+   }
+  },
+  {
+   "beryl_id": 741,
+   "acronym": "VPMpc",
+   "division": "TH",
+   "bins": 75,
+   "shanks": 12,
+   "mice": 8,
+   "sources": {
+    "ibl": 12
+   }
+  },
+  {
+   "beryl_id": 59,
+   "acronym": "IMD",
+   "division": "TH",
+   "bins": 71,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 8,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 246,
+   "acronym": "RR",
+   "division": "MB",
+   "bins": 70,
+   "shanks": 11,
+   "mice": 8,
+   "sources": {
+    "ibl": 10,
+    "allen_vbn": 1
+   }
+  },
+  {
+   "beryl_id": 989,
+   "acronym": "FN",
+   "division": "CB",
+   "bins": 70,
+   "shanks": 7,
+   "mice": 5,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 549009215,
+   "acronym": "P5",
+   "division": "P",
+   "bins": 69,
+   "shanks": 9,
+   "mice": 7,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 788,
+   "acronym": "PAA",
+   "division": "OLF",
+   "bins": 68,
+   "shanks": 8,
+   "mice": 7,
+   "sources": {
+    "ibl": 8
+   }
+  },
+  {
+   "beryl_id": 661,
+   "acronym": "VII",
+   "division": "MY",
+   "bins": 66,
+   "shanks": 9,
+   "mice": 7,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 15,
+   "acronym": "PT",
+   "division": "TH",
+   "bins": 66,
+   "shanks": 12,
+   "mice": 9,
+   "sources": {
+    "ibl": 3,
+    "shield": 8,
+    "steinmetz": 1
+   }
+  },
+  {
+   "beryl_id": 372,
+   "acronym": "ICB",
+   "division": "MY",
+   "bins": 65,
+   "shanks": 13,
+   "mice": 10,
+   "sources": {
+    "ibl": 13
+   }
+  },
+  {
+   "beryl_id": 589508455,
+   "acronym": "VeCB",
+   "division": "CB",
+   "bins": 63,
+   "shanks": 10,
+   "mice": 7,
+   "sources": {
+    "ibl": 10
+   }
+  },
+  {
+   "beryl_id": 366,
+   "acronym": "SMT",
+   "division": "TH",
+   "bins": 63,
+   "shanks": 6,
+   "mice": 5,
+   "sources": {
+    "ibl": 6
+   }
+  },
+  {
+   "beryl_id": 677,
+   "acronym": "VISC",
+   "division": "Isocortex",
+   "bins": 62,
+   "shanks": 6,
+   "mice": 6,
+   "sources": {
+    "ibl": 6
+   }
+  },
+  {
+   "beryl_id": 523,
+   "acronym": "MPO",
+   "division": "HY",
+   "bins": 61,
+   "shanks": 5,
+   "mice": 4,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 307,
+   "acronym": "MARN",
+   "division": "MY",
+   "bins": 59,
+   "shanks": 8,
+   "mice": 5,
+   "sources": {
+    "ibl": 8
+   }
+  },
+  {
+   "beryl_id": 749,
+   "acronym": "VTA",
+   "division": "MB",
+   "bins": 58,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 169,
+   "acronym": "PRP",
+   "division": "MY",
+   "bins": 57,
+   "shanks": 12,
+   "mice": 8,
+   "sources": {
+    "ibl": 12
+   }
+  },
+  {
+   "beryl_id": 271,
+   "acronym": "SAG",
+   "division": "MB",
+   "bins": 55,
+   "shanks": 9,
+   "mice": 9,
+   "sources": {
+    "ibl": 8,
+    "allen_vbn": 1
+   }
+  },
+  {
+   "beryl_id": 903,
+   "acronym": "ECU",
+   "division": "MY",
+   "bins": 54,
+   "shanks": 9,
+   "mice": 6,
+   "sources": {
+    "ibl": 9
+   }
+  },
+  {
+   "beryl_id": 583,
+   "acronym": "CLA",
+   "division": "CTXsp",
+   "bins": 53,
+   "shanks": 8,
+   "mice": 6,
+   "sources": {
+    "ibl": 8
+   }
+  },
+  {
+   "beryl_id": 1049,
+   "acronym": "FL",
+   "division": "CB",
+   "bins": 52,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 6,
+    "openscope": 1
+   }
+  },
+  {
+   "beryl_id": 604,
+   "acronym": "NI",
+   "division": "P",
+   "bins": 52,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 226,
+   "acronym": "LPO",
+   "division": "HY",
+   "bins": 50,
+   "shanks": 6,
+   "mice": 6,
+   "sources": {
+    "ibl": 6
+   }
+  },
+  {
+   "beryl_id": 944,
+   "acronym": "FOTU",
+   "division": "CB",
+   "bins": 48,
+   "shanks": 7,
+   "mice": 4,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 711,
+   "acronym": "CU",
+   "division": "MY",
+   "bins": 48,
+   "shanks": 4,
+   "mice": 3,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 693,
+   "acronym": "VMH",
+   "division": "HY",
+   "bins": 47,
+   "shanks": 5,
+   "mice": 5,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 88,
+   "acronym": "AHN",
+   "division": "HY",
+   "bins": 45,
+   "shanks": 4,
+   "mice": 3,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 374,
+   "acronym": "SNc",
+   "division": "MB",
+   "bins": 44,
+   "shanks": 14,
+   "mice": 14,
+   "sources": {
+    "ibl": 12,
+    "allen_vbn": 2
+   }
+  },
+  {
+   "beryl_id": 23,
+   "acronym": "AAA",
+   "division": "STR",
+   "bins": 42,
+   "shanks": 4,
+   "mice": 3,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 235,
+   "acronym": "LRN",
+   "division": "MY",
+   "bins": 41,
+   "shanks": 7,
+   "mice": 5,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 912,
+   "acronym": "LING",
+   "division": "CB",
+   "bins": 40,
+   "shanks": 12,
+   "mice": 9,
+   "sources": {
+    "ibl": 12
+   }
+  },
+  {
+   "beryl_id": 100,
+   "acronym": "IPN",
+   "division": "MB",
+   "bins": 40,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 998,
+   "acronym": "FS",
+   "division": "STR",
+   "bins": 40,
+   "shanks": 8,
+   "mice": 8,
+   "sources": {
+    "ibl": 8
+   }
+  },
+  {
+   "beryl_id": 491,
+   "acronym": "MM",
+   "division": "HY",
+   "bins": 37,
+   "shanks": 5,
+   "mice": 5,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 525,
+   "acronym": "SUM",
+   "division": "HY",
+   "bins": 37,
+   "shanks": 7,
+   "mice": 7,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 470,
+   "acronym": "STN",
+   "division": "HY",
+   "bins": 36,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 639,
+   "acronym": "COAa",
+   "division": "OLF",
+   "bins": 35,
+   "shanks": 5,
+   "mice": 5,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 263,
+   "acronym": "AVP",
+   "division": "HY",
+   "bins": 34,
+   "shanks": 4,
+   "mice": 3,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 338,
+   "acronym": "SFO",
+   "division": "HY",
+   "bins": 33,
+   "shanks": 6,
+   "mice": 6,
+   "sources": {
+    "ibl": 3,
+    "shield": 3
+   }
+  },
+  {
+   "beryl_id": 591,
+   "acronym": "CLI",
+   "division": "MB",
+   "bins": 32,
+   "shanks": 6,
+   "mice": 6,
+   "sources": {
+    "ibl": 6
+   }
+  },
+  {
+   "beryl_id": 922,
+   "acronym": "PERI",
+   "division": "Isocortex",
+   "bins": 32,
+   "shanks": 8,
+   "mice": 7,
+   "sources": {
+    "ibl": 8
+   }
+  },
+  {
+   "beryl_id": 83,
+   "acronym": "IO",
+   "division": "MY",
+   "bins": 32,
+   "shanks": 6,
+   "mice": 5,
+   "sources": {
+    "ibl": 6
+   }
+  },
+  {
+   "beryl_id": 982,
+   "acronym": "FC",
+   "division": "HPF",
+   "bins": 32,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 8,
+    "shield": 1
+   }
+  },
+  {
+   "beryl_id": 872,
+   "acronym": "DR",
+   "division": "MB",
+   "bins": 32,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 773,
+   "acronym": "XII",
+   "division": "MY",
+   "bins": 32,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 880,
+   "acronym": "DTN",
+   "division": "P",
+   "bins": 32,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 162,
+   "acronym": "LDT",
+   "division": "P",
+   "bins": 31,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 189,
+   "acronym": "RH",
+   "division": "TH",
+   "bins": 31,
+   "shanks": 7,
+   "mice": 7,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 576073704,
+   "acronym": "PeF",
+   "division": "HY",
+   "bins": 31,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 515,
+   "acronym": "MPN",
+   "division": "HY",
+   "bins": 30,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 1077,
+   "acronym": "PR",
+   "division": "TH",
+   "bins": 28,
+   "shanks": 7,
+   "mice": 5,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 549009227,
+   "acronym": "I5",
+   "division": "P",
+   "bins": 28,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 63,
+   "acronym": "PVHd",
+   "division": "HY",
+   "bins": 27,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 7
+   }
+  },
+  {
+   "beryl_id": 605,
+   "acronym": "TTv",
+   "division": "OLF",
+   "bins": 26,
+   "shanks": 7,
+   "mice": 6,
+   "sources": {
+    "ibl": 5,
+    "pfcmap": 2
+   }
+  },
+  {
+   "beryl_id": 549009223,
+   "acronym": "PC5",
+   "division": "P",
+   "bins": 25,
+   "shanks": 5,
+   "mice": 4,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 765,
+   "acronym": "x",
+   "division": "MY",
+   "bins": 24,
+   "shanks": 5,
+   "mice": 4,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 1105,
+   "acronym": "IA",
+   "division": "STR",
+   "bins": 24,
+   "shanks": 5,
+   "mice": 5,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 874,
+   "acronym": "PBG",
+   "division": "MB",
+   "bins": 23,
+   "shanks": 5,
+   "mice": 5,
+   "sources": {
+    "ibl": 4,
+    "openscope": 1
+   }
+  },
+  {
+   "beryl_id": 321,
+   "acronym": "SubG",
+   "division": "TH",
+   "bins": 23,
+   "shanks": 9,
+   "mice": 8,
+   "sources": {
+    "ibl": 5,
+    "openscope": 2,
+    "shield": 2
+   }
+  },
+  {
+   "beryl_id": 151,
+   "acronym": "AOB",
+   "division": "OLF",
+   "bins": 23,
+   "shanks": 2,
+   "mice": 1,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 642,
+   "acronym": "NTB",
+   "division": "MY",
+   "bins": 21,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 38,
+   "acronym": "PVH",
+   "division": "HY",
+   "bins": 21,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 364,
+   "acronym": "PSTN",
+   "division": "HY",
+   "bins": 18,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 35,
+   "acronym": "III",
+   "division": "MB",
+   "bins": 16,
+   "shanks": 5,
+   "mice": 4,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 231,
+   "acronym": "AT",
+   "division": "MB",
+   "bins": 16,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 4
+   }
+  },
+  {
+   "beryl_id": 72,
+   "acronym": "ADP",
+   "division": "HY",
+   "bins": 16,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 1109,
+   "acronym": "PS",
+   "division": "HY",
+   "bins": 15,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 599626927,
+   "acronym": "PDTg",
+   "division": "P",
+   "bins": 14,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 839,
+   "acronym": "DMX",
+   "division": "MY",
+   "bins": 13,
+   "shanks": 5,
+   "mice": 4,
+   "sources": {
+    "ibl": 5
+   }
+  },
+  {
+   "beryl_id": 931,
+   "acronym": "PG",
+   "division": "P",
+   "bins": 13,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 206,
+   "acronym": "RM",
+   "division": "MY",
+   "bins": 13,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 589508451,
+   "acronym": "Pa5",
+   "division": "MY",
+   "bins": 12,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 197,
+   "acronym": "RL",
+   "division": "MB",
+   "bins": 12,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 531,
+   "acronym": "MPT",
+   "division": "MB",
+   "bins": 11,
+   "shanks": 4,
+   "mice": 4,
+   "sources": {
+    "ibl": 2,
+    "shield": 2
+   }
+  },
+  {
+   "beryl_id": 230,
+   "acronym": "RPA",
+   "division": "MY",
+   "bins": 10,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 118,
+   "acronym": "PVi",
+   "division": "HY",
+   "bins": 10,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 757,
+   "acronym": "VTN",
+   "division": "MB",
+   "bins": 10,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 207,
+   "acronym": "AP",
+   "division": "MY",
+   "bins": 10,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 1004,
+   "acronym": "PMv",
+   "division": "HY",
+   "bins": 10,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 549009219,
+   "acronym": "Acs5",
+   "division": "P",
+   "bins": 8,
+   "shanks": 2,
+   "mice": 1,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 58,
+   "acronym": "MT",
+   "division": "MB",
+   "bins": 8,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 980,
+   "acronym": "PMd",
+   "division": "HY",
+   "bins": 8,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 222,
+   "acronym": "RO",
+   "division": "MY",
+   "bins": 8,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 203,
+   "acronym": "LIN",
+   "division": "MY",
+   "bins": 7,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 135,
+   "acronym": "AMB",
+   "division": "MY",
+   "bins": 7,
+   "shanks": 2,
+   "mice": 1,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 560581559,
+   "acronym": "Xi",
+   "division": "TH",
+   "bins": 7,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 606826663,
+   "acronym": "Pa4",
+   "division": "MB",
+   "bins": 6,
+   "shanks": 3,
+   "mice": 3,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 576073699,
+   "acronym": "VMPO",
+   "division": "HY",
+   "bins": 6,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 1120,
+   "acronym": "IAM",
+   "division": "TH",
+   "bins": 6,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 653,
+   "acronym": "VI",
+   "division": "MY",
+   "bins": 6,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 614,
+   "acronym": "TU",
+   "division": "HY",
+   "bins": 6,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 210,
+   "acronym": "LM",
+   "division": "HY",
+   "bins": 5,
+   "shanks": 3,
+   "mice": 2,
+   "sources": {
+    "ibl": 3
+   }
+  },
+  {
+   "beryl_id": 975,
+   "acronym": "EW",
+   "division": "MB",
+   "bins": 5,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 106,
+   "acronym": "ISN",
+   "division": "MY",
+   "bins": 4,
+   "shanks": 2,
+   "mice": 1,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 452,
+   "acronym": "MEPO",
+   "division": "HY",
+   "bins": 4,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 133,
+   "acronym": "PVpo",
+   "division": "HY",
+   "bins": 3,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 126,
+   "acronym": "PVp",
+   "division": "HY",
+   "bins": 3,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 689,
+   "acronym": "VLPO",
+   "division": "HY",
+   "bins": 3,
+   "shanks": 2,
+   "mice": 2,
+   "sources": {
+    "ibl": 2
+   }
+  },
+  {
+   "beryl_id": 1039,
+   "acronym": "GR",
+   "division": "MY",
+   "bins": 3,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 607344830,
+   "acronym": "PN",
+   "division": "MB",
+   "bins": 2,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 12,
+   "acronym": "IF",
+   "division": "MB",
+   "bins": 1,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 781,
+   "acronym": "y",
+   "division": "MY",
+   "bins": 1,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 549009211,
+   "acronym": "MA3",
+   "division": "MB",
+   "bins": 1,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 147,
+   "acronym": "LC",
+   "division": "P",
+   "bins": 1,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  },
+  {
+   "beryl_id": 859,
+   "acronym": "PAS",
+   "division": "MY",
+   "bins": 1,
+   "shanks": 1,
+   "mice": 1,
+   "sources": {
+    "ibl": 1
+   }
+  }
+ ],
+ "division": [
+  {
+   "division": "outside",
+   "bins": 24941,
+   "shanks": 1816,
+   "mice": 274,
+   "sources": {
+    "ibl": 290,
+    "allen_vc": 277,
+    "allen_vbn": 868,
+    "openscope": 381
+   }
+  },
+  {
+   "division": "Isocortex",
+   "bins": 81255,
+   "shanks": 3003,
+   "mice": 440,
+   "sources": {
+    "ibl": 578,
+    "allen_vc": 277,
+    "allen_vbn": 828,
+    "openscope": 716,
+    "shield": 458,
+    "steinmetz": 72,
+    "pfcmap": 74
+   }
+  },
+  {
+   "division": "OLF",
+   "bins": 4861,
+   "shanks": 283,
+   "mice": 139,
+   "sources": {
+    "ibl": 158,
+    "openscope": 56,
+    "shield": 15,
+    "steinmetz": 9,
+    "pfcmap": 45
+   }
+  },
+  {
+   "division": "HPF",
+   "bins": 70560,
+   "shanks": 2394,
+   "mice": 406,
+   "sources": {
+    "ibl": 440,
+    "allen_vc": 274,
+    "allen_vbn": 825,
+    "openscope": 547,
+    "shield": 256,
+    "steinmetz": 41,
+    "pfcmap": 11
+   }
+  },
+  {
+   "division": "CTXsp",
+   "bins": 1467,
+   "shanks": 108,
+   "mice": 69,
+   "sources": {
+    "ibl": 100,
+    "steinmetz": 5,
+    "pfcmap": 3
+   }
+  },
+  {
+   "division": "STR",
+   "bins": 16541,
+   "shanks": 553,
+   "mice": 180,
+   "sources": {
+    "ibl": 234,
+    "allen_vc": 1,
+    "openscope": 126,
+    "shield": 137,
+    "steinmetz": 17,
+    "pfcmap": 38
+   }
+  },
+  {
+   "division": "PAL",
+   "bins": 2186,
+   "shanks": 149,
+   "mice": 79,
+   "sources": {
+    "ibl": 112,
+    "openscope": 5,
+    "shield": 25,
+    "steinmetz": 5,
+    "pfcmap": 2
+   }
+  },
+  {
+   "division": "TH",
+   "bins": 33263,
+   "shanks": 1569,
+   "mice": 365,
+   "sources": {
+    "ibl": 310,
+    "allen_vc": 154,
+    "allen_vbn": 465,
+    "openscope": 332,
+    "shield": 268,
+    "steinmetz": 35,
+    "pfcmap": 5
+   }
+  },
+  {
+   "division": "HY",
+   "bins": 2430,
+   "shanks": 211,
+   "mice": 125,
+   "sources": {
+    "ibl": 128,
+    "allen_vc": 6,
+    "allen_vbn": 45,
+    "openscope": 16,
+    "shield": 12,
+    "steinmetz": 4
+   }
+  },
+  {
+   "division": "MB",
+   "bins": 34091,
+   "shanks": 1201,
+   "mice": 339,
+   "sources": {
+    "ibl": 335,
+    "allen_vc": 101,
+    "allen_vbn": 526,
+    "openscope": 131,
+    "shield": 83,
+    "steinmetz": 25
+   }
+  },
+  {
+   "division": "P",
+   "bins": 3527,
+   "shanks": 122,
+   "mice": 62,
+   "sources": {
+    "ibl": 121,
+    "shield": 1
+   }
+  },
+  {
+   "division": "MY",
+   "bins": 4977,
+   "shanks": 133,
+   "mice": 54,
+   "sources": {
+    "ibl": 133
+   }
+  },
+  {
+   "division": "CB",
+   "bins": 6457,
+   "shanks": 174,
+   "mice": 54,
+   "sources": {
+    "ibl": 173,
+    "openscope": 1
+   }
+  },
+  {
+   "division": "fiber tracts",
+   "bins": 21605,
+   "shanks": 2347,
+   "mice": 343,
+   "sources": {
+    "ibl": 867,
+    "allen_vc": 276,
+    "allen_vbn": 826,
+    "openscope": 343,
+    "pfcmap": 35
+   }
+  },
+  {
+   "division": "VS",
+   "bins": 5664,
+   "shanks": 422,
+   "mice": 151,
+   "sources": {
+    "ibl": 201,
+    "allen_vc": 1,
+    "openscope": 88,
+    "shield": 127,
+    "pfcmap": 5
+   }
+  }
+ ]
+}

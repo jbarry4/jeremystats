@@ -1,0 +1,20 @@
+measure	comparison	test	P
+Upper-blade sink	Control, baseline vs CNO	exact paired sign-flip	0.9531
+Upper-blade sink	PTEN, baseline vs CNO	exact paired sign-flip	0.3438
+Lower-blade sink	Control, baseline vs CNO	exact paired sign-flip	0.5625
+Lower-blade sink	PTEN, baseline vs CNO	exact paired sign-flip	0.2812
+Balance	Control, baseline vs CNO	exact paired sign-flip	0.5781
+Balance	PTEN, baseline vs CNO	exact paired sign-flip	0.9062
+Fast power beyond its sink	Control, baseline vs CNO	exact paired sign-flip	0.3594
+Fast power beyond its sink	PTEN, baseline vs CNO	exact paired sign-flip	0.2812
+Units recruited	Control, baseline vs CNO	exact paired sign-flip	0.3125
+Units recruited	PTEN, baseline vs CNO	exact paired sign-flip	0.375
+All four together	Control, baseline vs CNO	exact paired sign-flip	0.2969
+All four together	PTEN, baseline vs CNO	exact paired sign-flip	0.9688
+Upper-blade sink	PTEN change vs control change	exact permutation	0.3368
+Lower-blade sink	PTEN change vs control change	exact permutation	0.5105
+Balance	PTEN change vs control change	exact permutation	0.7284
+Fast power beyond its sink	PTEN change vs control change	exact permutation	0.6876
+Units recruited	PTEN change vs control change	exact permutation	0.2092
+All four together	PTEN change vs control change	exact permutation	0.9965
+DS2 sink position	movement between recordings vs probe pulled	Spearman rho +0.61	0.02716

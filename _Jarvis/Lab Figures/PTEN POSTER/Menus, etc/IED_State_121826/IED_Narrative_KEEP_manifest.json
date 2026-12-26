@@ -1,0 +1,1040 @@
+{
+ "what": "KEEP: data and metadata behind 'What sets up an IED' narrative pages, 12-21 to 12-22 (PTEN IED+ vs WT)",
+ "important": true,
+ "made": "2026-12-22T17:41:55",
+ "summary_pdf": "Menus, etc/IED_State_121826/IED_Narrative_Summary_1222.pdf",
+ "snapshot": "Tool development/IED Forms/data/KEEP_narrative_1222 (read-only copies)",
+ "kept_pages": [
+  {
+   "n": 1,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 3,
+   "png": "png/v6_p3.png",
+   "what": "the circuit",
+   "hits": [
+    3
+   ]
+  },
+  {
+   "n": 2,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 4,
+   "png": "png/v6_p4.png",
+   "what": "the moment, amended 12-22",
+   "hits": [
+    4
+   ]
+  },
+  {
+   "n": 3,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 7,
+   "png": "png/v6_p4d.png",
+   "what": "no partners: current + fast, cells add nothing (closing line amended 12-22)",
+   "hits": [
+    7
+   ]
+  },
+  {
+   "n": 4,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 10,
+   "png": "png/v6_p5.png",
+   "what": "the current",
+   "hits": [
+    10
+   ]
+  },
+  {
+   "n": 5,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 11,
+   "png": "png/v6_p6.png",
+   "what": "the small currents",
+   "hits": [
+    11,
+    12
+   ]
+  },
+  {
+   "n": 6,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 12,
+   "png": "png/v6_p7.png",
+   "what": "the small currents, mouse by mouse",
+   "hits": [
+    12
+   ]
+  },
+  {
+   "n": 7,
+   "source": "IED_State_Final_Answer_v6.pdf",
+   "pdf_page": 17,
+   "png": "png/v6_p12.png",
+   "what": "not two types",
+   "hits": [
+    17
+   ]
+  },
+  {
+   "n": 8,
+   "source": "IED_Firing_Before_Pooled.pdf",
+   "pdf_page": 4,
+   "png": "png/pool_p4.png",
+   "what": "the dentate's firing before the event (the key finding)",
+   "hits": [
+    4
+   ]
+  }
+ ],
+ "files": [
+  {
+   "file": "data/ki_events_final.csv",
+   "bytes": 10665859,
+   "sha256": "5deb021706d5cf48c20950e13a542093fd5e47e445038e6344ee71294eabf44a",
+   "origin": "Tool development/IED Forms/data/ki_events_final.csv",
+   "role": "every event (3,859: 7 WT, 5 IED+) with its two sinks and measured state; input to all pages"
+  },
+  {
+   "file": "data/io_meta.json",
+   "bytes": 13757,
+   "sha256": "a225250e14355f76bfc0786035d99842ffbd3936c28669943bbaa0ad2dbd51e3",
+   "origin": "Tool development/IED Forms/data/io_meta.json",
+   "role": "each recording's sink rows (up/lo/mid): which units are dentate"
+  },
+  {
+   "file": "data/io_events.csv",
+   "bytes": 683617,
+   "sha256": "3d9e03706b707ce9ebe521984dacc67f54010a5aa6e13c0098abed51294dcce3",
+   "origin": "Tool development/IED Forms/data/io_events.csv",
+   "role": ""
+  },
+  {
+   "file": "data/layers.json",
+   "bytes": 19075,
+   "sha256": "2d99cddb471ce1034386f1d43e26ca7d6fbdfa11c0fa38faca8b4f206fab4d28",
+   "origin": "Tool development/IED Forms/data/layers.json",
+   "role": ""
+  },
+  {
+   "file": "data/borders.json",
+   "bytes": 145487,
+   "sha256": "f95beab7b196a593d6f8822673b2b5a4bee851c3e757a859722d0131f2fb4197",
+   "origin": "Tool development/IED Forms/data/borders.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_final.json",
+   "bytes": 11988,
+   "sha256": "884b11ddc2a41f0d7064a17a243f958fdd1e286766c8b4fc263e94287d9f24a8",
+   "origin": "Tool development/IED Forms/data/ki_final.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_results.json",
+   "bytes": 3514,
+   "sha256": "f4799ec2f015f3f155e68c96a5e17a05155f6553edde961f8d83ea128313e3eb",
+   "origin": "Tool development/IED Forms/data/ki_results.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_v2.json",
+   "bytes": 34138,
+   "sha256": "c399e06d7b4f0776dc4a026bfc563a48c56515e9d62e6e95eb92dcea7a0f5b02",
+   "origin": "Tool development/IED Forms/data/ki_v2.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_v3.json",
+   "bytes": 251190,
+   "sha256": "b653dd50964eff5c64b64666cd10d2345fb68af423582d42f297ee37e4ade256",
+   "origin": "Tool development/IED Forms/data/ki_v3.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_v4.json",
+   "bytes": 23960,
+   "sha256": "c68ad1a31acee05a884ec481e803b80d8699cb7eb6d75124a877008200058fd8",
+   "origin": "Tool development/IED Forms/data/ki_v4.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_v5.json",
+   "bytes": 13025,
+   "sha256": "3b572f11bc8b2bc377811d60d2862c193a524b323b327423ade691fcfc3d6d52",
+   "origin": "Tool development/IED Forms/data/ki_v5.json",
+   "role": "kept pages 1-5 (Final Answer v5)"
+  },
+  {
+   "file": "data/ki_low.json",
+   "bytes": 2243,
+   "sha256": "3fc066185deade2af6518a939848b78ac2cba1e9aa29907adf06333990f38624",
+   "origin": "Tool development/IED Forms/data/ki_low.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_low2.json",
+   "bytes": 4170,
+   "sha256": "e9a40a59c948da0bba965ce724e0fa65c7c27763aea2277ca2c0ec78724c80ba",
+   "origin": "Tool development/IED Forms/data/ki_low2.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_low3.json",
+   "bytes": 5289,
+   "sha256": "1364717dd03067932cd07dfee73de5b06ad06140b123105f5f0c4c09ba4825c6",
+   "origin": "Tool development/IED Forms/data/ki_low3.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_low_pairs.csv",
+   "bytes": 1252,
+   "sha256": "37c9a0642b0079b3e9bbe50618579e0d8d395813bcc4d745df9ba9a5ce2ad823",
+   "origin": "Tool development/IED Forms/data/ki_low_pairs.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_pairs_final.csv",
+   "bytes": 4801,
+   "sha256": "0d7224b17765ac9ae528a8a1aa64de12809f7999e2e129ff3ce0d8aab8ece4c3",
+   "origin": "Tool development/IED Forms/data/ki_pairs_final.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_ramp.json",
+   "bytes": 7589,
+   "sha256": "3cf465be4dcbf9e6d8d270853bfb6c3647120ef29b1aca6a0ea2c3f057b0f409",
+   "origin": "Tool development/IED Forms/data/ki_ramp.json",
+   "role": ""
+  },
+  {
+   "file": "data/ki_matched.csv",
+   "bytes": 50705,
+   "sha256": "4cadea341f94aec03c12667356aafbd04fa91f144c8fa39a8f9664e20307346a",
+   "origin": "Tool development/IED Forms/data/ki_matched.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_wt.csv",
+   "bytes": 11382,
+   "sha256": "38e11334c92587feef6fb62734dcf8c6671189b25d6045f95cbcd4c89d1eec29",
+   "origin": "Tool development/IED Forms/data/ki_wt.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_extra.csv",
+   "bytes": 1016523,
+   "sha256": "3693a5c0ca0146f407491841797dbb00d6e3796e6b092a55eb10f225c16384be",
+   "origin": "Tool development/IED Forms/data/ki_extra.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_auc.csv",
+   "bytes": 6819,
+   "sha256": "c288301c37cd5bb860e929545c190cb0b35f57ec56ee083b528aaaa095adb2b5",
+   "origin": "Tool development/IED Forms/data/ki_auc.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_univariate.csv",
+   "bytes": 15605,
+   "sha256": "44b04bd7cee82c49dc4d36e273ae5f17bd58ddf252fba27c8f47a0b012d150c3",
+   "origin": "Tool development/IED Forms/data/ki_univariate.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_robust.csv",
+   "bytes": 283,
+   "sha256": "46769391c8b16230718afdf0d7c43d0cfdba43318f083416305f65cf996f6a2a",
+   "origin": "Tool development/IED Forms/data/ki_robust.csv",
+   "role": ""
+  },
+  {
+   "file": "data/ki_window.json",
+   "bytes": 17687,
+   "sha256": "09f6e28a61c58e9328cfabf5ee06544e6063fc7a6ffe16de62299bf48b053d0a",
+   "origin": "Tool development/IED Forms/data/ki_window.json",
+   "role": "Final Answer v5 page 4e (2 to 1 s before)"
+  },
+  {
+   "file": "data/ki_pooled.json",
+   "bytes": 65930,
+   "sha256": "f6905dca55ed10dd9984050fe9c32ea3cb86ad133f67b3b5e4bf98bfc856ca38",
+   "origin": "Tool development/IED Forms/data/ki_pooled.json",
+   "role": "kept page 6 (pooled time course)"
+  },
+  {
+   "file": "data/ki_roc.json",
+   "bytes": 49709,
+   "sha256": "4035b447d587c87091a39215ddda86ab71d5077be3da5285a983ae288e9918f4",
+   "origin": "Tool development/IED Forms/data/ki_roc.json",
+   "role": "follow-up: IED_Firing_ROC"
+  },
+  {
+   "file": "data/ki_units.json",
+   "bytes": 29955,
+   "sha256": "69c4e25006920fea9c7e552b7de3f166ba9372d0ec34790604f966b927374bb7",
+   "origin": "Tool development/IED Forms/data/ki_units.json",
+   "role": "follow-up: IED_Firing_Units"
+  },
+  {
+   "file": "data/ki_recruit.json",
+   "bytes": 9835,
+   "sha256": "beaf1109aebd96563cf3d4168cb8bd8a419ea1c58972b774063c40779ed7431d",
+   "origin": "Tool development/IED Forms/data/ki_recruit.json",
+   "role": "follow-up: recruitment beyond rate (no page)"
+  },
+  {
+   "file": "data/ki_recruit_events.csv",
+   "bytes": 427869,
+   "sha256": "3494645bde85e06cfa6da0c9330df4b55706d337ba5a3e33903f2554606f270f",
+   "origin": "Tool development/IED Forms/data/ki_recruit_events.csv",
+   "role": "follow-up: recruitment beyond rate, per event"
+  },
+  {
+   "file": "data/ki_why.json",
+   "bytes": 10113,
+   "sha256": "ba304be2e73f5ec8d1341c14cabe8a70a8db0d8eb6de3d32cda0f52d2b832ec5",
+   "origin": "Tool development/IED Forms/data/ki_why.json",
+   "role": "v6 page 4f, why the cells add nothing (removed from the summary 12-22)"
+  },
+  {
+   "file": "data/ki_features_m2.csv",
+   "bytes": 219798,
+   "sha256": "89da2a745903bb0eebf52e91a7965d14cdfe14eb20c54d291f02ca2717a7a6e4",
+   "origin": "Tool development/IED Forms/data/ki_features_m2.csv",
+   "role": "measured state before each event of m2"
+  },
+  {
+   "file": "data/ki_features_m21.csv",
+   "bytes": 142023,
+   "sha256": "a83e2d9b5ef5f2d064adefbbee99e06a96ec6a8c24f5f32635acb2d84d72f2cd",
+   "origin": "Tool development/IED Forms/data/ki_features_m21.csv",
+   "role": "measured state before each event of m21"
+  },
+  {
+   "file": "data/ki_features_m22.csv",
+   "bytes": 460268,
+   "sha256": "7d361563e95342e325c5ca0e3666c437c560401388babd44210a976372f14457",
+   "origin": "Tool development/IED Forms/data/ki_features_m22.csv",
+   "role": "measured state before each event of m22"
+  },
+  {
+   "file": "data/ki_features_m26.csv",
+   "bytes": 511779,
+   "sha256": "13f5716c86cb3a31c63370f5c906f201aac9a01eabdbac1b4076863198654742",
+   "origin": "Tool development/IED Forms/data/ki_features_m26.csv",
+   "role": "measured state before each event of m26"
+  },
+  {
+   "file": "data/ki_features_m59.csv",
+   "bytes": 992267,
+   "sha256": "d5c4d1fb34cd27521bbe0ac711f70d88ad8daa3183c3d16aeb3ccb729b990295",
+   "origin": "Tool development/IED Forms/data/ki_features_m59.csv",
+   "role": "measured state before each event of m59"
+  },
+  {
+   "file": "data/ki_features_m60.csv",
+   "bytes": 1106535,
+   "sha256": "8edece321eb66ae14bb87878291289a238e50c85025870df849cf1c035e53b11",
+   "origin": "Tool development/IED Forms/data/ki_features_m60.csv",
+   "role": "measured state before each event of m60"
+  },
+  {
+   "file": "data/ki_features_m61.csv",
+   "bytes": 353123,
+   "sha256": "c500c0185d0843fa3fdf67c9acd952b276b0640fecdc2064aa62fb05d689f5ce",
+   "origin": "Tool development/IED Forms/data/ki_features_m61.csv",
+   "role": "measured state before each event of m61"
+  },
+  {
+   "file": "data/ki_features_m13.csv",
+   "bytes": 980418,
+   "sha256": "ab778f66ca7321e71efc59f39000ecffc3076202d6f1974329a88fe0dc7bab48",
+   "origin": "Tool development/IED Forms/data/ki_features_m13.csv",
+   "role": "measured state before each event of m13"
+  },
+  {
+   "file": "data/ki_features_m28.csv",
+   "bytes": 860300,
+   "sha256": "b5ac60c7a50bbbc30099a0b98d7fbb60872ced8ce0e793d3fd167904a2bb3461",
+   "origin": "Tool development/IED Forms/data/ki_features_m28.csv",
+   "role": "measured state before each event of m28"
+  },
+  {
+   "file": "data/ki_features_m3.csv",
+   "bytes": 343895,
+   "sha256": "b5a4c964cd0dc62a9845a7cb5ca26df5202fa913aee663e6cd7f9d9870b254d3",
+   "origin": "Tool development/IED Forms/data/ki_features_m3.csv",
+   "role": "measured state before each event of m3"
+  },
+  {
+   "file": "data/ki_features_m5.csv",
+   "bytes": 1599610,
+   "sha256": "0e1de52318879a2aa9140e60b08e9a65ade3c97b9ed046ad8aa4ea348239edea",
+   "origin": "Tool development/IED Forms/data/ki_features_m5.csv",
+   "role": "measured state before each event of m5"
+  },
+  {
+   "file": "data/ki_features_m34.csv",
+   "bytes": 414411,
+   "sha256": "3c99e812c5c960a72f50fad09da28d10b55cc2885441111c728ed2612db432ec",
+   "origin": "Tool development/IED Forms/data/ki_features_m34.csv",
+   "role": "measured state before each event of m34"
+  },
+  {
+   "file": "cache/m2_traces.npz",
+   "bytes": 464990,
+   "sha256": "f1f74bc62280bf1e2430b01cf03a0fc8a06a780f40cd601c8e8ded743c954e25",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m2_traces.npz",
+   "role": "pre-event trajectories of m2 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m21_traces.npz",
+   "bytes": 295484,
+   "sha256": "6e2e9c8ec501b232093d5d17b6d099f9ecbd0cf3b4a104c4d2485279ed706f11",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m21_traces.npz",
+   "role": "pre-event trajectories of m21 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m22_traces.npz",
+   "bytes": 940741,
+   "sha256": "49213f017874ea96869d32b3824c19b3e79718e8cfb52b315d4a30b85acbbcee",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m22_traces.npz",
+   "role": "pre-event trajectories of m22 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m26_traces.npz",
+   "bytes": 1063149,
+   "sha256": "173f3b42efa0c4d48761688c564e6ebdfd4af343e21bc8e8e21c06242dd45e39",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m26_traces.npz",
+   "role": "pre-event trajectories of m26 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m59_traces.npz",
+   "bytes": 2082214,
+   "sha256": "14a38b744dd93c56717f207c1976dc8d12c23ac7652f655eec6589d4992f8888",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m59_traces.npz",
+   "role": "pre-event trajectories of m59 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m60_traces.npz",
+   "bytes": 2314232,
+   "sha256": "c481dcf936268216ecd542ab9d70ffe303498c8ae84ffa845c3e9112cb4c31a8",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m60_traces.npz",
+   "role": "pre-event trajectories of m60 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m61_traces.npz",
+   "bytes": 738896,
+   "sha256": "5edad68e4a07edba5e6ad04999ac2571961d5362099aefb13aff3e84a7763758",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m61_traces.npz",
+   "role": "pre-event trajectories of m61 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m13_traces.npz",
+   "bytes": 1952808,
+   "sha256": "8b31294b41b8392c44b6ec102a58ce7af0f10c066e4ffa7fe5206158eec53bff",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m13_traces.npz",
+   "role": "pre-event trajectories of m13 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m28_traces.npz",
+   "bytes": 1798246,
+   "sha256": "bacf8bd6946609d9b2cd1eda8d60e00dd0e39bba425d4f5ca5c96af8d39b0ecb",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m28_traces.npz",
+   "role": "pre-event trajectories of m28 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m3_traces.npz",
+   "bytes": 718383,
+   "sha256": "2dd5529e7e29f0cbde1e8b70b293471b33dda2590a1a2d0ce963271a5f85ee8f",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m3_traces.npz",
+   "role": "pre-event trajectories of m3 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m5_traces.npz",
+   "bytes": 3178414,
+   "sha256": "6917d12bb2525992d0e85a1598ca7c724bee97d6a04495c0827dcd576972bf43",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m5_traces.npz",
+   "role": "pre-event trajectories of m5 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/m34_traces.npz",
+   "bytes": 864186,
+   "sha256": "2fc749205090b4dd7bda4dc0057635a88fb58156cb1c6416f91ffffdd91bd202",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/m34_traces.npz",
+   "role": "pre-event trajectories of m34 (firing, fast power); kept pages 3, 4, 6"
+  },
+  {
+   "file": "cache/ramp_m2.npz",
+   "bytes": 41885,
+   "sha256": "1a33bd5aec0744f88666d9dd3b917f577b637593cf44aebdbcc054943c4c63b7",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m2.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m21.npz",
+   "bytes": 27626,
+   "sha256": "1f710d235c1a6f764d3a198358fac2ac52688dc5627901452498cb568f867347",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m21.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m22.npz",
+   "bytes": 85709,
+   "sha256": "f08b6b4dee8b60bf814411278c7a3b365edd30c27ac6d188805e9fe468bebcd3",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m22.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m26.npz",
+   "bytes": 95339,
+   "sha256": "6c09de19d07ef18b11367f23e2711d1e593f7429591a88465554a29778b5d3e5",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m26.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m59.npz",
+   "bytes": 183331,
+   "sha256": "ec50d2dd0b7d115f5e7563e32f7c45c27794fe711c52f7b50be0bffdac162b26",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m59.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m60.npz",
+   "bytes": 202008,
+   "sha256": "27c10684b980b2e8872d10a722c79c47f695d191e3bb17fb708a40b57058e5c3",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m60.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m61.npz",
+   "bytes": 66779,
+   "sha256": "5b0063097747d03a37e6edfdc0ba71ed431fc9bebf8a5e20392c86015351fa70",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m61.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m13.npz",
+   "bytes": 340068,
+   "sha256": "ea266b1e4288bc31a6c40a88f5a2c02376c0dcdb9f5a1cd73ab09855dd2c8fdf",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m13.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m28.npz",
+   "bytes": 320833,
+   "sha256": "746700a3ce9f180c632d82ccf2edbc5c8e0a305bc3735ede8543f76a8be34f7d",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m28.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m3.npz",
+   "bytes": 129353,
+   "sha256": "8a88dcd1664bef34c7460ef2ef9189bc0378e4fe3bc625342f05249863316909",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m3.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m5.npz",
+   "bytes": 557190,
+   "sha256": "e186b8625596226d75c4c41e0b4c46974dde67e7ee94c91c5b422c84e691e202",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m5.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_m34.npz",
+   "bytes": 153958,
+   "sha256": "b48f5facb17316ade04bb1f6ab4d2817b0abecee45eeb8d7610ea557fad77bcc",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_m34.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/ramp_summary.npz",
+   "bytes": 28648,
+   "sha256": "55ac4c4a9c22b5a1977bec3c00f9b041426efd4a9a02b4052d5663a8d0cbbc77",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/ramp_summary.npz",
+   "role": "small-current timing (kept pages 3-4)"
+  },
+  {
+   "file": "cache/low_maps.npz",
+   "bytes": 2673551,
+   "sha256": "ec7b26b435b25e821cb7e923f22b1576462dd293a86a0259d6040fd71010ffdf",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/low_maps.npz",
+   "role": "small-current CSD maps (kept page 3 a)"
+  },
+  {
+   "file": "cache/v2_curves.npz",
+   "bytes": 58944,
+   "sha256": "e61aba4f92137e27bb914d0be91efdb1b2c473d00e981025e798c3357a4559dc",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/v2_curves.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/v3_curves.npz",
+   "bytes": 66521,
+   "sha256": "75734db56a2309be1a90d6998cab03809a8541a25704f6ebea85aad60c000146",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/v3_curves.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/v4_curves.npz",
+   "bytes": 51416,
+   "sha256": "9d55fbd1f4627876ce35f40b3e299e326de957773cd07a0dc9b80f698462b7f3",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/v4_curves.npz",
+   "role": ""
+  },
+  {
+   "file": "cache/v5_curves.npz",
+   "bytes": 72482,
+   "sha256": "df34d30f909120b5817b804d108865ffd5c1aca579ff2ef498af3a4e8fdb80a0",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/v5_curves.npz",
+   "role": "kept pages 1-5 (Final Answer v5)"
+  },
+  {
+   "file": "cache/window_curves.npz",
+   "bytes": 180437,
+   "sha256": "13dbb50112a6ba6e92f736e8b087e9beb789caeb1777588bc555c9bfd1539cef",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/window_curves.npz",
+   "role": "Final Answer v5 pages 4c/4e"
+  },
+  {
+   "file": "cache/pooled_curves.npz",
+   "bytes": 163676,
+   "sha256": "9b5ef07eba07df0727c4d8a59af3859822835da8bc251a97c15d7c690f9c1d83",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/pooled_curves.npz",
+   "role": "kept page 6 (pooled time course)"
+  },
+  {
+   "file": "cache/roc_curves.npz",
+   "bytes": 213622,
+   "sha256": "398554bea2b8adf27fa48b2f6cbb4be378f4946fbe5c15bc7e91298f93b89ccb",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/roc_curves.npz",
+   "role": "follow-up: IED_Firing_ROC"
+  },
+  {
+   "file": "cache/units_curves.npz",
+   "bytes": 26715,
+   "sha256": "58255aa4897c9a3a77e966158f53b9c35fa02eb5a99f16581d6911f5c079e351",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/units_curves.npz",
+   "role": "follow-up: IED_Firing_Units"
+  },
+  {
+   "file": "cache/why_curves.npz",
+   "bytes": 83072,
+   "sha256": "b52888a0112bb66dc15fb40a86ee5f6140b1f839afc37c73d34c6211b1415545",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/why_curves.npz",
+   "role": "v6 page 4f, why the cells add nothing (removed from the summary 12-22)"
+  },
+  {
+   "file": "cache/extract.log",
+   "bytes": 1346,
+   "sha256": "1ce2dab82d364fb221f39293bf424576e5338372d339b96ba73d656bf431feb4",
+   "origin": "%LOCALAPPDATA%/Jarvis/ki/extract.log",
+   "role": ""
+  },
+  {
+   "file": "code/ki10_v5_compute.py",
+   "bytes": 8633,
+   "sha256": "b811e893634e9c4672a07b4bca943870d8b50d025d1af975ad6123c4974e4b8a",
+   "origin": "Tool development/IED Forms/code/ki10_v5_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki11_v5_report.py",
+   "bytes": 136303,
+   "sha256": "7c4ebf09b4c62f9c7723c36d55508ee00425139f608947f3da0091bad1daf0fa",
+   "origin": "Tool development/IED Forms/code/ki11_v5_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki12_window_compute.py",
+   "bytes": 8580,
+   "sha256": "d06af5bd5399dfccf18e33a1b57e16ebf25d3b14a49c805d7789942f49de9461",
+   "origin": "Tool development/IED Forms/code/ki12_window_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki13_pooled_compute.py",
+   "bytes": 17069,
+   "sha256": "e4b75ef713a63cf21501fc74bf173a0c81ef1420f8bf326f9fcc9f712c5fcb38",
+   "origin": "Tool development/IED Forms/code/ki13_pooled_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki14_pooled_report.py",
+   "bytes": 29848,
+   "sha256": "9e427e8ee0195cd2e9cddcf98249056be98357b035be76e09f989a5ff05448b2",
+   "origin": "Tool development/IED Forms/code/ki14_pooled_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki15_roc_compute.py",
+   "bytes": 12010,
+   "sha256": "d24d403346fce5dbffff31a4a28f58f9b60582318881cfb622182fb98efcf25d",
+   "origin": "Tool development/IED Forms/code/ki15_roc_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki16_roc_report.py",
+   "bytes": 18485,
+   "sha256": "f11db6a977b6f4bbb9e432c291f6d4680a77e2b8f779ee73f1c03f6fb87459a3",
+   "origin": "Tool development/IED Forms/code/ki16_roc_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki17_units_compute.py",
+   "bytes": 13341,
+   "sha256": "6a91ded11077d2a9d6c00b7cd40d1455f5b47bb11cb5e2cf34d807f9132fc18b",
+   "origin": "Tool development/IED Forms/code/ki17_units_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki18_units_report.py",
+   "bytes": 13706,
+   "sha256": "f3f3036f57344e7e81580a3655f4885552d8c83ce9d1c86563255af3896c1409",
+   "origin": "Tool development/IED Forms/code/ki18_units_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki19_recruit_beyond_rate.py",
+   "bytes": 5645,
+   "sha256": "0cad1ef857e7b6a78b0c040435c2aa91c4de576fef1dd2c41d3b3a138dc45dab",
+   "origin": "Tool development/IED Forms/code/ki19_recruit_beyond_rate.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki1_extract.py",
+   "bytes": 20540,
+   "sha256": "50353092101c27e981fbc7467231cbccfc8a794d879f9438519b04b0434f3f25",
+   "origin": "Tool development/IED Forms/code/ki1_extract.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki1b_fine.py",
+   "bytes": 6714,
+   "sha256": "87154af1fd61dd11fb218e7ae91bffe52d9dcc58a64e28ca99abd75c42f24fc4",
+   "origin": "Tool development/IED Forms/code/ki1b_fine.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki20_narrative_summary.py",
+   "bytes": 17354,
+   "sha256": "e9dee4d927a1acbee2c015932780d34ad1bb062fd602c486f77db391bbf0eff7",
+   "origin": "Tool development/IED Forms/code/ki20_narrative_summary.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki21_keep_snapshot.py",
+   "bytes": 10479,
+   "sha256": "413ce48d263226897517e985955d19935a72ecc6830f1d9712d41789dc36a1ee",
+   "origin": "Tool development/IED Forms/code/ki21_keep_snapshot.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki22_why_cells_compute.py",
+   "bytes": 11946,
+   "sha256": "65b16799a6fab89e34a4f49b13f7864aa70d7f9612383d3ca8459937d0669e21",
+   "origin": "Tool development/IED Forms/code/ki22_why_cells_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki23_v6_report.py",
+   "bytes": 137725,
+   "sha256": "24a2c4459f884d147b42113dca35d2d69a65eb2a7c8cfcae1acfcd2a32136101",
+   "origin": "Tool development/IED Forms/code/ki23_v6_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki24_why_page.py",
+   "bytes": 12131,
+   "sha256": "85b7fc571f496264926526db22ea402927a55e67f2f8925edfe5e1249f347f84",
+   "origin": "Tool development/IED Forms/code/ki24_why_page.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki2_models.py",
+   "bytes": 13452,
+   "sha256": "7f4681a4da968e4bd036ca737e13babb5e392d45ebd95b4fbf8081efcb99c318",
+   "origin": "Tool development/IED Forms/code/ki2_models.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki3_compute.py",
+   "bytes": 10248,
+   "sha256": "9be1fa247646877e9051392e3ab0a77f60018cb48989a61c2be3fe8903706c0b",
+   "origin": "Tool development/IED Forms/code/ki3_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki3b_robust.py",
+   "bytes": 1997,
+   "sha256": "8bf0b6987d53794c302c226785a4bafa1e3294c1b53dd466070b52955c4bd8a7",
+   "origin": "Tool development/IED Forms/code/ki3b_robust.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki4_reports.py",
+   "bytes": 54514,
+   "sha256": "cc1239dcafe8b892cd8d07480d1a9ff379874164fe4051659d11fa08ba006aef",
+   "origin": "Tool development/IED Forms/code/ki4_reports.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki5_lowcurrent.py",
+   "bytes": 5400,
+   "sha256": "d6875b7d1085969a08d7e0cc73f76a3dcd23112624e9cc48feda1d554b2f9714",
+   "origin": "Tool development/IED Forms/code/ki5_lowcurrent.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki5b_lowcurrent_state.py",
+   "bytes": 5065,
+   "sha256": "46092a27b4ad14df718a8c3e6e29d31bca7b2748f2b99127b7fc3c24d07dab0e",
+   "origin": "Tool development/IED Forms/code/ki5b_lowcurrent_state.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki5c_lowpairs.py",
+   "bytes": 6729,
+   "sha256": "04d12cff54c2957c4bdffcafe034195df1943f96ca0f65a81c2ab3133647d79e",
+   "origin": "Tool development/IED Forms/code/ki5c_lowpairs.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki5d_ramp.py",
+   "bytes": 5217,
+   "sha256": "c2fd7e36e940373d5ff40d460d4d2e2e3e93373db5e7cc90f23cb159fcb6c77b",
+   "origin": "Tool development/IED Forms/code/ki5d_ramp.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki5e_ramp_stats.py",
+   "bytes": 4642,
+   "sha256": "2153b7f299cc24f90fcc97800fb739dfa2ab76b55c6961302e408ce88a721a85",
+   "origin": "Tool development/IED Forms/code/ki5e_ramp_stats.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki6_v2_compute.py",
+   "bytes": 22630,
+   "sha256": "2aa835b50a3f04f07672f22ce6832ebf1fb4f04bb3fcce44f7d1ccdef9a92d8a",
+   "origin": "Tool development/IED Forms/code/ki6_v2_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki6_v2_report.py",
+   "bytes": 72297,
+   "sha256": "2e3b0112ae9b1ae6fbe629a71e33b2c6165ead58e6548372ceb16a7817070a8a",
+   "origin": "Tool development/IED Forms/code/ki6_v2_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki7_v3_compute.py",
+   "bytes": 24018,
+   "sha256": "bec6f3aa2b07564748b7f6e9c23793a0de2757c6de5cb8baa1017f0b9ce4bd04",
+   "origin": "Tool development/IED Forms/code/ki7_v3_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki7_v3_report.py",
+   "bytes": 103284,
+   "sha256": "a3fd8fc59c82f2eae3c0cdae2b2ac5505d3eeb4ef154ae459b881560b713e3bb",
+   "origin": "Tool development/IED Forms/code/ki7_v3_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki8_v4_compute.py",
+   "bytes": 10007,
+   "sha256": "cfb3eb90efb8edf4c1a1372a24a78e418cf6143d7fe85abd5228ee2685d2ba94",
+   "origin": "Tool development/IED Forms/code/ki8_v4_compute.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki9_v4_report.py",
+   "bytes": 114256,
+   "sha256": "7a57beec17b97c8caaa5c62549a251d0d86de015227f703f04ab96ed32583c7a",
+   "origin": "Tool development/IED Forms/code/ki9_v4_report.py",
+   "role": ""
+  },
+  {
+   "file": "code/ki_send.py",
+   "bytes": 2135,
+   "sha256": "291c9e30ec86b91c00ef725c742c3e78e905d18da244c8aa9bd724f39fcb15c5",
+   "origin": "Tool development/IED Forms/code/ki_send.py",
+   "role": ""
+  },
+  {
+   "file": "code/bat_fig.py",
+   "bytes": 32082,
+   "sha256": "fb4534d87210ab639cc370b88e5469ca6a7635527a175e02b5ba332159f0c40c",
+   "origin": "Tool development/ICA/DS Signatures/code/bat_fig.py",
+   "role": ""
+  },
+  {
+   "file": "code/kscommon.py",
+   "bytes": 3392,
+   "sha256": "06b23c87a13ad77201e8194fb2d503d6e04d366b26aaaf2b4283bc00740b5286",
+   "origin": "Tool development/ICA/DS Signatures/code/kscommon.py",
+   "role": ""
+  }
+ ],
+ "reports": [
+  {
+   "file": "IED_State_Final_Answer_v6.pdf",
+   "bytes": 801973,
+   "sha256": "5e399570106bc231ccfd6fa3455d7bcbe22a406e899a287b4f19d2a5a7103840"
+  },
+  {
+   "file": "IED_State_Final_Answer_v5.pdf",
+   "bytes": 769371,
+   "sha256": "26c9dc6f8324de2c179b2f39882172421b1c7ae6c97691a8b59f5cc2a9c977f5"
+  },
+  {
+   "file": "IED_Firing_Before_Pooled.pdf",
+   "bytes": 189883,
+   "sha256": "f93003cb2fb66fb8fe67d1d5873b3a027811154ea707b0b8a924e71b3d135dc0"
+  },
+  {
+   "file": "IED_Firing_ROC.pdf",
+   "bytes": 185141,
+   "sha256": "0f9603d9ecd4a6e0ab4641fe4147905242d24d1b49035566f044a83ef19a6b7f"
+  },
+  {
+   "file": "IED_Firing_Units.pdf",
+   "bytes": 97677,
+   "sha256": "425605a42bb6350e50893c903e96bbd05ad1353f3dedfd1015d0b9b516d3f5a3"
+  },
+  {
+   "file": "IED_State_Final_Answer_v2.pdf",
+   "bytes": 535502,
+   "sha256": "479119b60ff3e1a6a284bec5c1e8336f774853b4612027322f97272036bb150d"
+  },
+  {
+   "file": "IED_State_Final_Answer_v3.pdf",
+   "bytes": 614066,
+   "sha256": "ae0d600ea4d40a45b1efadd26a80eb2675d081405e9256ad1ce304e3ce67df34"
+  },
+  {
+   "file": "IED_State_Final_Answer_v4.pdf",
+   "bytes": 666183,
+   "sha256": "c5a5e438bd3c7b2ace48d74b1f28414610eb4f45caa639b1604b68e75cc69109"
+  },
+  {
+   "file": "IED_State_Final_Answer.pdf",
+   "bytes": 447404,
+   "sha256": "f43fdcf5b0268d4ee89c812caaa29aff5f10334611523e050a4ca46483462bbd"
+  },
+  {
+   "file": "IED_State_Supplement.pdf",
+   "bytes": 1249686,
+   "sha256": "5b27034d8caaf3adf2694b4d049d8923928efe109d0e952d8f1667788f978f93"
+  }
+ ],
+ "not_copied": {
+  "kilosort_sorts": [
+   {
+    "lab": "m2",
+    "session": "M2_s3",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M2_s3",
+    "bytes": 344476672,
+    "present": true
+   },
+   {
+    "lab": "m21",
+    "session": "M21_s2",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M21_s2",
+    "bytes": 164627201,
+    "present": true
+   },
+   {
+    "lab": "m22",
+    "session": "M22_s3",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M22_s3",
+    "bytes": 164308231,
+    "present": true
+   },
+   {
+    "lab": "m26",
+    "session": "M26_s2",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M26_s2",
+    "bytes": 272926389,
+    "present": true
+   },
+   {
+    "lab": "m59",
+    "session": "M59_s4",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M59_s4",
+    "bytes": 149732809,
+    "present": true
+   },
+   {
+    "lab": "m60",
+    "session": "M60_s1",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M60_s1",
+    "bytes": 110230745,
+    "present": true
+   },
+   {
+    "lab": "m61",
+    "session": "M61_s1",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M61_s1",
+    "bytes": 108848884,
+    "present": true
+   },
+   {
+    "lab": "m13",
+    "session": "M13_s2",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M13_s2",
+    "bytes": 271843841,
+    "present": true
+   },
+   {
+    "lab": "m28",
+    "session": "M28_s2",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M28_s2",
+    "bytes": 285530893,
+    "present": true
+   },
+   {
+    "lab": "m3",
+    "session": "M3_s2",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M3_s2",
+    "bytes": 248542251,
+    "present": true
+   },
+   {
+    "lab": "m5",
+    "session": "M5_s2",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M5_s2",
+    "bytes": 327638695,
+    "present": true
+   },
+   {
+    "lab": "m34",
+    "session": "M34_s5",
+    "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ks_cache\\M34_s5",
+    "bytes": 132071122,
+    "present": true
+   }
+  ],
+  "fine_maps.npz": {
+   "path": "C:\\Users\\Z390\\AppData\\Local\\Jarvis\\ki\\fine_maps.npz",
+   "bytes": 495829812,
+   "note": "495 MB; rebuilt by ki1b_fine.py; not read by the kept pages"
+  },
+  "raw_recordings": "Neuralynx CSC files of the 12 sessions (netfiles PTEN tree); read by ki1_extract.py"
+ },
+ "missing": [],
+ "rebuild": [
+  "ki1_extract.py (features + traces)",
+  "ki10_v5_compute.py -> ki11_v5_report.py (pages 1-5)",
+  "ki13_pooled_compute.py -> ki14_pooled_report.py (page 6)",
+  "ki15/ki16 (ROC)",
+  "ki17/ki18 (units)",
+  "ki19 (recruitment)",
+  "ki22_why_cells_compute.py -> ki23_v6_report.py + ki24_why_page.py (v6: 4a, 4d amended; 4f, not in the summary)",
+  "ki20_narrative_summary.py (this summary)"
+ ]
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "name": "pfl15",
+  "flip": 0.15,
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "pfl30",
+  "flip": 0.3,
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "pfl15c",
+  "flip": 0.15,
+  "crop": 0.2,
+  "cropmax": 1000.0,
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ }
+]

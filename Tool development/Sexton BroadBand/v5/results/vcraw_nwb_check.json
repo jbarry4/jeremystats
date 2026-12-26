@@ -1,0 +1,52 @@
+[
+ {
+  "unit": "743475441_769325777",
+  "nwb_channels": 82,
+  "li_step": 4.0,
+  "delta": {
+   "file order": 0.023,
+   "24-block order": 0.936
+  },
+  "theta": {
+   "file order": -0.114,
+   "24-block order": 0.845
+  },
+  "beta": {
+   "file order": -0.128,
+   "24-block order": 0.771
+  },
+  "gamma": {
+   "file order": -0.189,
+   "24-block order": 0.716
+  },
+  "high": {
+   "file order": -0.069,
+   "24-block order": 0.869
+  }
+ },
+ {
+  "unit": "771990200_773654723",
+  "nwb_channels": 83,
+  "li_step": 4.0,
+  "delta": {
+   "file order": 0.044,
+   "24-block order": 0.95
+  },
+  "theta": {
+   "file order": 0.035,
+   "24-block order": 0.778
+  },
+  "beta": {
+   "file order": 0.006,
+   "24-block order": 0.799
+  },
+  "gamma": {
+   "file order": 0.03,
+   "24-block order": 0.61
+  },
+  "high": {
+   "file order": -0.024,
+   "24-block order": 0.354
+  }
+ }
+]

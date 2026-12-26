@@ -1,0 +1,2180 @@
+{
+ "arms": [
+  "depth1",
+  "span"
+ ],
+ "choice": "vb",
+ "code": {
+  "v3/sexton/__init__.py": "761fd87ac409861ecb83649311b6185420edf4c87e85b074ca3cb827100ba955",
+  "v3/sexton/cfg.py": "529149d930e61f5a454b83697bde97b3fea60bf02f7432594a9f13014441f654",
+  "v3/sexton/data.py": "da57063e12d5deaebe3501a9436f398897e8eea8f56e477554b0ef317afc57a5",
+  "v3/sexton/decode.py": "c0f1426bb9dfe52fd83d71749c87cb1834b44818ec1e3a79fe4ddec2da11adcc",
+  "v3/sexton/guards.py": "c244ca0a866a2bccd34c3acb05cd8f1cc42bab2e8d2e863bc0afd252f32cc515",
+  "v3/sexton/httpfile.py": "7c9346960eb59bf514a10f94624c92ca37c7a70391e03930f291dcd5cf057d59",
+  "v3/sexton/labels.py": "1b1e1eee81b08a5bd27d9d3147ee8e239084403054eb393e58953804bd7858f8",
+  "v3/sexton/nwb.py": "12ba85700d2e34ad56aa125535349af2aea6bdad32cb118ca9b376d7c25cceeb",
+  "v3/sexton/sources/__init__.py": "df4bf3f1d21152ed06d58567e3552d2d194febfea8e1216aff471f410bba3f79",
+  "v3/sexton/sources/allen.py": "cb92693c97fea21821718fef6d63ba14e72f28f570a0c8b66a40af14c226c8c3",
+  "v3/sexton/sources/ibl.py": "c88fd87e11c23ec9040cda297f1618e5c87771f72ee620e5428876187852baef",
+  "v3/sexton/util.py": "d84e61c4b38aff1f8ea9fd900cab814341f71933ec5569a85211e06107979d69",
+  "v4/ablate.py": "b33de7ff1cc18020c69f490bb66d453e8d5883e91e9aa2f3cd508edc42fd7faa",
+  "v4/align.py": "aca0400391eb5bc5021f8a6559e9db02d0852919c9832334fbc6e112cf73cc40",
+  "v4/audit.py": "87f5d92d5e65325515f27cd7f9ea5bdd3dd6d7b48d3e2d4319a6f3512dd1387c",
+  "v4/audit_view.py": "9df746d9b16814ebd605bdfff3e26d4ea5ddeadf2f04407f9752155b88fbe365",
+  "v4/augment.py": "7019bf16fc88ae633d24342086b828fdeaa2eddad83f94e4b02d0415ce784340",
+  "v4/case.py": "9ee255a36ac983d4e708c8945f3113fca5c529d457396030d8ab0957d4653522",
+  "v4/check_views.py": "eaa4a1ea402bf8b8dc6a671879a747a5f424601d0e3a2f320714dab6cac84dde",
+  "v4/choose.py": "a49fa49ab1d29149de400857432c4a88535c9055da2e04d7fb16a5688ad153cd",
+  "v4/cohort.py": "008cd1062f531242464edea83a6b2becdd3aba4906622f493de102f743b3b833",
+  "v4/collect.py": "edb6ca4d20a47bbfa9ae700b1157e714a106dca23a95afd8ccbdc07837b0e523",
+  "v4/compare.py": "310f03ae04c8b91292621d4f263e81c803566dd1b09ae6a4278d7b1ef2f6c49e",
+  "v4/coverage.py": "642820019be77880b9c852b73e6f6bdae207a5c18d11b3f2e67fb5ee52afdfc6",
+  "v4/decision.py": "272ae6f39899e2df681776ccae422d87de58b25921373606790520ba306a6c7c",
+  "v4/duration.py": "7b37a8e47ec32dc19d36aac8b94f9f9ce1904b411d49f4be652793df89fb6b8c",
+  "v4/engine.py": "060673a9be6f89c708389c02f2daa63849ed9fc33e065e1fed7fbb099cb05f8f",
+  "v4/expand.py": "132ec293b8177e195b9c6493170943bfd2576b8b9bf0974968497fb334d6116a",
+  "v4/expanded.py": "0b140b46a096072c05f30b553d6b020e4c19367fe8bf539a96c94d24594b9aab",
+  "v4/fastband.py": "3ee29ce550245f954e840d90c7bce8db9b9185260dd83861958ce45673960f47",
+  "v4/fastcheck.py": "a060e78b238894a74b82495c592750a94b88aaa5ac3fe96aaea71e13145cbb1d",
+  "v4/features.py": "cd73effa71d3c377b4dfcde9555025fa11250e34da9af5eb9b7aa33374ff7ad0",
+  "v4/field.py": "faa8dea64256bf543a1647ade35a688bc06c440a7bc5199002f76d20212a7dcb",
+  "v4/forecast.py": "7af3093e505b04021b149363f8069af3f6ceeed4bdf29000dda0f862942e3a06",
+  "v4/inventory.py": "dde01378f8a3ba8996410888896b6fbd5d0d78baa7682d81eb5aaeae2406375d",
+  "v4/io4.py": "3b82da804772be3c555d20a271028207b2c682fe92dbcdcbd0c3b97f504550ac",
+  "v4/job.sh": "5e8fad1cb59812b706a201304f3bf280f1a1ced3f76eef684d6bd868b4b07fb9",
+  "v4/localize.py": "70ba95b97817eb00ef73c184ef2d7c5aee0fc49a24cfe34c041f9022b5f88c96",
+  "v4/mapping.py": "63b60b032b529893ac1363e89364cae43c4331ab2c2ddc78e46ccaaabdb69a85",
+  "v4/network.py": "64df9a2f633292e73e0ac4226c20187f49b2250ee78037d3e0671614e263f88b",
+  "v4/paired.py": "3d82725b7590690d15eb8ba923e0ebee20053065d9bf7fb22aeaa797bd67b9ad",
+  "v4/physiology.py": "1db88ef6b09ebfb222c38f673eed989ba133854046dcf66f228b5c295eb67239",
+  "v4/policy.py": "62c505b1699f3c5a8db0462807de6cc5b674b174d5e56f46c42e4c8309bd178c",
+  "v4/prepare.py": "4d5bee7c0f6ae16aaaeeaf21f36f47107d6679f7eb8c2c50dd2375ccdd0fb661",
+  "v4/rangeio.py": "c71bbf06a63238ec7b697f39df0f12b171ea15a6c7181a7196e8caedfafe1e5f",
+  "v4/reading.py": "ce01989d749162b8cb10a38654058302b26a19c459757fe05d72f4c211f578fd",
+  "v4/render.py": "b066d68a035c8802dec170578098b927def58284c64b99e64d751dc79fb0b169",
+  "v4/ripple.py": "5c95595d4e7e45c13af843defb084253167ed3e7c23f06096ce1a6ed5db7f5bd",
+  "v4/score.py": "3cff18670d773993b7b347122906ef76f970329e397aa0ef7804f93d3d0a4e95",
+  "v4/span.py": "b33d5cc9596ab3e7e8a9f65fb2d297d743abe3823f41f914e9440bde2c2f4eb2",
+  "v4/stage.py": "cadcf582b501a722b0e9ad982ed59f04c18319fb2487642606adbd9dfe896904",
+  "v4/studio.py": "6725607ebcb95cb79d92bf9ff455edef511022e2cee8c9b9b15ce7f81e3ccc57",
+  "v4/test_core.py": "96fbd0f247cf53c751596ab88037b9560c9e11511ee680f8180f508f303a30e8",
+  "v4/test_studio.py": "26c55e58bcf598ac08613c894eb4c64afad0a2db870df804f5bda1488ed83323",
+  "v4/timing.py": "4a9b525dea15b02d5ac027a8547193e871266bd1f1dd9f07e4aa02814e62eb6f",
+  "v4/train.py": "daea2da13ada4f345da009666b189246cee073cbf5bab02810df27482ebad6fb",
+  "v4/wide.py": "d954998e2aa907a50ebd14527c78adca82a676ffe8c4eda5348eaf0d29e658b9"
+ },
+ "original": false,
+ "results": {
+  "depth1": {
+   "groups": {
+    "allen_full": {
+     "contacts": 59481,
+     "counts": {
+      "called": 3802,
+      "correct": 1266,
+      "false_cell": 43,
+      "false_confident_cell": 8,
+      "false_confident_hip": 10,
+      "false_hip": 21,
+      "found": 1020,
+      "has_cell": 553,
+      "has_hip": 680,
+      "targets": 2724
+     },
+     "cross_scores": {
+      "bottom_decile": 0.3973806871155263,
+      "cell_precision": 0.42200319949392373,
+      "cell_recall": 0.3677388683263357,
+      "cell_v3": 0.6002907884108929,
+      "exact": 0.5725046046262119,
+      "gcl_recall": 0.2722584856396867,
+      "median_found_um": 120,
+      "miss_rate": 0.22236727589208005,
+      "sp_recall": 0.5448215839860749,
+      "within1": 0.6591907674937494,
+      "within2": 0.7204392313125729
+     },
+     "crossings": 383,
+     "exact": 0.6091181388659093,
+     "mice": 71,
+     "paired": null,
+     "predicted_cell_when_absent": 43,
+     "probes": 747,
+     "regions": {
+      "cortex": {
+       "actual": 14759,
+       "called": 13759,
+       "detected": 744,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 13569,
+       "precision": 0.9861908568936696,
+       "present": 747,
+       "recall": 0.9193712311132191
+      },
+      "hip": {
+       "actual": 18538,
+       "called": 27365,
+       "detected": 662,
+       "edge_um": 80,
+       "false_presence": 21,
+       "hit": 17984,
+       "precision": 0.6571898410378221,
+       "present": 680,
+       "recall": 0.9701154385586364
+      },
+      "thalamus": {
+       "actual": 8187,
+       "called": 6153,
+       "detected": 343,
+       "edge_um": 320,
+       "false_presence": 45,
+       "hit": 3949,
+       "precision": 0.6418007476027954,
+       "present": 421,
+       "recall": 0.4823500671796751
+      },
+      "white": {
+       "actual": 5143,
+       "called": 2943,
+       "detected": 715,
+       "edge_um": 40,
+       "false_presence": 1,
+       "hit": 1938,
+       "precision": 0.6585117227319062,
+       "present": 746,
+       "recall": 0.3768228660314991
+      }
+     },
+     "within1": 0.6784189378592296,
+     "within2": 0.7280143230197501
+    },
+    "allen_new": {
+     "contacts": 89,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 1,
+      "false_hip": 1,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.40875,
+     "mice": 2,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 3,
+     "regions": {
+      "cortex": {
+       "actual": 67,
+       "called": 33,
+       "detected": 3,
+       "edge_um": 560,
+       "false_presence": 0,
+       "hit": 33,
+       "precision": 1,
+       "present": 3,
+       "recall": 0.4925373134328358
+      },
+      "hip": {
+       "actual": 0,
+       "called": 12,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 18,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 2,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 22,
+       "called": 12,
+       "detected": 3,
+       "edge_um": 560,
+       "false_presence": 0,
+       "hit": 4,
+       "precision": 0.3333333333333333,
+       "present": 3,
+       "recall": 0.18181818181818182
+      }
+     },
+     "within1": 0.4191666666666667,
+     "within2": 0.4295833333333334
+    },
+    "allen_short": {
+     "contacts": 94756,
+     "counts": {
+      "called": 2317,
+      "correct": 1245,
+      "false_cell": 51,
+      "false_confident_cell": 11,
+      "false_confident_hip": 771,
+      "false_hip": 1062,
+      "found": 942,
+      "has_cell": 1224,
+      "has_hip": 1804,
+      "targets": 3795
+     },
+     "cross_scores": {
+      "bottom_decile": 0.07385168302945302,
+      "cell_precision": 0.39210451544522346,
+      "cell_recall": 0.2741835229667088,
+      "cell_v3": 0.4234671302149178,
+      "exact": 0.39608460605195545,
+      "gcl_recall": 0.20958702064896753,
+      "median_found_um": 60,
+      "miss_rate": 0.5390855457227138,
+      "sp_recall": 0.4041297935103245,
+      "within1": 0.5267672352269483,
+      "within2": 0.6130191978304311
+     },
+     "crossings": 226,
+     "exact": 0.3888822709766657,
+     "mice": 71,
+     "paired": null,
+     "predicted_cell_when_absent": 51,
+     "probes": 3723,
+     "regions": {
+      "cortex": {
+       "actual": 27569,
+       "called": 16285,
+       "detected": 851,
+       "edge_um": 80,
+       "false_presence": 476,
+       "hit": 12112,
+       "precision": 0.7437519189438133,
+       "present": 1657,
+       "recall": 0.4393340346040843
+      },
+      "hip": {
+       "actual": 26136,
+       "called": 26602,
+       "detected": 1287,
+       "edge_um": 80,
+       "false_presence": 1062,
+       "hit": 16905,
+       "precision": 0.6354785354484626,
+       "present": 1804,
+       "recall": 0.6468089990817264
+      },
+      "thalamus": {
+       "actual": 13244,
+       "called": 9137,
+       "detected": 320,
+       "edge_um": 160,
+       "false_presence": 534,
+       "hit": 2689,
+       "precision": 0.29429790959833646,
+       "present": 1011,
+       "recall": 0.20303533675626698
+      },
+      "white": {
+       "actual": 7326,
+       "called": 9452,
+       "detected": 1054,
+       "edge_um": 80,
+       "false_presence": 408,
+       "hit": 2215,
+       "precision": 0.23434193821413457,
+       "present": 1664,
+       "recall": 0.30234780234780234
+      }
+     },
+     "within1": 0.43166515012402734,
+     "within2": 0.46277603204822293
+    },
+    "allen_vbn_full_source": {
+     "contacts": 59481,
+     "counts": {
+      "called": 3802,
+      "correct": 1266,
+      "false_cell": 43,
+      "false_confident_cell": 8,
+      "false_confident_hip": 10,
+      "false_hip": 21,
+      "found": 1020,
+      "has_cell": 553,
+      "has_hip": 680,
+      "targets": 2724
+     },
+     "cross_scores": {
+      "bottom_decile": 0.3973806871155263,
+      "cell_precision": 0.42200319949392373,
+      "cell_recall": 0.3677388683263357,
+      "cell_v3": 0.6002907884108929,
+      "exact": 0.5725046046262119,
+      "gcl_recall": 0.2722584856396867,
+      "median_found_um": 120,
+      "miss_rate": 0.22236727589208005,
+      "sp_recall": 0.5448215839860749,
+      "within1": 0.6591907674937494,
+      "within2": 0.7204392313125729
+     },
+     "crossings": 383,
+     "exact": 0.6091181388659093,
+     "mice": 71,
+     "paired": null,
+     "predicted_cell_when_absent": 43,
+     "probes": 747,
+     "regions": {
+      "cortex": {
+       "actual": 14759,
+       "called": 13759,
+       "detected": 744,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 13569,
+       "precision": 0.9861908568936696,
+       "present": 747,
+       "recall": 0.9193712311132191
+      },
+      "hip": {
+       "actual": 18538,
+       "called": 27365,
+       "detected": 662,
+       "edge_um": 80,
+       "false_presence": 21,
+       "hit": 17984,
+       "precision": 0.6571898410378221,
+       "present": 680,
+       "recall": 0.9701154385586364
+      },
+      "thalamus": {
+       "actual": 8187,
+       "called": 6153,
+       "detected": 343,
+       "edge_um": 320,
+       "false_presence": 45,
+       "hit": 3949,
+       "precision": 0.6418007476027954,
+       "present": 421,
+       "recall": 0.4823500671796751
+      },
+      "white": {
+       "actual": 5143,
+       "called": 2943,
+       "detected": 715,
+       "edge_um": 40,
+       "false_presence": 1,
+       "hit": 1938,
+       "precision": 0.6585117227319062,
+       "present": 746,
+       "recall": 0.3768228660314991
+      }
+     },
+     "within1": 0.6784189378592296,
+     "within2": 0.7280143230197501
+    },
+    "allen_vbn_new_source": {
+     "contacts": 89,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 1,
+      "false_hip": 1,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.40875,
+     "mice": 2,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 3,
+     "regions": {
+      "cortex": {
+       "actual": 67,
+       "called": 33,
+       "detected": 3,
+       "edge_um": 560,
+       "false_presence": 0,
+       "hit": 33,
+       "precision": 1,
+       "present": 3,
+       "recall": 0.4925373134328358
+      },
+      "hip": {
+       "actual": 0,
+       "called": 12,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 18,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 2,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 22,
+       "called": 12,
+       "detected": 3,
+       "edge_um": 560,
+       "false_presence": 0,
+       "hit": 4,
+       "precision": 0.3333333333333333,
+       "present": 3,
+       "recall": 0.18181818181818182
+      }
+     },
+     "within1": 0.4191666666666667,
+     "within2": 0.4295833333333334
+    },
+    "cortex_only": {
+     "contacts": 11616,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 413,
+      "false_hip": 607,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.06680440771349862,
+     "mice": 71,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 726,
+     "regions": {
+      "cortex": {
+       "actual": 11616,
+       "called": 776,
+       "detected": 73,
+       "edge_um": 200,
+       "false_presence": 0,
+       "hit": 776,
+       "precision": 1,
+       "present": 726,
+       "recall": 0.06680440771349862
+      },
+      "hip": {
+       "actual": 0,
+       "called": 3224,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 607,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 3646,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 349,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 0,
+       "called": 255,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 42,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      }
+     },
+     "within1": 0.06680440771349862,
+     "within2": 0.06680440771349862
+    },
+    "full_crossing": {
+     "contacts": 30941,
+     "counts": {
+      "called": 2787,
+      "correct": 961,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 0,
+      "false_hip": 0,
+      "found": 777,
+      "has_cell": 383,
+      "has_hip": 383,
+      "targets": 2079
+     },
+     "cross_scores": {
+      "bottom_decile": 0.3973806871155263,
+      "cell_precision": 0.42200319949392373,
+      "cell_recall": 0.3677388683263357,
+      "cell_v3": 0.6002907884108929,
+      "exact": 0.5725046046262119,
+      "gcl_recall": 0.2722584856396867,
+      "median_found_um": 120,
+      "miss_rate": 0.22236727589208005,
+      "sp_recall": 0.5448215839860749,
+      "within1": 0.6591907674937494,
+      "within2": 0.7204392313125729
+     },
+     "crossings": 383,
+     "exact": 0.5725046046262117,
+     "mice": 70,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 383,
+     "regions": {
+      "cortex": {
+       "actual": 7319,
+       "called": 6756,
+       "detected": 381,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 6674,
+       "precision": 0.9878626406157489,
+       "present": 383,
+       "recall": 0.9118732067222298
+      },
+      "hip": {
+       "actual": 11662,
+       "called": 16543,
+       "detected": 380,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 11458,
+       "precision": 0.6926192347216346,
+       "present": 383,
+       "recall": 0.9825072886297376
+      },
+      "thalamus": {
+       "actual": 5928,
+       "called": 4881,
+       "detected": 270,
+       "edge_um": 360,
+       "false_presence": 28,
+       "hit": 3098,
+       "precision": 0.6347060028682647,
+       "present": 290,
+       "recall": 0.5226045883940621
+      },
+      "white": {
+       "actual": 2131,
+       "called": 1301,
+       "detected": 381,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 718,
+       "precision": 0.5518831667947732,
+       "present": 383,
+       "recall": 0.33693101830126704
+      }
+     },
+     "within1": 0.6591907674937494,
+     "within2": 0.720439231312573
+    },
+    "full_no_hippocampus": {
+     "contacts": 5453,
+     "counts": {
+      "called": 11,
+      "correct": 0,
+      "false_cell": 2,
+      "false_confident_cell": 0,
+      "false_confident_hip": 10,
+      "false_hip": 21,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.7900786662076655,
+     "mice": 40,
+     "paired": null,
+     "predicted_cell_when_absent": 2,
+     "probes": 67,
+     "regions": {
+      "cortex": {
+       "actual": 1360,
+       "called": 1297,
+       "detected": 67,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 1277,
+       "precision": 0.9845797995373939,
+       "present": 67,
+       "recall": 0.9389705882352941
+      },
+      "hip": {
+       "actual": 0,
+       "called": 479,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 21,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 166,
+       "called": 0,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 0,
+       "hit": 0,
+       "precision": null,
+       "present": 12,
+       "recall": 0
+      },
+      "white": {
+       "actual": 702,
+       "called": 248,
+       "detected": 48,
+       "edge_um": 40,
+       "false_presence": 1,
+       "hit": 200,
+       "precision": 0.8064516129032258,
+       "present": 66,
+       "recall": 0.2849002849002849
+      }
+     },
+     "within1": 0.8254375329147934,
+     "within2": 0.8454978775402379
+    },
+    "new_no_hippocampus": {
+     "contacts": 89,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 1,
+      "false_hip": 1,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.40875,
+     "mice": 2,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 3,
+     "regions": {
+      "cortex": {
+       "actual": 67,
+       "called": 33,
+       "detected": 3,
+       "edge_um": 560,
+       "false_presence": 0,
+       "hit": 33,
+       "precision": 1,
+       "present": 3,
+       "recall": 0.4925373134328358
+      },
+      "hip": {
+       "actual": 0,
+       "called": 12,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 18,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 2,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 22,
+       "called": 12,
+       "detected": 3,
+       "edge_um": 560,
+       "false_presence": 0,
+       "hit": 4,
+       "precision": 0.3333333333333333,
+       "present": 3,
+       "recall": 0.18181818181818182
+      }
+     },
+     "within1": 0.4191666666666667,
+     "within2": 0.4295833333333334
+    },
+    "short_at_least_one": {
+     "contacts": 38051,
+     "counts": {
+      "called": 2185,
+      "correct": 1245,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 0,
+      "false_hip": 0,
+      "found": 942,
+      "has_cell": 1224,
+      "has_hip": 1224,
+      "targets": 3795
+     },
+     "cross_scores": {
+      "bottom_decile": 0.07385168302945302,
+      "cell_precision": 0.39210451544522346,
+      "cell_recall": 0.2741835229667088,
+      "cell_v3": 0.4234671302149178,
+      "exact": 0.39608460605195545,
+      "gcl_recall": 0.20958702064896753,
+      "median_found_um": 60,
+      "miss_rate": 0.5390855457227138,
+      "sp_recall": 0.4041297935103245,
+      "within1": 0.5267672352269483,
+      "within2": 0.6130191978304311
+     },
+     "crossings": 226,
+     "exact": 0.47725925047438356,
+     "mice": 71,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 1224,
+     "regions": {
+      "cortex": {
+       "actual": 8407,
+       "called": 8050,
+       "detected": 475,
+       "edge_um": 80,
+       "false_presence": 99,
+       "hit": 6998,
+       "precision": 0.8693167701863354,
+       "present": 515,
+       "recall": 0.8324015701201379
+      },
+      "hip": {
+       "actual": 21157,
+       "called": 17307,
+       "detected": 1012,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 15011,
+       "precision": 0.8673369156988502,
+       "present": 1224,
+       "recall": 0.7095051283263223
+      },
+      "thalamus": {
+       "actual": 3121,
+       "called": 3305,
+       "detected": 243,
+       "edge_um": 120,
+       "false_presence": 58,
+       "hit": 2012,
+       "precision": 0.6087745839636913,
+       "present": 354,
+       "recall": 0.6446651714194168
+      },
+      "white": {
+       "actual": 3182,
+       "called": 4068,
+       "detected": 601,
+       "edge_um": 80,
+       "false_presence": 123,
+       "hit": 871,
+       "precision": 0.214110127826942,
+       "present": 919,
+       "recall": 0.2737272155876807
+      }
+     },
+     "within1": 0.5658980998313303,
+     "within2": 0.6278495941387304
+    },
+    "short_crossing": {
+     "contacts": 7126,
+     "counts": {
+      "called": 630,
+      "correct": 401,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 0,
+      "false_hip": 0,
+      "found": 310,
+      "has_cell": 226,
+      "has_hip": 226,
+      "targets": 1121
+     },
+     "cross_scores": {
+      "bottom_decile": 0.07385168302945302,
+      "cell_precision": 0.39210451544522346,
+      "cell_recall": 0.2741835229667088,
+      "cell_v3": 0.4234671302149178,
+      "exact": 0.39608460605195545,
+      "gcl_recall": 0.20958702064896753,
+      "median_found_um": 60,
+      "miss_rate": 0.5390855457227138,
+      "sp_recall": 0.4041297935103245,
+      "within1": 0.5267672352269483,
+      "within2": 0.6130191978304311
+     },
+     "crossings": 226,
+     "exact": 0.39608460605195533,
+     "mice": 63,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 226,
+     "regions": {
+      "cortex": {
+       "actual": 140,
+       "called": 449,
+       "detected": 28,
+       "edge_um": 120,
+       "false_presence": 26,
+       "hit": 112,
+       "precision": 0.24944320712694878,
+       "present": 44,
+       "recall": 0.8
+      },
+      "hip": {
+       "actual": 6072,
+       "called": 4721,
+       "detected": 202,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 4450,
+       "precision": 0.9425969074348655,
+       "present": 226,
+       "recall": 0.7328722002635046
+      },
+      "thalamus": {
+       "actual": 141,
+       "called": 240,
+       "detected": 20,
+       "edge_um": 160,
+       "false_presence": 9,
+       "hit": 78,
+       "precision": 0.325,
+       "present": 45,
+       "recall": 0.5531914893617021
+      },
+      "white": {
+       "actual": 520,
+       "called": 673,
+       "detected": 69,
+       "edge_um": 360,
+       "false_presence": 28,
+       "hit": 64,
+       "precision": 0.0950965824665676,
+       "present": 165,
+       "recall": 0.12307692307692308
+      }
+     },
+     "within1": 0.5267672352269483,
+     "within2": 0.6130191978304312
+    },
+    "short_no_hippocampus": {
+     "contacts": 39382,
+     "counts": {
+      "called": 36,
+      "correct": 0,
+      "false_cell": 6,
+      "false_confident_cell": 1,
+      "false_confident_hip": 771,
+      "false_hip": 1062,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.3196994535162784,
+     "mice": 71,
+     "paired": null,
+     "predicted_cell_when_absent": 6,
+     "probes": 1919,
+     "regions": {
+      "cortex": {
+       "actual": 14412,
+       "called": 4118,
+       "detected": 145,
+       "edge_um": 200,
+       "false_presence": 308,
+       "hit": 1688,
+       "precision": 0.4099077221952404,
+       "present": 879,
+       "recall": 0.11712461837357757
+      },
+      "hip": {
+       "actual": 0,
+       "called": 5931,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1062,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 7922,
+       "called": 4719,
+       "detected": 37,
+       "edge_um": 200,
+       "false_presence": 412,
+       "hit": 326,
+       "precision": 0.06908243271879635,
+       "present": 521,
+       "recall": 0.04115122443827316
+      },
+      "white": {
+       "actual": 1770,
+       "called": 2728,
+       "detected": 163,
+       "edge_um": 160,
+       "false_presence": 224,
+       "hit": 368,
+       "precision": 0.1348973607038123,
+       "present": 306,
+       "recall": 0.207909604519774
+      }
+     },
+     "within1": 0.33319271161499386,
+     "within2": 0.3441323427319606
+    },
+    "thalamus_only": {
+     "contacts": 3152,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 60,
+      "false_hip": 78,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.06727941176470588,
+     "mice": 54,
+     "paired": null,
+     "predicted_cell_when_absent": 0,
+     "probes": 170,
+     "regions": {
+      "cortex": {
+       "actual": 0,
+       "called": 256,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 30,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "hip": {
+       "actual": 0,
+       "called": 345,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 78,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 3152,
+       "called": 183,
+       "detected": 16,
+       "edge_um": 200,
+       "false_presence": 0,
+       "hit": 183,
+       "precision": 1,
+       "present": 170,
+       "recall": 0.05805837563451777
+      },
+      "white": {
+       "actual": 0,
+       "called": 132,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 18,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      }
+     },
+     "within1": 0.06727941176470588,
+     "within2": 0.06727941176470588
+    }
+   },
+   "inputs": {
+    "f0_0": "2e26f5a890d9acbe3541b7d38c1937cb84646cf3500c87f32c38293624efa06f",
+    "f0_1": "6f5be8a18be08b399455eace1552b9f8f8312e82125e0e5cd20b35ed103e04b3",
+    "f0_2": "55a1d855061012fa97cd02f1442ce3470d705d8659a467e15c63eb7320c7ed44",
+    "f1_0": "7aca4d0f9fe55913c9d7d70e0763c322a6a0e985d2b785628d35cafc5baace1b",
+    "f1_1": "02a4ab69da08b2340608863c7210ae60ebf4e63ff9f79a09e2017ea854e8b9cc",
+    "f1_2": "7b71df9040813e3f3481f9f2b178a07ea6c0e5b16cf215e6b77f7ccf54ed27c0",
+    "f2_0": "f78ee848ae24d317bbd4c5f753784f03d0498ce55ac9b55104ae8997a7cefd3a",
+    "f2_1": "eaa34b78f0029ac9f05982f69eb2a889158653c24505b8f6bec113f1e29f8b97",
+    "f2_2": "eb091209749677d38b7e1a47e080ddced32d9cbd6885ad7a8593bbb0b68a36b3",
+    "f3_0": "98e47a7ac74d5fdb9d27571a7410b5f3b4eba1aa2d4cd539928e57b95e425cd2",
+    "f3_1": "2b0604701d0991369c749de1528f82eaec2418fd3cff8a88cd900645ea7d0fbe",
+    "f3_2": "62f62b602254442a07fae6994634f58e73ff8e40c03970f67dc927198c9189f0",
+    "f4_0": "5f893b30f9c443234b1646a603526501dfd94284594b2cd2a6c9d782eb261e6a",
+    "f4_1": "201d7ac7dfd7a8fc022e27a2fe86a2d2121abfc0647b438b483d5726812044bf",
+    "f4_2": "36f5289ac15a6cd39e36fa3759e91d76426a3dad0c33a7a8d9a7f79ae85f66e3"
+   }
+  },
+  "span": {
+   "groups": {
+    "allen_full": {
+     "contacts": 59481,
+     "counts": {
+      "called": 3260,
+      "correct": 1551,
+      "false_cell": 30,
+      "false_confident_cell": 7,
+      "false_confident_hip": 23,
+      "false_hip": 29,
+      "found": 1222,
+      "has_cell": 553,
+      "has_hip": 680,
+      "targets": 2724
+     },
+     "cross_scores": {
+      "bottom_decile": 0.46892448353876576,
+      "cell_precision": 0.5746512338068934,
+      "cell_recall": 0.4617264879014226,
+      "cell_v3": 0.6488102048807011,
+      "exact": 0.6705563741497458,
+      "gcl_recall": 0.3300478677110531,
+      "median_found_um": 80,
+      "miss_rate": 0.2288946910356832,
+      "sp_recall": 0.7232375979112271,
+      "within1": 0.7624900078137467,
+      "within2": 0.8267372416890026
+     },
+     "crossings": 383,
+     "exact": 0.6887436994441134,
+     "mice": 71,
+     "paired": {
+      "ci": [
+       0.07356358082475759,
+       0.09359884105989935
+      ],
+      "delta": 0.08367121099468737,
+      "mice": 71,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 30,
+     "probes": 747,
+     "regions": {
+      "cortex": {
+       "actual": 14759,
+       "called": 15155,
+       "detected": 747,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 14519,
+       "precision": 0.9580336522599802,
+       "present": 747,
+       "recall": 0.9837387356866997
+      },
+      "hip": {
+       "actual": 18538,
+       "called": 22706,
+       "detected": 664,
+       "edge_um": 40,
+       "false_presence": 29,
+       "hit": 17584,
+       "precision": 0.774420857923016,
+       "present": 680,
+       "recall": 0.9485381378789514
+      },
+      "thalamus": {
+       "actual": 8187,
+       "called": 6551,
+       "detected": 301,
+       "edge_um": 80,
+       "false_presence": 19,
+       "hit": 5032,
+       "precision": 0.7681270035109143,
+       "present": 421,
+       "recall": 0.6146329546842555
+      },
+      "white": {
+       "actual": 5143,
+       "called": 3346,
+       "detected": 733,
+       "edge_um": 40,
+       "false_presence": 1,
+       "hit": 2504,
+       "precision": 0.7483562462641961,
+       "present": 746,
+       "recall": 0.4868753645732063
+      }
+     },
+     "within1": 0.7638113399753255,
+     "within2": 0.8148633232082709
+    },
+    "allen_new": {
+     "contacts": 89,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 1,
+      "false_hip": 1,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.6304166666666666,
+     "mice": 2,
+     "paired": {
+      "ci": [
+       0.03999999999999998,
+       0.328125
+      ],
+      "delta": 0.1840625,
+      "mice": 2,
+      "p": 0.5
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 3,
+     "regions": {
+      "cortex": {
+       "actual": 67,
+       "called": 39,
+       "detected": 3,
+       "edge_um": 520,
+       "false_presence": 0,
+       "hit": 39,
+       "precision": 1,
+       "present": 3,
+       "recall": 0.582089552238806
+      },
+      "hip": {
+       "actual": 0,
+       "called": 11,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 0,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 0,
+       "hit": 0,
+       "precision": null,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 22,
+       "called": 23,
+       "detected": 2,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 19,
+       "precision": 0.8260869565217391,
+       "present": 3,
+       "recall": 0.8636363636363636
+      }
+     },
+     "within1": 0.65125,
+     "within2": 0.6616666666666666
+    },
+    "allen_short": {
+     "contacts": 94756,
+     "counts": {
+      "called": 2455,
+      "correct": 1389,
+      "false_cell": 62,
+      "false_confident_cell": 15,
+      "false_confident_hip": 637,
+      "false_hip": 998,
+      "found": 1128,
+      "has_cell": 1224,
+      "has_hip": 1804,
+      "targets": 3795
+     },
+     "cross_scores": {
+      "bottom_decile": 0.08967391304347828,
+      "cell_precision": 0.42026267734232337,
+      "cell_recall": 0.2957964601769912,
+      "cell_v3": 0.45459334176148336,
+      "exact": 0.4142030045675135,
+      "gcl_recall": 0.24063421828908554,
+      "median_found_um": 60,
+      "miss_rate": 0.5265486725663716,
+      "sp_recall": 0.41297935103244837,
+      "within1": 0.5438775692263773,
+      "within2": 0.6277744076505852
+     },
+     "crossings": 226,
+     "exact": 0.44312659353998174,
+     "mice": 71,
+     "paired": {
+      "ci": [
+       0.05091388525218468,
+       0.06313879848644567
+      ],
+      "delta": 0.05699582976154332,
+      "mice": 71,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 62,
+     "probes": 3723,
+     "regions": {
+      "cortex": {
+       "actual": 27569,
+       "called": 20361,
+       "detected": 1008,
+       "edge_um": 40,
+       "false_presence": 472,
+       "hit": 15951,
+       "precision": 0.7834094592603507,
+       "present": 1657,
+       "recall": 0.5785846421705538
+      },
+      "hip": {
+       "actual": 26136,
+       "called": 26139,
+       "detected": 1336,
+       "edge_um": 40,
+       "false_presence": 998,
+       "hit": 17733,
+       "precision": 0.6784115689200045,
+       "present": 1804,
+       "recall": 0.6784894398530762
+      },
+      "thalamus": {
+       "actual": 13244,
+       "called": 9024,
+       "detected": 326,
+       "edge_um": 160,
+       "false_presence": 533,
+       "hit": 2719,
+       "precision": 0.30130762411347517,
+       "present": 1011,
+       "recall": 0.20530051344004832
+      },
+      "white": {
+       "actual": 7326,
+       "called": 9895,
+       "detected": 1135,
+       "edge_um": 40,
+       "false_presence": 404,
+       "hit": 3248,
+       "precision": 0.3282465891864578,
+       "present": 1664,
+       "recall": 0.44335244335244334
+      }
+     },
+     "within1": 0.48835693311207895,
+     "within2": 0.5183265332915841
+    },
+    "allen_vbn_full_source": {
+     "contacts": 59481,
+     "counts": {
+      "called": 3260,
+      "correct": 1551,
+      "false_cell": 30,
+      "false_confident_cell": 7,
+      "false_confident_hip": 23,
+      "false_hip": 29,
+      "found": 1222,
+      "has_cell": 553,
+      "has_hip": 680,
+      "targets": 2724
+     },
+     "cross_scores": {
+      "bottom_decile": 0.46892448353876576,
+      "cell_precision": 0.5746512338068934,
+      "cell_recall": 0.4617264879014226,
+      "cell_v3": 0.6488102048807011,
+      "exact": 0.6705563741497458,
+      "gcl_recall": 0.3300478677110531,
+      "median_found_um": 80,
+      "miss_rate": 0.2288946910356832,
+      "sp_recall": 0.7232375979112271,
+      "within1": 0.7624900078137467,
+      "within2": 0.8267372416890026
+     },
+     "crossings": 383,
+     "exact": 0.6887436994441134,
+     "mice": 71,
+     "paired": {
+      "ci": [
+       0.07356358082475759,
+       0.09359884105989935
+      ],
+      "delta": 0.08367121099468737,
+      "mice": 71,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 30,
+     "probes": 747,
+     "regions": {
+      "cortex": {
+       "actual": 14759,
+       "called": 15155,
+       "detected": 747,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 14519,
+       "precision": 0.9580336522599802,
+       "present": 747,
+       "recall": 0.9837387356866997
+      },
+      "hip": {
+       "actual": 18538,
+       "called": 22706,
+       "detected": 664,
+       "edge_um": 40,
+       "false_presence": 29,
+       "hit": 17584,
+       "precision": 0.774420857923016,
+       "present": 680,
+       "recall": 0.9485381378789514
+      },
+      "thalamus": {
+       "actual": 8187,
+       "called": 6551,
+       "detected": 301,
+       "edge_um": 80,
+       "false_presence": 19,
+       "hit": 5032,
+       "precision": 0.7681270035109143,
+       "present": 421,
+       "recall": 0.6146329546842555
+      },
+      "white": {
+       "actual": 5143,
+       "called": 3346,
+       "detected": 733,
+       "edge_um": 40,
+       "false_presence": 1,
+       "hit": 2504,
+       "precision": 0.7483562462641961,
+       "present": 746,
+       "recall": 0.4868753645732063
+      }
+     },
+     "within1": 0.7638113399753255,
+     "within2": 0.8148633232082709
+    },
+    "allen_vbn_new_source": {
+     "contacts": 89,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 1,
+      "false_hip": 1,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.6304166666666666,
+     "mice": 2,
+     "paired": {
+      "ci": [
+       0.03999999999999998,
+       0.328125
+      ],
+      "delta": 0.1840625,
+      "mice": 2,
+      "p": 0.5
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 3,
+     "regions": {
+      "cortex": {
+       "actual": 67,
+       "called": 39,
+       "detected": 3,
+       "edge_um": 520,
+       "false_presence": 0,
+       "hit": 39,
+       "precision": 1,
+       "present": 3,
+       "recall": 0.582089552238806
+      },
+      "hip": {
+       "actual": 0,
+       "called": 11,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 0,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 0,
+       "hit": 0,
+       "precision": null,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 22,
+       "called": 23,
+       "detected": 2,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 19,
+       "precision": 0.8260869565217391,
+       "present": 3,
+       "recall": 0.8636363636363636
+      }
+     },
+     "within1": 0.65125,
+     "within2": 0.6616666666666666
+    },
+    "cortex_only": {
+     "contacts": 11616,
+     "counts": {
+      "called": 3,
+      "correct": 0,
+      "false_cell": 1,
+      "false_confident_cell": 0,
+      "false_confident_hip": 262,
+      "false_hip": 517,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.19326790633608815,
+     "mice": 71,
+     "paired": {
+      "ci": [
+       0.09471017392232181,
+       0.15727358310214826
+      ],
+      "delta": 0.12579492104139992,
+      "mice": 71,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 1,
+     "probes": 726,
+     "regions": {
+      "cortex": {
+       "actual": 11616,
+       "called": 2245,
+       "detected": 179,
+       "edge_um": 0,
+       "false_presence": 0,
+       "hit": 2245,
+       "precision": 1,
+       "present": 726,
+       "recall": 0.19326790633608815
+      },
+      "hip": {
+       "actual": 0,
+       "called": 2857,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 517,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 3598,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 343,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 0,
+       "called": 143,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 36,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      }
+     },
+     "within1": 0.19326790633608815,
+     "within2": 0.19326790633608815
+    },
+    "full_crossing": {
+     "contacts": 30941,
+     "counts": {
+      "called": 2513,
+      "correct": 1256,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 0,
+      "false_hip": 0,
+      "found": 978,
+      "has_cell": 383,
+      "has_hip": 383,
+      "targets": 2079
+     },
+     "cross_scores": {
+      "bottom_decile": 0.46892448353876576,
+      "cell_precision": 0.5746512338068934,
+      "cell_recall": 0.4617264879014226,
+      "cell_v3": 0.6488102048807011,
+      "exact": 0.6705563741497458,
+      "gcl_recall": 0.3300478677110531,
+      "median_found_um": 80,
+      "miss_rate": 0.2288946910356832,
+      "sp_recall": 0.7232375979112271,
+      "within1": 0.7624900078137467,
+      "within2": 0.8267372416890026
+     },
+     "crossings": 383,
+     "exact": 0.6705563741497464,
+     "mice": 70,
+     "paired": {
+      "ci": [
+       0.09171168233799216,
+       0.11622739069126174
+      ],
+      "delta": 0.10389930777539444,
+      "mice": 70,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 383,
+     "regions": {
+      "cortex": {
+       "actual": 7319,
+       "called": 7585,
+       "detected": 383,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 7224,
+       "precision": 0.9524060646011866,
+       "present": 383,
+       "recall": 0.9870200847110261
+      },
+      "hip": {
+       "actual": 11662,
+       "called": 13528,
+       "detected": 381,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 11150,
+       "precision": 0.8242164399763453,
+       "present": 383,
+       "recall": 0.9560967244040474
+      },
+      "thalamus": {
+       "actual": 5928,
+       "called": 5526,
+       "detected": 247,
+       "edge_um": 80,
+       "false_presence": 9,
+       "hit": 4288,
+       "precision": 0.7759681505609844,
+       "present": 290,
+       "recall": 0.7233468286099866
+      },
+      "white": {
+       "actual": 2131,
+       "called": 1418,
+       "detected": 382,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 947,
+       "precision": 0.6678420310296191,
+       "present": 383,
+       "recall": 0.44439230408259034
+      }
+     },
+     "within1": 0.7624900078137467,
+     "within2": 0.8267372416890033
+    },
+    "full_no_hippocampus": {
+     "contacts": 5453,
+     "counts": {
+      "called": 3,
+      "correct": 0,
+      "false_cell": 1,
+      "false_confident_cell": 0,
+      "false_confident_hip": 23,
+      "false_hip": 29,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.7840298564936639,
+     "mice": 40,
+     "paired": {
+      "ci": [
+       -0.028397459535748314,
+       0.030371453998157286
+      ],
+      "delta": 0.0018030380261176066,
+      "mice": 40,
+      "p": 0.9060709392906071
+     },
+     "predicted_cell_when_absent": 1,
+     "probes": 67,
+     "regions": {
+      "cortex": {
+       "actual": 1360,
+       "called": 1363,
+       "detected": 67,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 1327,
+       "precision": 0.9735876742479824,
+       "present": 67,
+       "recall": 0.975735294117647
+      },
+      "hip": {
+       "actual": 0,
+       "called": 581,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 29,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 166,
+       "called": 0,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 0,
+       "hit": 0,
+       "precision": null,
+       "present": 12,
+       "recall": 0
+      },
+      "white": {
+       "actual": 702,
+       "called": 355,
+       "detected": 57,
+       "edge_um": 40,
+       "false_presence": 1,
+       "hit": 276,
+       "precision": 0.7774647887323943,
+       "present": 66,
+       "recall": 0.39316239316239315
+      }
+     },
+     "within1": 0.8208153725948326,
+     "within2": 0.8422670706425466
+    },
+    "new_no_hippocampus": {
+     "contacts": 89,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 1,
+      "false_hip": 1,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.6304166666666666,
+     "mice": 2,
+     "paired": {
+      "ci": [
+       0.03999999999999998,
+       0.328125
+      ],
+      "delta": 0.1840625,
+      "mice": 2,
+      "p": 0.5
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 3,
+     "regions": {
+      "cortex": {
+       "actual": 67,
+       "called": 39,
+       "detected": 3,
+       "edge_um": 520,
+       "false_presence": 0,
+       "hit": 39,
+       "precision": 1,
+       "present": 3,
+       "recall": 0.582089552238806
+      },
+      "hip": {
+       "actual": 0,
+       "called": 11,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 1,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 0,
+       "called": 0,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 0,
+       "hit": 0,
+       "precision": null,
+       "present": 0,
+       "recall": null
+      },
+      "white": {
+       "actual": 22,
+       "called": 23,
+       "detected": 2,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 19,
+       "precision": 0.8260869565217391,
+       "present": 3,
+       "recall": 0.8636363636363636
+      }
+     },
+     "within1": 0.65125,
+     "within2": 0.6616666666666666
+    },
+    "short_at_least_one": {
+     "contacts": 38051,
+     "counts": {
+      "called": 2338,
+      "correct": 1389,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 0,
+      "false_hip": 0,
+      "found": 1128,
+      "has_cell": 1224,
+      "has_hip": 1224,
+      "targets": 3795
+     },
+     "cross_scores": {
+      "bottom_decile": 0.08967391304347828,
+      "cell_precision": 0.42026267734232337,
+      "cell_recall": 0.2957964601769912,
+      "cell_v3": 0.45459334176148336,
+      "exact": 0.4142030045675135,
+      "gcl_recall": 0.24063421828908554,
+      "median_found_um": 60,
+      "miss_rate": 0.5265486725663716,
+      "sp_recall": 0.41297935103244837,
+      "within1": 0.5438775692263773,
+      "within2": 0.6277744076505852
+     },
+     "crossings": 226,
+     "exact": 0.5251538451402065,
+     "mice": 71,
+     "paired": {
+      "ci": [
+       0.04542719116473693,
+       0.06734609253220505
+      ],
+      "delta": 0.056328140268373024,
+      "mice": 71,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 1224,
+     "regions": {
+      "cortex": {
+       "actual": 8407,
+       "called": 9001,
+       "detected": 473,
+       "edge_um": 40,
+       "false_presence": 106,
+       "hit": 7838,
+       "precision": 0.8707921342073103,
+       "present": 515,
+       "recall": 0.9323183061734269
+      },
+      "hip": {
+       "actual": 21157,
+       "called": 17360,
+       "detected": 1042,
+       "edge_um": 40,
+       "false_presence": 0,
+       "hit": 15671,
+       "precision": 0.9027073732718894,
+       "present": 1224,
+       "recall": 0.740700477383372
+      },
+      "thalamus": {
+       "actual": 3121,
+       "called": 3245,
+       "detected": 242,
+       "edge_um": 120,
+       "false_presence": 55,
+       "hit": 1979,
+       "precision": 0.6098613251155625,
+       "present": 354,
+       "recall": 0.6340916372957386
+      },
+      "white": {
+       "actual": 3182,
+       "called": 3929,
+       "detected": 623,
+       "edge_um": 40,
+       "false_presence": 90,
+       "hit": 1346,
+       "precision": 0.34258080936625096,
+       "present": 919,
+       "recall": 0.4230043997485858
+      }
+     },
+     "within1": 0.619475411132195,
+     "within2": 0.6786992014547749
+    },
+    "short_crossing": {
+     "contacts": 7126,
+     "counts": {
+      "called": 615,
+      "correct": 405,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 0,
+      "false_hip": 0,
+      "found": 340,
+      "has_cell": 226,
+      "has_hip": 226,
+      "targets": 1121
+     },
+     "cross_scores": {
+      "bottom_decile": 0.08967391304347828,
+      "cell_precision": 0.42026267734232337,
+      "cell_recall": 0.2957964601769912,
+      "cell_v3": 0.45459334176148336,
+      "exact": 0.4142030045675135,
+      "gcl_recall": 0.24063421828908554,
+      "median_found_um": 60,
+      "miss_rate": 0.5265486725663716,
+      "sp_recall": 0.41297935103244837,
+      "within1": 0.5438775692263773,
+      "within2": 0.6277744076505852
+     },
+     "crossings": 226,
+     "exact": 0.4142030045675136,
+     "mice": 63,
+     "paired": {
+      "ci": [
+       -0.00826907557004283,
+       0.05011443097437602
+      ],
+      "delta": 0.020329961434992154,
+      "mice": 63,
+      "p": 0.1961380386196138
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 226,
+     "regions": {
+      "cortex": {
+       "actual": 140,
+       "called": 433,
+       "detected": 23,
+       "edge_um": 80,
+       "false_presence": 31,
+       "hit": 106,
+       "precision": 0.24480369515011546,
+       "present": 44,
+       "recall": 0.7571428571428571
+      },
+      "hip": {
+       "actual": 6072,
+       "called": 4787,
+       "detected": 201,
+       "edge_um": 80,
+       "false_presence": 0,
+       "hit": 4484,
+       "precision": 0.9367035721746396,
+       "present": 226,
+       "recall": 0.738471673254282
+      },
+      "thalamus": {
+       "actual": 141,
+       "called": 227,
+       "detected": 19,
+       "edge_um": 160,
+       "false_presence": 10,
+       "hit": 71,
+       "precision": 0.31277533039647576,
+       "present": 45,
+       "recall": 0.5035460992907801
+      },
+      "white": {
+       "actual": 520,
+       "called": 663,
+       "detected": 66,
+       "edge_um": 380,
+       "false_presence": 27,
+       "hit": 56,
+       "precision": 0.08446455505279035,
+       "present": 165,
+       "recall": 0.1076923076923077
+      }
+     },
+     "within1": 0.5438775692263773,
+     "within2": 0.6277744076505856
+    },
+    "short_no_hippocampus": {
+     "contacts": 39382,
+     "counts": {
+      "called": 17,
+      "correct": 0,
+      "false_cell": 3,
+      "false_confident_cell": 0,
+      "false_confident_hip": 637,
+      "false_hip": 998,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.3728169416233234,
+     "mice": 71,
+     "paired": {
+      "ci": [
+       0.043228267066045885,
+       0.07810057371970887
+      ],
+      "delta": 0.05914254965509592,
+      "mice": 71,
+      "p": 0.00000999990000099999
+     },
+     "predicted_cell_when_absent": 3,
+     "probes": 1919,
+     "regions": {
+      "cortex": {
+       "actual": 14412,
+       "called": 6399,
+       "detected": 290,
+       "edge_um": 80,
+       "false_presence": 289,
+       "hit": 3934,
+       "precision": 0.6147835599312392,
+       "present": 879,
+       "recall": 0.2729669719678046
+      },
+      "hip": {
+       "actual": 0,
+       "called": 5486,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 998,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 7922,
+       "called": 4818,
+       "detected": 44,
+       "edge_um": 200,
+       "false_presence": 423,
+       "hit": 379,
+       "precision": 0.07866334578663346,
+       "present": 521,
+       "recall": 0.04784145417823782
+      },
+      "white": {
+       "actual": 1770,
+       "called": 2949,
+       "detected": 175,
+       "edge_um": 40,
+       "false_presence": 249,
+       "hit": 563,
+       "precision": 0.19091217361817564,
+       "present": 306,
+       "recall": 0.31807909604519774
+      }
+     },
+     "within1": 0.38604964735101227,
+     "within2": 0.3965495963418717
+    },
+    "thalamus_only": {
+     "contacts": 3152,
+     "counts": {
+      "called": 0,
+      "correct": 0,
+      "false_cell": 0,
+      "false_confident_cell": 0,
+      "false_confident_hip": 67,
+      "false_hip": 92,
+      "found": 0,
+      "has_cell": 0,
+      "has_hip": 0,
+      "targets": 0
+     },
+     "cross_scores": null,
+     "crossings": 0,
+     "exact": 0.07830882352941176,
+     "mice": 54,
+     "paired": {
+      "ci": [
+       -0.04375,
+       0.031173340548340547
+      ],
+      "delta": -0.004210257335257337,
+      "mice": 54,
+      "p": 0.8474015259847402
+     },
+     "predicted_cell_when_absent": 0,
+     "probes": 170,
+     "regions": {
+      "cortex": {
+       "actual": 0,
+       "called": 346,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 37,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "hip": {
+       "actual": 0,
+       "called": 417,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 92,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      },
+      "thalamus": {
+       "actual": 3152,
+       "called": 213,
+       "detected": 20,
+       "edge_um": 200,
+       "false_presence": 0,
+       "hit": 213,
+       "precision": 1,
+       "present": 170,
+       "recall": 0.0675761421319797
+      },
+      "white": {
+       "actual": 0,
+       "called": 181,
+       "detected": 0,
+       "edge_um": null,
+       "false_presence": 30,
+       "hit": 0,
+       "precision": 0,
+       "present": 0,
+       "recall": null
+      }
+     },
+     "within1": 0.07830882352941176,
+     "within2": 0.07830882352941176
+    }
+   },
+   "inputs": {
+    "f0_0": "0184aa27fb729955d716ebe0f2241e7d7b31e6dfc17af68bd0e92ee1953fc48e",
+    "f0_1": "723770fe058a8e43b289552bffc1b0ec511ecc0949fac878bd3709c4d9bfa675",
+    "f0_2": "438e85a220dd1469ae85cae9dfa0c42d775f634fcbf92c39f1f40c6c0561d7eb",
+    "f1_0": "c81a530d79f03d4328c04b6cef5f727c07f9a90041a53be5ee0aa8944c65d4d5",
+    "f1_1": "a86a8440f3f449c711e244f214ea424a6fd9c70673de6dfd9666123217a193b5",
+    "f1_2": "d72acb2b2900c45154eccb347fc0afc4fd4850fb8dfea32c90aa45217a4ddc73",
+    "f2_0": "aa7f9f96f2b3916988a72ab362106eb6e26c8821f9f9db06c3f367461db47540",
+    "f2_1": "fd8d198355aa434c5442c2f38684deedc48a7dc719e10e363dd698b6d8ee8738",
+    "f2_2": "59adeeebf5bdd398339e8190d907d649d0364515c9c0f3d4fa40f53bfd12af60",
+    "f3_0": "ea1f055e4435de2a455451b45b15ce17d303439a1dbfa81c02955c765461dc1c",
+    "f3_1": "89010f24e2a66e73afa993ee6086dc7185577f6dd3b6e3169325d07e6bed2b7a",
+    "f3_2": "8e71ab7830a6ac5da566b64a2e0088bb9a4ac8402bd62ac99022636b9302e081",
+    "f4_0": "c8ed31f635d90c2d54e4e1c8dd3e4ec0c790d8136b3bc3838d5b89b0876a765f",
+    "f4_1": "333cd3f692246a91de917d72552007d215905ca826eaf1f3d09e50c260c559ea",
+    "f4_2": "459266f5fe3afa6cbdb0b1002a06cb93de2a6a31c003dc4e4e34f734dd05f71f"
+   }
+  }
+ },
+ "scheme": "folds"
+}

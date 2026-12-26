@@ -1,0 +1,43 @@
+<style>
+#anatomy{margin:0;background:linear-gradient(119deg,#112d41,#123a46);color:#f6fbfb;padding:14px 23px 18px}
+#anatomy summary{font-size:15px;color:#c7eee8;list-style-position:inside}
+#anatomy summary span{display:inline-block;font-weight:400;color:#b3cbd0;font-size:13px;margin-left:12px}
+#mapgrid{display:grid;grid-template-columns:1fr 1fr .93fr;gap:22px;margin-top:12px;align-items:center}
+.mapview{text-align:center;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#bcdadf}
+.mapview canvas{display:block;height:305px;width:100%;cursor:crosshair}
+#surgery p{font-size:13px;color:#bfd4da;line-height:1.4;margin:8px 0 12px}
+#surgery strong{font-size:19px;font-weight:600}#surgery label{font-size:12px;letter-spacing:.2px}
+#surgery input{accent-color:#68dbbf;width:100%;margin:4px 0}#surgery output{float:right;font-variant-numeric:tabular-nums}
+#surgery input[type=number]{width:100%;color:#edffff;border:1px solid #658289;background:#153844;border-radius:4px;font:inherit;padding:6px 8px}
+#surgery input::placeholder{color:#ccdade}#angles{border-block:1px solid #41646e;padding:7px 0;margin:5px 0}
+#angles summary{font-size:13px}#angleGrid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:9px;margin-top:7px}
+#angles small{font-size:12px;color:#c2dbdd}
+#surgery #lineNote{margin-top:4px}#anatomy button{background:#123849;color:#b9f2e4;font-size:12px;padding:5px 9px;border-color:#457883}
+#anatomy button:hover{background:#256070}
+#surgery #condition{color:#ffd784;font-size:12px}
+#position{color:#87edd2;font-size:14px;font-weight:600;margin-top:8px}
+#bands{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0;font-size:13px;color:#deecf0;font-variant-numeric:tabular-nums}
+@media(max-width:840px){#mapgrid{grid-template-columns:1fr 1fr;gap:4px}#surgery{grid-column:span 2}.mapview canvas{height:220px}#anatomy{padding-inline:10px}}
+@media print{#anatomy{print-color-adjust:exact}}
+</style>
+<details id="anatomy" open><summary>Atlas projection <span>Jarvis Seahorse · Conditional on entry and angle</span></summary>
+<div id="mapgrid">
+<div class="mapview"><canvas id="coronal" aria-label="Coronal atlas resliced along the probe"></canvas>Coronal · left to right</div>
+<div class="mapview"><canvas id="sagittal" aria-label="Sagittal atlas resliced along the probe"></canvas>Sagittal · anterior to posterior</div>
+<div id="surgery"><strong>Entry assumptions</strong>
+<p id="lineNote">Set AP and ML at the brain surface in Allen coordinates. Negative AP is posterior. Positive ML is right.</p>
+<label>AP from bregma <output id="apval"></output><input id="ap" type="range" min="-4.6" max=".6" value="-2.2" step=".05"></label>
+<label>ML from midline <output id="mlval"></output><input id="ml" type="range" min="-4.5" max="4.5" value="1.4" step=".05"></label>
+<details id="angles"><summary>Angle and insertion depth</summary>
+<div id="angleGrid">
+<label>AP tilt (°)<input id="tiltAP" type="number" min="-35" max="35" step=".1" value="0"></label>
+<label>ML tilt (°)<input id="tiltML" type="number" min="-35" max="35" step=".1" value="0"></label>
+<label>Last row (µm)<input id="lastRow" type="number" min="0" max="7500" step="1" placeholder="Unknown"></label>
+</div>
+<small>Angles are from vertical in each plane. Positive points anterior or right. Measure to the deepest recorded row along the shaft, excluding the tip gap. Convert other coordinate systems first.</small>
+<p><button type="button" id="zeroTilt">Clear depth and tilt</button></p>
+</details>
+<div id="position"></div><div id="bands"></div>
+<div id="condition"></div>
+<p id="caution">The glow shows competing paths. These are conditional estimates. The atlas does not change the signal calls. Shank depth and CCF depth have different origins.</p></div></div>
+</details>

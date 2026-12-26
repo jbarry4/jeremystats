@@ -1,0 +1,37 @@
+[
+ {
+  "name": "pspl",
+  "spantok": 8,
+  "spanweight": 0.125,
+  "spanstore": "spantok_l8",
+  "augtok": 2,
+  "augweight": 0.5,
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "ibl",
+   "allen"
+  ]
+ }
+]

@@ -1,0 +1,2 @@
+--run lab_D_base_k2 --size L --steps 500 --eval-every 500 --lab only --lab-fold 2 --anchors reduced --lr 1e-12 --warmup 10 --init /gpfs3tmp/pi/jbarry4/sakhava1/Jarvis_temp/sexton_v3/store/runs/r4_LancRed_f0/last.pt
+--run lab_D_base_k3 --size L --steps 500 --eval-every 500 --lab only --lab-fold 3 --anchors reduced --lr 1e-12 --warmup 10 --init /gpfs3tmp/pi/jbarry4/sakhava1/Jarvis_temp/sexton_v3/store/runs/r4_LancRed_f0/last.pt

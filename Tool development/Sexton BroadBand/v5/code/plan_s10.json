@@ -1,0 +1,101 @@
+[
+ {
+  "name": "phys10",
+  "splits": [
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "mix": 1.0,
+  "frame": "physio"
+ },
+ {
+  "name": "phys10r",
+  "splits": [
+   "f0",
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "seeds": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "name": "pf4d0",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "fewshot": 4,
+  "draw": 0
+ },
+ {
+  "name": "pf4d1",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "fewshot": 4,
+  "draw": 1
+ },
+ {
+  "name": "pf4d2",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "fewshot": 4,
+  "draw": 2
+ },
+ {
+  "name": "pf8d0",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "fewshot": 8,
+  "draw": 0
+ },
+ {
+  "name": "pf8d1",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "fewshot": 8,
+  "draw": 1
+ },
+ {
+  "name": "pf8d2",
+  "splits": [
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "fewshot": 8,
+  "draw": 2
+ }
+]

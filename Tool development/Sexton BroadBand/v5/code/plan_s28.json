@@ -1,0 +1,72 @@
+[
+ {
+  "name": "psx40",
+  "stretch": 0.15,
+  "stretchlo": 0.4,
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "psx40h",
+  "stretch": 0.15,
+  "stretchlo": 0.4,
+  "stretchp": 0.5,
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "pgw3",
+  "geoweight": [
+   "long span:3",
+   "reversed pass:3"
+  ],
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ },
+ {
+  "name": "pfl05",
+  "flip": 0.05,
+  "splits": [
+   "f0",
+   "f1",
+   "ibl",
+   "allen"
+  ],
+  "mix": 1.0,
+  "frame": "physio",
+  "omit": [
+   "steinmetz"
+  ],
+  "vcfix": true
+ }
+]

@@ -1,0 +1,4 @@
+[
+ ["--label", "m10phys", "--arms", "mix10", "mix10r", "--splits", "ibl", "allen", "f0", "f1", "f2", "f3", "f4", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "v4phys", "--arms", "v4:depth1", "--splits", "ibl", "allen", "f0", "f1", "f2", "f3", "f4", "--calibrate", "--frame", "physio"]
+]

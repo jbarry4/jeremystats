@@ -1,0 +1,9 @@
+{
+ "m26": "m26: already separated; ICA moves 8 events into DS1 and the de-blur changes nothing",
+ "m61": "m61: already separated; ICA keeps the split, and the de-blur only narrows the sinks (0.91 to 0.96)",
+ "m60": "m60: ICA does the work (0.54 to 0.84, DS1 sink about 90 um outward on both blades); the de-blur adds a little (0.91)",
+ "m59": "m59: neither helps; ICA types the whole spread rather than its tails, and the de-blur moves 20 events and pulls the sinks together",
+ "m22": "m22: neither helps; one spread of sink depths, so there are no two peaks to sharpen",
+ "m21": "m21: one DS1 event, nothing to separate",
+ "m2": "m2: no DS1 generator; after ICA every event is one family"
+}

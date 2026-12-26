@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadline"
+version = "1.1.0"
+description = "Where is my probe? Brain regions, the probe track through the Allen CCF, and hippocampal layers, read from extracellular recordings."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "TO BE CHOSEN BY THE LAB (see README)"}
+dependencies = ["numpy>=1.22", "scipy>=1.8", "torch>=2.0", "h5py>=3.6"]
+
+[project.optional-dependencies]
+formats = ["neo>=0.13", "probeinterface>=0.2.21", "spikeinterface>=0.100"]
+hippocampus-only = []
+
+[project.scripts]
+leadline = "leadline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["leadline*"]
+
+[tool.setuptools.package-data]
+"leadline.gui" = ["index.html"]

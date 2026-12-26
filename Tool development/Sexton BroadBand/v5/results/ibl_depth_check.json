@@ -1,0 +1,8008 @@
+{
+ "lags_rows": [
+  -10,
+  -9,
+  -8,
+  -7,
+  -6,
+  -5,
+  -4,
+  -3,
+  -2,
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "row_um": 20,
+ "summary": {
+  "theta 5-11 Hz vs psd_theta": {
+   "probes": 290,
+   "median_r_at_lag0": 0.831,
+   "median_r_best": 0.856,
+   "best_lag_median_rows": 0.5,
+   "best_lag_within_1_row": 0.559,
+   "best_lag_within_2_rows": 0.714,
+   "best_lag_counts": {
+    "-10": 3,
+    "-9": 2,
+    "-8": 2,
+    "-7": 1,
+    "-6": 2,
+    "-4": 2,
+    "-3": 2,
+    "-2": 9,
+    "-1": 12,
+    "0": 110,
+    "1": 40,
+    "2": 36,
+    "3": 4,
+    "4": 7,
+    "5": 3,
+    "6": 6,
+    "7": 1,
+    "9": 1,
+    "10": 47
+   }
+  },
+  "delta 1.5-5 Hz vs psd_delta": {
+   "probes": 290,
+   "median_r_at_lag0": 0.81,
+   "median_r_best": 0.835,
+   "best_lag_median_rows": 1.0,
+   "best_lag_within_1_row": 0.545,
+   "best_lag_within_2_rows": 0.714,
+   "best_lag_counts": {
+    "-10": 7,
+    "-9": 1,
+    "-8": 2,
+    "-7": 2,
+    "-6": 1,
+    "-5": 1,
+    "-4": 2,
+    "-3": 2,
+    "-2": 9,
+    "-1": 5,
+    "0": 107,
+    "1": 46,
+    "2": 40,
+    "3": 8,
+    "4": 8,
+    "5": 4,
+    "6": 2,
+    "7": 1,
+    "8": 4,
+    "9": 3,
+    "10": 35
+   }
+  },
+  "60-95 Hz vs psd_gamma": {
+   "probes": 290,
+   "median_r_at_lag0": 0.879,
+   "median_r_best": 0.885,
+   "best_lag_median_rows": 0.0,
+   "best_lag_within_1_row": 0.569,
+   "best_lag_within_2_rows": 0.724,
+   "best_lag_counts": {
+    "-10": 10,
+    "-8": 3,
+    "-7": 2,
+    "-6": 2,
+    "-4": 5,
+    "-3": 3,
+    "-2": 28,
+    "-1": 24,
+    "0": 125,
+    "1": 16,
+    "2": 17,
+    "3": 5,
+    "4": 7,
+    "5": 4,
+    "6": 4,
+    "8": 3,
+    "9": 1,
+    "10": 31
+   }
+  },
+  "240-300 Hz vs rms_ap": {
+   "probes": 290,
+   "median_r_at_lag0": 0.628,
+   "median_r_best": 0.643,
+   "best_lag_median_rows": 0.0,
+   "best_lag_within_1_row": 0.779,
+   "best_lag_within_2_rows": 0.824,
+   "best_lag_counts": {
+    "-10": 4,
+    "-9": 4,
+    "-8": 4,
+    "-7": 2,
+    "-6": 2,
+    "-5": 6,
+    "-4": 10,
+    "-3": 3,
+    "-2": 7,
+    "-1": 23,
+    "0": 180,
+    "1": 23,
+    "2": 6,
+    "3": 3,
+    "4": 4,
+    "5": 1,
+    "7": 1,
+    "8": 2,
+    "9": 2,
+    "10": 3
+   }
+  },
+  "125-230 Hz vs rms_ap": {
+   "probes": 290,
+   "median_r_at_lag0": 0.28,
+   "median_r_best": 0.361,
+   "best_lag_median_rows": 0.0,
+   "best_lag_within_1_row": 0.528,
+   "best_lag_within_2_rows": 0.603,
+   "best_lag_counts": {
+    "-10": 38,
+    "-9": 8,
+    "-8": 4,
+    "-7": 5,
+    "-6": 8,
+    "-5": 7,
+    "-4": 10,
+    "-3": 8,
+    "-2": 14,
+    "-1": 11,
+    "0": 119,
+    "1": 23,
+    "2": 8,
+    "3": 4,
+    "4": 6,
+    "6": 2,
+    "7": 1,
+    "9": 3,
+    "10": 11
+   }
+  }
+ },
+ "skipped": {},
+ "probes": {
+  "00c425fd-ec3e-4cd2-b8af-c0bc0c4bdd44": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.402,
+    "best_lag": -8,
+    "r_best": 0.471
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.308,
+    "best_lag": -8,
+    "r_best": 0.442
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.335,
+    "best_lag": -8,
+    "r_best": 0.485
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.026,
+    "best_lag": -4,
+    "r_best": 0.138
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.055,
+    "best_lag": -7,
+    "r_best": 0.249
+   }
+  },
+  "0143d3fe-79c2-4922-8332-62c3e4e0ba85": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.129,
+    "best_lag": 10,
+    "r_best": 0.835
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.202,
+    "best_lag": 10,
+    "r_best": 0.712
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.344,
+    "best_lag": 10,
+    "r_best": 0.797
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.102,
+    "best_lag": 8,
+    "r_best": 0.123
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.225,
+    "best_lag": 0,
+    "r_best": 0.225
+   }
+  },
+  "0259543e-1ca3-48e7-95c9-53f9e4c9bfcc": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.019,
+    "best_lag": 10,
+    "r_best": 0.906
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.391,
+    "best_lag": 10,
+    "r_best": 0.864
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.05,
+    "best_lag": 10,
+    "r_best": 0.874
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.705,
+    "best_lag": -4,
+    "r_best": 0.916
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.568,
+    "best_lag": -4,
+    "r_best": 0.926
+   }
+  },
+  "02cc03e4-8015-4050-bb42-6c832091febb": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.908,
+    "best_lag": 2,
+    "r_best": 0.919
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.846,
+    "best_lag": 0,
+    "r_best": 0.846
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.98,
+    "best_lag": 0,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.798,
+    "best_lag": 0,
+    "r_best": 0.798
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.13,
+    "best_lag": -3,
+    "r_best": 0.14
+   }
+  },
+  "0393f34c-a2bd-4c01-99c9-f6b4ec6e786d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.942,
+    "best_lag": 1,
+    "r_best": 0.944
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.951,
+    "best_lag": 0,
+    "r_best": 0.951
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.904,
+    "best_lag": -2,
+    "r_best": 0.918
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.603,
+    "best_lag": 0,
+    "r_best": 0.603
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.088,
+    "best_lag": 0,
+    "r_best": -0.088
+   }
+  },
+  "0566938b-245d-4e5f-89ee-59d53a44f065": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.347,
+    "best_lag": 0,
+    "r_best": 0.347
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.557,
+    "best_lag": 0,
+    "r_best": 0.557
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.716,
+    "best_lag": 0,
+    "r_best": 0.716
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.266,
+    "best_lag": 4,
+    "r_best": 0.409
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.41,
+    "best_lag": 2,
+    "r_best": 0.519
+   }
+  },
+  "071f02e7-752a-4094-af79-8dd764e9d85d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.948,
+    "best_lag": 1,
+    "r_best": 0.95
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.908,
+    "best_lag": 0,
+    "r_best": 0.908
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.962,
+    "best_lag": 0,
+    "r_best": 0.962
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.765,
+    "best_lag": 0,
+    "r_best": 0.765
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.063,
+    "best_lag": 0,
+    "r_best": 0.063
+   }
+  },
+  "0851db85-2889-4070-ac18-a40e8ebd96ba": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.52,
+    "best_lag": 6,
+    "r_best": 0.551
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.598,
+    "best_lag": 0,
+    "r_best": 0.598
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.674,
+    "best_lag": 8,
+    "r_best": 0.737
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.324,
+    "best_lag": 0,
+    "r_best": 0.324
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.12,
+    "best_lag": -10,
+    "r_best": -0.009
+   }
+  },
+  "091392a5-73f6-40f3-8552-fa917cf96deb": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.59,
+    "best_lag": 10,
+    "r_best": 0.413
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.493,
+    "best_lag": 10,
+    "r_best": 0.258
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.559,
+    "best_lag": 10,
+    "r_best": 0.196
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.285,
+    "best_lag": 9,
+    "r_best": 0.38
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.248,
+    "best_lag": 9,
+    "r_best": 0.286
+   }
+  },
+  "099c0519-640b-4eb7-867c-998dc337579d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.909,
+    "best_lag": 0,
+    "r_best": 0.909
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.86,
+    "best_lag": 0,
+    "r_best": 0.86
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.921,
+    "best_lag": 0,
+    "r_best": 0.921
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.749,
+    "best_lag": 0,
+    "r_best": 0.749
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.575,
+    "best_lag": 0,
+    "r_best": 0.575
+   }
+  },
+  "09b62a15-dd8b-4f47-881f-d3f1e5ea5ff4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.684,
+    "best_lag": 4,
+    "r_best": 0.745
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.455,
+    "best_lag": 4,
+    "r_best": 0.535
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.664,
+    "best_lag": 0,
+    "r_best": 0.664
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.108,
+    "best_lag": 9,
+    "r_best": 0.115
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.06,
+    "best_lag": 9,
+    "r_best": 0.114
+   }
+  },
+  "0a85a28b-e9e3-44ec-ad4d-88ba9116ff63": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.859,
+    "best_lag": -2,
+    "r_best": 0.882
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.803,
+    "best_lag": 2,
+    "r_best": 0.818
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.832,
+    "best_lag": 0,
+    "r_best": 0.832
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.57,
+    "best_lag": 0,
+    "r_best": 0.57
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.613,
+    "best_lag": 0,
+    "r_best": 0.613
+   }
+  },
+  "0b877123-0902-4432-b789-c4c6cc681df4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.326,
+    "best_lag": 10,
+    "r_best": -0.2
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.277,
+    "best_lag": 4,
+    "r_best": -0.156
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.339,
+    "best_lag": -1,
+    "r_best": -0.337
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.687,
+    "best_lag": 0,
+    "r_best": 0.687
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.498,
+    "best_lag": 1,
+    "r_best": 0.506
+   }
+  },
+  "0b8ea3ec-e75b-41a1-9442-64f5fbc11a5a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.959,
+    "best_lag": 1,
+    "r_best": 0.96
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.948,
+    "best_lag": 2,
+    "r_best": 0.958
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.981,
+    "best_lag": -1,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.746,
+    "best_lag": 0,
+    "r_best": 0.746
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.213,
+    "best_lag": 10,
+    "r_best": -0.198
+   }
+  },
+  "0e8d3cb3-2e4c-47a0-8bb4-65d2cc3161c6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.794,
+    "best_lag": -4,
+    "r_best": 0.849
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.623,
+    "best_lag": 0,
+    "r_best": 0.623
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.674,
+    "best_lag": 3,
+    "r_best": 0.71
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.733,
+    "best_lag": -1,
+    "r_best": 0.787
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.665,
+    "best_lag": -1,
+    "r_best": 0.746
+   }
+  },
+  "0eb65305-bb95-4bf1-a154-1b810c0cff25": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.274,
+    "best_lag": 2,
+    "r_best": 0.304
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.382,
+    "best_lag": 0,
+    "r_best": 0.382
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.759,
+    "best_lag": 0,
+    "r_best": 0.759
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.845,
+    "best_lag": 0,
+    "r_best": 0.845
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.816,
+    "best_lag": 0,
+    "r_best": 0.816
+   }
+  },
+  "0f306cdc-878a-4ea0-9e91-b97736731637": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.688,
+    "best_lag": 0,
+    "r_best": 0.688
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.642,
+    "best_lag": 2,
+    "r_best": 0.649
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.55,
+    "best_lag": -4,
+    "r_best": 0.588
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.596,
+    "best_lag": 0,
+    "r_best": 0.596
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.302,
+    "best_lag": 0,
+    "r_best": 0.302
+   }
+  },
+  "0fa33419-e7b9-4d00-8cab-3b51f93ecf0c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.813,
+    "best_lag": 4,
+    "r_best": 0.917
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.725,
+    "best_lag": 5,
+    "r_best": 0.907
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.144,
+    "best_lag": 4,
+    "r_best": 0.244
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.505,
+    "best_lag": 0,
+    "r_best": 0.505
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.266,
+    "best_lag": 0,
+    "r_best": 0.266
+   }
+  },
+  "100433fa-2c59-4432-8295-aa27657fe3fb": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.589,
+    "best_lag": 0,
+    "r_best": 0.589
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.699,
+    "best_lag": 0,
+    "r_best": 0.699
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.887,
+    "best_lag": 2,
+    "r_best": 0.932
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.168,
+    "best_lag": 0,
+    "r_best": -0.168
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.737,
+    "best_lag": 0,
+    "r_best": 0.737
+   }
+  },
+  "11a5a93e-58a9-4ed0-995e-52279ec16b98": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.669,
+    "best_lag": 0,
+    "r_best": 0.669
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.456,
+    "best_lag": 0,
+    "r_best": 0.456
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.357,
+    "best_lag": -7,
+    "r_best": 0.448
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.172,
+    "best_lag": -1,
+    "r_best": 0.225
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.032,
+    "best_lag": -3,
+    "r_best": 0.068
+   }
+  },
+  "143dd7cf-6a47-47a1-906d-927ad7fe9117": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.922,
+    "best_lag": 1,
+    "r_best": 0.924
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.905,
+    "best_lag": 2,
+    "r_best": 0.92
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.965,
+    "best_lag": -1,
+    "r_best": 0.968
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.642,
+    "best_lag": 0,
+    "r_best": 0.642
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.347,
+    "best_lag": -10,
+    "r_best": 0.432
+   }
+  },
+  "16799c7a-e395-435d-a4c4-a678007e1550": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.93,
+    "best_lag": 1,
+    "r_best": 0.937
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.932,
+    "best_lag": 2,
+    "r_best": 0.95
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.972,
+    "best_lag": 1,
+    "r_best": 0.973
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.498,
+    "best_lag": 0,
+    "r_best": 0.498
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.276,
+    "best_lag": 0,
+    "r_best": -0.276
+   }
+  },
+  "176b4fe3-f570-4d9f-9e25-a5d218f75c8b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.842,
+    "best_lag": -9,
+    "r_best": 0.885
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.799,
+    "best_lag": 0,
+    "r_best": 0.799
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.897,
+    "best_lag": 0,
+    "r_best": 0.897
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.608,
+    "best_lag": -4,
+    "r_best": 0.627
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.483,
+    "best_lag": -10,
+    "r_best": 0.53
+   }
+  },
+  "17d9710a-f292-4226-b033-687d54b6545a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.898,
+    "best_lag": 3,
+    "r_best": 0.917
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.767,
+    "best_lag": 3,
+    "r_best": 0.808
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.966,
+    "best_lag": 2,
+    "r_best": 0.973
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.5,
+    "best_lag": 0,
+    "r_best": 0.5
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.097,
+    "best_lag": -10,
+    "r_best": 0.2
+   }
+  },
+  "17fa2600-6349-4b6f-a7e4-d8ea5558fa12": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.74,
+    "best_lag": 0,
+    "r_best": 0.74
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.645,
+    "best_lag": 0,
+    "r_best": 0.645
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.94,
+    "best_lag": 0,
+    "r_best": 0.94
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.827,
+    "best_lag": -4,
+    "r_best": 0.851
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.79,
+    "best_lag": -4,
+    "r_best": 0.849
+   }
+  },
+  "180d278e-1a49-42da-a624-24aa14b57a4e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.466,
+    "best_lag": 6,
+    "r_best": 0.642
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.431,
+    "best_lag": 5,
+    "r_best": 0.684
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.377,
+    "best_lag": 2,
+    "r_best": 0.397
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.689,
+    "best_lag": 0,
+    "r_best": 0.689
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.475,
+    "best_lag": 0,
+    "r_best": 0.475
+   }
+  },
+  "1841cf1f-725d-499e-ab8e-7f6fc8c308b6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.647,
+    "best_lag": 0,
+    "r_best": 0.647
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.535,
+    "best_lag": 0,
+    "r_best": 0.535
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.937,
+    "best_lag": 0,
+    "r_best": 0.937
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.488,
+    "best_lag": 1,
+    "r_best": 0.569
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.36,
+    "best_lag": 0,
+    "r_best": 0.36
+   }
+  },
+  "1878c999-d523-474a-9d4e-8dde53d7324c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.641,
+    "best_lag": 10,
+    "r_best": 0.743
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.591,
+    "best_lag": 10,
+    "r_best": 0.831
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.397,
+    "best_lag": 10,
+    "r_best": 0.764
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.519,
+    "best_lag": 10,
+    "r_best": 0.533
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.404,
+    "best_lag": 10,
+    "r_best": 0.6
+   }
+  },
+  "188fe7d5-fd1c-494f-88bc-672d77b9779e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.963,
+    "best_lag": 0,
+    "r_best": 0.963
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.865,
+    "best_lag": 0,
+    "r_best": 0.865
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": 0,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.423,
+    "best_lag": 0,
+    "r_best": 0.423
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.257,
+    "best_lag": 0,
+    "r_best": -0.257
+   }
+  },
+  "18be19f9-6ca5-4fc8-9220-ba43c3e75905": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.686,
+    "best_lag": 2,
+    "r_best": 0.691
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.752,
+    "best_lag": 0,
+    "r_best": 0.752
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.802,
+    "best_lag": 0,
+    "r_best": 0.802
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.803,
+    "best_lag": 0,
+    "r_best": 0.803
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.507,
+    "best_lag": 0,
+    "r_best": 0.507
+   }
+  },
+  "18d316bf-d322-4c5c-814e-a58147f7bf5f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.63,
+    "best_lag": 0,
+    "r_best": 0.63
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.453,
+    "best_lag": 1,
+    "r_best": 0.456
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.288,
+    "best_lag": 0,
+    "r_best": 0.288
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.75,
+    "best_lag": 0,
+    "r_best": 0.75
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.702,
+    "best_lag": -1,
+    "r_best": 0.704
+   }
+  },
+  "19137f8d-0f3b-4923-93ad-f741758e1b2e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.124,
+    "best_lag": 2,
+    "r_best": 0.128
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.267,
+    "best_lag": 0,
+    "r_best": 0.267
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.11,
+    "best_lag": 0,
+    "r_best": -0.11
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.79,
+    "best_lag": 0,
+    "r_best": 0.79
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.719,
+    "best_lag": 0,
+    "r_best": 0.719
+   }
+  },
+  "19baa84c-22a5-4589-9cbd-c23f111c054c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.942,
+    "best_lag": 1,
+    "r_best": 0.944
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.953,
+    "best_lag": 1,
+    "r_best": 0.953
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.955,
+    "best_lag": 1,
+    "r_best": 0.958
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.574,
+    "best_lag": 0,
+    "r_best": 0.574
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.518,
+    "best_lag": 0,
+    "r_best": 0.518
+   }
+  },
+  "19e0bf1e-018e-40cb-9acd-af8f0f66bd4a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.866,
+    "best_lag": -2,
+    "r_best": 0.866
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.51,
+    "best_lag": -10,
+    "r_best": 0.642
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.913,
+    "best_lag": -2,
+    "r_best": 0.921
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.811,
+    "best_lag": 2,
+    "r_best": 0.819
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.818,
+    "best_lag": 1,
+    "r_best": 0.82
+   }
+  },
+  "1a166c4f-4c53-422e-8473-b3cff85e6750": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.298,
+    "best_lag": 5,
+    "r_best": 0.484
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.294,
+    "best_lag": 8,
+    "r_best": 0.569
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.029,
+    "best_lag": 0,
+    "r_best": -0.029
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.796,
+    "best_lag": 0,
+    "r_best": 0.796
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.732,
+    "best_lag": 0,
+    "r_best": 0.732
+   }
+  },
+  "1a60a6e1-da99-4d4e-a734-39b1d4544fad": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.934,
+    "best_lag": 0,
+    "r_best": 0.934
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.918,
+    "best_lag": 2,
+    "r_best": 0.929
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.98,
+    "best_lag": 0,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.675,
+    "best_lag": 0,
+    "r_best": 0.675
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.138,
+    "best_lag": 0,
+    "r_best": 0.138
+   }
+  },
+  "1a924329-65aa-465d-b201-c2dd898aebd0": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.359,
+    "best_lag": 10,
+    "r_best": 0.5
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.369,
+    "best_lag": 10,
+    "r_best": 0.648
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.585,
+    "best_lag": 4,
+    "r_best": 0.647
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.95,
+    "best_lag": 0,
+    "r_best": 0.95
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.13,
+    "best_lag": -6,
+    "r_best": 0.447
+   }
+  },
+  "1bd85dab-7a53-49d1-acd4-e82f9fd07cf6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.832,
+    "best_lag": 0,
+    "r_best": 0.832
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.362,
+    "best_lag": -4,
+    "r_best": 0.365
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.695,
+    "best_lag": 0,
+    "r_best": 0.695
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.584,
+    "best_lag": -10,
+    "r_best": 0.652
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.69,
+    "best_lag": -8,
+    "r_best": 0.733
+   }
+  },
+  "1ca6cd06-1ed5-45af-b73a-017d5e7cff48": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.757,
+    "best_lag": 2,
+    "r_best": 0.764
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.544,
+    "best_lag": 4,
+    "r_best": 0.56
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.788,
+    "best_lag": 2,
+    "r_best": 0.796
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.716,
+    "best_lag": -2,
+    "r_best": 0.719
+   }
+  },
+  "1df6ebb3-9d16-4c0f-96cc-e1b1596d2006": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.174,
+    "best_lag": -10,
+    "r_best": 0.468
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.259,
+    "best_lag": -10,
+    "r_best": 0.305
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.244,
+    "best_lag": -10,
+    "r_best": 0.652
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.466,
+    "best_lag": -5,
+    "r_best": 0.639
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.239,
+    "best_lag": -10,
+    "r_best": 0.557
+   }
+  },
+  "1e104bf4-7a24-4624-a5b2-c2c8289c0de7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.962,
+    "best_lag": 0,
+    "r_best": 0.962
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.901,
+    "best_lag": 0,
+    "r_best": 0.901
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.595,
+    "best_lag": 0,
+    "r_best": 0.595
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.957,
+    "best_lag": 0,
+    "r_best": 0.957
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.876,
+    "best_lag": 0,
+    "r_best": 0.876
+   }
+  },
+  "1e176f17-d00f-49bb-87ff-26d237b525f1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.917,
+    "best_lag": 0,
+    "r_best": 0.917
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.874,
+    "best_lag": 2,
+    "r_best": 0.9
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": 0,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.637,
+    "best_lag": 1,
+    "r_best": 0.644
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.362,
+    "best_lag": -1,
+    "r_best": 0.412
+   }
+  },
+  "1f3d3fcb-f188-47a2-87e5-ac1db6cf393a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.863,
+    "best_lag": 0,
+    "r_best": 0.863
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.872,
+    "best_lag": 0,
+    "r_best": 0.872
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.981,
+    "best_lag": 0,
+    "r_best": 0.981
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.275,
+    "best_lag": -4,
+    "r_best": 0.481
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.342,
+    "best_lag": -10,
+    "r_best": 0.054
+   }
+  },
+  "1f555fc6-5067-428b-a284-da6fb0b6b3a0": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.816,
+    "best_lag": -3,
+    "r_best": 0.845
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.835,
+    "best_lag": 1,
+    "r_best": 0.845
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.787,
+    "best_lag": 0,
+    "r_best": 0.787
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.088,
+    "best_lag": -5,
+    "r_best": 0.28
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.213,
+    "best_lag": 1,
+    "r_best": 0.303
+   }
+  },
+  "1f5d62cb-814f-4ab2-b6af-7557ea04d56a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.8,
+    "best_lag": -1,
+    "r_best": 0.803
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.908,
+    "best_lag": 0,
+    "r_best": 0.908
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.762,
+    "best_lag": -2,
+    "r_best": 0.821
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.953,
+    "best_lag": 0,
+    "r_best": 0.953
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.855,
+    "best_lag": 0,
+    "r_best": 0.855
+   }
+  },
+  "1fa9efcf-def3-40b1-86ae-ca411da98ef2": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.839,
+    "best_lag": -1,
+    "r_best": 0.845
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.731,
+    "best_lag": 1,
+    "r_best": 0.739
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.946,
+    "best_lag": -2,
+    "r_best": 0.959
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.44,
+    "best_lag": 1,
+    "r_best": 0.457
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.51,
+    "best_lag": 1,
+    "r_best": 0.524
+   }
+  },
+  "1ff5ce1f-5500-444b-ad5f-70f90dd22ac3": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.494,
+    "best_lag": -1,
+    "r_best": 0.495
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.319,
+    "best_lag": 2,
+    "r_best": 0.342
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.633,
+    "best_lag": 0,
+    "r_best": 0.633
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.864,
+    "best_lag": 1,
+    "r_best": 0.872
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.812,
+    "best_lag": 1,
+    "r_best": 0.818
+   }
+  },
+  "220bca21-4cf8-43f1-a213-71645899c571": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.926,
+    "best_lag": 0,
+    "r_best": 0.926
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.774,
+    "best_lag": 0,
+    "r_best": 0.774
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.922,
+    "best_lag": -3,
+    "r_best": 0.942
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.484,
+    "best_lag": -1,
+    "r_best": 0.558
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.273,
+    "best_lag": -3,
+    "r_best": 0.314
+   }
+  },
+  "22212d26-a167-45fb-9963-35ecd003e8a2": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.899,
+    "best_lag": 0,
+    "r_best": 0.899
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.762,
+    "best_lag": 0,
+    "r_best": 0.762
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.975,
+    "best_lag": 0,
+    "r_best": 0.975
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.711,
+    "best_lag": 0,
+    "r_best": 0.711
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.133,
+    "best_lag": -10,
+    "r_best": 0.013
+   }
+  },
+  "22609d51-0a6a-425d-a3ef-eeb43a9ba350": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.947,
+    "best_lag": -4,
+    "r_best": 0.956
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.957,
+    "best_lag": 0,
+    "r_best": 0.957
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.951,
+    "best_lag": 0,
+    "r_best": 0.951
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.468,
+    "best_lag": 0,
+    "r_best": 0.468
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.221,
+    "best_lag": 0,
+    "r_best": 0.221
+   }
+  },
+  "22f26d69-0b30-450e-9618-ee801b720e0a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.805,
+    "best_lag": 10,
+    "r_best": 0.84
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.836,
+    "best_lag": 1,
+    "r_best": 0.852
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.803,
+    "best_lag": 2,
+    "r_best": 0.811
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.296,
+    "best_lag": 0,
+    "r_best": 0.296
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.457,
+    "best_lag": -10,
+    "r_best": 0.151
+   }
+  },
+  "2400a2fa-0335-480b-ac8d-a478171f3a55": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.527,
+    "best_lag": 10,
+    "r_best": 0.433
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.108,
+    "best_lag": 10,
+    "r_best": 0.515
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.888,
+    "best_lag": 0,
+    "r_best": 0.888
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.505,
+    "best_lag": 0,
+    "r_best": 0.505
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.509,
+    "best_lag": 0,
+    "r_best": 0.509
+   }
+  },
+  "257d0357-76ed-4220-8d50-68da6efda72d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.968,
+    "best_lag": 0,
+    "r_best": 0.968
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.851,
+    "best_lag": 1,
+    "r_best": 0.879
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.801,
+    "best_lag": 1,
+    "r_best": 0.809
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.711,
+    "best_lag": 0,
+    "r_best": 0.711
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.478,
+    "best_lag": 0,
+    "r_best": 0.478
+   }
+  },
+  "27109779-1b15-4d74-893f-08216d231307": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.376,
+    "best_lag": 0,
+    "r_best": 0.376
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.545,
+    "best_lag": 0,
+    "r_best": 0.545
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.01,
+    "best_lag": 6,
+    "r_best": 0.299
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.041,
+    "best_lag": -3,
+    "r_best": 0.263
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.085,
+    "best_lag": -3,
+    "r_best": 0.274
+   }
+  },
+  "27bac116-ea57-4512-ad35-714a62d259cd": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.936,
+    "best_lag": 2,
+    "r_best": 0.946
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.951,
+    "best_lag": 0,
+    "r_best": 0.951
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": -1,
+    "r_best": 0.972
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.525,
+    "best_lag": 0,
+    "r_best": 0.525
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.013,
+    "best_lag": -2,
+    "r_best": 0.004
+   }
+  },
+  "29418b18-4db6-436f-a85e-b0f1d38d2e62": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.425,
+    "best_lag": -7,
+    "r_best": 0.479
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.334,
+    "best_lag": -9,
+    "r_best": 0.386
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.855,
+    "best_lag": -2,
+    "r_best": 0.856
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.928,
+    "best_lag": 0,
+    "r_best": 0.928
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.858,
+    "best_lag": 0,
+    "r_best": 0.858
+   }
+  },
+  "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.963,
+    "best_lag": 0,
+    "r_best": 0.963
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.956,
+    "best_lag": 1,
+    "r_best": 0.96
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.965,
+    "best_lag": 0,
+    "r_best": 0.965
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.595,
+    "best_lag": 0,
+    "r_best": 0.595
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.08,
+    "best_lag": 10,
+    "r_best": -0.057
+   }
+  },
+  "30ac1320-d671-46fc-87ef-875cdfc6b4eb": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.637,
+    "best_lag": 10,
+    "r_best": 0.754
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.739,
+    "best_lag": 1,
+    "r_best": 0.743
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.898,
+    "best_lag": -2,
+    "r_best": 0.898
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.65,
+    "best_lag": -2,
+    "r_best": 0.666
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.19,
+    "best_lag": -6,
+    "r_best": 0.634
+   }
+  },
+  "31258665-fbe8-4599-9c5f-dbc0eeee9c51": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.102,
+    "best_lag": 10,
+    "r_best": 0.861
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.462,
+    "best_lag": 8,
+    "r_best": 0.896
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.16,
+    "best_lag": 10,
+    "r_best": 0.588
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.745,
+    "best_lag": 0,
+    "r_best": 0.745
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.677,
+    "best_lag": -10,
+    "r_best": 0.735
+   }
+  },
+  "31811232-52ef-456c-9772-5021c00b2bc9": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.759,
+    "best_lag": 0,
+    "r_best": 0.759
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.69,
+    "best_lag": 1,
+    "r_best": 0.702
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.72,
+    "best_lag": -4,
+    "r_best": 0.767
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.878,
+    "best_lag": 0,
+    "r_best": 0.878
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.23,
+    "best_lag": 0,
+    "r_best": 0.23
+   }
+  },
+  "31f3e083-a324-4b88-b0a4-7788ec37b191": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.921,
+    "best_lag": 1,
+    "r_best": 0.929
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.941,
+    "best_lag": 2,
+    "r_best": 0.95
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.986,
+    "best_lag": 0,
+    "r_best": 0.986
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.589,
+    "best_lag": 0,
+    "r_best": 0.589
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.366,
+    "best_lag": 0,
+    "r_best": 0.366
+   }
+  },
+  "3220377b-f53e-412d-a859-ef8ccb8f0a40": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.236,
+    "best_lag": 10,
+    "r_best": 0.825
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.131,
+    "best_lag": 10,
+    "r_best": 0.929
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.49,
+    "best_lag": 10,
+    "r_best": 0.506
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.192,
+    "best_lag": -10,
+    "r_best": 0.845
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.21,
+    "best_lag": -10,
+    "r_best": 0.719
+   }
+  },
+  "3283d8ec-1436-4529-8a16-941bbf65c91d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.015,
+    "best_lag": 3,
+    "r_best": 0.261
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.085,
+    "best_lag": -7,
+    "r_best": 0.304
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.061,
+    "best_lag": 10,
+    "r_best": 0.139
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.356,
+    "best_lag": -2,
+    "r_best": 0.379
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.317,
+    "best_lag": -3,
+    "r_best": 0.371
+   }
+  },
+  "3530526e-e690-4222-878f-0f9f401fa759": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.655,
+    "best_lag": 10,
+    "r_best": 0.791
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.699,
+    "best_lag": 0,
+    "r_best": 0.699
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.725,
+    "best_lag": 10,
+    "r_best": 0.801
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.946,
+    "best_lag": 3,
+    "r_best": 0.958
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.908,
+    "best_lag": 4,
+    "r_best": 0.932
+   }
+  },
+  "36362f75-96d8-4ed4-a728-5e72284d0995": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.898,
+    "best_lag": 4,
+    "r_best": 0.907
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.904,
+    "best_lag": 4,
+    "r_best": 0.924
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.975,
+    "best_lag": 0,
+    "r_best": 0.975
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.506,
+    "best_lag": 0,
+    "r_best": 0.506
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.129,
+    "best_lag": 6,
+    "r_best": -0.013
+   }
+  },
+  "38124fca-a0ac-4b58-8e8b-84a2357850e6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.966,
+    "best_lag": 0,
+    "r_best": 0.966
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.908,
+    "best_lag": 0,
+    "r_best": 0.908
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.909,
+    "best_lag": -1,
+    "r_best": 0.91
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.663,
+    "best_lag": 0,
+    "r_best": 0.663
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.019,
+    "best_lag": 0,
+    "r_best": 0.019
+   }
+  },
+  "38e9e5b8-db29-4158-a09d-cc1de4a1365a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.217,
+    "best_lag": 0,
+    "r_best": 0.217
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.827,
+    "best_lag": 0,
+    "r_best": 0.827
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.331,
+    "best_lag": 5,
+    "r_best": 0.646
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.754,
+    "best_lag": 2,
+    "r_best": 0.79
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.803,
+    "best_lag": 1,
+    "r_best": 0.818
+   }
+  },
+  "39180bcb-13e5-46f9-89e1-8ea2cba22105": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.257,
+    "best_lag": 10,
+    "r_best": 0.474
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.701,
+    "best_lag": 0,
+    "r_best": 0.701
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.547,
+    "best_lag": 0,
+    "r_best": 0.547
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.349,
+    "best_lag": 0,
+    "r_best": 0.349
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.283,
+    "best_lag": -2,
+    "r_best": 0.381
+   }
+  },
+  "3bd1f88b-4e0c-43a6-9483-3305e82f2fae": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.124,
+    "best_lag": 10,
+    "r_best": 0.45
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.352,
+    "best_lag": 0,
+    "r_best": 0.352
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.678,
+    "best_lag": 6,
+    "r_best": 0.768
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.422,
+    "best_lag": 8,
+    "r_best": 0.595
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.564,
+    "best_lag": 9,
+    "r_best": 0.7
+   }
+  },
+  "3d3d5a5e-df26-43ee-80b6-2d72d85668a5": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.94,
+    "best_lag": 1,
+    "r_best": 0.944
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.936,
+    "best_lag": 1,
+    "r_best": 0.938
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.973,
+    "best_lag": 0,
+    "r_best": 0.973
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.355,
+    "best_lag": 0,
+    "r_best": 0.355
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.044,
+    "best_lag": -7,
+    "r_best": 0.115
+   }
+  },
+  "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.973,
+    "best_lag": 0,
+    "r_best": 0.973
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.932,
+    "best_lag": 2,
+    "r_best": 0.945
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": -1,
+    "r_best": 0.972
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.852,
+    "best_lag": 0,
+    "r_best": 0.852
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.027,
+    "best_lag": 0,
+    "r_best": -0.027
+   }
+  },
+  "3fded122-619c-4e65-aadd-d5420978d167": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.906,
+    "best_lag": 2,
+    "r_best": 0.913
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.949,
+    "best_lag": 2,
+    "r_best": 0.965
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": -2,
+    "r_best": 0.975
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.709,
+    "best_lag": 0,
+    "r_best": 0.709
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.065,
+    "best_lag": 0,
+    "r_best": 0.065
+   }
+  },
+  "41a3b948-13f4-4be7-90b9-150705d39005": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.906,
+    "best_lag": -1,
+    "r_best": 0.924
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.673,
+    "best_lag": 1,
+    "r_best": 0.683
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.758,
+    "best_lag": -4,
+    "r_best": 0.807
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.424,
+    "best_lag": 0,
+    "r_best": 0.424
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.073,
+    "best_lag": -10,
+    "r_best": 0.03
+   }
+  },
+  "4364cabe-a27c-4bd5-b398-1d068aca47cf": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.742,
+    "best_lag": 0,
+    "r_best": 0.742
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.78,
+    "best_lag": 2,
+    "r_best": 0.791
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.87,
+    "best_lag": 0,
+    "r_best": 0.87
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.84,
+    "best_lag": 0,
+    "r_best": 0.84
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.309,
+    "best_lag": 0,
+    "r_best": 0.309
+   }
+  },
+  "43d4f889-4b05-44df-8306-ea10f854776f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.59,
+    "best_lag": 0,
+    "r_best": 0.59
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.275,
+    "best_lag": -3,
+    "r_best": 0.316
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.691,
+    "best_lag": 0,
+    "r_best": 0.691
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.764,
+    "best_lag": 0,
+    "r_best": 0.764
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.757,
+    "best_lag": 0,
+    "r_best": 0.757
+   }
+  },
+  "44f5caad-c703-4279-866b-0303e57d2a7f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.599,
+    "best_lag": 10,
+    "r_best": 0.669
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.48,
+    "best_lag": 0,
+    "r_best": 0.48
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.235,
+    "best_lag": 0,
+    "r_best": 0.235
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.412,
+    "best_lag": -1,
+    "r_best": 0.482
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.301,
+    "best_lag": -4,
+    "r_best": 0.418
+   }
+  },
+  "44fc463b-405f-4048-9242-ac018b9f50f7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.83,
+    "best_lag": -1,
+    "r_best": 0.831
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.887,
+    "best_lag": -2,
+    "r_best": 0.906
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.671,
+    "best_lag": 0,
+    "r_best": 0.671
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.006,
+    "best_lag": -1,
+    "r_best": 0.009
+   }
+  },
+  "461ecb39-ab58-4a6c-acd7-22da5b4b4b22": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.828,
+    "best_lag": 0,
+    "r_best": 0.828
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.656,
+    "best_lag": 0,
+    "r_best": 0.656
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.921,
+    "best_lag": 0,
+    "r_best": 0.921
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.434,
+    "best_lag": 2,
+    "r_best": 0.532
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.28,
+    "best_lag": 2,
+    "r_best": 0.325
+   }
+  },
+  "4755877d-fd14-42b3-bc15-e1996d153015": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.891,
+    "best_lag": 0,
+    "r_best": 0.891
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.845,
+    "best_lag": -2,
+    "r_best": 0.853
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.909,
+    "best_lag": 0,
+    "r_best": 0.909
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.535,
+    "best_lag": 0,
+    "r_best": 0.535
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.503,
+    "best_lag": 0,
+    "r_best": 0.503
+   }
+  },
+  "4762e8ed-4d94-4fd7-9522-e927f5ffca74": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.876,
+    "best_lag": 0,
+    "r_best": 0.876
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.851,
+    "best_lag": 0,
+    "r_best": 0.851
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.682,
+    "best_lag": 0,
+    "r_best": 0.682
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.263,
+    "best_lag": 0,
+    "r_best": 0.263
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.176,
+    "best_lag": 0,
+    "r_best": 0.176
+   }
+  },
+  "478de1ce-d7e7-4221-9365-2abdc6e88fb6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.037,
+    "best_lag": 2,
+    "r_best": 0.064
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.416,
+    "best_lag": 1,
+    "r_best": 0.427
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.429,
+    "best_lag": -2,
+    "r_best": -0.419
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.753,
+    "best_lag": 0,
+    "r_best": 0.753
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.602,
+    "best_lag": 0,
+    "r_best": 0.602
+   }
+  },
+  "4836a465-c691-4852-a0b1-dcd2b1ce38a1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.823,
+    "best_lag": 1,
+    "r_best": 0.829
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.875,
+    "best_lag": 1,
+    "r_best": 0.881
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.849,
+    "best_lag": 2,
+    "r_best": 0.854
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.126,
+    "best_lag": -9,
+    "r_best": 0.243
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.099,
+    "best_lag": -9,
+    "r_best": 0.035
+   }
+  },
+  "4994543f-20e8-4421-adca-8739984e07ad": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.957,
+    "best_lag": 0,
+    "r_best": 0.957
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.946,
+    "best_lag": 2,
+    "r_best": 0.951
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.956,
+    "best_lag": 1,
+    "r_best": 0.957
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.774,
+    "best_lag": 0,
+    "r_best": 0.774
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.168,
+    "best_lag": 0,
+    "r_best": 0.168
+   }
+  },
+  "49c2ea3d-2b50-4e8a-b124-9e190960784e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.965,
+    "best_lag": 0,
+    "r_best": 0.965
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.898,
+    "best_lag": 0,
+    "r_best": 0.898
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.677,
+    "best_lag": 0,
+    "r_best": 0.677
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.04,
+    "best_lag": -8,
+    "r_best": 0.141
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.068,
+    "best_lag": -8,
+    "r_best": 0.077
+   }
+  },
+  "4b93a168-0f3b-4124-88fa-a57046ca70e1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.941,
+    "best_lag": 2,
+    "r_best": 0.953
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.94,
+    "best_lag": 3,
+    "r_best": 0.957
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.97,
+    "best_lag": 0,
+    "r_best": 0.97
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.512,
+    "best_lag": 0,
+    "r_best": 0.512
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.113,
+    "best_lag": -10,
+    "r_best": 0.37
+   }
+  },
+  "4c04120d-523a-4795-ba8f-49dbb8d9f63a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.45,
+    "best_lag": 3,
+    "r_best": 0.473
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.29,
+    "best_lag": -2,
+    "r_best": 0.297
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.811,
+    "best_lag": 3,
+    "r_best": 0.838
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.439,
+    "best_lag": 0,
+    "r_best": 0.439
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.038,
+    "best_lag": -10,
+    "r_best": 0.06
+   }
+  },
+  "4d2e7e49-5b08-4914-afa6-fd311d957082": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.246,
+    "best_lag": 10,
+    "r_best": 0.673
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.148,
+    "best_lag": 10,
+    "r_best": 0.71
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.403,
+    "best_lag": 10,
+    "r_best": 0.604
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.043,
+    "best_lag": -5,
+    "r_best": 0.36
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.048,
+    "best_lag": -5,
+    "r_best": 0.357
+   }
+  },
+  "4f10fbb7-57be-427b-bb1d-a19bd31dc27b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.824,
+    "best_lag": 0,
+    "r_best": 0.824
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.775,
+    "best_lag": 0,
+    "r_best": 0.775
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.858,
+    "best_lag": 0,
+    "r_best": 0.858
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.75,
+    "best_lag": 0,
+    "r_best": 0.75
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.51,
+    "best_lag": 0,
+    "r_best": 0.51
+   }
+  },
+  "501ab543-9d02-4085-956d-22b9b3eeb543": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.017,
+    "best_lag": 10,
+    "r_best": 0.489
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.369,
+    "best_lag": 10,
+    "r_best": 0.601
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.576,
+    "best_lag": 10,
+    "r_best": 0.655
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.94,
+    "best_lag": 0,
+    "r_best": 0.94
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.901,
+    "best_lag": 0,
+    "r_best": 0.901
+   }
+  },
+  "50f1512d-dd41-4a0c-b3ab-b0564f0424d7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.914,
+    "best_lag": 0,
+    "r_best": 0.914
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.853,
+    "best_lag": 0,
+    "r_best": 0.853
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.889,
+    "best_lag": -1,
+    "r_best": 0.89
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.509,
+    "best_lag": -1,
+    "r_best": 0.552
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.13,
+    "best_lag": 0,
+    "r_best": 0.13
+   }
+  },
+  "5135e93f-2f1f-4301-9532-b5ad62548c49": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.966,
+    "best_lag": 0,
+    "r_best": 0.966
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.934,
+    "best_lag": 0,
+    "r_best": 0.934
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.808,
+    "best_lag": 0,
+    "r_best": 0.808
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.078,
+    "best_lag": 4,
+    "r_best": 0.154
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.097,
+    "best_lag": -9,
+    "r_best": 0.188
+   }
+  },
+  "523f8301-4f56-4faf-ab33-a9ff11331118": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.834,
+    "best_lag": 1,
+    "r_best": 0.836
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.907,
+    "best_lag": 0,
+    "r_best": 0.907
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.669,
+    "best_lag": 3,
+    "r_best": 0.682
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.777,
+    "best_lag": 0,
+    "r_best": 0.777
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.515,
+    "best_lag": 0,
+    "r_best": 0.515
+   }
+  },
+  "531423f6-d36d-472b-8234-c8f7b8293f79": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.914,
+    "best_lag": 0,
+    "r_best": 0.914
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.789,
+    "best_lag": 0,
+    "r_best": 0.789
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.969,
+    "best_lag": 0,
+    "r_best": 0.969
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.208,
+    "best_lag": 0,
+    "r_best": 0.208
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.172,
+    "best_lag": -10,
+    "r_best": -0.103
+   }
+  },
+  "532bb33e-f22f-454a-ba1f-561d1578b250": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.51,
+    "best_lag": 0,
+    "r_best": 0.51
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.546,
+    "best_lag": 1,
+    "r_best": 0.549
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.338,
+    "best_lag": -10,
+    "r_best": 0.509
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.738,
+    "best_lag": 0,
+    "r_best": 0.738
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.608,
+    "best_lag": 0,
+    "r_best": 0.608
+   }
+  },
+  "53b3a7c6-ae42-49da-b69c-69e55a43a427": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.961,
+    "best_lag": 1,
+    "r_best": 0.966
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.941,
+    "best_lag": 2,
+    "r_best": 0.951
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.986,
+    "best_lag": 0,
+    "r_best": 0.986
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.404,
+    "best_lag": -3,
+    "r_best": 0.482
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.104,
+    "best_lag": -10,
+    "r_best": 0.113
+   }
+  },
+  "54455bff-7afd-4a16-835f-f79b7c30bae9": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.57,
+    "best_lag": 10,
+    "r_best": 0.185
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.256,
+    "best_lag": 10,
+    "r_best": 0.11
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.795,
+    "best_lag": 10,
+    "r_best": -0.009
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.416,
+    "best_lag": -4,
+    "r_best": 0.58
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.325,
+    "best_lag": -6,
+    "r_best": 0.46
+   }
+  },
+  "54c8f5de-83d7-49b9-9b4c-67fe0f07289b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.977,
+    "best_lag": 0,
+    "r_best": 0.977
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.817,
+    "best_lag": 0,
+    "r_best": 0.817
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.773,
+    "best_lag": -2,
+    "r_best": 0.779
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.238,
+    "best_lag": 1,
+    "r_best": 0.298
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.023,
+    "best_lag": 2,
+    "r_best": 0.03
+   }
+  },
+  "5544da75-8d34-47cb-9092-1f91e713e79c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.96,
+    "best_lag": 0,
+    "r_best": 0.96
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.887,
+    "best_lag": -2,
+    "r_best": 0.923
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.88,
+    "best_lag": -1,
+    "r_best": 0.926
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.539,
+    "best_lag": 1,
+    "r_best": 0.608
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.574,
+    "best_lag": 1,
+    "r_best": 0.651
+   }
+  },
+  "56f2a378-78d2-4132-b3c8-8c1ba82be598": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.854,
+    "best_lag": -1,
+    "r_best": 0.854
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.83,
+    "best_lag": -1,
+    "r_best": 0.833
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.897,
+    "best_lag": -2,
+    "r_best": 0.905
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.776,
+    "best_lag": 0,
+    "r_best": 0.776
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.035,
+    "best_lag": -4,
+    "r_best": 0.069
+   }
+  },
+  "57656bee-e32e-4848-b924-0f6f18cfdfb1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.825,
+    "best_lag": 0,
+    "r_best": 0.825
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.876,
+    "best_lag": 0,
+    "r_best": 0.876
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.876,
+    "best_lag": -1,
+    "r_best": 0.879
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.759,
+    "best_lag": 0,
+    "r_best": 0.759
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.352,
+    "best_lag": 0,
+    "r_best": 0.352
+   }
+  },
+  "578ca001-8cf5-4d30-b58f-1d574eaf808a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.054,
+    "best_lag": 10,
+    "r_best": 0.615
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.227,
+    "best_lag": 10,
+    "r_best": 0.454
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.009,
+    "best_lag": 10,
+    "r_best": 0.453
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.219,
+    "best_lag": -1,
+    "r_best": 0.486
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.227,
+    "best_lag": -1,
+    "r_best": 0.505
+   }
+  },
+  "5810514e-2a86-4a34-b7bd-1e4b0b601295": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.433,
+    "best_lag": 0,
+    "r_best": 0.433
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.221,
+    "best_lag": 0,
+    "r_best": 0.221
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.744,
+    "best_lag": 0,
+    "r_best": 0.744
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.224,
+    "best_lag": 2,
+    "r_best": 0.373
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.129,
+    "best_lag": 2,
+    "r_best": 0.372
+   }
+  },
+  "594664af-9033-4651-861d-2be9277c9866": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.819,
+    "best_lag": 2,
+    "r_best": 0.822
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.828,
+    "best_lag": -2,
+    "r_best": 0.84
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.931,
+    "best_lag": 0,
+    "r_best": 0.931
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.788,
+    "best_lag": -2,
+    "r_best": 0.823
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.477,
+    "best_lag": -10,
+    "r_best": 0.682
+   }
+  },
+  "5bfcf68f-4e0b-46f8-a9e3-8e919d5ddd1c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.738,
+    "best_lag": 0,
+    "r_best": 0.738
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.832,
+    "best_lag": 0,
+    "r_best": 0.832
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.758,
+    "best_lag": 0,
+    "r_best": 0.758
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.586,
+    "best_lag": 0,
+    "r_best": 0.586
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.518,
+    "best_lag": -1,
+    "r_best": 0.525
+   }
+  },
+  "5eebb5d6-cf9b-49a0-b297-0701c4d90173": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.201,
+    "best_lag": 10,
+    "r_best": 0.551
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.033,
+    "best_lag": 10,
+    "r_best": 0.407
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.07,
+    "best_lag": 10,
+    "r_best": 0.544
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.585,
+    "best_lag": 0,
+    "r_best": 0.585
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.329,
+    "best_lag": 0,
+    "r_best": 0.329
+   }
+  },
+  "61ed1a53-2f33-4a83-82ba-ec7dfa65bf60": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.948,
+    "best_lag": -2,
+    "r_best": 0.951
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.85,
+    "best_lag": 0,
+    "r_best": 0.85
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.631,
+    "best_lag": 0,
+    "r_best": 0.631
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.788,
+    "best_lag": 0,
+    "r_best": 0.788
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.728,
+    "best_lag": 0,
+    "r_best": 0.728
+   }
+  },
+  "623bb859-eb7c-4739-ba18-28ecad1d9fbb": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.964,
+    "best_lag": 0,
+    "r_best": 0.964
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.909,
+    "best_lag": 0,
+    "r_best": 0.909
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.881,
+    "best_lag": 0,
+    "r_best": 0.881
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.881,
+    "best_lag": 0,
+    "r_best": 0.881
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.719,
+    "best_lag": 0,
+    "r_best": 0.719
+   }
+  },
+  "6292dc98-e2f1-45de-b045-56d98fdaca75": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.94,
+    "best_lag": 0,
+    "r_best": 0.94
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.969,
+    "best_lag": 0,
+    "r_best": 0.969
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.533,
+    "best_lag": -2,
+    "r_best": 0.538
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.589,
+    "best_lag": -1,
+    "r_best": 0.591
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.537,
+    "best_lag": 0,
+    "r_best": 0.537
+   }
+  },
+  "63435e73-6a72-4007-b0da-03e6473e6870": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.757,
+    "best_lag": 0,
+    "r_best": 0.757
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.65,
+    "best_lag": 0,
+    "r_best": 0.65
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.64,
+    "best_lag": 0,
+    "r_best": 0.64
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.446,
+    "best_lag": 0,
+    "r_best": 0.446
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.261,
+    "best_lag": 0,
+    "r_best": 0.261
+   }
+  },
+  "63517fd4-ece1-49eb-9259-371dc30b1dd6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.874,
+    "best_lag": -1,
+    "r_best": 0.88
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.83,
+    "best_lag": -1,
+    "r_best": 0.838
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.775,
+    "best_lag": -3,
+    "r_best": 0.821
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.905,
+    "best_lag": 0,
+    "r_best": 0.905
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.395,
+    "best_lag": 0,
+    "r_best": 0.395
+   }
+  },
+  "63a32e5c-f63a-450d-85cb-140947b67eaf": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.916,
+    "best_lag": 3,
+    "r_best": 0.942
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.933,
+    "best_lag": 2,
+    "r_best": 0.938
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 0,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.502,
+    "best_lag": 0,
+    "r_best": 0.502
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.355,
+    "best_lag": -4,
+    "r_best": 0.362
+   }
+  },
+  "642a3373-6fee-4f2a-b8d6-38dd42ada763": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.781,
+    "best_lag": 5,
+    "r_best": 0.858
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.87,
+    "best_lag": 4,
+    "r_best": 0.9
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.93,
+    "best_lag": 0,
+    "r_best": 0.93
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.177,
+    "best_lag": -10,
+    "r_best": 0.297
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.503,
+    "best_lag": -6,
+    "r_best": 0.507
+   }
+  },
+  "64d04585-67e7-4320-baad-8d4589fd18f7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.969,
+    "best_lag": 0,
+    "r_best": 0.969
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.944,
+    "best_lag": 0,
+    "r_best": 0.944
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.86,
+    "best_lag": 0,
+    "r_best": 0.86
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.764,
+    "best_lag": -1,
+    "r_best": 0.766
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.755,
+    "best_lag": -1,
+    "r_best": 0.756
+   }
+  },
+  "64f4afa4-ec5f-4ad6-ab28-415a9a8098ed": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.924,
+    "best_lag": 0,
+    "r_best": 0.924
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.833,
+    "best_lag": -2,
+    "r_best": 0.834
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.674,
+    "best_lag": 0,
+    "r_best": 0.674
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.396,
+    "best_lag": 0,
+    "r_best": 0.396
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.259,
+    "best_lag": 0,
+    "r_best": -0.259
+   }
+  },
+  "6506252f-1141-4e11-8816-4db01b71dda0": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.796,
+    "best_lag": 2,
+    "r_best": 0.796
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.814,
+    "best_lag": 2,
+    "r_best": 0.822
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.887,
+    "best_lag": 4,
+    "r_best": 0.912
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.765,
+    "best_lag": 0,
+    "r_best": 0.765
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.734,
+    "best_lag": 0,
+    "r_best": 0.734
+   }
+  },
+  "68c98fb2-402b-4670-9b3b-0c77619998ea": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.928,
+    "best_lag": 0,
+    "r_best": 0.928
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.632,
+    "best_lag": 0,
+    "r_best": 0.632
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.957,
+    "best_lag": 2,
+    "r_best": 0.965
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.559,
+    "best_lag": -4,
+    "r_best": 0.626
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.564,
+    "best_lag": 10,
+    "r_best": 0.589
+   }
+  },
+  "69f42a9c-095d-4a25-bca8-61a9869871d3": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.945,
+    "best_lag": 0,
+    "r_best": 0.945
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.883,
+    "best_lag": 0,
+    "r_best": 0.883
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": 0,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.475,
+    "best_lag": 0,
+    "r_best": 0.475
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.065,
+    "best_lag": 0,
+    "r_best": -0.065
+   }
+  },
+  "6a22a5b4-79ec-4b3c-b023-1ec7b4a2b675": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.557,
+    "best_lag": 7,
+    "r_best": 0.738
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.644,
+    "best_lag": 2,
+    "r_best": 0.672
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.888,
+    "best_lag": 1,
+    "r_best": 0.889
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.002,
+    "best_lag": 0,
+    "r_best": 0.002
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.157,
+    "best_lag": 0,
+    "r_best": -0.157
+   }
+  },
+  "6aa08c75-8ee5-457d-9794-b89ee1c4453f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.887,
+    "best_lag": 0,
+    "r_best": 0.887
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.716,
+    "best_lag": 0,
+    "r_best": 0.716
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.665,
+    "best_lag": -3,
+    "r_best": 0.711
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.746,
+    "best_lag": 0,
+    "r_best": 0.746
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.527,
+    "best_lag": 0,
+    "r_best": 0.527
+   }
+  },
+  "6b6af675-e1ef-43a6-b408-95cfc71fe2cc": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.906,
+    "best_lag": -1,
+    "r_best": 0.911
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.91,
+    "best_lag": 0,
+    "r_best": 0.91
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.96,
+    "best_lag": 0,
+    "r_best": 0.96
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.822,
+    "best_lag": 0,
+    "r_best": 0.822
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.279,
+    "best_lag": 0,
+    "r_best": 0.279
+   }
+  },
+  "6bd246d2-b2c2-4a88-ac44-1a3e0facbaee": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.934,
+    "best_lag": 2,
+    "r_best": 0.939
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.954,
+    "best_lag": 3,
+    "r_best": 0.973
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 0,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.466,
+    "best_lag": 0,
+    "r_best": 0.466
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.239,
+    "best_lag": -10,
+    "r_best": -0.04
+   }
+  },
+  "6be21156-33b0-4f70-9a0f-65b3e3cd6d4a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.764,
+    "best_lag": -2,
+    "r_best": 0.783
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.645,
+    "best_lag": -2,
+    "r_best": 0.665
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.804,
+    "best_lag": 0,
+    "r_best": 0.804
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.883,
+    "best_lag": 0,
+    "r_best": 0.883
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.558,
+    "best_lag": 0,
+    "r_best": 0.558
+   }
+  },
+  "6d24683c-da42-4610-baf0-7ceee7014394": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.935,
+    "best_lag": 0,
+    "r_best": 0.935
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.927,
+    "best_lag": 0,
+    "r_best": 0.927
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.955,
+    "best_lag": -2,
+    "r_best": 0.975
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.843,
+    "best_lag": 0,
+    "r_best": 0.843
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.281,
+    "best_lag": 1,
+    "r_best": 0.283
+   }
+  },
+  "6d9b6393-6729-4a15-ad08-c6838842a074": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.899,
+    "best_lag": 2,
+    "r_best": 0.914
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.902,
+    "best_lag": 1,
+    "r_best": 0.909
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": 0,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.731,
+    "best_lag": 0,
+    "r_best": 0.731
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.356,
+    "best_lag": 0,
+    "r_best": 0.356
+   }
+  },
+  "6e1379e8-3af0-4fc5-8ba8-37d3bb02226b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.904,
+    "best_lag": 1,
+    "r_best": 0.909
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.934,
+    "best_lag": 2,
+    "r_best": 0.95
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.977,
+    "best_lag": 1,
+    "r_best": 0.979
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.687,
+    "best_lag": 0,
+    "r_best": 0.687
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.081,
+    "best_lag": 0,
+    "r_best": -0.081
+   }
+  },
+  "6e61f777-90b9-4656-af30-9ed54d426c5a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.049,
+    "best_lag": 10,
+    "r_best": 0.489
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.325,
+    "best_lag": 0,
+    "r_best": 0.325
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.262,
+    "best_lag": 10,
+    "r_best": 0.55
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.47,
+    "best_lag": 1,
+    "r_best": 0.488
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.754,
+    "best_lag": 3,
+    "r_best": 0.827
+   }
+  },
+  "6efc58a4-e1cd-4eca-9205-7e4898cc1f8b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.694,
+    "best_lag": 6,
+    "r_best": 0.74
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.848,
+    "best_lag": 0,
+    "r_best": 0.848
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.691,
+    "best_lag": 1,
+    "r_best": 0.705
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.023,
+    "best_lag": -5,
+    "r_best": 0.217
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.247,
+    "best_lag": 10,
+    "r_best": 0.08
+   }
+  },
+  "6fc4d73c-2071-43ec-a756-c6c6d8322c8b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.953,
+    "best_lag": 0,
+    "r_best": 0.953
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.918,
+    "best_lag": 0,
+    "r_best": 0.918
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.968,
+    "best_lag": 2,
+    "r_best": 0.968
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.454,
+    "best_lag": 0,
+    "r_best": 0.454
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.11,
+    "best_lag": -10,
+    "r_best": 0.148
+   }
+  },
+  "701026df-e170-4ca7-88aa-eb0b95ef6ba1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.938,
+    "best_lag": 0,
+    "r_best": 0.938
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.908,
+    "best_lag": 0,
+    "r_best": 0.908
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.921,
+    "best_lag": 0,
+    "r_best": 0.921
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.429,
+    "best_lag": 0,
+    "r_best": 0.429
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.049,
+    "best_lag": -6,
+    "r_best": 0.063
+   }
+  },
+  "70da415f-444d-4148-ade7-a1f58a16fcf8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.948,
+    "best_lag": 0,
+    "r_best": 0.948
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.928,
+    "best_lag": 1,
+    "r_best": 0.931
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.967,
+    "best_lag": -1,
+    "r_best": 0.969
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.718,
+    "best_lag": 0,
+    "r_best": 0.718
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.341,
+    "best_lag": 0,
+    "r_best": -0.341
+   }
+  },
+  "72274871-80e5-4fb9-be1a-bb04acebb1de": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.363,
+    "best_lag": -6,
+    "r_best": 0.432
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.631,
+    "best_lag": -4,
+    "r_best": 0.665
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.861,
+    "best_lag": 0,
+    "r_best": 0.861
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.822,
+    "best_lag": 0,
+    "r_best": 0.822
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.403,
+    "best_lag": 0,
+    "r_best": 0.403
+   }
+  },
+  "730770d6-617a-4ada-95db-a48521befda5": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.921,
+    "best_lag": 1,
+    "r_best": 0.926
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.926,
+    "best_lag": 1,
+    "r_best": 0.929
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.976,
+    "best_lag": 0,
+    "r_best": 0.976
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.786,
+    "best_lag": 0,
+    "r_best": 0.786
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.03,
+    "best_lag": 0,
+    "r_best": -0.03
+   }
+  },
+  "769b42dc-acf3-4079-b09e-ec979568d297": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.126,
+    "best_lag": 6,
+    "r_best": 0.177
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.202,
+    "best_lag": 0,
+    "r_best": 0.202
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.136,
+    "best_lag": -10,
+    "r_best": 0.024
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.252,
+    "best_lag": -5,
+    "r_best": 0.428
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.366,
+    "best_lag": -4,
+    "r_best": 0.516
+   }
+  },
+  "77121d92-6dde-4243-ab54-0a99efa22e99": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.337,
+    "best_lag": 10,
+    "r_best": 0.591
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.41,
+    "best_lag": 8,
+    "r_best": 0.511
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.377,
+    "best_lag": 10,
+    "r_best": 0.681
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.947,
+    "best_lag": 0,
+    "r_best": 0.947
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.724,
+    "best_lag": -3,
+    "r_best": 0.842
+   }
+  },
+  "7791ee46-5c13-4d1b-8518-5602dcb8666b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.311,
+    "best_lag": 10,
+    "r_best": 0.585
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.434,
+    "best_lag": 3,
+    "r_best": 0.559
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.324,
+    "best_lag": 0,
+    "r_best": 0.324
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.666,
+    "best_lag": 0,
+    "r_best": 0.666
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.391,
+    "best_lag": 0,
+    "r_best": 0.391
+   }
+  },
+  "7a620688-66cb-44d3-b79b-ccac1c8ba23e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.926,
+    "best_lag": 2,
+    "r_best": 0.938
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.965,
+    "best_lag": 1,
+    "r_best": 0.971
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.978,
+    "best_lag": 0,
+    "r_best": 0.978
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.445,
+    "best_lag": -5,
+    "r_best": 0.457
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.254,
+    "best_lag": -5,
+    "r_best": 0.386
+   }
+  },
+  "7beb9419-113d-4e47-938c-68ab2657031e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.032,
+    "best_lag": 2,
+    "r_best": 0.055
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.103,
+    "best_lag": 4,
+    "r_best": 0.009
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.022,
+    "best_lag": -7,
+    "r_best": 0.052
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.712,
+    "best_lag": 1,
+    "r_best": 0.723
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.459,
+    "best_lag": 1,
+    "r_best": 0.474
+   }
+  },
+  "7cbecb3f-6a8a-48e5-a3be-8f7a762b5a04": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.948,
+    "best_lag": 1,
+    "r_best": 0.954
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.971,
+    "best_lag": 1,
+    "r_best": 0.975
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.977,
+    "best_lag": -1,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.491,
+    "best_lag": 0,
+    "r_best": 0.491
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.143,
+    "best_lag": -2,
+    "r_best": -0.133
+   }
+  },
+  "7d1a2cb6-f482-4059-b596-53087caac8ec": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.543,
+    "best_lag": 10,
+    "r_best": -0.178
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.511,
+    "best_lag": 10,
+    "r_best": -0.057
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.624,
+    "best_lag": 4,
+    "r_best": -0.588
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.902,
+    "best_lag": 0,
+    "r_best": 0.902
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.9,
+    "best_lag": 0,
+    "r_best": 0.9
+   }
+  },
+  "7d999a68-0215-4e45-8e6c-879c6ca2b771": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.927,
+    "best_lag": 0,
+    "r_best": 0.927
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.885,
+    "best_lag": 1,
+    "r_best": 0.89
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.965,
+    "best_lag": -1,
+    "r_best": 0.965
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.902,
+    "best_lag": 0,
+    "r_best": 0.902
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.223,
+    "best_lag": 0,
+    "r_best": 0.223
+   }
+  },
+  "7f3dddf8-637f-47bb-a7b7-e303277b2107": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.776,
+    "best_lag": 0,
+    "r_best": 0.776
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.727,
+    "best_lag": 0,
+    "r_best": 0.727
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.933,
+    "best_lag": 0,
+    "r_best": 0.933
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.713,
+    "best_lag": -1,
+    "r_best": 0.713
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.373,
+    "best_lag": -10,
+    "r_best": 0.45
+   }
+  },
+  "80f6ffdd-f692-450f-ab19-cd6d45bfd73e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.942,
+    "best_lag": 2,
+    "r_best": 0.954
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.984,
+    "best_lag": 0,
+    "r_best": 0.984
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.986,
+    "best_lag": -1,
+    "r_best": 0.987
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.626,
+    "best_lag": 0,
+    "r_best": 0.626
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.121,
+    "best_lag": 0,
+    "r_best": 0.121
+   }
+  },
+  "810416d1-ce3c-4b2e-a827-6cdc65c8cd5c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.885,
+    "best_lag": 1,
+    "r_best": 0.892
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.463,
+    "best_lag": 10,
+    "r_best": 0.828
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.363,
+    "best_lag": 10,
+    "r_best": 0.573
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.778,
+    "best_lag": 0,
+    "r_best": 0.778
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.394,
+    "best_lag": 0,
+    "r_best": 0.394
+   }
+  },
+  "8169d556-f994-4735-b4c8-f7c85ddc39b0": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.915,
+    "best_lag": 0,
+    "r_best": 0.915
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.877,
+    "best_lag": 0,
+    "r_best": 0.877
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.954,
+    "best_lag": -1,
+    "r_best": 0.954
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.623,
+    "best_lag": 0,
+    "r_best": 0.623
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.033,
+    "best_lag": -4,
+    "r_best": -0.025
+   }
+  },
+  "81ef1ec7-dbcc-410f-9bff-b21a62a909fd": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.046,
+    "best_lag": 10,
+    "r_best": 0.543
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.106,
+    "best_lag": 10,
+    "r_best": 0.582
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.183,
+    "best_lag": 10,
+    "r_best": 0.243
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.25,
+    "best_lag": -2,
+    "r_best": 0.33
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.233,
+    "best_lag": -2,
+    "r_best": 0.276
+   }
+  },
+  "81f0087b-2bd1-4e48-8e86-e8206aee3d9d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.221,
+    "best_lag": 10,
+    "r_best": 0.562
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.437,
+    "best_lag": 10,
+    "r_best": 0.795
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.537,
+    "best_lag": 10,
+    "r_best": 0.804
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.164,
+    "best_lag": 1,
+    "r_best": 0.741
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.194,
+    "best_lag": 1,
+    "r_best": 0.747
+   }
+  },
+  "82765a73-2a03-42ca-ba98-194247caa62e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.777,
+    "best_lag": -2,
+    "r_best": 0.78
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.755,
+    "best_lag": 3,
+    "r_best": 0.792
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.958,
+    "best_lag": 2,
+    "r_best": 0.962
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.763,
+    "best_lag": 0,
+    "r_best": 0.763
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.21,
+    "best_lag": -7,
+    "r_best": -0.122
+   }
+  },
+  "84bb830f-b9ff-4e6b-9296-f458fb41d160": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.893,
+    "best_lag": 0,
+    "r_best": 0.893
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.87,
+    "best_lag": 0,
+    "r_best": 0.87
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.828,
+    "best_lag": -2,
+    "r_best": 0.845
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.843,
+    "best_lag": 0,
+    "r_best": 0.843
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.007,
+    "best_lag": 0,
+    "r_best": -0.007
+   }
+  },
+  "84fd7fa3-6c2d-4233-b265-46a427d3d68d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.885,
+    "best_lag": 0,
+    "r_best": 0.885
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.409,
+    "best_lag": -5,
+    "r_best": 0.415
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.695,
+    "best_lag": -2,
+    "r_best": 0.711
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.05,
+    "best_lag": 5,
+    "r_best": 0.251
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.032,
+    "best_lag": -5,
+    "r_best": 0.322
+   }
+  },
+  "85bdeae3-269b-4e39-bd9b-2b0d95aff2fa": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.574,
+    "best_lag": -10,
+    "r_best": 0.696
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.824,
+    "best_lag": -10,
+    "r_best": 0.883
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.494,
+    "best_lag": -6,
+    "r_best": 0.516
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.826,
+    "best_lag": 0,
+    "r_best": 0.826
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.874,
+    "best_lag": 0,
+    "r_best": 0.874
+   }
+  },
+  "88e148d2-d554-42c2-9c41-cc6369f98c45": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.207,
+    "best_lag": 10,
+    "r_best": 0.544
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.29,
+    "best_lag": 10,
+    "r_best": 0.666
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.244,
+    "best_lag": 10,
+    "r_best": 0.411
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.134,
+    "best_lag": 2,
+    "r_best": 0.295
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.001,
+    "best_lag": 2,
+    "r_best": 0.16
+   }
+  },
+  "8ab470cc-de5a-4d65-92bd-9a25fbe6d07d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.936,
+    "best_lag": 0,
+    "r_best": 0.936
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.94,
+    "best_lag": 0,
+    "r_best": 0.94
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.882,
+    "best_lag": 5,
+    "r_best": 0.916
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.903,
+    "best_lag": 0,
+    "r_best": 0.903
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.611,
+    "best_lag": -4,
+    "r_best": 0.705
+   }
+  },
+  "8b31b4bd-003e-4816-a3bf-2df4cc3558f8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.259,
+    "best_lag": 10,
+    "r_best": 0.631
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.435,
+    "best_lag": 10,
+    "r_best": 0.638
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.298,
+    "best_lag": 10,
+    "r_best": 0.634
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.846,
+    "best_lag": 0,
+    "r_best": 0.846
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.48,
+    "best_lag": -5,
+    "r_best": 0.699
+   }
+  },
+  "8c732bf2-639d-496c-bf82-464bc9c2d54b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.893,
+    "best_lag": 0,
+    "r_best": 0.893
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.921,
+    "best_lag": -2,
+    "r_best": 0.934
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.887,
+    "best_lag": 0,
+    "r_best": 0.887
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.241,
+    "best_lag": 0,
+    "r_best": 0.241
+   }
+  },
+  "8ca1a850-26ef-42be-8b28-c2e2d12f06d6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.91,
+    "best_lag": 0,
+    "r_best": 0.91
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.911,
+    "best_lag": 0,
+    "r_best": 0.911
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.883,
+    "best_lag": -2,
+    "r_best": 0.903
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.877,
+    "best_lag": 0,
+    "r_best": 0.877
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.485,
+    "best_lag": 0,
+    "r_best": 0.485
+   }
+  },
+  "8d59da25-3a9c-44be-8b1a-e27cdd39ca34": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.828,
+    "best_lag": 0,
+    "r_best": 0.828
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.829,
+    "best_lag": 0,
+    "r_best": 0.829
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.926,
+    "best_lag": 0,
+    "r_best": 0.926
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.562,
+    "best_lag": 1,
+    "r_best": 0.64
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.267,
+    "best_lag": 4,
+    "r_best": 0.32
+   }
+  },
+  "8ee585ba-d055-4bb5-bc5f-2266a3d62bf4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.452,
+    "best_lag": 10,
+    "r_best": 0.663
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.499,
+    "best_lag": 10,
+    "r_best": 0.669
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.549,
+    "best_lag": 5,
+    "r_best": 0.625
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.774,
+    "best_lag": 0,
+    "r_best": 0.774
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.323,
+    "best_lag": -4,
+    "r_best": 0.473
+   }
+  },
+  "8f2e16c4-893b-4f8f-bfb2-94fa452710ec": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.78,
+    "best_lag": 1,
+    "r_best": 0.79
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.806,
+    "best_lag": 0,
+    "r_best": 0.806
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.894,
+    "best_lag": 1,
+    "r_best": 0.899
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.251,
+    "best_lag": -3,
+    "r_best": 0.409
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.033,
+    "best_lag": 0,
+    "r_best": -0.033
+   }
+  },
+  "8fbfa285-d721-4a1a-8c18-f36652c17909": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.801,
+    "best_lag": 0,
+    "r_best": 0.801
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.828,
+    "best_lag": 0,
+    "r_best": 0.828
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.924,
+    "best_lag": -2,
+    "r_best": 0.931
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.596,
+    "best_lag": 1,
+    "r_best": 0.682
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.187,
+    "best_lag": 1,
+    "r_best": 0.238
+   }
+  },
+  "9117969a-3f0d-478b-ad75-98263e3bfacf": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.93,
+    "best_lag": 0,
+    "r_best": 0.93
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.913,
+    "best_lag": 1,
+    "r_best": 0.918
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.981,
+    "best_lag": 0,
+    "r_best": 0.981
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.755,
+    "best_lag": 0,
+    "r_best": 0.755
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.202,
+    "best_lag": 0,
+    "r_best": 0.202
+   }
+  },
+  "9150758e-1390-41d1-b426-96675e60dbea": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.303,
+    "best_lag": 10,
+    "r_best": 0.582
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.391,
+    "best_lag": 10,
+    "r_best": 0.594
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.627,
+    "best_lag": 10,
+    "r_best": 0.826
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.764,
+    "best_lag": -4,
+    "r_best": 0.818
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.462,
+    "best_lag": -10,
+    "r_best": 0.775
+   }
+  },
+  "91fb4ed3-ee27-4d7e-ba5d-f61202ed9884": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.615,
+    "best_lag": 0,
+    "r_best": 0.615
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.582,
+    "best_lag": 0,
+    "r_best": 0.582
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.897,
+    "best_lag": 0,
+    "r_best": 0.897
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.565,
+    "best_lag": 0,
+    "r_best": 0.565
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.689,
+    "best_lag": 1,
+    "r_best": 0.712
+   }
+  },
+  "92822789-608f-44a6-ad64-fe549402b2df": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.603,
+    "best_lag": 0,
+    "r_best": 0.603
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.55,
+    "best_lag": 0,
+    "r_best": 0.55
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.302,
+    "best_lag": -4,
+    "r_best": 0.36
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.812,
+    "best_lag": -1,
+    "r_best": 0.815
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.669,
+    "best_lag": -2,
+    "r_best": 0.687
+   }
+  },
+  "9338f8bb-e097-46d8-81b4-7f37beb4d308": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.348,
+    "best_lag": 2,
+    "r_best": 0.393
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.077,
+    "best_lag": 10,
+    "r_best": 0.21
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.156,
+    "best_lag": 10,
+    "r_best": 0.371
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.05,
+    "best_lag": -4,
+    "r_best": 0.155
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.068,
+    "best_lag": -8,
+    "r_best": 0.135
+   }
+  },
+  "94761f31-0dfc-4f67-87ef-6d1ac7f95144": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.906,
+    "best_lag": 0,
+    "r_best": 0.906
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.914,
+    "best_lag": 0,
+    "r_best": 0.914
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.941,
+    "best_lag": 0,
+    "r_best": 0.941
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.73,
+    "best_lag": 0,
+    "r_best": 0.73
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.218,
+    "best_lag": 0,
+    "r_best": 0.218
+   }
+  },
+  "94e948c1-f7be-4868-893a-f7cd2df3313e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.803,
+    "best_lag": 2,
+    "r_best": 0.808
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.81,
+    "best_lag": 0,
+    "r_best": 0.81
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.939,
+    "best_lag": 0,
+    "r_best": 0.939
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.542,
+    "best_lag": 0,
+    "r_best": 0.542
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.2,
+    "best_lag": -9,
+    "r_best": -0.193
+   }
+  },
+  "954b1983-e603-4611-ba15-dc2db6f988ab": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.519,
+    "best_lag": 4,
+    "r_best": 0.567
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.49,
+    "best_lag": 5,
+    "r_best": 0.572
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.485,
+    "best_lag": 2,
+    "r_best": 0.497
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.804,
+    "best_lag": 1,
+    "r_best": 0.851
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.728,
+    "best_lag": 1,
+    "r_best": 0.77
+   }
+  },
+  "95fd67e6-cbff-4356-80c7-5a03b1bf6b8a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.924,
+    "best_lag": 0,
+    "r_best": 0.924
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.957,
+    "best_lag": 1,
+    "r_best": 0.957
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.961,
+    "best_lag": -2,
+    "r_best": 0.969
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.634,
+    "best_lag": 1,
+    "r_best": 0.636
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.324,
+    "best_lag": -10,
+    "r_best": -0.256
+   }
+  },
+  "9657af01-50bd-4120-8303-416ad9e24a51": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.895,
+    "best_lag": 2,
+    "r_best": 0.9
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.945,
+    "best_lag": 2,
+    "r_best": 0.954
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.959,
+    "best_lag": 0,
+    "r_best": 0.959
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.58,
+    "best_lag": 0,
+    "r_best": 0.58
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.005,
+    "best_lag": 0,
+    "r_best": 0.005
+   }
+  },
+  "9866c08f-acce-4291-b94d-d9835e62f835": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.479,
+    "best_lag": 10,
+    "r_best": 0.489
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.177,
+    "best_lag": 10,
+    "r_best": 0.674
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.489,
+    "best_lag": 10,
+    "r_best": -0.094
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.718,
+    "best_lag": 0,
+    "r_best": 0.718
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.75,
+    "best_lag": 0,
+    "r_best": 0.75
+   }
+  },
+  "9b3ad89a-177f-4242-9a96-2fd98721e47f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.934,
+    "best_lag": -2,
+    "r_best": 0.945
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.832,
+    "best_lag": -2,
+    "r_best": 0.847
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.926,
+    "best_lag": -2,
+    "r_best": 0.933
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.624,
+    "best_lag": 0,
+    "r_best": 0.624
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.645,
+    "best_lag": -7,
+    "r_best": 0.676
+   }
+  },
+  "9b5fec96-9f19-4ddf-ba1c-3175e15245e9": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.511,
+    "best_lag": 9,
+    "r_best": 0.73
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.674,
+    "best_lag": 3,
+    "r_best": 0.717
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.696,
+    "best_lag": 3,
+    "r_best": 0.75
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.768,
+    "best_lag": 0,
+    "r_best": 0.768
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.647,
+    "best_lag": 4,
+    "r_best": 0.748
+   }
+  },
+  "9e44ddb5-7c7c-48f1-954a-6cec2ad26088": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.868,
+    "best_lag": 1,
+    "r_best": 0.872
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.846,
+    "best_lag": 6,
+    "r_best": 0.866
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.969,
+    "best_lag": 1,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.063,
+    "best_lag": -8,
+    "r_best": 0.32
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.43,
+    "best_lag": -10,
+    "r_best": -0.242
+   }
+  },
+  "a12c8ae8-d5ad-4d15-b805-436ad23e5ad1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.894,
+    "best_lag": 2,
+    "r_best": 0.902
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.885,
+    "best_lag": 4,
+    "r_best": 0.897
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.951,
+    "best_lag": 2,
+    "r_best": 0.957
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.499,
+    "best_lag": -1,
+    "r_best": 0.528
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.338,
+    "best_lag": -10,
+    "r_best": 0.447
+   }
+  },
+  "a3d13b05-bf4d-427a-a2d5-2fe050d603ec": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.745,
+    "best_lag": 0,
+    "r_best": 0.745
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.684,
+    "best_lag": -2,
+    "r_best": 0.726
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.199,
+    "best_lag": 0,
+    "r_best": 0.199
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.695,
+    "best_lag": -2,
+    "r_best": 0.723
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.695,
+    "best_lag": -2,
+    "r_best": 0.7
+   }
+  },
+  "a4d9d9d5-6ea3-4234-aa28-e064e83626fa": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.844,
+    "best_lag": 0,
+    "r_best": 0.844
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.865,
+    "best_lag": 0,
+    "r_best": 0.865
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.963,
+    "best_lag": -1,
+    "r_best": 0.965
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.768,
+    "best_lag": 1,
+    "r_best": 0.795
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.635,
+    "best_lag": 1,
+    "r_best": 0.651
+   }
+  },
+  "a63a7248-9393-478b-9478-64f421ef5eb8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.874,
+    "best_lag": 0,
+    "r_best": 0.874
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.957,
+    "best_lag": 0,
+    "r_best": 0.957
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.942,
+    "best_lag": -1,
+    "r_best": 0.943
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.49,
+    "best_lag": 0,
+    "r_best": 0.49
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.005,
+    "best_lag": 0,
+    "r_best": 0.005
+   }
+  },
+  "a6b71993-165b-4c43-845c-c062fe7d7a11": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.294,
+    "best_lag": 10,
+    "r_best": 0.708
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.397,
+    "best_lag": 10,
+    "r_best": 0.705
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.379,
+    "best_lag": 10,
+    "r_best": 0.834
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.131,
+    "best_lag": -6,
+    "r_best": 0.356
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.213,
+    "best_lag": -6,
+    "r_best": 0.383
+   }
+  },
+  "a6bcfe32-69ce-414f-80bc-495d1b4906af": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.786,
+    "best_lag": -1,
+    "r_best": 0.789
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.705,
+    "best_lag": -1,
+    "r_best": 0.707
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.866,
+    "best_lag": 2,
+    "r_best": 0.885
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.756,
+    "best_lag": -1,
+    "r_best": 0.758
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.656,
+    "best_lag": 1,
+    "r_best": 0.701
+   }
+  },
+  "a6fe3779-2b77-4b66-a625-a6078720e412": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.852,
+    "best_lag": 0,
+    "r_best": 0.852
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.94,
+    "best_lag": 1,
+    "r_best": 0.942
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.978,
+    "best_lag": 0,
+    "r_best": 0.978
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.709,
+    "best_lag": 0,
+    "r_best": 0.709
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.327,
+    "best_lag": 0,
+    "r_best": 0.327
+   }
+  },
+  "a8a59fc3-a658-4db4-b5e8-09f1e4df03fd": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.914,
+    "best_lag": 2,
+    "r_best": 0.927
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.882,
+    "best_lag": 1,
+    "r_best": 0.894
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 0,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.56,
+    "best_lag": 0,
+    "r_best": 0.56
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.26,
+    "best_lag": 0,
+    "r_best": -0.26
+   }
+  },
+  "a91e4882-d3aa-4339-8b14-e94fa419f328": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.149,
+    "best_lag": 10,
+    "r_best": 0.387
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.331,
+    "best_lag": 9,
+    "r_best": 0.45
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.592,
+    "best_lag": 0,
+    "r_best": 0.592
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.222,
+    "best_lag": -10,
+    "r_best": 0.245
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.487,
+    "best_lag": -10,
+    "r_best": 0.334
+   }
+  },
+  "a94a0023-d461-49fa-8cc6-032237039c27": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.219,
+    "best_lag": 0,
+    "r_best": 0.219
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.119,
+    "best_lag": 2,
+    "r_best": -0.063
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.5,
+    "best_lag": -10,
+    "r_best": -0.379
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.835,
+    "best_lag": -2,
+    "r_best": 0.862
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.733,
+    "best_lag": -4,
+    "r_best": 0.742
+   }
+  },
+  "a9c9df46-85f3-46ad-848d-c6b8da4ae67c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.811,
+    "best_lag": 0,
+    "r_best": 0.811
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.783,
+    "best_lag": 0,
+    "r_best": 0.783
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.832,
+    "best_lag": 2,
+    "r_best": 0.835
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.575,
+    "best_lag": 0,
+    "r_best": 0.575
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.394,
+    "best_lag": 0,
+    "r_best": 0.394
+   }
+  },
+  "aab5be05-5c1c-4c08-9739-1274bc3bcf4f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.839,
+    "best_lag": -1,
+    "r_best": 0.863
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.919,
+    "best_lag": 0,
+    "r_best": 0.919
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.941,
+    "best_lag": 0,
+    "r_best": 0.941
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.736,
+    "best_lag": 0,
+    "r_best": 0.736
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.203,
+    "best_lag": 0,
+    "r_best": 0.203
+   }
+  },
+  "ac839451-05bc-493e-b167-558b2b195baa": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.911,
+    "best_lag": 0,
+    "r_best": 0.911
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.954,
+    "best_lag": 2,
+    "r_best": 0.958
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.973,
+    "best_lag": 0,
+    "r_best": 0.973
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.75,
+    "best_lag": 0,
+    "r_best": 0.75
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.035,
+    "best_lag": -2,
+    "r_best": -0.028
+   }
+  },
+  "ad256265-03f2-4b4e-954b-0ba0c5cf6707": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.645,
+    "best_lag": 0,
+    "r_best": 0.645
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.356,
+    "best_lag": 8,
+    "r_best": 0.42
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.104,
+    "best_lag": 8,
+    "r_best": 0.362
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.518,
+    "best_lag": 0,
+    "r_best": 0.518
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.18,
+    "best_lag": 0,
+    "r_best": 0.18
+   }
+  },
+  "ad714133-1e03-4d3a-8427-33fc483daf1a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.964,
+    "best_lag": 1,
+    "r_best": 0.967
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.959,
+    "best_lag": 1,
+    "r_best": 0.968
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.98,
+    "best_lag": 0,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.762,
+    "best_lag": 0,
+    "r_best": 0.762
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.002,
+    "best_lag": 10,
+    "r_best": 0.011
+   }
+  },
+  "ae252f7b-0224-4925-8174-7b25c2385bb7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.941,
+    "best_lag": 1,
+    "r_best": 0.944
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.955,
+    "best_lag": 1,
+    "r_best": 0.955
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.976,
+    "best_lag": 0,
+    "r_best": 0.976
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.899,
+    "best_lag": 0,
+    "r_best": 0.899
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.004,
+    "best_lag": -10,
+    "r_best": 0.007
+   }
+  },
+  "afe87fbb-3a17-461f-b333-e22903f1d70d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.918,
+    "best_lag": 1,
+    "r_best": 0.925
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.891,
+    "best_lag": 1,
+    "r_best": 0.898
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.984,
+    "best_lag": 0,
+    "r_best": 0.984
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.653,
+    "best_lag": 0,
+    "r_best": 0.653
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.06,
+    "best_lag": -6,
+    "r_best": 0.096
+   }
+  },
+  "afecbc7f-10e3-40af-b091-cca9e8df6108": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.563,
+    "best_lag": -6,
+    "r_best": 0.63
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.497,
+    "best_lag": -6,
+    "r_best": 0.578
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.394,
+    "best_lag": -6,
+    "r_best": 0.522
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.188,
+    "best_lag": 1,
+    "r_best": 0.24
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.141,
+    "best_lag": 2,
+    "r_best": 0.311
+   }
+  },
+  "b114e7e0-92b3-43bb-9529-53860e52606d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.785,
+    "best_lag": -1,
+    "r_best": 0.787
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.709,
+    "best_lag": 6,
+    "r_best": 0.735
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.4,
+    "best_lag": 0,
+    "r_best": 0.4
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.402,
+    "best_lag": 0,
+    "r_best": 0.402
+   }
+  },
+  "b1455ca8-3999-4eb8-9e1e-5c8d0d2e5719": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.029,
+    "best_lag": -10,
+    "r_best": 0.509
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.137,
+    "best_lag": -10,
+    "r_best": -0.039
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.872,
+    "best_lag": -2,
+    "r_best": 0.883
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.849,
+    "best_lag": 0,
+    "r_best": 0.849
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.66,
+    "best_lag": 0,
+    "r_best": 0.66
+   }
+  },
+  "b25799a5-09e8-4656-9c1b-44bc9cbb5279": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.956,
+    "best_lag": 1,
+    "r_best": 0.961
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.934,
+    "best_lag": 2,
+    "r_best": 0.943
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.987,
+    "best_lag": 0,
+    "r_best": 0.987
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.656,
+    "best_lag": 1,
+    "r_best": 0.67
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.181,
+    "best_lag": 1,
+    "r_best": 0.188
+   }
+  },
+  "b2746c16-7152-45a3-a7f0-477985638638": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.961,
+    "best_lag": 1,
+    "r_best": 0.967
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.961,
+    "best_lag": 2,
+    "r_best": 0.97
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 0,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.261,
+    "best_lag": 0,
+    "r_best": 0.261
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.183,
+    "best_lag": -10,
+    "r_best": -0.069
+   }
+  },
+  "b40d8c65-7ee8-4069-8b64-1a3f7907742f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.553,
+    "best_lag": 2,
+    "r_best": 0.591
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.545,
+    "best_lag": 2,
+    "r_best": 0.579
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.497,
+    "best_lag": 10,
+    "r_best": -0.267
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.864,
+    "best_lag": 0,
+    "r_best": 0.864
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.86,
+    "best_lag": 0,
+    "r_best": 0.86
+   }
+  },
+  "b4131145-9675-4433-88e1-9ae016c701dd": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.467,
+    "best_lag": 0,
+    "r_best": 0.467
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.535,
+    "best_lag": 0,
+    "r_best": 0.535
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.496,
+    "best_lag": -2,
+    "r_best": 0.525
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.828,
+    "best_lag": 0,
+    "r_best": 0.828
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.317,
+    "best_lag": 0,
+    "r_best": 0.317
+   }
+  },
+  "b45c8f3f-6361-41df-9bc1-9df98b3d30e6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.774,
+    "best_lag": -2,
+    "r_best": 0.785
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.609,
+    "best_lag": 0,
+    "r_best": 0.609
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.6,
+    "best_lag": 0,
+    "r_best": 0.6
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.758,
+    "best_lag": 0,
+    "r_best": 0.758
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.756,
+    "best_lag": 1,
+    "r_best": 0.777
+   }
+  },
+  "b72b22c2-6e9d-4604-9910-20c0e1a467d7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.643,
+    "best_lag": -1,
+    "r_best": 0.669
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.668,
+    "best_lag": -1,
+    "r_best": 0.717
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.702,
+    "best_lag": -1,
+    "r_best": 0.84
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.028,
+    "best_lag": 2,
+    "r_best": 0.218
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.215,
+    "best_lag": 2,
+    "r_best": 0.382
+   }
+  },
+  "b73ef9cf-462c-4de3-ae61-5907790ebd0e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.937,
+    "best_lag": 0,
+    "r_best": 0.937
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.963,
+    "best_lag": 2,
+    "r_best": 0.97
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.91,
+    "best_lag": 0,
+    "r_best": 0.91
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.708,
+    "best_lag": 0,
+    "r_best": 0.708
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.285,
+    "best_lag": 0,
+    "r_best": 0.285
+   }
+  },
+  "b749446c-18e3-4987-820a-50649ab0f826": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.915,
+    "best_lag": 2,
+    "r_best": 0.927
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.92,
+    "best_lag": 2,
+    "r_best": 0.935
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.975,
+    "best_lag": 1,
+    "r_best": 0.975
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.429,
+    "best_lag": 0,
+    "r_best": 0.429
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.23,
+    "best_lag": 4,
+    "r_best": -0.216
+   }
+  },
+  "b76f24ea-95b1-4a0e-95eb-9c39b1283c40": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.55,
+    "best_lag": 0,
+    "r_best": 0.55
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.581,
+    "best_lag": 0,
+    "r_best": 0.581
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.261,
+    "best_lag": -10,
+    "r_best": 0.345
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.824,
+    "best_lag": -1,
+    "r_best": 0.83
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.65,
+    "best_lag": 0,
+    "r_best": 0.65
+   }
+  },
+  "b78b3c42-eee5-47c6-9717-743b78c0b721": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.919,
+    "best_lag": 1,
+    "r_best": 0.923
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.9,
+    "best_lag": 0,
+    "r_best": 0.9
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.955,
+    "best_lag": -1,
+    "r_best": 0.956
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.753,
+    "best_lag": 0,
+    "r_best": 0.753
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.485,
+    "best_lag": 0,
+    "r_best": 0.485
+   }
+  },
+  "b83407f8-8220-46f9-9b90-a4c9f150c572": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.496,
+    "best_lag": 10,
+    "r_best": 0.717
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.365,
+    "best_lag": 10,
+    "r_best": 0.49
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.763,
+    "best_lag": 0,
+    "r_best": 0.763
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.672,
+    "best_lag": 0,
+    "r_best": 0.672
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.434,
+    "best_lag": -5,
+    "r_best": 0.555
+   }
+  },
+  "b8df4cc3-e973-4267-8cf8-a55cea77e1ac": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.962,
+    "best_lag": 0,
+    "r_best": 0.962
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.965,
+    "best_lag": 2,
+    "r_best": 0.975
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.989,
+    "best_lag": 0,
+    "r_best": 0.989
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.8,
+    "best_lag": 0,
+    "r_best": 0.8
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.264,
+    "best_lag": 0,
+    "r_best": 0.264
+   }
+  },
+  "b8f3a7c3-b700-446b-8d29-69691c0e3b1d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.077,
+    "best_lag": 10,
+    "r_best": 0.557
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.123,
+    "best_lag": 10,
+    "r_best": 0.519
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.763,
+    "best_lag": 9,
+    "r_best": 0.905
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.482,
+    "best_lag": 0,
+    "r_best": 0.482
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.419,
+    "best_lag": 0,
+    "r_best": 0.419
+   }
+  },
+  "b9b101cf-24d3-4c2a-8464-bc91b9f0c767": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.669,
+    "best_lag": 0,
+    "r_best": 0.669
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.653,
+    "best_lag": 1,
+    "r_best": 0.671
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.885,
+    "best_lag": 0,
+    "r_best": 0.885
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.537,
+    "best_lag": -4,
+    "r_best": 0.578
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.378,
+    "best_lag": -10,
+    "r_best": 0.49
+   }
+  },
+  "b9faf068-fd1c-4568-8a1a-f503eed6f726": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.259,
+    "best_lag": 10,
+    "r_best": 0.135
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.251,
+    "best_lag": 10,
+    "r_best": 0.356
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.356,
+    "best_lag": 3,
+    "r_best": -0.33
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.534,
+    "best_lag": -7,
+    "r_best": 0.581
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.206,
+    "best_lag": 0,
+    "r_best": 0.206
+   }
+  },
+  "bbe6ebc1-d32f-42dd-a89c-211226737deb": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.915,
+    "best_lag": 0,
+    "r_best": 0.915
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.967,
+    "best_lag": 0,
+    "r_best": 0.967
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.728,
+    "best_lag": 0,
+    "r_best": 0.728
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.048,
+    "best_lag": 10,
+    "r_best": 0.108
+   }
+  },
+  "bc1602ba-dd6c-4ae4-bcb2-4925e7c8632a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.956,
+    "best_lag": 0,
+    "r_best": 0.956
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.808,
+    "best_lag": 0,
+    "r_best": 0.808
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.906,
+    "best_lag": 0,
+    "r_best": 0.906
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.934,
+    "best_lag": 0,
+    "r_best": 0.934
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.894,
+    "best_lag": 0,
+    "r_best": 0.894
+   }
+  },
+  "be9a2119-a4d7-4e62-82a1-b1a6623ecc99": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.924,
+    "best_lag": 1,
+    "r_best": 0.927
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.929,
+    "best_lag": 0,
+    "r_best": 0.929
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.955,
+    "best_lag": 0,
+    "r_best": 0.955
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.651,
+    "best_lag": 0,
+    "r_best": 0.651
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.33,
+    "best_lag": 0,
+    "r_best": 0.33
+   }
+  },
+  "bf96f6d6-4726-4cfa-804a-bca8f9262721": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.942,
+    "best_lag": 0,
+    "r_best": 0.942
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.921,
+    "best_lag": 0,
+    "r_best": 0.921
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.973,
+    "best_lag": 0,
+    "r_best": 0.973
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.04,
+    "best_lag": -6,
+    "r_best": -0.026
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.09,
+    "best_lag": -6,
+    "r_best": 0.024
+   }
+  },
+  "c07d13ed-e387-4457-8e33-1d16aed3fd92": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.899,
+    "best_lag": 0,
+    "r_best": 0.899
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.836,
+    "best_lag": 0,
+    "r_best": 0.836
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.956,
+    "best_lag": 0,
+    "r_best": 0.956
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.055,
+    "best_lag": -1,
+    "r_best": 0.064
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.228,
+    "best_lag": -10,
+    "r_best": 0.018
+   }
+  },
+  "c0c3c95d-43c3-4e30-9ce7-0519d0473911": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.948,
+    "best_lag": 0,
+    "r_best": 0.948
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.905,
+    "best_lag": 0,
+    "r_best": 0.905
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.76,
+    "best_lag": -1,
+    "r_best": 0.761
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.784,
+    "best_lag": 0,
+    "r_best": 0.784
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.668,
+    "best_lag": 0,
+    "r_best": 0.668
+   }
+  },
+  "c16b8e98-100f-40ce-b417-b1524c7e1270": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.833,
+    "best_lag": 4,
+    "r_best": 0.863
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.847,
+    "best_lag": 2,
+    "r_best": 0.863
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.911,
+    "best_lag": 0,
+    "r_best": 0.911
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.732,
+    "best_lag": 0,
+    "r_best": 0.732
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.468,
+    "best_lag": 0,
+    "r_best": 0.468
+   }
+  },
+  "c17772a9-21b5-49df-ab31-3017addea12e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.807,
+    "best_lag": 2,
+    "r_best": 0.825
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.85,
+    "best_lag": 3,
+    "r_best": 0.877
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.874,
+    "best_lag": 1,
+    "r_best": 0.876
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.097,
+    "best_lag": -9,
+    "r_best": 0.261
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.285,
+    "best_lag": -9,
+    "r_best": 0.367
+   }
+  },
+  "c2363000-27a6-461e-940b-15f681496ed8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.968,
+    "best_lag": 0,
+    "r_best": 0.968
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.893,
+    "best_lag": 0,
+    "r_best": 0.893
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.924,
+    "best_lag": 0,
+    "r_best": 0.924
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.874,
+    "best_lag": 0,
+    "r_best": 0.874
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.31,
+    "best_lag": 0,
+    "r_best": 0.31
+   }
+  },
+  "c4f6665f-8be5-476b-a6e8-d81eeae9279d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.585,
+    "best_lag": 10,
+    "r_best": 0.625
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.499,
+    "best_lag": 2,
+    "r_best": 0.499
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.695,
+    "best_lag": 0,
+    "r_best": 0.695
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.775,
+    "best_lag": 0,
+    "r_best": 0.775
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.707,
+    "best_lag": 0,
+    "r_best": 0.707
+   }
+  },
+  "c536b0a9-b710-43c3-ba2c-5a0cccf98ec2": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.307,
+    "best_lag": 6,
+    "r_best": 0.527
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.216,
+    "best_lag": 9,
+    "r_best": 0.415
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.224,
+    "best_lag": 10,
+    "r_best": 0.53
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.721,
+    "best_lag": 1,
+    "r_best": 0.783
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.754,
+    "best_lag": 1,
+    "r_best": 0.763
+   }
+  },
+  "c5b9e063-f640-4936-b851-f7602cb6659b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.905,
+    "best_lag": 0,
+    "r_best": 0.905
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.864,
+    "best_lag": 1,
+    "r_best": 0.865
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.98,
+    "best_lag": 0,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": -0.005,
+    "best_lag": 4,
+    "r_best": 0.2
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.483,
+    "best_lag": 4,
+    "r_best": -0.385
+   }
+  },
+  "c6ba6f8e-c13e-410f-b7df-e193ba0d239d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.015,
+    "best_lag": 10,
+    "r_best": 0.641
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.111,
+    "best_lag": 10,
+    "r_best": 0.652
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.965,
+    "best_lag": 0,
+    "r_best": 0.965
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.851,
+    "best_lag": 1,
+    "r_best": 0.863
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.848,
+    "best_lag": 3,
+    "r_best": 0.882
+   }
+  },
+  "c6e294f7-5421-4697-8618-8ccc9b0269f6": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.964,
+    "best_lag": 1,
+    "r_best": 0.969
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.969,
+    "best_lag": 2,
+    "r_best": 0.978
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.988,
+    "best_lag": 0,
+    "r_best": 0.988
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.658,
+    "best_lag": 0,
+    "r_best": 0.658
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.161,
+    "best_lag": -1,
+    "r_best": 0.163
+   }
+  },
+  "c84144db-4498-4627-b72a-975a6b618715": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.842,
+    "best_lag": 1,
+    "r_best": 0.842
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.769,
+    "best_lag": 1,
+    "r_best": 0.771
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.912,
+    "best_lag": 0,
+    "r_best": 0.912
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.783,
+    "best_lag": 0,
+    "r_best": 0.783
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.394,
+    "best_lag": 0,
+    "r_best": 0.394
+   }
+  },
+  "c9664185-d3fd-4e0e-89cf-77c402038938": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.663,
+    "best_lag": 2,
+    "r_best": 0.671
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.388,
+    "best_lag": -3,
+    "r_best": 0.412
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.025,
+    "best_lag": -1,
+    "r_best": 0.033
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.462,
+    "best_lag": -8,
+    "r_best": 0.594
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.541,
+    "best_lag": -9,
+    "r_best": 0.684
+   }
+  },
+  "c9fb5e2e-bd92-41d8-8b7e-394005860a1e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.958,
+    "best_lag": 0,
+    "r_best": 0.958
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.915,
+    "best_lag": 0,
+    "r_best": 0.915
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.949,
+    "best_lag": 0,
+    "r_best": 0.949
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.747,
+    "best_lag": 0,
+    "r_best": 0.747
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.087,
+    "best_lag": 0,
+    "r_best": 0.087
+   }
+  },
+  "ca073754-be17-43b7-a38a-0c1e5563ff32": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.25,
+    "best_lag": 2,
+    "r_best": 0.419
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.41,
+    "best_lag": 2,
+    "r_best": 0.543
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.456,
+    "best_lag": 2,
+    "r_best": 0.662
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.909,
+    "best_lag": 0,
+    "r_best": 0.909
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.884,
+    "best_lag": 0,
+    "r_best": 0.884
+   }
+  },
+  "cab81176-36cd-4c37-9353-841e85027d36": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.855,
+    "best_lag": -3,
+    "r_best": 0.915
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.73,
+    "best_lag": -10,
+    "r_best": 0.778
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.971,
+    "best_lag": 0,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.055,
+    "best_lag": -7,
+    "r_best": 0.135
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.029,
+    "best_lag": -8,
+    "r_best": 0.181
+   }
+  },
+  "caf2170c-5463-46ce-8cd0-66f2e1e3376d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.098,
+    "best_lag": 10,
+    "r_best": 0.698
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.366,
+    "best_lag": 6,
+    "r_best": 0.488
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.417,
+    "best_lag": 10,
+    "r_best": 0.872
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.352,
+    "best_lag": 0,
+    "r_best": 0.352
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.212,
+    "best_lag": 0,
+    "r_best": 0.212
+   }
+  },
+  "cc701ed3-84b6-4b8e-8390-2e3f54414b19": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.921,
+    "best_lag": 2,
+    "r_best": 0.925
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.94,
+    "best_lag": 2,
+    "r_best": 0.948
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.966,
+    "best_lag": 0,
+    "r_best": 0.966
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.814,
+    "best_lag": 0,
+    "r_best": 0.814
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.235,
+    "best_lag": -3,
+    "r_best": 0.239
+   }
+  },
+  "cc9d666c-6fe5-418d-9b37-114428d25454": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.529,
+    "best_lag": 0,
+    "r_best": 0.529
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.388,
+    "best_lag": 0,
+    "r_best": 0.388
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.387,
+    "best_lag": -10,
+    "r_best": 0.569
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.811,
+    "best_lag": -1,
+    "r_best": 0.827
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.7,
+    "best_lag": -1,
+    "r_best": 0.712
+   }
+  },
+  "ccb501d1-a4fa-41c6-819e-54aaf74d439d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.896,
+    "best_lag": 0,
+    "r_best": 0.896
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.944,
+    "best_lag": 1,
+    "r_best": 0.953
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.969,
+    "best_lag": -1,
+    "r_best": 0.97
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.793,
+    "best_lag": -1,
+    "r_best": 0.797
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.441,
+    "best_lag": -2,
+    "r_best": 0.46
+   }
+  },
+  "ce397420-3cd2-4a55-8fd1-5e28321981f4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.934,
+    "best_lag": 1,
+    "r_best": 0.937
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.939,
+    "best_lag": 0,
+    "r_best": 0.939
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 0,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.639,
+    "best_lag": 0,
+    "r_best": 0.639
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.037,
+    "best_lag": -10,
+    "r_best": 0.078
+   }
+  },
+  "d0046384-16ea-4f69-bae9-165e8d0aeacf": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.871,
+    "best_lag": 1,
+    "r_best": 0.88
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.97,
+    "best_lag": 1,
+    "r_best": 0.973
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.923,
+    "best_lag": -2,
+    "r_best": 0.933
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.278,
+    "best_lag": -9,
+    "r_best": 0.372
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.407,
+    "best_lag": -9,
+    "r_best": 0.537
+   }
+  },
+  "d004f105-9886-4b83-a59a-f9173131a383": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.883,
+    "best_lag": 2,
+    "r_best": 0.904
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.941,
+    "best_lag": 1,
+    "r_best": 0.946
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.919,
+    "best_lag": -2,
+    "r_best": 0.937
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.778,
+    "best_lag": 0,
+    "r_best": 0.778
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.384,
+    "best_lag": 2,
+    "r_best": 0.384
+   }
+  },
+  "d151b391-e6e4-4daf-bd9c-191f4ad837b4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.973,
+    "best_lag": 1,
+    "r_best": 0.974
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.956,
+    "best_lag": 1,
+    "r_best": 0.96
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.973,
+    "best_lag": -1,
+    "r_best": 0.975
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.607,
+    "best_lag": 0,
+    "r_best": 0.607
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.467,
+    "best_lag": -10,
+    "r_best": 0.647
+   }
+  },
+  "d213e786-4b1c-477d-a710-766d69fa1ac1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.485,
+    "best_lag": 0,
+    "r_best": 0.485
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.197,
+    "best_lag": 1,
+    "r_best": 0.23
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.454,
+    "best_lag": 0,
+    "r_best": 0.454
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.17,
+    "best_lag": -8,
+    "r_best": 0.482
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.14,
+    "best_lag": -9,
+    "r_best": 0.507
+   }
+  },
+  "d403c464-9d91-4338-b64b-81c299356972": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.942,
+    "best_lag": -2,
+    "r_best": 0.944
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.977,
+    "best_lag": 0,
+    "r_best": 0.977
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.812,
+    "best_lag": 4,
+    "r_best": 0.829
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.205,
+    "best_lag": 0,
+    "r_best": 0.205
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.096,
+    "best_lag": 0,
+    "r_best": 0.096
+   }
+  },
+  "d552cffa-b662-40bd-b1e3-98d0a8face2c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.942,
+    "best_lag": 2,
+    "r_best": 0.951
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.967,
+    "best_lag": 1,
+    "r_best": 0.971
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 0,
+    "r_best": 0.983
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.5,
+    "best_lag": 0,
+    "r_best": 0.5
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.489,
+    "best_lag": 10,
+    "r_best": -0.33
+   }
+  },
+  "d5e5311c-8beb-4f8f-b798-3e9bfa6bcdd8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.903,
+    "best_lag": 0,
+    "r_best": 0.903
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.868,
+    "best_lag": 0,
+    "r_best": 0.868
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.634,
+    "best_lag": -4,
+    "r_best": 0.664
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.877,
+    "best_lag": 0,
+    "r_best": 0.877
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.757,
+    "best_lag": -1,
+    "r_best": 0.763
+   }
+  },
+  "d6c810b2-5922-4127-af2b-4b104bc55c2b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.104,
+    "best_lag": 10,
+    "r_best": 0.426
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.109,
+    "best_lag": 10,
+    "r_best": 0.29
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.336,
+    "best_lag": 0,
+    "r_best": -0.336
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.856,
+    "best_lag": 0,
+    "r_best": 0.856
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.68,
+    "best_lag": 0,
+    "r_best": 0.68
+   }
+  },
+  "d8dae4d0-e11d-4b4d-8bd9-103c13491eb7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.962,
+    "best_lag": 0,
+    "r_best": 0.962
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.935,
+    "best_lag": 0,
+    "r_best": 0.935
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.962,
+    "best_lag": -1,
+    "r_best": 0.965
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.751,
+    "best_lag": 0,
+    "r_best": 0.751
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.028,
+    "best_lag": 0,
+    "r_best": 0.028
+   }
+  },
+  "dab512bd-a02d-4c1f-8dbc-9155a163efc0": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.909,
+    "best_lag": 1,
+    "r_best": 0.914
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.947,
+    "best_lag": 1,
+    "r_best": 0.955
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.986,
+    "best_lag": 0,
+    "r_best": 0.986
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.339,
+    "best_lag": -1,
+    "r_best": 0.367
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.14,
+    "best_lag": -2,
+    "r_best": -0.071
+   }
+  },
+  "db2100c3-64ac-463e-97a1-20ce8266cd5f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.032,
+    "best_lag": 10,
+    "r_best": 0.522
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.105,
+    "best_lag": 10,
+    "r_best": 0.618
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.202,
+    "best_lag": 10,
+    "r_best": 0.641
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.629,
+    "best_lag": 1,
+    "r_best": 0.631
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.748,
+    "best_lag": -5,
+    "r_best": 0.795
+   }
+  },
+  "dc50c3de-5d84-4408-9725-22ae55b93522": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.862,
+    "best_lag": 1,
+    "r_best": 0.864
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.752,
+    "best_lag": 0,
+    "r_best": 0.752
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.913,
+    "best_lag": 0,
+    "r_best": 0.913
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.529,
+    "best_lag": 0,
+    "r_best": 0.529
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.411,
+    "best_lag": 0,
+    "r_best": 0.411
+   }
+  },
+  "dd619e10-5df1-4c79-bd62-cc00937b5d36": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.966,
+    "best_lag": 0,
+    "r_best": 0.966
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.869,
+    "best_lag": 0,
+    "r_best": 0.869
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.862,
+    "best_lag": 0,
+    "r_best": 0.862
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.691,
+    "best_lag": 0,
+    "r_best": 0.691
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.126,
+    "best_lag": 4,
+    "r_best": 0.14
+   }
+  },
+  "dd75e810-a399-4364-9d4a-517312cf3010": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.949,
+    "best_lag": 2,
+    "r_best": 0.954
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.952,
+    "best_lag": 2,
+    "r_best": 0.963
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.981,
+    "best_lag": 0,
+    "r_best": 0.981
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.392,
+    "best_lag": -9,
+    "r_best": 0.408
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.283,
+    "best_lag": -10,
+    "r_best": -0.19
+   }
+  },
+  "dec6ad00-01c8-4bfd-bcdc-b37c5e0cdb0e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.914,
+    "best_lag": 0,
+    "r_best": 0.914
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.856,
+    "best_lag": 0,
+    "r_best": 0.856
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.953,
+    "best_lag": 0,
+    "r_best": 0.953
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.66,
+    "best_lag": 0,
+    "r_best": 0.66
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.241,
+    "best_lag": 0,
+    "r_best": 0.241
+   }
+  },
+  "df07180e-268e-489c-826e-40cb6f63d3a5": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.012,
+    "best_lag": 0,
+    "r_best": -0.012
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.139,
+    "best_lag": 0,
+    "r_best": 0.139
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.104,
+    "best_lag": -10,
+    "r_best": 0.15
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.818,
+    "best_lag": 0,
+    "r_best": 0.818
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.764,
+    "best_lag": 0,
+    "r_best": 0.764
+   }
+  },
+  "df7d2ca7-068b-4df2-9782-8f6bb7d67f18": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.166,
+    "best_lag": 6,
+    "r_best": 0.207
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.317,
+    "best_lag": -2,
+    "r_best": 0.33
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.608,
+    "best_lag": 2,
+    "r_best": 0.635
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.865,
+    "best_lag": 0,
+    "r_best": 0.865
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.849,
+    "best_lag": 0,
+    "r_best": 0.849
+   }
+  },
+  "e089d4d9-0a74-4ebc-951d-67098305e06b": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.377,
+    "best_lag": 0,
+    "r_best": 0.377
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.475,
+    "best_lag": 0,
+    "r_best": 0.475
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.328,
+    "best_lag": 5,
+    "r_best": 0.408
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.176,
+    "best_lag": 10,
+    "r_best": 0.262
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.293,
+    "best_lag": 10,
+    "r_best": 0.484
+   }
+  },
+  "e10a7a75-4740-41d1-82bb-7696ed14c442": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.077,
+    "best_lag": 10,
+    "r_best": 0.577
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.09,
+    "best_lag": 9,
+    "r_best": 0.384
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.064,
+    "best_lag": 10,
+    "r_best": 0.445
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.542,
+    "best_lag": -1,
+    "r_best": 0.613
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.527,
+    "best_lag": 1,
+    "r_best": 0.6
+   }
+  },
+  "e31b4e39-e350-47a9-aca4-72496d99ff2a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.77,
+    "best_lag": -1,
+    "r_best": 0.775
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.798,
+    "best_lag": 7,
+    "r_best": 0.885
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.943,
+    "best_lag": 4,
+    "r_best": 0.97
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.687,
+    "best_lag": 0,
+    "r_best": 0.687
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.265,
+    "best_lag": 0,
+    "r_best": -0.265
+   }
+  },
+  "e40193d5-8158-40a1-924b-5a01ed2565dc": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.843,
+    "best_lag": 4,
+    "r_best": 0.874
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.875,
+    "best_lag": 2,
+    "r_best": 0.887
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.966,
+    "best_lag": 1,
+    "r_best": 0.967
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.872,
+    "best_lag": 0,
+    "r_best": 0.872
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.117,
+    "best_lag": -10,
+    "r_best": 0.342
+   }
+  },
+  "e42e948c-3154-45cb-bf52-408b7cda0f2f": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.823,
+    "best_lag": 0,
+    "r_best": 0.823
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.86,
+    "best_lag": 0,
+    "r_best": 0.86
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.885,
+    "best_lag": 0,
+    "r_best": 0.885
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.582,
+    "best_lag": 0,
+    "r_best": 0.582
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.475,
+    "best_lag": 0,
+    "r_best": 0.475
+   }
+  },
+  "e45a00b1-14a0-4f5e-9ea5-9f76d042b11c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.898,
+    "best_lag": 0,
+    "r_best": 0.898
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.913,
+    "best_lag": 1,
+    "r_best": 0.913
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.97,
+    "best_lag": 0,
+    "r_best": 0.97
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.833,
+    "best_lag": 4,
+    "r_best": 0.852
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.454,
+    "best_lag": 10,
+    "r_best": 0.616
+   }
+  },
+  "e49f221d-399d-4297-bb7d-2d23cc0e4acc": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.94,
+    "best_lag": 0,
+    "r_best": 0.94
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.948,
+    "best_lag": 2,
+    "r_best": 0.948
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.962,
+    "best_lag": -2,
+    "r_best": 0.968
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.887,
+    "best_lag": 0,
+    "r_best": 0.887
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.225,
+    "best_lag": 0,
+    "r_best": 0.225
+   }
+  },
+  "e4ce2e94-6fb9-4afe-acbf-6f5a3498602e": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.228,
+    "best_lag": 0,
+    "r_best": 0.228
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.448,
+    "best_lag": 1,
+    "r_best": 0.452
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.025,
+    "best_lag": -10,
+    "r_best": 0.187
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.749,
+    "best_lag": -1,
+    "r_best": 0.775
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.725,
+    "best_lag": -1,
+    "r_best": 0.728
+   }
+  },
+  "e55266c7-eb05-47bb-b263-1cc08dc3c00c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.92,
+    "best_lag": 1,
+    "r_best": 0.944
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.808,
+    "best_lag": 1,
+    "r_best": 0.861
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.973,
+    "best_lag": 1,
+    "r_best": 0.974
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.182,
+    "best_lag": 0,
+    "r_best": 0.182
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.341,
+    "best_lag": -10,
+    "r_best": -0.068
+   }
+  },
+  "e5bc1f00-f4b8-4b35-a9b6-60d9cc7959a1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.899,
+    "best_lag": 0,
+    "r_best": 0.899
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.9,
+    "best_lag": 0,
+    "r_best": 0.9
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.622,
+    "best_lag": -1,
+    "r_best": 0.637
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.494,
+    "best_lag": 0,
+    "r_best": 0.494
+   }
+  },
+  "e8901184-9f60-4309-bee5-c3c95030550a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.819,
+    "best_lag": -8,
+    "r_best": 0.903
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.782,
+    "best_lag": -7,
+    "r_best": 0.87
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.653,
+    "best_lag": -8,
+    "r_best": 0.75
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.113,
+    "best_lag": 3,
+    "r_best": 0.433
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.096,
+    "best_lag": 3,
+    "r_best": 0.388
+   }
+  },
+  "e92f8734-2c06-4168-9271-d00b3bf57c02": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.828,
+    "best_lag": 5,
+    "r_best": 0.914
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.883,
+    "best_lag": 10,
+    "r_best": 0.928
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.973,
+    "best_lag": 1,
+    "r_best": 0.976
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.891,
+    "best_lag": -1,
+    "r_best": 0.902
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.824,
+    "best_lag": -2,
+    "r_best": 0.859
+   }
+  },
+  "e96cbd77-5fdf-4a35-81f4-4a6361bded65": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.454,
+    "best_lag": 0,
+    "r_best": 0.454
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.744,
+    "best_lag": 0,
+    "r_best": 0.744
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.889,
+    "best_lag": 0,
+    "r_best": 0.889
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.596,
+    "best_lag": 0,
+    "r_best": 0.596
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.372,
+    "best_lag": -9,
+    "r_best": 0.501
+   }
+  },
+  "ea931b15-6214-4b80-8d88-7acbbe071bc0": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.061,
+    "best_lag": 10,
+    "r_best": 0.124
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.121,
+    "best_lag": 10,
+    "r_best": 0.532
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.33,
+    "best_lag": 0,
+    "r_best": -0.33
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.876,
+    "best_lag": -2,
+    "r_best": 0.904
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.804,
+    "best_lag": -2,
+    "r_best": 0.844
+   }
+  },
+  "eab03c6e-bf98-48d2-8a0c-1887f34dd554": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": -0.058,
+    "best_lag": 4,
+    "r_best": 0.008
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.064,
+    "best_lag": -8,
+    "r_best": 0.16
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.232,
+    "best_lag": -10,
+    "r_best": 0.424
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.561,
+    "best_lag": 0,
+    "r_best": 0.561
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.135,
+    "best_lag": -10,
+    "r_best": 0.161
+   }
+  },
+  "eb99c2c8-e614-4240-931b-169bed23e9f5": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.906,
+    "best_lag": 2,
+    "r_best": 0.928
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.824,
+    "best_lag": 4,
+    "r_best": 0.857
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.811,
+    "best_lag": 0,
+    "r_best": 0.811
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.766,
+    "best_lag": 1,
+    "r_best": 0.805
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.325,
+    "best_lag": 1,
+    "r_best": 0.353
+   }
+  },
+  "ec1e2af7-c107-4a18-ab05-cefb9174d516": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.242,
+    "best_lag": 10,
+    "r_best": 0.45
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": -0.008,
+    "best_lag": 10,
+    "r_best": 0.437
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.61,
+    "best_lag": 8,
+    "r_best": 0.749
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.918,
+    "best_lag": 0,
+    "r_best": 0.918
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.855,
+    "best_lag": -2,
+    "r_best": 0.862
+   }
+  },
+  "ec2fbc3e-cb2b-48cb-a521-3a6ca15e244c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.197,
+    "best_lag": 10,
+    "r_best": 0.761
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.284,
+    "best_lag": 10,
+    "r_best": 0.722
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.339,
+    "best_lag": 10,
+    "r_best": 0.661
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.928,
+    "best_lag": 0,
+    "r_best": 0.928
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.567,
+    "best_lag": -7,
+    "r_best": 0.86
+   }
+  },
+  "ece878b9-830d-4618-b801-ad0e7d8e7085": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.562,
+    "best_lag": 10,
+    "r_best": 0.641
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.434,
+    "best_lag": 10,
+    "r_best": 0.541
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.607,
+    "best_lag": 4,
+    "r_best": 0.623
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.424,
+    "best_lag": 0,
+    "r_best": 0.424
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.167,
+    "best_lag": 0,
+    "r_best": 0.167
+   }
+  },
+  "ed469fda-4519-456f-a671-cf901222b4f8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.93,
+    "best_lag": 2,
+    "r_best": 0.939
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.98,
+    "best_lag": 0,
+    "r_best": 0.98
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.972,
+    "best_lag": -2,
+    "r_best": 0.973
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.697,
+    "best_lag": 0,
+    "r_best": 0.697
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.138,
+    "best_lag": -10,
+    "r_best": 0.275
+   }
+  },
+  "ee320f72-b613-4acd-b10d-3ceef332a949": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.938,
+    "best_lag": -2,
+    "r_best": 0.946
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.898,
+    "best_lag": 2,
+    "r_best": 0.901
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.966,
+    "best_lag": 0,
+    "r_best": 0.966
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.154,
+    "best_lag": 10,
+    "r_best": 0.345
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.047,
+    "best_lag": 10,
+    "r_best": 0.165
+   }
+  },
+  "ee3345e6-540d-4cea-9e4a-7f1b2fb9a4e4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.957,
+    "best_lag": 1,
+    "r_best": 0.962
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.943,
+    "best_lag": 1,
+    "r_best": 0.95
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.985,
+    "best_lag": 0,
+    "r_best": 0.985
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.424,
+    "best_lag": 0,
+    "r_best": 0.424
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.047,
+    "best_lag": -2,
+    "r_best": 0.087
+   }
+  },
+  "eebcaf65-7fa4-4118-869d-a084e84530e2": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.278,
+    "best_lag": 0,
+    "r_best": 0.278
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.193,
+    "best_lag": 0,
+    "r_best": 0.193
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.103,
+    "best_lag": -10,
+    "r_best": 0.193
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.911,
+    "best_lag": 0,
+    "r_best": 0.911
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.894,
+    "best_lag": 0,
+    "r_best": 0.894
+   }
+  },
+  "f03b61b4-6b13-479d-940f-d1608eb275cc": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.943,
+    "best_lag": 1,
+    "r_best": 0.949
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.939,
+    "best_lag": 2,
+    "r_best": 0.949
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.983,
+    "best_lag": 1,
+    "r_best": 0.984
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.618,
+    "best_lag": 0,
+    "r_best": 0.618
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.003,
+    "best_lag": -5,
+    "r_best": 0.025
+   }
+  },
+  "f26a6ab1-7e37-4f8d-bb50-295c056e1062": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.829,
+    "best_lag": 0,
+    "r_best": 0.829
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.909,
+    "best_lag": 1,
+    "r_best": 0.916
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.959,
+    "best_lag": 0,
+    "r_best": 0.959
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.905,
+    "best_lag": 0,
+    "r_best": 0.905
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.181,
+    "best_lag": 0,
+    "r_best": 0.181
+   }
+  },
+  "f2a098e7-a67e-4125-92d8-36fc6b606c45": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.889,
+    "best_lag": 2,
+    "r_best": 0.917
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.811,
+    "best_lag": 2,
+    "r_best": 0.851
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.963,
+    "best_lag": 0,
+    "r_best": 0.963
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.496,
+    "best_lag": 1,
+    "r_best": 0.497
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.113,
+    "best_lag": 0,
+    "r_best": 0.113
+   }
+  },
+  "f2ee886d-5b9c-4d06-a9be-ee7ae8381114": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.945,
+    "best_lag": 0,
+    "r_best": 0.945
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.879,
+    "best_lag": 0,
+    "r_best": 0.879
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.98,
+    "best_lag": 0,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.47,
+    "best_lag": 1,
+    "r_best": 0.499
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.356,
+    "best_lag": 0,
+    "r_best": 0.356
+   }
+  },
+  "f336f6a4-f693-4b88-b12c-c5cf0785b061": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.897,
+    "best_lag": 0,
+    "r_best": 0.897
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.89,
+    "best_lag": 0,
+    "r_best": 0.89
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.945,
+    "best_lag": 0,
+    "r_best": 0.945
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.462,
+    "best_lag": 0,
+    "r_best": 0.462
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.012,
+    "best_lag": 0,
+    "r_best": -0.012
+   }
+  },
+  "f44d2056-644c-4769-a189-7efe67b0269d": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.567,
+    "best_lag": 2,
+    "r_best": 0.619
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.792,
+    "best_lag": 2,
+    "r_best": 0.833
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.482,
+    "best_lag": 6,
+    "r_best": 0.665
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.774,
+    "best_lag": 0,
+    "r_best": 0.774
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.457,
+    "best_lag": 0,
+    "r_best": 0.457
+   }
+  },
+  "f4bd76a6-66c9-41f3-9311-6962315f8fc8": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.915,
+    "best_lag": 1,
+    "r_best": 0.919
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.869,
+    "best_lag": 3,
+    "r_best": 0.892
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.978,
+    "best_lag": 2,
+    "r_best": 0.98
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.587,
+    "best_lag": 3,
+    "r_best": 0.603
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.403,
+    "best_lag": 3,
+    "r_best": -0.398
+   }
+  },
+  "f68d9f26-ac40-4c67-9cbf-9ad1851292f7": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.966,
+    "best_lag": 1,
+    "r_best": 0.967
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.964,
+    "best_lag": 1,
+    "r_best": 0.967
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.975,
+    "best_lag": -1,
+    "r_best": 0.978
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.429,
+    "best_lag": -1,
+    "r_best": 0.438
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.135,
+    "best_lag": -10,
+    "r_best": 0.074
+   }
+  },
+  "f698f893-da01-49a1-ae4b-16f7e42e5ff5": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.701,
+    "best_lag": 0,
+    "r_best": 0.701
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.144,
+    "best_lag": -10,
+    "r_best": 0.209
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.301,
+    "best_lag": -2,
+    "r_best": 0.331
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.015,
+    "best_lag": -1,
+    "r_best": 0.17
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.074,
+    "best_lag": 1,
+    "r_best": 0.295
+   }
+  },
+  "f86e9571-63ff-4116-9c40-aa44d57d2da9": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.913,
+    "best_lag": 2,
+    "r_best": 0.938
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.705,
+    "best_lag": 2,
+    "r_best": 0.746
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.968,
+    "best_lag": -2,
+    "r_best": 0.971
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.393,
+    "best_lag": 0,
+    "r_best": 0.393
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.039,
+    "best_lag": 0,
+    "r_best": 0.039
+   }
+  },
+  "f93bfce4-e814-4ae3-9cdf-59f4dcdedf51": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.866,
+    "best_lag": 0,
+    "r_best": 0.866
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.714,
+    "best_lag": 5,
+    "r_best": 0.77
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.864,
+    "best_lag": 0,
+    "r_best": 0.864
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.319,
+    "best_lag": 0,
+    "r_best": 0.319
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.094,
+    "best_lag": 7,
+    "r_best": 0.158
+   }
+  },
+  "f967a527-257f-404a-871d-b91575dca3b4": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.117,
+    "best_lag": 10,
+    "r_best": 0.569
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.21,
+    "best_lag": 10,
+    "r_best": 0.625
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.098,
+    "best_lag": 10,
+    "r_best": 0.388
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.978,
+    "best_lag": 0,
+    "r_best": 0.978
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.951,
+    "best_lag": 1,
+    "r_best": 0.951
+   }
+  },
+  "f9d8aacd-b2a0-49f2-bd71-c2f5aadcfdd1": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.956,
+    "best_lag": 1,
+    "r_best": 0.958
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.91,
+    "best_lag": 1,
+    "r_best": 0.917
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.988,
+    "best_lag": 0,
+    "r_best": 0.988
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.307,
+    "best_lag": 0,
+    "r_best": 0.307
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.039,
+    "best_lag": -10,
+    "r_best": 0.151
+   }
+  },
+  "fa539f97-a078-4fc6-9a12-237799466d9c": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.821,
+    "best_lag": 1,
+    "r_best": 0.83
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.862,
+    "best_lag": 1,
+    "r_best": 0.877
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.945,
+    "best_lag": 1,
+    "r_best": 0.949
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.429,
+    "best_lag": 0,
+    "r_best": 0.429
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": -0.115,
+    "best_lag": -3,
+    "r_best": -0.071
+   }
+  },
+  "fb0de39b-c750-4adc-af18-12bf8a22ed41": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.815,
+    "best_lag": 2,
+    "r_best": 0.832
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.85,
+    "best_lag": 0,
+    "r_best": 0.85
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.795,
+    "best_lag": 2,
+    "r_best": 0.802
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.629,
+    "best_lag": 1,
+    "r_best": 0.72
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.67,
+    "best_lag": 1,
+    "r_best": 0.748
+   }
+  },
+  "fe380793-8035-414e-b000-09bfe5ece92a": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.138,
+    "best_lag": -9,
+    "r_best": 0.942
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.089,
+    "best_lag": -10,
+    "r_best": 0.946
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": -0.125,
+    "best_lag": -8,
+    "r_best": 0.827
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.019,
+    "best_lag": 7,
+    "r_best": 0.178
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.117,
+    "best_lag": 6,
+    "r_best": 0.514
+   }
+  },
+  "fe6507ed-7725-467a-9d46-1101c32df1ca": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.696,
+    "best_lag": 1,
+    "r_best": 0.707
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.866,
+    "best_lag": 0,
+    "r_best": 0.866
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.958,
+    "best_lag": 0,
+    "r_best": 0.958
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.406,
+    "best_lag": 0,
+    "r_best": 0.406
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.005,
+    "best_lag": -10,
+    "r_best": 0.34
+   }
+  },
+  "febb430e-2d50-4f83-87a0-b5ffbb9a4943": {
+   "theta 5-11 Hz vs psd_theta": {
+    "r0": 0.964,
+    "best_lag": 1,
+    "r_best": 0.966
+   },
+   "delta 1.5-5 Hz vs psd_delta": {
+    "r0": 0.968,
+    "best_lag": 1,
+    "r_best": 0.971
+   },
+   "60-95 Hz vs psd_gamma": {
+    "r0": 0.972,
+    "best_lag": 0,
+    "r_best": 0.972
+   },
+   "240-300 Hz vs rms_ap": {
+    "r0": 0.576,
+    "best_lag": 0,
+    "r_best": 0.576
+   },
+   "125-230 Hz vs rms_ap": {
+    "r0": 0.25,
+    "best_lag": 0,
+    "r_best": 0.25
+   }
+  }
+ }
+}

@@ -1,0 +1,682 @@
+{
+ "thresholds": [
+  100.0,
+  150.0,
+  200.0
+ ],
+ "offsets": {
+  "allen_vbn": -50.0,
+  "allen_vc_raw": -150.0,
+  "openscope_dandi": -40.0
+ },
+ "protocols": {
+  "known_lab": {
+   "report": {
+    "every": {
+     "probes": 541,
+     "within1": 83.81,
+     "within40": 85.58
+    },
+    "with a labelled fissure": {
+     "probes": 534,
+     "within1": 83.98,
+     "within40": 85.76
+    },
+    "pass 100 um": {
+     "probes": 388,
+     "within1": 88.17,
+     "within40": 89.74,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 214,
+       "within1": 92.67,
+       "within40": 92.67
+      },
+      "allen_vc_raw": {
+       "probes": 48,
+       "within1": 74.69,
+       "within40": 81.6
+      },
+      "ibl": {
+       "probes": 47,
+       "within1": 84.0,
+       "within40": 89.91
+      },
+      "openscope_dandi": {
+       "probes": 63,
+       "within1": 86.43,
+       "within40": 86.43
+      },
+      "shield_001051": {
+       "probes": 16,
+       "within1": 87.57,
+       "within40": 87.57
+      }
+     }
+    },
+    "fail 100 um": {
+     "probes": 146,
+     "within1": 72.83,
+     "within40": 75.19
+    },
+    "IBL only, pass 100 um by IBL's own theta power": {
+     "probes": 39,
+     "of": 67,
+     "within1": 81.77,
+     "within40": 87.65
+    },
+    "pass 150 um": {
+     "probes": 452,
+     "within1": 86.92,
+     "within40": 88.59,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 243,
+       "within1": 92.04,
+       "within40": 92.04
+      },
+      "allen_vc_raw": {
+       "probes": 59,
+       "within1": 74.19,
+       "within40": 81.24
+      },
+      "ibl": {
+       "probes": 56,
+       "within1": 81.4,
+       "within40": 87.44
+      },
+      "openscope_dandi": {
+       "probes": 78,
+       "within1": 84.42,
+       "within40": 84.42
+      },
+      "shield_001051": {
+       "probes": 16,
+       "within1": 87.57,
+       "within40": 87.57
+      }
+     }
+    },
+    "fail 150 um": {
+     "probes": 82,
+     "within1": 67.75,
+     "within40": 70.18
+    },
+    "IBL only, pass 150 um by IBL's own theta power": {
+     "probes": 52,
+     "of": 67,
+     "within1": 80.55,
+     "within40": 86.5
+    },
+    "pass 200 um": {
+     "probes": 483,
+     "within1": 85.85,
+     "within40": 87.65,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 247,
+       "within1": 91.91,
+       "within40": 91.91
+      },
+      "allen_vc_raw": {
+       "probes": 71,
+       "within1": 72.79,
+       "within40": 79.85
+      },
+      "ibl": {
+       "probes": 60,
+       "within1": 80.03,
+       "within40": 86.18
+      },
+      "openscope_dandi": {
+       "probes": 87,
+       "within1": 83.1,
+       "within40": 83.1
+      },
+      "shield_001051": {
+       "probes": 18,
+       "within1": 86.81,
+       "within40": 86.81
+      }
+     }
+    },
+    "fail 200 um": {
+     "probes": 51,
+     "within1": 66.27,
+     "within40": 67.89
+    },
+    "IBL only, pass 200 um by IBL's own theta power": {
+     "probes": 56,
+     "of": 67,
+     "within1": 78.16,
+     "within40": 84.06
+    }
+   },
+   "all": {
+    "every": {
+     "probes": 817,
+     "within1": 83.95,
+     "within40": 85.73
+    },
+    "with a labelled fissure": {
+     "probes": 808,
+     "within1": 84.15,
+     "within40": 85.95
+    },
+    "pass 100 um": {
+     "probes": 581,
+     "within1": 88.51,
+     "within40": 90.14,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 295,
+       "within1": 92.94,
+       "within40": 92.94
+      },
+      "allen_vc_raw": {
+       "probes": 78,
+       "within1": 77.14,
+       "within40": 83.95
+      },
+      "ibl": {
+       "probes": 71,
+       "within1": 84.83,
+       "within40": 90.67
+      },
+      "openscope_dandi": {
+       "probes": 108,
+       "within1": 87.59,
+       "within40": 87.59
+      },
+      "shield_001051": {
+       "probes": 29,
+       "within1": 86.45,
+       "within40": 86.45
+      }
+     }
+    },
+    "fail 100 um": {
+     "probes": 227,
+     "within1": 73.0,
+     "within40": 75.25
+    },
+    "IBL only, pass 100 um by IBL's own theta power": {
+     "probes": 56,
+     "of": 101,
+     "within1": 82.31,
+     "within40": 88.18
+    },
+    "pass 150 um": {
+     "probes": 674,
+     "within1": 87.18,
+     "within40": 88.89,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 338,
+       "within1": 92.1,
+       "within40": 92.1
+      },
+      "allen_vc_raw": {
+       "probes": 95,
+       "within1": 76.16,
+       "within40": 83.1
+      },
+      "ibl": {
+       "probes": 83,
+       "within1": 82.6,
+       "within40": 88.56
+      },
+      "openscope_dandi": {
+       "probes": 126,
+       "within1": 85.69,
+       "within40": 85.69
+      },
+      "shield_001051": {
+       "probes": 32,
+       "within1": 85.68,
+       "within40": 85.68
+      }
+     }
+    },
+    "fail 150 um": {
+     "probes": 134,
+     "within1": 68.92,
+     "within40": 71.17
+    },
+    "IBL only, pass 150 um by IBL's own theta power": {
+     "probes": 75,
+     "of": 101,
+     "within1": 81.63,
+     "within40": 87.48
+    },
+    "pass 200 um": {
+     "probes": 722,
+     "within1": 86.11,
+     "within40": 87.92,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 348,
+       "within1": 91.73,
+       "within40": 91.73
+      },
+      "allen_vc_raw": {
+       "probes": 111,
+       "within1": 74.45,
+       "within40": 81.35
+      },
+      "ibl": {
+       "probes": 89,
+       "within1": 81.47,
+       "within40": 87.54
+      },
+      "openscope_dandi": {
+       "probes": 139,
+       "within1": 84.58,
+       "within40": 84.58
+      },
+      "shield_001051": {
+       "probes": 35,
+       "within1": 85.09,
+       "within40": 85.09
+      }
+     }
+    },
+    "fail 200 um": {
+     "probes": 86,
+     "within1": 67.72,
+     "within40": 69.47
+    },
+    "IBL only, pass 200 um by IBL's own theta power": {
+     "probes": 82,
+     "of": 101,
+     "within1": 80.02,
+     "within40": 85.83
+    }
+   }
+  },
+  "new_lab_ibl": {
+   "report": {
+    "every": {
+     "probes": 69,
+     "within1": 70.29,
+     "within40": 76.38
+    },
+    "with a labelled fissure": {
+     "probes": 67,
+     "within1": 71.93,
+     "within40": 78.15
+    },
+    "pass 100 um": {
+     "probes": 47,
+     "within1": 80.55,
+     "within40": 86.93,
+     "by_source": {
+      "ibl": {
+       "probes": 47,
+       "within1": 80.55,
+       "within40": 86.93
+      }
+     }
+    },
+    "fail 100 um": {
+     "probes": 20,
+     "within1": 51.66,
+     "within40": 57.52
+    },
+    "IBL only, pass 100 um by IBL's own theta power": {
+     "probes": 39,
+     "of": 67,
+     "within1": 79.65,
+     "within40": 85.93
+    },
+    "pass 150 um": {
+     "probes": 56,
+     "within1": 78.2,
+     "within40": 84.62,
+     "by_source": {
+      "ibl": {
+       "probes": 56,
+       "within1": 78.2,
+       "within40": 84.62
+      }
+     }
+    },
+    "fail 150 um": {
+     "probes": 11,
+     "within1": 39.99,
+     "within40": 45.24
+    },
+    "IBL only, pass 150 um by IBL's own theta power": {
+     "probes": 52,
+     "of": 67,
+     "within1": 78.05,
+     "within40": 84.4
+    },
+    "pass 200 um": {
+     "probes": 60,
+     "within1": 76.78,
+     "within40": 83.27,
+     "by_source": {
+      "ibl": {
+       "probes": 60,
+       "within1": 76.78,
+       "within40": 83.27
+      }
+     }
+    },
+    "fail 200 um": {
+     "probes": 7,
+     "within1": 30.35,
+     "within40": 34.33
+    },
+    "IBL only, pass 200 um by IBL's own theta power": {
+     "probes": 56,
+     "of": 67,
+     "within1": 75.84,
+     "within40": 82.16
+    }
+   },
+   "all": {
+    "every": {
+     "probes": 103,
+     "within1": 72.1,
+     "within40": 78.21
+    },
+    "with a labelled fissure": {
+     "probes": 101,
+     "within1": 73.22,
+     "within40": 79.42
+    },
+    "pass 100 um": {
+     "probes": 71,
+     "within1": 81.44,
+     "within40": 87.81,
+     "by_source": {
+      "ibl": {
+       "probes": 71,
+       "within1": 81.44,
+       "within40": 87.81
+      }
+     }
+    },
+    "fail 100 um": {
+     "probes": 30,
+     "within1": 53.76,
+     "within40": 59.57
+    },
+    "IBL only, pass 100 um by IBL's own theta power": {
+     "probes": 56,
+     "of": 101,
+     "within1": 79.58,
+     "within40": 85.8
+    },
+    "pass 150 um": {
+     "probes": 83,
+     "within1": 79.42,
+     "within40": 85.8,
+     "by_source": {
+      "ibl": {
+       "probes": 83,
+       "within1": 79.42,
+       "within40": 85.8
+      }
+     }
+    },
+    "fail 150 um": {
+     "probes": 18,
+     "within1": 44.6,
+     "within40": 50.03
+    },
+    "IBL only, pass 150 um by IBL's own theta power": {
+     "probes": 75,
+     "of": 101,
+     "within1": 78.59,
+     "within40": 84.84
+    },
+    "pass 200 um": {
+     "probes": 89,
+     "within1": 78.03,
+     "within40": 84.46,
+     "by_source": {
+      "ibl": {
+       "probes": 89,
+       "within1": 78.03,
+       "within40": 84.46
+      }
+     }
+    },
+    "fail 200 um": {
+     "probes": 12,
+     "within1": 37.53,
+     "within40": 42.07
+    },
+    "IBL only, pass 200 um by IBL's own theta power": {
+     "probes": 82,
+     "of": 101,
+     "within1": 77.1,
+     "within40": 83.36
+    }
+   }
+  },
+  "new_lab_allen": {
+   "report": {
+    "every": {
+     "probes": 472,
+     "within1": 78.93,
+     "within40": 80.15
+    },
+    "with a labelled fissure": {
+     "probes": 467,
+     "within1": 78.94,
+     "within40": 80.17
+    },
+    "pass 100 um": {
+     "probes": 341,
+     "within1": 83.23,
+     "within40": 84.24,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 214,
+       "within1": 87.85,
+       "within40": 87.85
+      },
+      "allen_vc_raw": {
+       "probes": 48,
+       "within1": 64.06,
+       "within40": 71.27
+      },
+      "openscope_dandi": {
+       "probes": 63,
+       "within1": 81.23,
+       "within40": 81.23
+      },
+      "shield_001051": {
+       "probes": 16,
+       "within1": 86.78,
+       "within40": 86.78
+      }
+     }
+    },
+    "fail 100 um": {
+     "probes": 126,
+     "within1": 67.33,
+     "within40": 69.15
+    },
+    "pass 150 um": {
+     "probes": 396,
+     "within1": 82.0,
+     "within40": 83.1,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 243,
+       "within1": 86.95,
+       "within40": 86.95
+      },
+      "allen_vc_raw": {
+       "probes": 59,
+       "within1": 63.44,
+       "within40": 70.81
+      },
+      "openscope_dandi": {
+       "probes": 78,
+       "within1": 79.65,
+       "within40": 79.65
+      },
+      "shield_001051": {
+       "probes": 16,
+       "within1": 86.78,
+       "within40": 86.78
+      }
+     }
+    },
+    "fail 150 um": {
+     "probes": 71,
+     "within1": 61.84,
+     "within40": 63.82
+    },
+    "pass 200 um": {
+     "probes": 423,
+     "within1": 80.71,
+     "within40": 81.93,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 247,
+       "within1": 86.66,
+       "within40": 86.66
+      },
+      "allen_vc_raw": {
+       "probes": 71,
+       "within1": 61.8,
+       "within40": 69.07
+      },
+      "openscope_dandi": {
+       "probes": 87,
+       "within1": 78.17,
+       "within40": 78.17
+      },
+      "shield_001051": {
+       "probes": 18,
+       "within1": 85.93,
+       "within40": 85.93
+      }
+     }
+    },
+    "fail 200 um": {
+     "probes": 44,
+     "within1": 61.9,
+     "within40": 63.25
+    }
+   },
+   "all": {
+    "every": {
+     "probes": 714,
+     "within1": 78.08,
+     "within40": 79.3
+    },
+    "with a labelled fissure": {
+     "probes": 707,
+     "within1": 78.17,
+     "within40": 79.41
+    },
+    "pass 100 um": {
+     "probes": 510,
+     "within1": 82.57,
+     "within40": 83.66,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 295,
+       "within1": 87.37,
+       "within40": 87.37
+      },
+      "allen_vc_raw": {
+       "probes": 78,
+       "within1": 65.98,
+       "within40": 73.08
+      },
+      "openscope_dandi": {
+       "probes": 108,
+       "within1": 81.1,
+       "within40": 81.1
+      },
+      "shield_001051": {
+       "probes": 29,
+       "within1": 83.87,
+       "within40": 83.87
+      }
+     }
+    },
+    "fail 100 um": {
+     "probes": 197,
+     "within1": 66.78,
+     "within40": 68.41
+    },
+    "pass 150 um": {
+     "probes": 591,
+     "within1": 81.44,
+     "within40": 82.59,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 338,
+       "within1": 86.39,
+       "within40": 86.39
+      },
+      "allen_vc_raw": {
+       "probes": 95,
+       "within1": 65.23,
+       "within40": 72.4
+      },
+      "openscope_dandi": {
+       "probes": 126,
+       "within1": 79.93,
+       "within40": 79.93
+      },
+      "shield_001051": {
+       "probes": 32,
+       "within1": 83.22,
+       "within40": 83.22
+      }
+     }
+    },
+    "fail 150 um": {
+     "probes": 116,
+     "within1": 61.54,
+     "within40": 63.22
+    },
+    "pass 200 um": {
+     "probes": 633,
+     "within1": 80.23,
+     "within40": 81.47,
+     "by_source": {
+      "allen_vbn": {
+       "probes": 348,
+       "within1": 85.83,
+       "within40": 85.83
+      },
+      "allen_vc_raw": {
+       "probes": 111,
+       "within1": 63.48,
+       "within40": 70.56
+      },
+      "openscope_dandi": {
+       "probes": 139,
+       "within1": 78.99,
+       "within40": 78.99
+      },
+      "shield_001051": {
+       "probes": 35,
+       "within1": 82.61,
+       "within40": 82.61
+      }
+     }
+    },
+    "fail 200 um": {
+     "probes": 74,
+     "within1": 60.57,
+     "within40": 61.78
+    }
+   }
+  }
+ },
+ "probes_file": "pvfall_probes.json",
+ "vcfix_powers": true
+}

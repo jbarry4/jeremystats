@@ -1,0 +1,129 @@
+{
+ "arm": "pcr5",
+ "cuts": [
+  200.0,
+  400.0
+ ],
+ "frame": "physio",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "splits": {
+  "allen": {
+   "cuts": {
+    "bottom200": {
+     "calls_unchanged": 96.52,
+     "probes": 714,
+     "sp_moved_iqr_um": [
+      0.0,
+      0.0
+     ],
+     "sp_moved_median_um": 0.0,
+     "within1_cut": 76.31,
+     "within1_full": 76.85,
+     "within40_cut": 77.58,
+     "within40_full": 78.1
+    },
+    "bottom400": {
+     "calls_unchanged": 92.36,
+     "probes": 714,
+     "sp_moved_iqr_um": [
+      -20.0,
+      0.0
+     ],
+     "sp_moved_median_um": 0.0,
+     "within1_cut": 75.3,
+     "within1_full": 76.35,
+     "within40_cut": 76.66,
+     "within40_full": 77.69
+    },
+    "top200": {
+     "calls_unchanged": 94.64,
+     "probes": 714,
+     "sp_moved_iqr_um": [
+      -20.0,
+      0.0
+     ],
+     "sp_moved_median_um": -10.0,
+     "within1_cut": 73.64,
+     "within1_full": 74.97,
+     "within40_cut": 74.89,
+     "within40_full": 76.22
+    },
+    "top400": {
+     "calls_unchanged": 93.13,
+     "probes": 714,
+     "sp_moved_iqr_um": [
+      -20.0,
+      0.0
+     ],
+     "sp_moved_median_um": -20.0,
+     "within1_cut": 72.74,
+     "within1_full": 73.39,
+     "within40_cut": 73.95,
+     "within40_full": 74.59
+    }
+   },
+   "members": 3
+  },
+  "ibl": {
+   "cuts": {
+    "bottom200": {
+     "calls_unchanged": 95.58,
+     "probes": 103,
+     "sp_moved_iqr_um": [
+      -10.0,
+      0.0
+     ],
+     "sp_moved_median_um": 0.0,
+     "within1_cut": 69.49,
+     "within1_full": 70.14,
+     "within40_cut": 76.18,
+     "within40_full": 76.81
+    },
+    "bottom400": {
+     "calls_unchanged": 92.29,
+     "probes": 103,
+     "sp_moved_iqr_um": [
+      -10.0,
+      0.0
+     ],
+     "sp_moved_median_um": 0.0,
+     "within1_cut": 68.2,
+     "within1_full": 69.07,
+     "within40_cut": 75.14,
+     "within40_full": 76.14
+    },
+    "top200": {
+     "calls_unchanged": 96.05,
+     "probes": 103,
+     "sp_moved_iqr_um": [
+      0.0,
+      10.0
+     ],
+     "sp_moved_median_um": 0.0,
+     "within1_cut": 69.19,
+     "within1_full": 69.41,
+     "within40_cut": 75.91,
+     "within40_full": 76.11
+    },
+    "top400": {
+     "calls_unchanged": 91.04,
+     "probes": 103,
+     "sp_moved_iqr_um": [
+      10.0,
+      30.0
+     ],
+     "sp_moved_median_um": 20.0,
+     "within1_cut": 66.57,
+     "within1_full": 69.04,
+     "within40_cut": 73.23,
+     "within40_full": 75.79
+    }
+   },
+   "members": 3
+  }
+ }
+}

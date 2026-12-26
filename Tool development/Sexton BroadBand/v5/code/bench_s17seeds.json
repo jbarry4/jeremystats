@@ -1,0 +1,5 @@
+[
+ ["--label", "prp0", "--arms", "prp@0", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "prp1", "--arms", "prp@1", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "prp2", "--arms", "prp@2", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order", "--frame", "physio"]
+]

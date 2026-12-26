@@ -1,0 +1,139 @@
+{
+ "release": "L3s",
+ "n": {
+  "folds1to4.planned_fused": "80.7",
+  "folds1to4.planned_fused.ci": "79.4-81.9",
+  "folds1to4.planned_fused.mice": "314",
+  "labs.planned_fused": "71.3",
+  "labs.planned_fused.ci": "69.7-72.9",
+  "labs.planned_fused.mice": "156",
+  "ucl.planned_fused": "82.8",
+  "ucl.planned_fused.ci": "78.4-87.0",
+  "ucl.planned_fused.mice": "10",
+  "folds1to4.planned_plan": "61.5",
+  "folds1to4.blind_fused": "76.3",
+  "labs.blind_fused": "60.5",
+  "folds1to4.planned_fused.macro": "77.1",
+  "net.tau0": "79.0",
+  "net.tau0.macro": "67.4",
+  "folds1to4.recall_min12": "64",
+  "folds1to4.planned.ece_raw": "0.120",
+  "folds1to4.planned.ece_scaled": "0.025",
+  "folds1to4.planned.near200": "49",
+  "folds1to4.planned.absent": "26",
+  "folds1to4.track.planned.tip_um": "329",
+  "folds1to4.track.blind.tip_um": "690",
+  "folds1to4.track.blind_over_1mm": "31",
+  "folds1to4.track.beats_plan": "84",
+  "coverage.n_shanks": "3,338",
+  "coverage.n_mice": "438",
+  "coverage.span_median": "3840",
+  "gbm.gbm_ctx2_tau0": "74.3",
+  "timing.median_s": "36",
+  "timing.range_s": "20-159",
+  "tests.n": "24",
+  "emu.L3.span640": "62.5",
+  "emu.L3s.span640": "70.7",
+  "emu.L3.pitch100": "53.2",
+  "emu.L3.pitch100g": "70.8",
+  "emu.L3s.pitch100g": "78.4",
+  "emu.L3.lfonly_span640": "49.5",
+  "emu.L3s.lfonly_span640": "64.5",
+  "emu.L3.full": "78.8",
+  "emu.L3s.full": "79.0",
+  "emu.L3.span640_fullref": "80.1"
+ },
+ "plans": [
+  {
+   "tip": 0,
+   "plan": 79.3,
+   "fused": 81.0,
+   "search_tip": 229
+  },
+  {
+   "tip": 250,
+   "plan": 71.6,
+   "fused": 81.0,
+   "search_tip": 259
+  },
+  {
+   "tip": 500,
+   "plan": 61.5,
+   "fused": 80.7,
+   "search_tip": 329
+  },
+  {
+   "tip": 1000,
+   "plan": 44.9,
+   "fused": 79.6,
+   "search_tip": 543
+  }
+ ],
+ "lab": {
+  "KCNT1 2026": {
+   "n": 24,
+   "hits": 23,
+   "misses": 1,
+   "brain": 22,
+   "network": 22,
+   "track": 22,
+   "hpc": 23,
+   "v3": 14,
+   "agree": 97
+  },
+  "PTEN 2023-25": {
+   "n": 31,
+   "hits": 22,
+   "misses": 9,
+   "brain": 17,
+   "network": 16,
+   "track": 21,
+   "hpc": 17,
+   "v3": 17,
+   "agree": 70
+  },
+  "KCNT1 2023-25": {
+   "n": 22,
+   "hits": 16,
+   "misses": 6,
+   "brain": 9,
+   "network": 9,
+   "track": 11,
+   "hpc": 7,
+   "v3": 6,
+   "agree": 84
+  },
+  "all": {
+   "n": 77,
+   "hits": 61,
+   "misses": 16,
+   "brain": 48,
+   "network": 47,
+   "track": 54,
+   "hpc": 47,
+   "v3": 37,
+   "agree": 87
+  }
+ },
+ "reg": {
+  "no_gaps_n": 67,
+  "no_gaps_mean": 1.0,
+  "gaps_n": 10,
+  "gaps_mean": 96.7,
+  "pmax": 0.0003,
+  "layers": 1.0,
+  "n": 77
+ },
+ "release_files": [
+  {
+   "name": "leadline-1.1.0-py3-none-any.whl",
+   "mb": 0.1,
+   "sha256": "60898126bdd034c2cb3da1f9ff78da08375b7f62cd2b772d60bdf43b4bf181b5"
+  },
+  {
+   "name": "leadline-models-1.1.0.tar.gz",
+   "mb": 93.4,
+   "sha256": "2ed7d88f992dd0374d35813d5f51060a17942d9f621f907fb01d55838024c8b7"
+  }
+ ]
+}

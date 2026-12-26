@@ -603,6 +603,8 @@ function doPost(e) {
     // One web app, one secret, two sources. SoftMouse's half is in
     // SoftMouse_Import.gs.
     if (body.kind === 'softmouse') return jarvisJson_(softMouseFromJarvis_(body));
+    // Single cells a person asked for (2026-12-17), by mouse and column.
+    if (body.kind === 'cells') return jarvisJson_(cellsFromJarvis_(body));
 
     const stamp = String(body.stamp || '');
     if (!/^\d{6}$/.test(stamp)) throw new Error('stamp must be MMDDYY, got "' + stamp + '"');

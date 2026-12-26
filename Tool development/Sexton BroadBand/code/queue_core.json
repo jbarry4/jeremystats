@@ -1,0 +1,1906 @@
+[
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/atlas/features/ea_active/2026_W50/agg_full/df_all_cols_merged.pqt",
+  "dest": "raw/ibl/ephys_atlas_2026_W50/df_all_cols_merged.pqt",
+  "group": "ibl",
+  "why": "per-channel LF/AP features with CCF for every IBL channel",
+  "size": 184743314
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/atlas/features/ea_active/2026_W50/agg_full/raw_ephys_features.pqt",
+  "dest": "raw/ibl/ephys_atlas_2026_W50/raw_ephys_features.pqt",
+  "group": "ibl",
+  "why": "per-channel LF/AP features with CCF for every IBL channel",
+  "size": 164169116
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/atlas/features/ea_active/2026_W50/agg_full/raw_ephys_features_denoised.pqt",
+  "dest": "raw/ibl/ephys_atlas_2026_W50/raw_ephys_features_denoised.pqt",
+  "group": "ibl",
+  "why": "per-channel LF/AP features with CCF for every IBL channel",
+  "size": 174819310
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/atlas/features/ea_active/2026_W50/agg_full/snippets_df.pqt",
+  "dest": "raw/ibl/ephys_atlas_2026_W50/snippets_df.pqt",
+  "group": "ibl",
+  "why": "per-channel LF/AP features with CCF for every IBL channel",
+  "size": 272759
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/atlas/projects/ibl_neuropixel_brainwide_01/histology_picks.json",
+  "dest": "raw/ibl/histology_picks.json",
+  "group": "ibl",
+  "why": "traced histology tracks (ground truth)",
+  "size": 851980
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/clusters.pqt",
+  "dest": "raw/ibl/bwm_2026_Q2/clusters.pqt",
+  "group": "ibl",
+  "why": "unit table, waveforms and autocorrelograms (cell-type layer)",
+  "size": 112325731
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/trials.pqt",
+  "dest": "raw/ibl/bwm_2026_Q2/trials.pqt",
+  "group": "ibl",
+  "why": "unit table, waveforms and autocorrelograms (cell-type layer)",
+  "size": 24212510
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/clusters.waveforms_peak.npy",
+  "dest": "raw/ibl/bwm_2026_Q2/clusters.waveforms_peak.npy",
+  "group": "ibl",
+  "why": "unit table, waveforms and autocorrelograms (cell-type layer)",
+  "size": 159163776
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/clusters.acgs_log.npy",
+  "dest": "raw/ibl/bwm_2026_Q2/clusters.acgs_log.npy",
+  "group": "ibl",
+  "why": "unit table, waveforms and autocorrelograms (cell-type layer)",
+  "size": 159163776
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/2026_Q2_IBL_et_al_BWM/acgs_log.times.npy",
+  "dest": "raw/ibl/bwm_2026_Q2/acgs_log.times.npy",
+  "group": "ibl",
+  "why": "unit table, waveforms and autocorrelograms (cell-type layer)",
+  "size": 1152
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/channels.csv",
+  "dest": "raw/allen_visual_coding/metadata/channels.csv",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 6613329
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/probes.csv",
+  "dest": "raw/allen_visual_coding/metadata/probes.csv",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 26954
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/sessions.csv",
+  "dest": "raw/allen_visual_coding/metadata/sessions.csv",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 7849
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/units.csv",
+  "dest": "raw/allen_visual_coding/metadata/units.csv",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 51439189
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/manifest.json",
+  "dest": "raw/allen_visual_coding/metadata/manifest.json",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 1879
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/brain_observatory_1.1_analysis_metrics.csv",
+  "dest": "raw/allen_visual_coding/metadata/brain_observatory_1.1_analysis_metrics.csv",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 53145701
+ },
+ {
+  "url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-neuropixels/ecephys-cache/functional_connectivity_analysis_metrics.csv",
+  "dest": "raw/allen_visual_coding/metadata/functional_connectivity_analysis_metrics.csv",
+  "group": "allen_vc",
+  "why": "project tables",
+  "size": 31449690
+ },
+ {
+  "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/project_metadata/channels.csv",
+  "dest": "raw/allen_visual_behavior/metadata/channels.csv",
+  "group": "allen_vbn",
+  "why": "project tables",
+  "size": 27901753
+ },
+ {
+  "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/project_metadata/probes.csv",
+  "dest": "raw/allen_visual_behavior/metadata/probes.csv",
+  "group": "allen_vbn",
+  "why": "project tables",
+  "size": 130249
+ },
+ {
+  "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/project_metadata/ecephys_sessions.csv",
+  "dest": "raw/allen_visual_behavior/metadata/ecephys_sessions.csv",
+  "group": "allen_vbn",
+  "why": "project tables",
+  "size": 64399
+ },
+ {
+  "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/project_metadata/behavior_sessions.csv",
+  "dest": "raw/allen_visual_behavior/metadata/behavior_sessions.csv",
+  "group": "allen_vbn",
+  "why": "project tables",
+  "size": 561906
+ },
+ {
+  "url": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/project_metadata/units.csv",
+  "dest": "raw/allen_visual_behavior/metadata/units.csv",
+  "group": "allen_vbn",
+  "why": "project tables",
+  "size": 133894832
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/17387882",
+  "dest": "raw/steinmetz2019/main/spikeAndBehavioralData.zip",
+  "group": "figshare_9598406",
+  "why": "Main dataset from Steinmetz et al. 2019",
+  "size": 8862131563
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/17388203",
+  "dest": "raw/steinmetz2019/main/fig1_BehavAndRec.jpg",
+  "group": "figshare_9598406",
+  "why": "Main dataset from Steinmetz et al. 2019",
+  "size": 750728
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/14405048",
+  "dest": "raw/stringer2019/faces.zip",
+  "group": "figshare_7739750",
+  "why": "Eight-probe Neuropixels recordings during spontaneous behaviors",
+  "size": 1397353875
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/14405057",
+  "dest": "raw/stringer2019/spks.zip",
+  "group": "figshare_7739750",
+  "why": "Eight-probe Neuropixels recordings during spontaneous behaviors",
+  "size": 720554432
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/14570105",
+  "dest": "raw/stringer2019/ephysLoad.m",
+  "group": "figshare_7739750",
+  "why": "Eight-probe Neuropixels recordings during spontaneous behaviors",
+  "size": 4724
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/14570108",
+  "dest": "raw/stringer2019/probeLocations.mat",
+  "group": "figshare_7739750",
+  "why": "Eight-probe Neuropixels recordings during spontaneous behaviors",
+  "size": 194780
+ },
+ {
+  "url": "https://ndownloader.figshare.com/files/14653298",
+  "dest": "raw/stringer2019/probeBorders.mat",
+  "group": "figshare_7739750",
+  "why": "Eight-probe Neuropixels recordings during spontaneous behaviors",
+  "size": 1039
+ },
+ {
+  "url": "https://zenodo.org/api/records/15608873/files/vitorlds/Hipp-LFP-embedding-v1.0.0.zip/content",
+  "dest": "raw/lopes_dos_santos2025/vitorlds_Hipp-LFP-embedding-v1.0.0.zip",
+  "group": "zenodo",
+  "why": "vitorlds/Hipp-LFP-embedding: Version used in: Lopes-dos-Santos et al., Cell Reports (2025)",
+  "size": 867827
+ },
+ {
+  "url": "https://doi.gin.g-node.org/10.12751/g-node.o1ho0y/10.12751_g-node.o1ho0y.zip",
+  "dest": "raw/gin_dvorak2021/10.12751_g-node.o1ho0y.zip",
+  "group": "gin",
+  "why": "Dentate spikes and external control of hippocampal function (32-ch linear, hilus channel given)",
+  "size": 3512135946
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c5bfd352-ebb5-4474-a9d2-98acb8ff53f6/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 36034432
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/94deaddd-4e3c-4a6d-a4d2-fd8bcfab77f9/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37463184
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c914bddb-d537-4ce7-9add-0010cdb3f09b/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32306800
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0e504918-d49f-4738-aedc-b95bde9745d0/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 35904760
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/061e6a7c-5f67-4af8-8733-c5e70f2e9e3f/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28448184
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c80ae552-56b0-496a-981b-63e476bd3cd4/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 36337400
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/bb11a32e-5d91-4974-99ca-ec2ef180cdcc/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 41918544
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/16aa9414-5ba2-4007-8685-25d8b370b03e/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28693792
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/69c269f6-c3a7-4b75-831b-afcd79801651/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 18701916
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/710da7f1-f9e3-49c4-89d3-19c2fc85a5a7/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 34647532
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f1a56770-5ea7-4b62-bb8e-a7070de9e3c0/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20494628
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/21f4ea26-a042-4535-9059-1edb0c2b7258/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26953896
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/782f824f-2e0f-417a-82d0-f4a88a2a6037/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23177138
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/00090a71-139d-4090-9537-348700078aa3/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20885268
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/882a8e05-4e38-4780-b6d4-fbe61b5ad422/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 24477304
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/6aa52cf8-1cf8-4597-8d16-3b0ea2e72c66/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21769128
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8b3e938f-b2fa-4101-9e63-0c5d59158277/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20749920
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8f40840e-e5e9-47df-9d26-cfdf5b04ec5a/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25352632
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9c93f8b9-7b82-4377-9ee5-43730ff2c2d4/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 24535416
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/852d20d6-80af-40a8-851d-1964f60342d3/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37860316
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1efe62e0-d478-4cbd-92f0-31eaa5eefc06/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22429444
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/bfef4059-48c0-48ed-bf3a-9c6d6ca662b6/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 24797312
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/26967692-6d90-4d0b-9c6a-8dc838d2291d/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20345220
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d30ee63d-08ce-4086-bac2-48daf7c8851d/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15900302
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/93865578-fd41-4cbb-bb50-65ebe0c86715/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23946798
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/313ff6d9-7fad-493c-b0f6-c5ab3d6fa64a/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27219892
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/098c496f-f278-4d54-b35c-b083a93c258b/download/",
+  "dest": "raw/dandi_001701/sub-AppleBottom/sub-AppleBottom_ses-AppleBottom-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37495852
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/706697e7-b40a-489a-b066-ca487940c997/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 43736460
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3bab6b95-073e-4c9d-b6a2-d2bfc7a72f97/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26573108
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0d95add4-0055-4781-ad62-86d3b28482a3/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 18119632
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f388c180-99bb-45b7-bfd5-653dbff47047/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26299776
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/bdcef91d-8365-4cbb-87be-9eb0d7ec8506/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21164632
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/6b4aac2a-8fb1-48bf-9ecf-cc5761e106a5/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22046168
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3f3d0b16-9b3e-42ac-a5e6-327829df1116/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 12967760
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/7ffed560-2183-4e77-82e7-540465bca36e/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 31570854
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/fae70252-9c0b-4f8f-b92b-6042e482d0b1/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17816896
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/620b2116-4b20-45a5-8df3-a5157ddfe32a/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 18843656
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0b4a386b-069f-4c89-942b-3995dea21d6e/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19929552
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/5c5e725e-5934-4130-bc00-691e99828466/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 59994830
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/362c7c94-792f-46fb-a3a3-996b366530b4/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 57834622
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f3a335e8-bac8-4a0d-a3a5-59459955865d/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 41028584
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/05a7c955-9115-4bdd-a7f8-74610b12b6ff/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 62016750
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/076b965c-cad5-438b-963a-9d2043c8f2fa/download/",
+  "dest": "raw/dandi_001701/sub-BaggySweatpants/sub-BaggySweatpants_ses-BaggySweatpants-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21318928
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/41090264-33c8-4e8f-a4ae-3d9cebf4afe9/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 49234642
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/39e86c8b-d2cd-4232-b695-fc457c12e5f8/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28885968
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a022d455-f1a7-421e-833e-7debe07bb83b/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 36955474
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1e1d33e5-75a7-422d-ad30-6b1fac921b10/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26552996
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8964cfea-0d4b-44f4-9231-1b1be55768cc/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23769438
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/54f857df-a6da-457b-a35b-20a3deb4c1dd/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32591064
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3ec37d32-b4da-40c3-adda-a3fd5fcfb69b/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 38309490
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c74ef2ee-4610-43d3-a285-e82cc4cf29af/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27023752
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2fc8f95b-4aee-46c4-9723-ff61525d1435/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37884576
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/08847550-56a0-4e06-a5df-3ae36896e82b/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32187640
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/460002a1-a103-4e39-820e-e6217a974406/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26898584
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3eda4367-7833-4899-b5c9-7f68b88d5a98/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37116648
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2ce9f5d3-0a65-44c5-8e00-238f6ab76543/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28807560
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8dc959c1-bef5-49a2-aff7-aea5f9705ade/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 30268938
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/71c25cc8-408c-4f44-af54-29c8d290d5b3/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY01-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 92578640
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d86ae14e-03ba-4fbd-9a35-86e298295994/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY02-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 104331384
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f028cab6-8399-4e17-a4b4-cc2938cefe19/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY03-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 50635688
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2090c018-01ce-4d16-a33b-819105267f89/download/",
+  "dest": "raw/dandi_001701/sub-Curie/sub-Curie_ses-Curie-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19082688
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a86f82b0-3bac-401b-a1e7-a8cf2cc8f5fe/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY04-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 41009590
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/96865ae0-2296-4e58-b3e5-a868528d2dd3/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY06-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 36801106
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8c93f2ca-2cef-44cd-95ca-a9b295b4389e/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY05-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 46504146
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/09fe6fa3-06d7-461b-83fd-a53f1fac5d4a/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY07-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 40568434
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e77e972f-0df4-4e97-814a-270b2a94d100/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY08-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 40777496
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3225e3e6-b465-4135-9db0-c61f5bb8d022/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY11-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27391728
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ecb43395-819c-47fc-84f4-72a8685a0a10/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY12-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22283064
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/bb334885-9440-4b3c-9706-f70ce7eb2390/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY13-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19418224
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e3883bfc-5d9e-4573-bb76-3d46779a4a7a/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY10-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23698820
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a2e6a4dc-b3bb-4bd2-b13c-acb1ecbddede/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY15-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23525144
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1f1587d6-20c5-4784-b549-36499504f497/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY17-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23449416
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/bec72919-ff1f-49f3-957a-736643e5f95d/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY16-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 16239384
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8ee9c67b-ddc6-47fd-93be-772bd530cd80/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY18-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26516424
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d66d39cd-7c3e-450c-9c1b-57b81bda241f/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY19-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19310248
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/62cb1e24-37c1-4877-b462-7f54c358feeb/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY20-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22960008
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9654011f-a29f-4dbe-a5d8-4a4ed7083f6f/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY01-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 87994880
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/fcf2fd51-2d1b-420a-9291-6eada103a888/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY14-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22391500
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a0bfb62a-382c-4c1e-8b75-51a396ac0754/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY02-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 54878616
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c4a61443-217a-41b9-928b-adbcf5deef85/download/",
+  "dest": "raw/dandi_001701/sub-Franklin/sub-Franklin_ses-Franklin-DY09-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 44465080
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/60bb2528-09be-4e80-875e-060ea1e69436/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY03-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 60551064
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b422fa4e-8a5e-4453-8fcf-f4653c25c280/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY04-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 52798656
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ef8d003e-ab7e-454a-8c99-e1f8db51080f/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY05-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 63057600
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b8c7e61d-b046-48c1-996a-adc3a038edc2/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY07-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 47640864
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e0b2382f-efbd-4a98-9b86-5bf3d607e866/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY09-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26401808
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c6d93cbe-175b-4a49-99e9-0c3f4d7c4110/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY11-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27456856
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/cf7d5e86-8da6-496d-8204-4baa8c914e5b/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY08-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 30080664
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1c5a43d3-430a-4613-8b3a-5be271186ebe/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY12-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26040304
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/cf05613f-9e1f-4cf4-9ce9-d45196671182/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY13-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 35548688
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/277252a3-2d24-4daa-8459-98633aa61643/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY14-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 38310072
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/908e91db-bc0e-4552-a2d2-b7bbb8bb56d4/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY15-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 31556480
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/118c3063-22d9-42b3-994a-5c48eb7af3e8/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY06-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 44222088
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f1832d4a-2e97-4ba8-a2c6-a8e4a3f98d57/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY10-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 34723816
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b370f097-b6de-45f2-b152-cd44b3475e94/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY16-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 36538712
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/892e953e-d9ca-40ef-bfe9-57d2ead0d997/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY18-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20047472
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/40ba50d2-5076-44c9-a5bb-4e6cb6a7de7e/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY19-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 24642544
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1e677992-b9fe-4a80-a0e7-6c2c64caa5a1/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 47835658
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b4fb0d1a-014e-4c84-afc9-80aae36137fc/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 30507272
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/cbc7fa86-4565-415b-b6d9-21f4b780baae/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 48728688
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9cfaf85c-29ab-4915-913a-66e9f75ffe94/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 34965752
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3ce0f8a7-3b87-4085-8bf4-c59030f145f9/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32562376
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e30e8527-3037-4876-853e-c19e7b10c4bc/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 38740856
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/eafb23ec-70bc-4c33-9c31-d14e46dd18ef/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 29067520
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/20ab0278-7590-4136-8f46-bc33f8e41064/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32377280
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d5897613-b471-4bb7-93db-4ccbae0daa9d/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23340568
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/29041b60-f9e4-4c22-93ec-dcc81e0e91ed/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37679328
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/6213181a-63c0-4470-8b9b-e3b6f34bea78/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 29101872
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8311037a-e7ce-4559-a0b2-85b7cb746028/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28917224
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/65b519d7-1c65-4b93-ad8b-583c97f13f9b/download/",
+  "dest": "raw/dandi_001701/sub-Lamarr/sub-Lamarr_ses-Lamarr-DY17-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 33209184
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e4001c00-ab51-466a-ae0b-150483c754e9/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32630080
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f92e3eba-71b9-4e6c-bae8-ad79ad3ae7d5/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 37675192
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/caa4559c-0097-475e-ada3-7133c7aa1d66/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 31315672
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2cf3ffe4-149e-4621-999a-2d3632bbca81/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 29744248
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ab9d5a07-935f-4314-92a8-c3e68a198728/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 43642586
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/95205a01-2087-47c6-9db8-02a43b64ba72/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25759008
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f10f8ff0-9fab-420a-81da-29083c4ae029/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27052032
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a8e6c77f-b27c-45a4-ad03-ff3f3b66e7f0/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 39969664
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/efa81210-36fe-4673-bd2e-3556121ef3cf/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27650418
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9a679e05-a14c-478f-8428-dec6d45b44ac/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28042962
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/80f8eb7c-6a72-42fd-8dc6-2dbf99f1bcb5/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28261760
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1853b8a9-88b6-48e4-9fb6-db52525f282a/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28320586
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0b43f308-16be-429a-bb01-adae51c2633d/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26953064
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/457eda46-d9d9-4967-8655-073005943d64/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25786838
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ab5b0c23-cca1-459a-bd15-b838c88207b0/download/",
+  "dest": "raw/dandi_001701/sub-Lovelace/sub-Lovelace_ses-Lovelace-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 36507456
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/908f076b-4186-4f1e-a596-ffc9305955db/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 29680610
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b395706a-9ce9-4b6f-acec-81ca08240237/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21947728
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/90b15de3-2b30-4477-abe6-d1ad8ad0e3a0/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22331252
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c0bf83aa-6fa0-4eff-8310-34ce4c81014b/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 24398680
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/784ccac2-298e-42f7-9e08-6a6b4f658609/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25483792
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0b294705-166e-451d-a306-59ed52cba151/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23113414
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/28d02afe-4567-49e5-b04e-1546be73107b/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 29677264
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a3290709-ba59-452b-a998-9b1dbe0c4215/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26532840
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/156a15ab-3ee1-4873-999a-bda657cccdfd/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21723920
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e9c307cf-92af-4fc2-b91a-15c25274a99f/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 31027224
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/6c558aef-9bbf-407f-9664-43ade826de03/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25942450
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0aac981f-28d1-4a27-8400-d4353ad57744/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY03-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20817376
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/5e8b8373-a56e-4dda-a9d9-83b8e1054616/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY01-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 39251072
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/fecaa04e-918c-4382-b29d-ba76188496f4/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY02-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 33481648
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/02461eda-3355-410c-8c8e-8208563efabe/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY05-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 32650304
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/91c158b0-ccb3-46d8-b6e0-877e1a429431/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY06-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21289304
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0cc4251e-be53-47eb-973d-add4a5a11e12/download/",
+  "dest": "raw/dandi_001701/sub-Noether/sub-Noether_ses-Noether-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27413940
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/64b0da26-b984-4628-8df3-6b242fde1a7d/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY07-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28593920
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2452a63b-b912-4eb0-9471-07b6e5827d10/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY08-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20329888
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/63f8c5c4-1e24-4595-8464-78f155abb740/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY04-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25813648
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/f6325ac0-ea00-42a2-84ac-377dae30ff84/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY09-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22385816
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/4a4bda6e-2a36-47b3-b08e-59c11c3b5dcc/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY10-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19090304
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ce64bbdf-7183-4ee4-a6b4-459834b37464/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY11-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23957952
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/961f8e00-e72e-4cab-805f-2433ea34c96b/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY13-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20850504
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/bcb81719-8a0c-4040-b29c-19b058c01a23/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY16-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19472272
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0d5e71dd-143e-42e0-97a1-6fc9992e28b7/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY14-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 24247128
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/6efb3ebc-85ab-4575-b1f1-a979baab93c1/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY17-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 29494480
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/075ae2ae-4e00-411c-9450-ffc46df920eb/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY18-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21248752
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2dde5e5b-992f-4aec-ace8-640561abc07d/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY19-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21619272
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/63e59f10-7784-4649-89ba-79d230a8cbac/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 16159976
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/02e4302a-ee33-4fbb-9d3e-581df2eab608/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 16625352
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/18ef8e45-6410-46fa-ae4f-c94d8b398118/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY20-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17981936
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2339cfe4-a353-475a-bcdb-c3d090b4fc90/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 16272760
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c76d3335-cb94-48b3-8d82-e64447e4dabb/download/",
+  "dest": "raw/dandi_001701/sub-Payne/sub-Payne_ses-Payne-DY15-g0_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 27118216
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9cf4dbbf-980f-45e2-bb1c-8b3f57fc767e/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25553296
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/74fef1ec-351b-4cce-9553-acab47e77f47/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20059160
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0b40d973-2907-4a0e-bb5f-c367cb629d31/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15599392
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/133047a3-b908-4b2f-a12f-641964353368/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15381048
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b3dd63ee-c012-4264-8e60-404be2cb4d72/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23068080
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0d00cde6-03e5-4375-90b5-3fe58f051709/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23089464
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1f49a8c1-ba9d-44ac-bba0-c0f7eb92cb06/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20170536
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/21c69416-2b07-4ba4-a4af-1c64480ee41c/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17644240
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/61f6c6cf-d0ed-4018-8d87-6ca5449908f2/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 14690584
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/be61c5d3-ecfb-48f3-b9ce-f3d07702b590/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 25491352
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/aa2915a5-0506-4c8a-924e-7673268c8e3f/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 30758144
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1876b41f-282f-4af0-b8d3-5e0f969f3f03/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17981888
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/68ff1ac2-0592-4b89-8fb4-56edefa584f1/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19946680
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/5e0c0b92-4c15-44d9-b8a0-5ee1b36ea246/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23520344
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/dfd4c7f3-3a61-4352-ae1b-41c4c6a754ed/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15656872
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0a066ebb-58c3-46f7-9312-04f11e0a8e4f/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22696888
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d2c4c701-dfde-4c40-91a0-44b7d3f7e1bd/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21833896
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/586100d2-4133-4be0-909b-74348d1cab65/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21817136
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/fd6b15fd-294c-42f4-931e-df7b414e1b0a/download/",
+  "dest": "raw/dandi_001701/sub-StickPin/sub-StickPin_ses-StickPin-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22433048
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0712dc83-d59c-4911-8b22-1e1ae05b2cdd/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21557688
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/28a75964-62c0-48e9-9c54-3944901b2a39/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26105168
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ce73d759-7ca0-4cf1-b4b1-8e056bc40d1b/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 22753424
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/db6d10b4-474d-4fbb-9b16-efc196b6ccf7/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 14923736
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/66b505cd-82ad-437e-90f9-adb77b0df379/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23551944
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/004bdbe9-a182-4c62-9451-e63c4e818cbf/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15473728
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/295854c8-27b2-4489-8ce3-f5b0dfadff19/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21718924
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/df799303-9b36-469c-a2d3-10fbb8b5e782/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19218408
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3ed8896e-93ca-43d0-8af8-a95636f39497/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21465832
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/57d27f82-cd1e-47e4-90a7-7da4ef1cfadd/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15647608
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/46b0a872-a3c9-479d-8d78-3626c2c46dbd/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20592208
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/82e8da5b-dae7-499e-82d1-bd530d7f1c78/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17791816
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/edabd8df-9384-40b8-a003-a5e85013683c/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21351000
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/504324b3-2e95-43dc-a754-611f12c9672f/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21675696
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a01904aa-8cb9-40d5-8461-0378e232d963/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17809576
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2d579055-590a-4de8-8d4c-494b8e3e587b/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20332504
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/2390f2da-1526-4610-ad61-9c97aa7915c3/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26654184
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/334883bc-f3f8-4d53-874d-f12c76cc4346/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 30451104
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0cb68106-0830-45fe-b8fa-94fca8bfac01/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY07-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26882716
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d4973be5-d924-4dee-8f59-7657a1ff79ea/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY08-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 26458024
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9e604860-fbc5-423c-a859-efc2249da7a7/download/",
+  "dest": "raw/dandi_001701/sub-StrappyReeboks/sub-StrappyReeboks_ses-StrappyReeboks-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 18636680
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/4fb9ad41-956f-4726-8a94-036ed9936a97/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 18919240
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/82117a12-7b24-4208-aa89-11147819f1a9/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19748560
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/e013d650-96d6-46ec-a72a-488bc84f6c3b/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY11-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 31657024
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/26ba8dfd-23c4-4890-a459-d20f44d3bc9d/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY12-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 20035680
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d790e62d-4f32-49c6-bbc6-b8ca7933eac7/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY09-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 30917924
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b1f6345f-9004-4907-8aeb-4aa2a1005ba8/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY10-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 28876544
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/398c1e09-f954-4cc5-b778-c4a03027eed1/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY14-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19442024
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a9385617-9407-4c50-806d-22112afd9a63/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY16-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17391116
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9a26f321-1f6a-4bdf-adf3-b335a975a89b/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY18-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 21616144
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/56743fd2-255d-4058-9b3a-3cb1f93b70bd/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY13-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23812136
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/dc8af62d-4ee1-4765-8353-47dfa44b813b/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY19-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17354856
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/d3c2dd0c-1e7a-4093-ae6a-cb2cd97f5e5b/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY20-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17482384
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/c23c0a15-ccc9-477d-a631-8bc7009e4ec7/download/",
+  "dest": "raw/dandi_001701/sub-TopHat/sub-TopHat_ses-TopHat-DY01-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 17699432
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/09db331a-463a-4488-822c-23175830743e/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY15-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23953448
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/262c02da-55c3-417a-b0b9-6eaba3079a81/download/",
+  "dest": "raw/dandi_001701/sub-TopHat/sub-TopHat_ses-TopHat-DY02-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 15904116
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/73091114-0419-4922-bde9-47b89892d551/download/",
+  "dest": "raw/dandi_001701/sub-TopCoat/sub-TopCoat_ses-TopCoat-DY17-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 19764328
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/927b35f2-95bd-40c9-a9a4-1ec318fe1dbf/download/",
+  "dest": "raw/dandi_001701/sub-TopHat/sub-TopHat_ses-TopHat-DY04-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 16200656
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0806a39c-b969-4b2a-ad5a-484a7de8b9a1/download/",
+  "dest": "raw/dandi_001701/sub-TopHat/sub-TopHat_ses-TopHat-DY03-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 18412864
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/969c6813-19c4-4289-9f12-a9a501b751d8/download/",
+  "dest": "raw/dandi_001701/sub-TopHat/sub-TopHat_ses-TopHat-DY05-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23434792
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9f17b607-6478-4f07-a163-00f23df8a7a8/download/",
+  "dest": "raw/dandi_001701/sub-TopHat/sub-TopHat_ses-TopHat-DY06-g1_behavior+ecephys.nwb",
+  "group": "dandi_001701",
+  "why": "whole dandiset",
+  "size": 23422368
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b597de93-315f-477c-ac3d-1b87f0f3bbe9/download/",
+  "dest": "raw/dandi_001695/sub-M01/sub-M01_ses-20240318T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 190033984
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/48507af3-9fb8-4ec2-ba63-3e19b2703352/download/",
+  "dest": "raw/dandi_001695/sub-M01/sub-M01_ses-20240308T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 70720864
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/a0c10954-8d63-4114-b91f-e5b0560ee2bc/download/",
+  "dest": "raw/dandi_001695/sub-M02/sub-M02_ses-20240226T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 79311908
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/6d733831-afbf-44c2-8c46-7b3550f5e672/download/",
+  "dest": "raw/dandi_001695/sub-M01/sub-M01_ses-20240313T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 125772852
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/9a3df357-88e8-48f8-b52c-4abc28e7da03/download/",
+  "dest": "raw/dandi_001695/sub-M02/sub-M02_ses-20240307T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 114018584
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/52b551c4-2a2f-4a87-82f5-3d804b7cb82a/download/",
+  "dest": "raw/dandi_001695/sub-M01/sub-M01_ses-20240312T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 187350474
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/1e4d5403-a8cc-4814-a904-7aff57f8cc4d/download/",
+  "dest": "raw/dandi_001695/sub-M02/sub-M02_ses-20240312T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 61347328
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/80edb3f8-ff28-4694-9b55-7ef98b4d43dc/download/",
+  "dest": "raw/dandi_001695/sub-M01/sub-M01_ses-20240314T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 134620736
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/0a41ffc1-8216-4663-8842-14e4222742ad/download/",
+  "dest": "raw/dandi_001695/sub-M02/sub-M02_ses-20240314T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 121173578
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/b9876bef-9508-4329-b5ed-8d9da2a3e201/download/",
+  "dest": "raw/dandi_001695/sub-M02/sub-M02_ses-20240313T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 98347742
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/65df8973-2ee8-4e25-ac6d-e4a7a49f90ae/download/",
+  "dest": "raw/dandi_001695/sub-M02/sub-M02_ses-20240318T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 112530616
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/4849251b-a219-4d77-beed-b5a176a0b718/download/",
+  "dest": "raw/dandi_001695/sub-M03/sub-M03_ses-20240622T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 193772642
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/919a7252-5344-4417-b29b-e5fda1e04a35/download/",
+  "dest": "raw/dandi_001695/sub-M03/sub-M03_ses-20240621T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 199825270
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/7b927436-b056-4114-85af-2ef4c75582b6/download/",
+  "dest": "raw/dandi_001695/sub-M05/sub-M05_ses-20240729T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 241713926
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/605ae4d4-454b-435b-97ef-84518ce63932/download/",
+  "dest": "raw/dandi_001695/sub-M03/sub-M03_ses-20240623T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 189681230
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8e53f59f-4280-47f0-a208-5f26e498f561/download/",
+  "dest": "raw/dandi_001695/sub-M03/sub-M03_ses-20240624T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 229336688
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/ecf6c755-70f4-4b29-aeeb-21c959afcf0b/download/",
+  "dest": "raw/dandi_001695/sub-M05/sub-M05_ses-20240727T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 147103800
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/8a373385-fad5-40e8-b582-a555fddc57ae/download/",
+  "dest": "raw/dandi_001695/sub-M05/sub-M05_ses-20240730T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 246983414
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/006d3cdf-5c66-4b2b-b972-e1f7128eccaf/download/",
+  "dest": "raw/dandi_001695/sub-NN-syn-M05/sub-NN-syn-M05_ses-20230601T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 30679370
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/3fe7b856-a97e-4033-a0fa-efa21c5cd67f/download/",
+  "dest": "raw/dandi_001695/sub-NN-syn-M05/sub-NN-syn-M05_ses-20230607T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 47908658
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/80545ae4-e6cf-4598-a2e5-d66dbbb2fdcb/download/",
+  "dest": "raw/dandi_001695/sub-NN-syn-M02/sub-NN-syn-M02_ses-20230504T100000_ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 26542012
+ },
+ {
+  "url": "https://api.dandiarchive.org/api/assets/091bc936-b149-4598-b89a-e9db45499a69/download/",
+  "dest": "raw/dandi_001695/sub-M05/sub-M05_ses-20240731T100000_behavior+ecephys.nwb",
+  "group": "dandi_001695",
+  "why": "whole dandiset",
+  "size": 239530098
+ },
+ {
+  "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/aggregates/atlas/projects/ibl_neuropixel_brainwide_01/lfp_aggregates/lf_compressed_v05_a2p5_fine_all.h5",
+  "dest": "raw/ibl/lfp_aggregates/lf_compressed_v05_a2p5_fine_all.h5",
+  "group": "ibl",
+  "why": "whole-session LFP of 1,099 insertions, lfpack codec, 250 Hz, finest setting",
+  "size": 64355684211
+ }
+]

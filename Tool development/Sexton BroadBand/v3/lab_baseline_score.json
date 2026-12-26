@@ -1,0 +1,306 @@
+[
+ {
+  "name": "KCNT1_WT_kcnt1_458_kcnt1_m458_s1_2024-12-10_13-46-23__20261215-201900",
+  "gid": "s4c9a69dad49e",
+  "mouse": "m458",
+  "project": "KCNT1",
+  "exact": 0.46774193548387094,
+  "tol1": 0.5806451612903226,
+  "n": 62,
+  "centre_err_um": {
+   "ca1sp": 10.0,
+   "gcl": 40.0,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": false,
+  "has_mllo_true": false,
+  "has_mllo_call": true
+ },
+ {
+  "name": "KCNT1_WT_kcnt1_526_kcnt1_m526_s1_2026-03-26_14-35-57__20261215-213031",
+  "gid": "s44851809ecd5",
+  "mouse": "m526",
+  "project": "KCNT1",
+  "exact": 0.5161290322580645,
+  "tol1": 0.6129032258064516,
+  "n": 62,
+  "centre_err_um": {
+   "ca1sp": 20.0,
+   "gcl": -107.99999999999997,
+   "hil": 160.0,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "KCNT1_WT_kcnt1_531_kcnt1_m531_s1_2026-07-22_13-10-48__20261215-220529",
+  "gid": "s69cf561a98cf",
+  "mouse": "m531",
+  "project": "KCNT1",
+  "exact": 0.4482758620689655,
+  "tol1": 0.5517241379310345,
+  "n": 58,
+  "centre_err_um": {
+   "ca1sp": -10.0,
+   "gcl": 70.0,
+   "hil": 320.0,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": true,
+  "has_mllo_true": false,
+  "has_mllo_call": false
+ },
+ {
+  "name": "KCNT1_WT_kcnt1_536_kcnt1_m536_s1_2026-07-21_10-13-37__20261215-221718",
+  "gid": "s743281f71488",
+  "mouse": "m536",
+  "project": "KCNT1",
+  "exact": 0.4918032786885246,
+  "tol1": 0.5245901639344263,
+  "n": 61,
+  "centre_err_um": {
+   "ca1sp": -10.0,
+   "gcl": null,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": true,
+  "has_mllo_true": false,
+  "has_mllo_call": false
+ },
+ {
+  "name": "KCNT1_WT_kcnt1_894_kcnt1_m894_s1_2024-07-23_09-17-06__20261215-230934",
+  "gid": "s11e3dde737a6",
+  "mouse": "m894",
+  "project": "KCNT1",
+  "exact": 0.6896551724137931,
+  "tol1": 0.7413793103448276,
+  "n": 58,
+  "centre_err_um": {
+   "ca1sp": -30.0,
+   "gcl": 0.0,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": false,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m21_baseline_s37c7c8edfe10__20261215-184009",
+  "gid": "s37c7c8edfe10",
+  "mouse": "m21",
+  "project": "PTEN",
+  "exact": 0.639344262295082,
+  "tol1": 0.7540983606557377,
+  "n": 61,
+  "centre_err_um": {
+   "ca1sp": 0.0,
+   "gcl": 23.333333333333286,
+   "hil": 240.0,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m22_baseline_s0a9e96cf1739__20261215-184846",
+  "gid": "s0a9e96cf1739",
+  "mouse": "m22",
+  "project": "PTEN",
+  "exact": 0.4067796610169492,
+  "tol1": 0.4915254237288136,
+  "n": 59,
+  "centre_err_um": {
+   "ca1sp": 190.0,
+   "gcl": -31.111111111111143,
+   "hil": 240.0,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m23_baseline_sa3a686a58537__20261215-185542",
+  "gid": "sa3a686a58537",
+  "mouse": "m23",
+  "project": "PTEN",
+  "exact": 0.0,
+  "tol1": 0.0,
+  "n": 63,
+  "centre_err_um": {
+   "ca1sp": null,
+   "gcl": null,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": false,
+  "has_mllo_true": false,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m24_baseline_s478d8e348e84__20261215-190238",
+  "gid": "s478d8e348e84",
+  "mouse": "m24",
+  "project": "PTEN",
+  "exact": 0.47368421052631576,
+  "tol1": 0.5263157894736842,
+  "n": 57,
+  "centre_err_um": {
+   "ca1sp": null,
+   "gcl": -120.0,
+   "hil": null,
+   "ml_lo": -50.0
+  },
+  "has_hil_true": false,
+  "has_hil_call": false,
+  "has_mllo_true": true,
+  "has_mllo_call": true
+ },
+ {
+  "name": "PTEN_WT_m26_baseline_s016e132432c8__20261215-191001",
+  "gid": "s016e132432c8",
+  "mouse": "m26",
+  "project": "PTEN",
+  "exact": 0.11475409836065574,
+  "tol1": 0.16393442622950818,
+  "n": 61,
+  "centre_err_um": {
+   "ca1sp": null,
+   "gcl": 100.0,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m2_baseline_s79ba9ba163c4__20261215-183124",
+  "gid": "s79ba9ba163c4",
+  "mouse": "m2",
+  "project": "PTEN",
+  "exact": 0.31746031746031744,
+  "tol1": 0.3968253968253968,
+  "n": 63,
+  "centre_err_um": {
+   "ca1sp": 0.0,
+   "gcl": 310.0,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m46_baseline_s1812bfda2a22__20261215-191703",
+  "gid": "s1812bfda2a22",
+  "mouse": "m46",
+  "project": "PTEN",
+  "exact": 0.4126984126984127,
+  "tol1": 0.4444444444444444,
+  "n": 63,
+  "centre_err_um": {
+   "ca1sp": 10.0,
+   "gcl": null,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": true,
+  "has_mllo_true": false,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m51_baseline_sd94396e874c7__20261215-193100",
+  "gid": "sd94396e874c7",
+  "mouse": "m51",
+  "project": "PTEN",
+  "exact": 0.08196721311475409,
+  "tol1": 0.09836065573770492,
+  "n": 61,
+  "centre_err_um": {
+   "ca1sp": null,
+   "gcl": null,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": true,
+  "has_mllo_true": false,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m59_baseline_sd42a6992b76c__20261215-193803",
+  "gid": "sd42a6992b76c",
+  "mouse": "m59",
+  "project": "PTEN",
+  "exact": 0.45161290322580644,
+  "tol1": 0.5645161290322581,
+  "n": 62,
+  "centre_err_um": {
+   "ca1sp": -10.0,
+   "gcl": -127.77777777777771,
+   "hil": 130.0,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m60_baseline_s8d7f397b9708__20261215-194504",
+  "gid": "s8d7f397b9708",
+  "mouse": "m60",
+  "project": "PTEN",
+  "exact": 0.5,
+  "tol1": 0.5967741935483871,
+  "n": 62,
+  "centre_err_um": {
+   "ca1sp": -10.0,
+   "gcl": -125.7142857142857,
+   "hil": 160.0,
+   "ml_lo": null
+  },
+  "has_hil_true": true,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ },
+ {
+  "name": "PTEN_WT_m61_baseline_s43b16cd74bcb__20261215-195202",
+  "gid": "s43b16cd74bcb",
+  "mouse": "m61",
+  "project": "PTEN",
+  "exact": 0.5483870967741935,
+  "tol1": 0.6290322580645161,
+  "n": 62,
+  "centre_err_um": {
+   "ca1sp": -30.0,
+   "gcl": 70.0,
+   "hil": null,
+   "ml_lo": null
+  },
+  "has_hil_true": false,
+  "has_hil_call": true,
+  "has_mllo_true": true,
+  "has_mllo_call": false
+ }
+]

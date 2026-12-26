@@ -1,0 +1,6 @@
+[
+ ["--label", "pvfo", "--arms", "pvf", "--splits", "ibl", "allen", "f0", "f1", "--calibrate", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "pvf0", "--arms", "pvf@0", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "pvf1", "--arms", "pvf@1", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order", "--frame", "physio"],
+ ["--label", "pvf2", "--arms", "pvf@2", "--splits", "ibl", "allen", "f0", "f1", "--tgain", "0", "--tmode", "order", "--frame", "physio"]
+]

@@ -1,0 +1,67 @@
+blade,contrast,P,test,effect
+upper blade,IED- against control,0.03661591220323727,Welch t,-1.125377953056807
+upper blade,IED+ against control,0.20748046185436048,Welch t,-0.6810780994976116
+upper blade,IED+ against IED-,0.2857142857142857,Mann-Whitney,0.606679036494422
+upper blade,low KO against control,0.04810569093244359,Welch t,-0.9751010901320495
+upper blade,high KO against control,0.13419471364613209,Welch t,-0.8129974269168304
+upper blade,high KO against low KO,0.5274312057457998,Welch t,0.2970396783032694
+upper blade,PTEN against control,0.053847489274608265,Student t,-1.002886646124705
+upper blade,control / IED- / IED+,0.11418241439048452,Kruskal-Wallis,-0.21042126421475313
+upper blade,control / low KO / high KO,0.1585187700205545,ANOVA,-0.27386127875258304
+upper blade,"against % knockout, all mice (controls at 0)",0.20258943401364382,Kendall,-0.3070317192431717
+upper blade,"against % knockout, PTEN mice only",0.5517085537918871,Spearman (exact),0.2333333333333333
+lower blade,IED- against control,0.033323816035291165,Welch t,-1.2979616776276925
+lower blade,IED+ against control,0.3548673001555602,Student t,0.5243464448935214
+lower blade,IED+ against IED-,0.06349206349206349,Mann-Whitney,1.1572444391305365
+lower blade,low KO against control,0.10210218186412216,Welch t,-1.1429183810428565
+lower blade,high KO against control,0.6034426575303615,Student t,0.27676748816613317
+lower blade,high KO against low KO,0.1315616228997603,Welch t,0.810463938565476
+lower blade,PTEN against control,0.46975524475524477,Mann-Whitney,-0.04869384948123804
+lower blade,control / IED- / IED+,0.08625733630603667,Kruskal-Wallis,0.010020060200702528
+lower blade,control / low KO / high KO,0.29864240137821274,Kruskal-Wallis,-0.05071505162084872
+lower blade,"against % knockout, all mice (controls at 0)",0.6127037033572982,Pearson,-0.11667205331240522
+lower blade,"against % knockout, PTEN mice only",0.4807482803595286,Pearson,0.26666666666666666
+"upper blade, distance",IED- against control,0.33257043325919394,Welch t,0.46637430043532524
+"upper blade, distance",IED+ against control,0.638888888888889,Mann-Whitney,-0.1462271416598841
+"upper blade, distance",IED+ against IED-,0.2857142857142857,Mann-Whitney,-0.5774115920383412
+"upper blade, distance",low KO against control,0.5020378061411721,Welch t,0.29326632556435006
+"upper blade, distance",high KO against control,0.9452214452214451,Mann-Whitney,0.0016671820164037175
+"upper blade, distance",high KO against low KO,0.5828616201493076,Welch t,-0.2579814355220846
+"upper blade, distance",PTEN against control,0.8449289539405819,Student t,0.0949374188017002
+"upper blade, distance",control / IED- / IED+,0.4158997953204896,Kruskal-Wallis,-0.07014042140491769
+"upper blade, distance",control / low KO / high KO,0.8277239033599315,Kruskal-Wallis,-0.010143010324169742
+"upper blade, distance","against % knockout, all mice (controls at 0)",0.8922439689304293,Spearman,-0.0368438063091806
+"upper blade, distance","against % knockout, PTEN mice only",0.5517085537918871,Spearman (exact),-0.2333333333333333
+"lower blade, distance",IED- against control,0.20548076172679658,Student t,0.7820718609788557
+"lower blade, distance",IED+ against control,0.261852132219682,Student t,0.642731410810665
+"lower blade, distance",IED+ against IED-,0.7301587301587302,Mann-Whitney,0.18171322841522405
+"lower blade, distance",low KO against control,0.3474798420668346,Student t,0.62207262220808
+"lower blade, distance",high KO against control,0.21913766215833858,Student t,0.6744291914987327
+"lower blade, distance",high KO against low KO,0.6697051450757624,Welch t,0.2317609483734793
+"lower blade, distance",PTEN against control,0.18123003203343124,Welch t,0.6185611073723768
+"lower blade, distance",control / IED- / IED+,0.3559631775849813,ordered trend,0.19038114381334806
+"lower blade, distance",control / low KO / high KO,0.26003227607407253,ordered trend,0.23328923745590407
+"lower blade, distance","against % knockout, all mice (controls at 0)",0.403997657413433,Spearman,0.2241331550475153
+"lower blade, distance","against % knockout, PTEN mice only",0.47670855379188715,Kendall,-0.26666666666666666
+upper share,IED- against control,0.5272727272727272,Mann-Whitney,0.04902630956919486
+upper share,IED+ against control,0.01126149633677838,Student t,-1.6752397926821296
+upper share,IED+ against IED-,0.09022653348479154,Student t,-1.1713698903343934
+upper share,low KO against control,0.7023935433254144,Student t,0.246876535196509
+upper share,high KO against control,0.013986013986013986,Mann-Whitney,-1.4799865813569706
+upper share,high KO against low KO,0.11098213574303187,Student t,-1.1462021277305863
+upper share,PTEN against control,0.0548951048951049,Mann-Whitney,-0.7168423094685719
+upper share,control / IED- / IED+,0.017285111177964094,ordered trend,-0.4909829498344239
+upper share,control / low KO / high KO,0.021357745660559577,ordered trend,-0.4767214852359779
+upper share,"against % knockout, all mice (controls at 0)",0.024444516990265175,Spearman,-0.5587977290225724
+upper share,"against % knockout, PTEN mice only",0.20552213524894286,Pearson,-0.2333333333333333
+"upper share, distance",IED- against control,0.15739040013581532,Student t,0.8838349525921889
+"upper share, distance",IED+ against control,0.029014023879004203,Student t,1.3766366648282073
+"upper share, distance",IED+ against IED-,0.3076087251183484,Welch t,0.6212901627548972
+"upper share, distance",low KO against control,0.13051605173036654,Student t,1.0501193795851358
+"upper share, distance",high KO against control,0.03496503496503496,Mann-Whitney,1.1609231247513943
+"upper share, distance",high KO against low KO,0.5479958995288982,Welch t,0.3591230790241705
+"upper share, distance",PTEN against control,0.038696098582051246,Welch t,1.0180144501477582
+"upper share, distance",control / IED- / IED+,0.028797120000868762,ordered trend,0.4509027090316138
+"upper share, distance",control / low KO / high KO,0.044666819816027416,ordered trend,0.41586342329095943
+"upper share, distance","against % knockout, all mice (controls at 0)",0.06051042968780022,Spearman,0.47896948201934786
+"upper share, distance","against % knockout, PTEN mice only",0.8046002122475993,Pearson,-0.09999999999999999

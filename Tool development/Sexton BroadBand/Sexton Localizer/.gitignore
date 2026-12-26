@@ -1,0 +1,6 @@
+# model weights (hundreds of MB each), built recordings, results and the vendored copy stay out of git
+models/
+workspace/
+localizations/
+vendor/
+__pycache__/

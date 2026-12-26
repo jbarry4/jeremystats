@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS review</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1f2933; --ink2: #52606d; --ink3: #8a96a3; --line: #e1e4e8;
+  --accent: #2f5d8a; --accent-soft: #e3ecf5; --hit: #2e7d4f; --miss: #b5442f; --unsure: #c98a1b;
+  --ds1: #d9822b; --ds2: #2f5d8a; --ds3: #9aa1a9; --you: #d9480f; --sexton: #104281;
+  --radius: 8px; --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); }
+button, input, select, textarea { font: inherit; color: inherit; }
+header.top { position: sticky; top: 0; z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 16px; padding: 8px 16px; flex-wrap: wrap; }
+header.top h1 { font-size: 17px; margin: 0; font-weight: 650; white-space: nowrap; }
+nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.tabs button { border: 1px solid transparent; background: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; color: var(--ink2); }
+nav.tabs button.on { background: var(--accent-soft); color: var(--accent); border-color: #c8d7e6; font-weight: 600; }
+.savebox { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.savebox .status { color: var(--ink3); font-size: 12px; }
+.btn { border: 1px solid #c3ccd5; background: var(--panel); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.small { padding: 3px 8px; font-size: 12px; }
+main { padding: 16px; }
+.tab { display: none; }
+.tab.on { display: block; }
+/* recordings */
+.review { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+.side { position: sticky; top: 64px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
+.side .filters { padding: 10px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.side .filters select, .side .filters input[type=search] { width: 100%; padding: 5px 6px; border: 1px solid #c3ccd5; border-radius: 6px; background: #fff; }
+.side .progress { font-size: 12px; color: var(--ink2); }
+.side .bar { height: 6px; background: #edf0f3; border-radius: 3px; overflow: hidden; }
+.side .bar i { display: block; height: 100%; background: var(--hit); width: 0; }
+.side ul { list-style: none; margin: 0; padding: 4px; overflow-y: auto; }
+.side li { padding: 6px 8px; border-radius: 6px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; }
+.side li:hover { background: #f1f4f7; }
+.side li.on { background: var(--accent-soft); }
+.side li .nm { font-weight: 550; overflow-wrap: anywhere; }
+.side li .sub { grid-column: 1 / -1; font-size: 11.5px; color: var(--ink3); }
+.side li .done { color: var(--hit); font-weight: 700; }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid; white-space: nowrap; }
+.chip.Hit { color: var(--hit); border-color: #9fcfb1; background: #edf7f0; }
+.chip.Miss { color: var(--miss); border-color: #e3b0a5; background: #fbefec; }
+.chip.Uncertain, .chip.none { color: var(--unsure); border-color: #e8cf9c; background: #fdf6e8; }
+.chip.grey { color: var(--ink2); border-color: #d3d9df; background: #f4f6f8; }
+.chip.train { color: #1f6f8b; border-color: #a9d3e0; background: #eaf6fa; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 8px; }
+.card h3 { font-size: 13.5px; margin: 12px 0 6px; color: var(--ink2); }
+.rechead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rechead h2 { margin: 0; font-size: 19px; }
+.rechead .nav { margin-left: auto; display: flex; gap: 6px; }
+.facts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.note { color: var(--ink2); font-size: 13px; }
+.warn { background: #fdf6e8; border: 1px solid #e8cf9c; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.place-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.canvas-wrap { position: relative; }
+canvas { display: block; max-width: 100%; }
+#cor { width: 100%; height: 620px; border: 1px solid var(--line); border-radius: 6px; cursor: grab; background: #fcfcfb; }
+#sag { width: 100%; height: 300px; border: 1px solid var(--line); border-radius: 6px; cursor: grab; background: #fcfcfb; }
+.tip { position: fixed; pointer-events: none; background: rgba(31,41,51,.92); color: #fff; font-size: 12px; padding: 4px 7px; border-radius: 4px; display: none; white-space: nowrap; z-index: 5; }
+.controls { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; font-size: 13px; }
+.controls input[type=number] { width: 100%; padding: 4px 6px; border: 1px solid #c3ccd5; border-radius: 6px; }
+.controls .unit { grid-column: 2; font-size: 11.5px; color: var(--ink3); margin-top: -4px; }
+.legend { display: grid; gap: 4px; font-size: 12.5px; color: var(--ink2); margin-top: 10px; }
+.legend span.sw { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.btnrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.ds-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ds-grid .pane { min-width: 0; }
+.ds-grid .pane h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.ds-grid canvas { width: 100%; height: 300px; border: 1px solid var(--line); border-radius: 4px; }
+.ds-grid .wide { grid-column: span 2; }
+.verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.q { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.q .lab { font-weight: 600; margin-bottom: 4px; }
+.q .sub { font-size: 12.5px; color: var(--ink2); margin-bottom: 8px; }
+.seg { display: flex; gap: 0; }
+.seg button { flex: 1; border: 1px solid #c3ccd5; background: #fff; padding: 7px 6px; cursor: pointer; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button + button { border-left: none; }
+.seg button.on[data-v=right], .seg button.on[data-v=agree] { background: var(--hit); color: #fff; border-color: var(--hit); }
+.seg button.on[data-v=wrong], .seg button.on[data-v=disagree] { background: var(--miss); color: #fff; border-color: var(--miss); }
+.seg button.on[data-v=unsure] { background: var(--unsure); color: #fff; border-color: var(--unsure); }
+.seg button.on[data-v=Hit] { background: var(--hit); color: #fff; border-color: var(--hit); }
+.seg button.on[data-v=Miss] { background: var(--miss); color: #fff; border-color: var(--miss); }
+textarea { width: 100%; min-height: 84px; padding: 8px; border: 1px solid #c3ccd5; border-radius: 6px; resize: vertical; }
+.moved { font-size: 12.5px; color: var(--you); margin-top: 6px; }
+ul.found { margin: 4px 0 0 18px; padding: 0; }
+ul.found li { margin-bottom: 3px; }
+blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid #c3ccd5; color: var(--ink2); background: #fafbfc; }
+.cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+img.before { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+table.t { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+table.t th { color: var(--ink2); font-weight: 600; background: #fafbfc; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.report p, .report li { max-width: 980px; }
+.kbd { font: 12px ui-monospace, Consolas, monospace; border: 1px solid #c3ccd5; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; }
+.loading { color: var(--ink3); padding: 40px; text-align: center; }
+@media (max-width: 1100px) {
+  .review { grid-template-columns: 1fr; }
+  .side { position: static; max-height: 360px; }
+  .place-grid { grid-template-columns: 1fr; }
+  .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verdicts { grid-template-columns: 1fr; }
+  .cols2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>DS review: Sexton placements and DS separation</h1>
+  <nav class="tabs" id="tabs">
+    <button data-tab="rec" class="on">Recordings</button>
+    <button data-tab="seven">KCNT1: where it started</button>
+    <button data-tab="report">Latest report</button>
+    <button data-tab="send">Send it back</button>
+  </nav>
+  <div class="savebox">
+    <span class="status" id="savestatus">Not saved yet</span>
+    <button class="btn" id="btn-json" title="A small file with only your feedback">Download my feedback (.json)</button>
+    <button class="btn primary" id="btn-html" title="This page, with your feedback inside it">Save a copy with my feedback</button>
+  </div>
+</header>
+<main>
+  <section class="tab on" id="tab-rec">
+    <div class="review">
+      <aside class="side">
+        <div class="filters">
+          <input type="search" id="f-q" placeholder="Search: m46, KO, Miss...">
+          <select id="f-group"></select>
+          <select id="f-verdict">
+            <option value="">Every verdict</option>
+            <option value="Hit">Hit now</option>
+            <option value="Miss">Miss now</option>
+            <option value="split">DS1 and DS2 split</option>
+            <option value="nosexton">No Sexton reading</option>
+          </select>
+          <select id="f-done">
+            <option value="">Reviewed and not</option>
+            <option value="todo">Not reviewed yet</option>
+            <option value="done">Reviewed</option>
+          </select>
+          <div class="progress" id="progress"></div>
+          <div class="bar"><i id="progressbar"></i></div>
+        </div>
+        <ul id="list"></ul>
+      </aside>
+      <div id="detail"><div class="loading">Loading</div></div>
+    </div>
+  </section>
+  <section class="tab" id="tab-seven"></section>
+  <section class="tab report" id="tab-report"></section>
+  <section class="tab" id="tab-send"></section>
+</main>
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script type="application/json" id="saved">/*__SAVED__*/</script>
+<script>
+'use strict';
+// The page as it arrived, before anything is drawn: "Save a copy" writes this back out with the feedback inside.
+const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const STORE_KEY = 'dsreview:' + DATA.build.id;
+const RECS = DATA.recs;
+const BYKEY = Object.fromEntries(RECS.map((r, i) => [r.key, i]));
+const CLASSES = DATA.atlas.classes;
+
+// ------------------------------------------------------------------ feedback store
+function emptyFB() { return { build: DATA.build.id, saved_at: null, by: {}, seven: {}, general: { report: '', send: '' } }; }
+function readEmbedded() {
+  try { const t = document.getElementById('saved').textContent.trim(); return t && t !== '/*__SAVED__*/' ? JSON.parse(t) : null; }
+  catch (e) { return null; }
+}
+function readLocal() {
+  try { const t = localStorage.getItem(STORE_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+}
+function merge(a, b) {
+  if (!a) return b; if (!b) return a;
+  const out = emptyFB();
+  for (const part of ['by', 'seven']) {
+    const keys = new Set([...Object.keys(a[part] || {}), ...Object.keys(b[part] || {})]);
+    for (const k of keys) {
+      const x = (a[part] || {})[k], y = (b[part] || {})[k];
+      out[part][k] = !x ? y : !y ? x : ((x.t || '') >= (y.t || '') ? x : y);
+    }
+  }
+  out.general = Object.assign({}, b.general || {}, a.general || {});
+  for (const g of ['report', 'send']) {
+    const ga = (a.general || {})[g] || '', gb = (b.general || {})[g] || '';
+    out.general[g] = ga.length >= gb.length ? ga : gb;
+  }
+  out.saved_at = [a.saved_at, b.saved_at].filter(Boolean).sort().pop() || null;
+  return out;
+}
+let FB = merge(readLocal(), readEmbedded()) || emptyFB();
+let localOK = true;
+function nowISO() { return new Date().toISOString(); }
+function persist() {
+  FB.saved_at = nowISO();
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(FB)); localOK = true; }
+  catch (e) { localOK = false; }
+  showSaved();
+}
+function showSaved() {
+  const el = document.getElementById('savestatus');
+  if (!FB.saved_at) { el.textContent = 'Not saved yet'; return; }
+  const t = new Date(FB.saved_at);
+  el.textContent = (localOK ? 'Saved in this browser ' : 'This browser cannot keep it: use Save a copy. Last change ') +
+    t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+function fbOf(key) {
+  if (!FB.by[key]) FB.by[key] = { placement: null, probe: null, ds_call: null, ds_split: null, note: '', reviewed: false, t: null };
+  return FB.by[key];
+}
+function touch(key) { fbOf(key).t = nowISO(); persist(); }
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function exportJSON() {
+  const out = Object.assign({}, FB, { exported_at: nowISO(), page: DATA.build });
+  download('DS_review_feedback_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(out, null, 1), 'application/json');
+}
+function exportHTML() {
+  FB.saved_at = FB.saved_at || nowISO();
+  const js = JSON.stringify(FB).replace(/</g, '\\u003c');
+  const html = PRISTINE.replace(/(<script type="application\/json" id="saved">)[\s\S]*?(<\/script>)/, (m, a, b) => a + js + b);
+  download('DS_review_with_my_feedback_' + new Date().toISOString().slice(0, 10) + '.html', html, 'text/html');
+}
+
+// ------------------------------------------------------------------ binary helpers
+function b64bytes(b64) { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+async function gunzip(b64) {
+  const bin = b64bytes(b64);
+  if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot unpack the data (it needs a 2023 or newer browser: Chrome, Edge, Firefox or Safari).');
+  const ds = new DecompressionStream('gzip');
+  return new Response(new Blob([bin]).stream().pipeThrough(ds)).arrayBuffer();
+}
+const ARR = {};
+async function arraysOf(r) {
+  if (ARR[r.key]) return ARR[r.key];
+  const out = {};
+  if (r.blob) {
+    const buf = await gunzip(r.blob);
+    for (const [name, spec] of Object.entries(r.idx)) {
+      const [off, n, dt, shape, scale] = spec;
+      let v;
+      if (dt === 'i8') v = new Int8Array(buf, off, n);
+      else if (dt === 'u16') v = new Uint16Array(buf.slice(off, off + 2 * n));
+      else v = new Float32Array(buf.slice(off, off + 4 * n));
+      out[name] = { v, shape, scale: scale || 1 };
+    }
+  }
+  ARR[r.key] = out;
+  return out;
+}
+const SLICES = { coronal: {}, sagittal: {} };
+async function slice(kind, i) {
+  if (SLICES[kind][i]) return SLICES[kind][i];
+  const s = DATA.atlas[kind][i];
+  const buf = await gunzip(s.data);
+  const a = new Uint8Array(buf);
+  const [h, w] = s.shape;
+  // the coloured picture, once per section
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); const img = cx.createImageData(w, h);
+  const col = CLASSES.map(c => hex(DATA.atlas.base_colors[c])); col.push(hex('#fcfcfb'));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const k = a[y * w + x]; let c = col[k] || col[16];
+    let edge = false;
+    if (k !== 16) {
+      if (x + 1 < w && a[y * w + x + 1] !== k && a[y * w + x + 1] !== 16) edge = true;
+      if (y + 1 < h && a[(y + 1) * w + x] !== k && a[(y + 1) * w + x] !== 16) edge = true;
+    }
+    const j = 4 * (y * w + x);
+    img.data[j] = edge ? c[0] * 0.55 + 255 * 0.45 * 0.6 : c[0]; img.data[j + 1] = edge ? c[1] * 0.55 + 255 * 0.45 * 0.6 : c[1];
+    img.data[j + 2] = edge ? c[2] * 0.55 + 255 * 0.45 * 0.6 : c[2]; img.data[j + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0);
+  SLICES[kind][i] = { a, w, h, canvas: cv };
+  return SLICES[kind][i];
+}
+function hex(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+// diverging blue-white-red (blue = sink), as the lab figures
+function rdbu(t) { // t in [-1, 1]
+  t = Math.max(-1, Math.min(1, t));
+  const stops = [[-1, [5, 48, 97]], [-0.5, [67, 147, 195]], [-0.15, [209, 229, 240]], [0, [247, 247, 247]], [0.15, [253, 219, 199]], [0.5, [214, 96, 77]], [1, [103, 0, 31]]];
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
+    const [t0, c0] = stops[i - 1], [t1, c1] = stops[i]; const f = (t - t0) / (t1 - t0);
+    return [0, 1, 2].map(j => Math.round(c0[j] + f * (c1[j] - c0[j])));
+  }
+  return stops[stops.length - 1][1];
+}
+const LAYER_COL = DATA.layer_colors;
+const LAYER_SHORT = DATA.layer_short;
+
+// ------------------------------------------------------------------ geometry (mm; CCF axes as the probe maps use)
+const A = DATA.atlas, BR = A.bregma_ccf, UM = A.um;
+const PITCH = 0.020;
+function dirOf(p) { const ta = Math.tan(p.tap * Math.PI / 180), tm = Math.tan(p.tml * Math.PI / 180); const n = Math.hypot(ta, 1, tm); return [ta / n, 1 / n, tm / n]; }
+function contactsOf(p, n = 64) {
+  const u = dirOf(p), st = p.st || 1, out = [];
+  for (let k = 0; k < n; k++) { const s = k * PITCH * st; out.push({ ap: p.ap - u[0] * s, depth: p.top + u[1] * s, ml: p.ml + u[2] * s }); }
+  return out;
+}
+function corIndex(ap) { return Math.max(0, Math.min(A.coronal.length - 1, Math.round((-1.2 - ap) / 0.1))); }
+function sagIndex(ml) { return Math.max(0, Math.min(A.sagittal.length - 1, Math.round((ml - 0.4) / 0.1))); }
+function classAt(sl, kind, x_mm, depth_mm) {
+  const dv = depth_mm * 1000 + BR.dv; const row = Math.floor((dv - A.dv0) / UM);
+  const col = kind === 'coronal' ? Math.floor((x_mm * 1000 + BR.lr - A.lr0) / UM) : Math.floor((BR.ap - x_mm * 1000 - A.ap0) / UM);
+  if (row < 0 || row >= sl.h || col < 0 || col >= sl.w) return 16;
+  return sl.a[row * sl.w + col];
+}
+async function atlasLayers(p) {
+  const cs = contactsOf(p); const out = [];
+  for (const c of cs) { const sl = await slice('coronal', corIndex(c.ap)); out.push(classAt(sl, 'coronal', c.ml, c.depth)); }
+  return out;
+}
+
+// ------------------------------------------------------------------ the page state
+let cur = 0, view = null, dragging = null, csdMode = 'all';
+const els = id => document.getElementById(id);
+function recDone(r) { const f = FB.by[r.key]; return !!(f && (f.reviewed || f.placement || f.ds_call || f.ds_split || (f.note || '').trim())); }
+function filtered() {
+  const q = els('f-q').value.trim().toLowerCase(), g = els('f-group').value, v = els('f-verdict').value, d = els('f-done').value;
+  return RECS.map((r, i) => i).filter(i => {
+    const r = RECS[i];
+    if (q && !(r.name + ' ' + r.group + ' ' + r.verdict + ' ' + r.key).toLowerCase().includes(q)) return false;
+    if (g && r.group_label !== g) return false;
+    if (v === 'Hit' && r.verdict !== 'Hit') return false;
+    if (v === 'Miss' && r.verdict !== 'Miss') return false;
+    if (v === 'split' && !(r.ds && r.ds.split)) return false;
+    if (v === 'nosexton' && r.call_source) return false;
+    if (d === 'todo' && recDone(r)) return false;
+    if (d === 'done' && !recDone(r)) return false;
+    return true;
+  });
+}
+function renderList() {
+  const ul = els('list'); ul.innerHTML = '';
+  const idx = filtered();
+  for (const i of idx) {
+    const r = RECS[i]; const li = document.createElement('li');
+    if (i === cur) li.className = 'on';
+    li.innerHTML = `<span class="nm">${esc(r.name)}</span><span>${recDone(r) ? '<span class="done" title="reviewed">&#10003;</span> ' : ''}<span class="chip ${r.verdict}">${r.verdict}</span></span>` +
+      `<span class="sub">${esc(r.group)}${r.ds && r.ds.split ? ' · DS1 ' + r.ds.n1 + ' / DS2 ' + r.ds.n2 : ''}${r.call_source ? '' : ' · no Sexton reading'}</span>`;
+    li.onclick = () => go(i);
+    ul.appendChild(li);
+  }
+  const n = RECS.filter(recDone).length;
+  els('progress').textContent = `${n} of ${RECS.length} reviewed · showing ${idx.length}`;
+  els('progressbar').style.width = (100 * n / RECS.length) + '%';
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function go(i) { cur = i; view = null; renderList(); renderDetail(); const li = els('list').querySelector('li.on'); if (li) li.scrollIntoView({ block: 'nearest' }); }
+function step(d) { const idx = filtered(); if (!idx.length) return; let j = idx.indexOf(cur); j = j < 0 ? 0 : Math.max(0, Math.min(idx.length - 1, j + d)); go(idx[j]); }
+
+function sextonProbe(r) { return r.place ? { ap: r.place.ap, ml: r.place.ml, top: r.place.top, tap: r.place.tap, tml: r.place.tml, st: 1 } : null; }
+function userProbe(r) { const f = FB.by[r.key]; return f && f.probe ? Object.assign({ st: 1 }, f.probe) : null; }
+function activeProbe(r) { return userProbe(r) || sextonProbe(r); }
+
+function renderDetail() {
+  const r = RECS[cur]; const f = fbOf(r.key);
+  const d = els('detail');
+  const seen = r.comment ? `<h3>Your comment on the 12-17 deck</h3><blockquote>${esc(r.comment)}</blockquote>` : '';
+  const seen2 = r.comment2 ? `<h3>Your note on the 12-18 deck</h3><blockquote>${esc(r.comment2)}</blockquote>` : '';
+  const found = (r.found || []).length ? `<h3>What the checks found</h3><ul class="found">${r.found.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  d.innerHTML = `
+  <div class="card">
+    <div class="rechead">
+      <h2>${esc(r.name)}</h2>
+      <span class="chip ${r.verdict}" title="${esc(r.verdict_why)}">Now: ${r.verdict}</span>
+      ${r.sheet ? `<span class="chip ${r.sheet}">DS sheet: ${r.sheet}</span>` : ''}
+      ${r.old_verdict ? `<span class="chip ${r.old_verdict}">12-17 check: ${r.old_verdict}</span>` : ''}
+      <span class="chip ${r.trainable ? 'train' : 'grey'}" title="${r.trainable ? 'Our WT on a baseline day: your placement can become a training label for Sexton v4 (leave-mice-out).' : 'A mutant or a manipulated day: your placement is used to score Sexton v4, never to train it (the hard rule).'}">${r.trainable ? 'Can train v4' : 'Scores v4 only'}</span>
+      <div class="nav"><button class="btn small" id="prev" title="Previous (k)">&larr; Previous</button><button class="btn small" id="next" title="Next (j)">Next &rarr;</button></div>
+    </div>
+    <div class="facts note">
+      <span>${esc(r.group)} · ${r.n_clean} clean DSs over ${Math.round(r.minutes)} min</span>
+      <span>· ${esc(r.verdict_why)}</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Where the probe sat</h2>
+    <div class="note" style="margin-bottom:8px">${r.call_source ? 'Blue line: Sexton\'s most likely placement (' + esc(r.call_source) + '). Blue haze: other placements that also fit.' : '<span class="warn" style="display:inline-block">Sexton has not read this session. The store keeps it for no-label pretraining only and its guard refuses a reading, so the starting line is ' + esc(r.place_note || 'a guess') + '. Move it to where you think the probe sat.</span>'}
+      Orange line: your placement (drag it). Both are drawn at the probe's true length, 64 contacts x 20 um = 1.26 mm, and the CSD on the right sits on the same depth scale, one row per contact.</div>
+    <div class="place-grid">
+      <div>
+        <div class="canvas-wrap"><canvas id="cor"></canvas><div class="tip" id="tip"></div></div>
+        <div class="canvas-wrap" style="margin-top:10px"><canvas id="sag"></canvas></div>
+      </div>
+      <div>
+        <div class="controls">
+          <label for="p-ap">AP</label><input type="number" id="p-ap" step="0.05"><span class="unit">mm from bregma (the coronal section follows it)</span>
+          <label for="p-ml">ML</label><input type="number" id="p-ml" step="0.01"><span class="unit">mm from the midline</span>
+          <label for="p-top">Depth</label><input type="number" id="p-top" step="0.01"><span class="unit">mm below bregma, contact 1</span>
+          <label for="p-tml">Tilt ML</label><input type="number" id="p-tml" step="0.5"><span class="unit">degrees (coronal view)</span>
+          <label for="p-tap">Tilt AP</label><input type="number" id="p-tap" step="0.5"><span class="unit">degrees (sagittal view)</span>
+        </div>
+        <div class="btnrow">
+          <button class="btn small" id="z-fit">Whole hippocampus</button>
+          <button class="btn small" id="z-close">Close-up on the probe</button>
+          <button class="btn small" id="p-reset">Back to Sexton's</button>
+        </div>
+        <div class="btnrow">
+          <span class="note">CSD on the right:</span>
+          <button class="btn small" data-csd="all">All DSs</button>
+          <button class="btn small" data-csd="ds1">DS1</button>
+          <button class="btn small" data-csd="ds2">DS2</button>
+        </div>
+        <div class="moved" id="moved"></div>
+        <div class="legend">
+          <div>${r.call_source ? '<span class="sw" style="border-color:var(--sexton)"></span>Sexton\'s placement' : '<span class="sw" style="border-color:#7b8794"></span>Starting line (copied; Sexton has not read this session)'}</div>
+          <div><span class="sw" style="border-color:var(--you)"></span>Your placement</div>
+          <div>&#9660; &#9650; DS sinks (upper, lower blade) &nbsp; &#9679; DS source &nbsp; &#9733; cells fire most</div>
+          <div class="note">Drag the line to move it; drag its bottom end to tilt it. Scroll to zoom, drag the background to pan.
+            Keys: <span class="kbd">&larr;</span><span class="kbd">&rarr;</span><span class="kbd">&uarr;</span><span class="kbd">&darr;</span> move 10 um (with Shift 50 um), <span class="kbd">j</span>/<span class="kbd">k</span> next and previous recording.</div>
+          <div class="note">Strips beside the CSD: <b>atlas</b> = the layer under each contact where your line sits now; <b>Sexton</b> = the layer Sexton called for each contact.</div>
+        </div>
+        <div class="note" id="blades" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>DS separation</h2>
+    <div class="note" id="sepwhy"></div>
+    <div class="ds-grid" style="margin-top:8px">
+      <div class="pane"><h4>All DSs</h4><canvas id="c-all"></canvas></div>
+      <div class="pane"><h4 style="color:var(--ds1)">DS1</h4><canvas id="c-ds1"></canvas></div>
+      <div class="pane"><h4 style="color:var(--ds2)">DS2</h4><canvas id="c-ds2"></canvas></div>
+      <div class="pane"><h4>Each DS by where its sinks sit</h4><canvas id="c-pos"></canvas></div>
+      <div class="pane"><h4>Each DS on its own (CSD at its peak)</h4><canvas id="c-peaks"></canvas></div>
+      <div class="pane"><h4>Cells firing 0-25 ms after</h4><canvas id="c-mua"></canvas></div>
+    </div>
+    <div class="note" style="margin-top:6px">Each DS minus its own baseline (50-80 ms away), bad contacts filled, artifact events left out. Blue = sink, red = source. Contacts 1 (top) to 64 down the probe.</div>
+  </div>
+
+  <div class="card">
+    <h2>Your call</h2>
+    <div class="verdicts">
+      <div class="q"><div class="lab">${r.call_source ? 'Sexton\'s placement' : 'The starting line'}</div><div class="sub">${r.call_source ? 'Is the blue line where the probe sat? (Move the orange line if not.)' : 'Sexton has not read this session. Is the grey line already right? (Move the orange line if not.)'}</div>
+        <div class="seg" data-f="placement"><button data-v="right">Right</button><button data-v="wrong">Wrong</button><button data-v="unsure">Not sure</button></div></div>
+      <div class="q"><div class="lab">The DS call: ${r.verdict}</div><div class="sub">${esc(r.verdict_why)}</div>
+        <div class="seg" data-f="ds_call"><button data-v="agree">Agree</button><button data-v="disagree">Disagree</button><button data-v="unsure">Not sure</button></div></div>
+      <div class="q"><div class="lab">DS1 / DS2 split</div><div class="sub">${esc(r.ds && r.ds.why || 'no split')}</div>
+        <div class="seg" data-f="ds_split"><button data-v="right">Looks right</button><button data-v="wrong">Wrong</button><button data-v="unsure">Not sure</button></div></div>
+    </div>
+    <h3>Notes</h3>
+    <textarea id="note" placeholder="Anything: what looks off, what Sexton or the check should have seen."></textarea>
+    <div class="btnrow"><button class="btn primary" id="donext">Mark reviewed and go to the next</button></div>
+    ${seen}${seen2}${found}
+  </div>`;
+  els('prev').onclick = () => step(-1); els('next').onclick = () => step(1);
+  els('donext').onclick = () => { fbOf(r.key).reviewed = true; touch(r.key); renderList(); step(1); };
+  for (const seg of d.querySelectorAll('.seg')) {
+    const field = seg.dataset.f;
+    const paint = () => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', f[field] === b.dataset.v));
+    paint();
+    seg.querySelectorAll('button').forEach(b => b.onclick = () => { f[field] = f[field] === b.dataset.v ? null : b.dataset.v; paint(); touch(r.key); renderList(); });
+  }
+  const nt = els('note'); nt.value = f.note || '';
+  let tm = null; nt.oninput = () => { f.note = nt.value; clearTimeout(tm); tm = setTimeout(() => { touch(r.key); renderList(); }, 400); };
+  d.querySelectorAll('[data-csd]').forEach(b => { b.classList.toggle('primary', b.dataset.csd === csdMode); b.onclick = () => { csdMode = b.dataset.csd; d.querySelectorAll('[data-csd]').forEach(x => x.classList.toggle('primary', x.dataset.csd === csdMode)); drawPlace(); }; });
+  setupPlace(r);
+  drawDS(r);
+}
+
+// ------------------------------------------------------------------ the placement views
+function fitView(r, close) {
+  const p = activeProbe(r) || { ap: -2.2, ml: 1.4, top: 1.2, tap: 0, tml: 0 };
+  const cs = contactsOf(p);
+  if (close) {
+    const midd = (cs[0].depth + cs[63].depth) / 2, midm = (cs[0].ml + cs[63].ml) / 2;
+    return { cx: midm, cy: midd, span: 2.0 };
+  }
+  return { cx: 1.5, cy: 1.95, span: 3.6 };
+}
+function setupPlace(r) {
+  view = view || fitView(r, false);
+  const inputs = ['ap', 'ml', 'top', 'tml', 'tap'];
+  const p0 = activeProbe(r);
+  const fill = () => { const p = activeProbe(r); if (!p) return; for (const k of inputs) els('p-' + k).value = (k === 'tml' || k === 'tap') ? p[k].toFixed(1) : p[k].toFixed(k === 'ap' ? 2 : 3); showMoved(r); };
+  fill();
+  for (const k of inputs) els('p-' + k).onchange = () => {
+    const p = Object.assign({}, activeProbe(r) || { ap: -2.2, ml: 1.4, top: 1.2, tap: 0, tml: 0 });
+    const v = parseFloat(els('p-' + k).value); if (!isFinite(v)) return;
+    p[k] = v; setUser(r, p); fill(); drawPlace();
+  };
+  els('z-fit').onclick = () => { view = fitView(r, false); drawPlace(); };
+  els('z-close').onclick = () => { view = fitView(r, true); drawPlace(); };
+  els('p-reset').onclick = () => { const f = fbOf(r.key); f.probe = null; touch(r.key); fill(); drawPlace(); };
+  setupCanvas(els('cor'), r, 'coronal', fill);
+  setupCanvas(els('sag'), r, 'sagittal', fill);
+  drawPlace();
+}
+function setUser(r, p) {
+  const f = fbOf(r.key);
+  f.probe = { ap: +p.ap.toFixed(3), ml: +p.ml.toFixed(3), top: +p.top.toFixed(3), tap: +p.tap.toFixed(2), tml: +p.tml.toFixed(2) };
+  touch(r.key); renderListSoon();
+}
+let rlT = null; function renderListSoon() { clearTimeout(rlT); rlT = setTimeout(renderList, 300); }
+function showMoved(r) {
+  const u = userProbe(r), s = sextonProbe(r), el = els('moved'); if (!el) return;
+  if (!u) { el.textContent = ''; return; }
+  if (!s) { el.textContent = 'Your placement is saved.'; return; }
+  const parts = [];
+  const dd = (u.top - s.top) * 1000, dm = (u.ml - s.ml) * 1000, da = (u.ap - s.ap) * 1000;
+  if (Math.abs(dd) >= 1) parts.push((dd > 0 ? 'deeper ' : 'shallower ') + Math.abs(dd).toFixed(0) + ' um');
+  if (Math.abs(dm) >= 1) parts.push((dm > 0 ? 'lateral ' : 'medial ') + Math.abs(dm).toFixed(0) + ' um');
+  if (Math.abs(da) >= 1) parts.push((da > 0 ? 'anterior ' : 'posterior ') + Math.abs(da).toFixed(0) + ' um');
+  if (Math.abs(u.tml - s.tml) >= 0.1) parts.push('ML tilt ' + (u.tml - s.tml > 0 ? '+' : '') + (u.tml - s.tml).toFixed(1) + ' deg');
+  if (Math.abs(u.tap - s.tap) >= 0.1) parts.push('AP tilt ' + (u.tap - s.tap > 0 ? '+' : '') + (u.tap - s.tap).toFixed(1) + ' deg');
+  el.textContent = parts.length ? 'You moved it from Sexton\'s: ' + parts.join(', ') + '.' : 'Your placement matches Sexton\'s.';
+}
+function geom(cv, kind) {
+  // the view: atlas on the left; strips and the CSD on the right of the coronal view
+  const W = cv.clientWidth, H = cv.clientHeight;
+  const right = kind === 'coronal' ? Math.min(330, W * 0.36) : 0;
+  const aw = W - right;
+  const pxmm = Math.min(aw / (kind === 'coronal' ? view.span * 0.9 : view.span * 1.3), H / view.span);
+  const cx = kind === 'coronal' ? view.cx : (activeProbe(RECS[cur]) || { ap: -2.2 }).ap;
+  const X = x => aw / 2 + (kind === 'coronal' ? (x - cx) : -(x - cx)) * pxmm;
+  const Y = y => H / 2 + (y - view.cy) * pxmm;
+  const Xi = px => kind === 'coronal' ? cx + (px - aw / 2) / pxmm : cx - (px - aw / 2) / pxmm;
+  const Yi = py => view.cy + (py - H / 2) / pxmm;
+  return { W, H, aw, right, pxmm, X, Y, Xi, Yi };
+}
+function setupCanvas(cv, r, kind, fill) {
+  const tip = els('tip');
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onmousedown = e => {
+    const [x, y] = pos(e); const g = geom(cv, kind); const p = activeProbe(r);
+    if (x > g.aw) return;
+    let mode = 'pan';
+    if (p) {
+      const cs = contactsOf(p);
+      const P = c => [g.X(kind === 'coronal' ? c.ml : c.ap), g.Y(c.depth)];
+      const [bx, by] = P(cs[63]);
+      if (Math.hypot(x - bx, y - by) < 12) mode = 'rotate';
+      else {
+        const [ax, ay] = P(cs[0]);
+        const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+        if (Math.hypot(x - (ax + t * (bx - ax)), y - (ay + t * (by - ay))) < 9) mode = 'move';
+      }
+    }
+    dragging = { mode, kind, x0: x, y0: y, p0: Object.assign({}, p || {}), v0: Object.assign({}, view) };
+    cv.style.cursor = 'grabbing'; e.preventDefault();
+  };
+  cv.onmousemove = e => {
+    const [x, y] = pos(e); const g = geom(cv, kind);
+    if (dragging && dragging.kind === kind) {
+      const D = dragging;
+      if (D.mode === 'pan') {
+        view.cy = D.v0.cy - (y - D.y0) / g.pxmm;
+        if (kind === 'coronal') view.cx = D.v0.cx - (x - D.x0) / g.pxmm;
+        drawPlace(); return;
+      }
+      const p = Object.assign({}, D.p0);
+      if (D.mode === 'move') {
+        p.top = D.p0.top + (y - D.y0) / g.pxmm;
+        if (kind === 'coronal') p.ml = D.p0.ml + (x - D.x0) / g.pxmm; else p.ap = D.p0.ap - (x - D.x0) / g.pxmm;
+      } else {
+        const tx = g.X(kind === 'coronal' ? p.ml : p.ap), ty = g.Y(p.top);
+        const ang = Math.atan2((x - tx) * (kind === 'coronal' ? 1 : -1), y - ty) * 180 / Math.PI;
+        if (kind === 'coronal') p.tml = Math.max(-30, Math.min(30, ang)); else p.tap = Math.max(-30, Math.min(30, ang));
+      }
+      setUser(r, p); fill(); drawPlace(); return;
+    }
+    // hover: the layer under the cursor
+    if (x < g.aw) {
+      const p = activeProbe(r);
+      const sk = kind === 'coronal' ? corIndex(p ? p.ap : -2.2) : sagIndex(p ? p.ml : 1.4);
+      const sl = SLICES[kind][sk];
+      if (sl) {
+        const c = classAt(sl, kind, g.Xi(x), g.Yi(y));
+        tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 10) + 'px';
+        tip.textContent = (c === 16 ? 'outside the brain' : A.names[CLASSES[c]]) + ' · ' + (kind === 'coronal' ? 'ML ' : 'AP ') + g.Xi(x).toFixed(2) + ' mm, depth ' + g.Yi(y).toFixed(2) + ' mm';
+      }
+    } else tip.style.display = 'none';
+  };
+  cv.onmouseleave = () => { tip.style.display = 'none'; };
+  window.addEventListener('mouseup', () => { if (dragging) { dragging = null; cv.style.cursor = 'grab'; } });
+  cv.onwheel = e => {
+    e.preventDefault(); const [x, y] = pos(e); const g = geom(cv, kind);
+    if (x > g.aw) return;
+    const f = e.deltaY > 0 ? 1.15 : 1 / 1.15;
+    const mx = g.Xi(x), my = g.Yi(y);
+    view.span = Math.max(0.5, Math.min(5, view.span * f));
+    const g2 = geom(cv, kind);
+    view.cy += my - g2.Yi(y);
+    if (kind === 'coronal') view.cx += mx - g2.Xi(x);
+    drawPlace();
+  };
+}
+let drawing = false, drawAgain = false;
+async function drawPlace() {
+  if (drawing) { drawAgain = true; return; }
+  drawing = true;
+  try { await drawView(els('cor'), 'coronal'); await drawView(els('sag'), 'sagittal'); }
+  catch (e) { console.error(e); }
+  drawing = false;
+  if (drawAgain) { drawAgain = false; drawPlace(); }
+}
+function sizeCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const cx = cv.getContext('2d'); cx.setTransform(dpr, 0, 0, dpr, 0, 0); return cx;
+}
+async function drawView(cv, kind) {
+  if (!cv) return;
+  const r = RECS[cur]; const cx = sizeCanvas(cv); const g = geom(cv, kind);
+  const pS = sextonProbe(r), pU = userProbe(r), p = pU || pS;
+  const si = kind === 'coronal' ? corIndex(p ? p.ap : -2.2) : sagIndex(p ? p.ml : 1.4);
+  const sl = await slice(kind, si);
+  cx.clearRect(0, 0, g.W, g.H);
+  cx.save(); cx.beginPath(); cx.rect(0, 0, g.aw, g.H); cx.clip();
+  cx.fillStyle = '#fcfcfb'; cx.fillRect(0, 0, g.aw, g.H);
+  // the section
+  cx.imageSmoothingEnabled = false;
+  if (kind === 'coronal') {
+    const x0 = (A.lr0 - BR.lr) / 1000, x1 = (A.lr1 - BR.lr) / 1000, y0 = (A.dv0 - BR.dv) / 1000, y1 = (A.dv1 - BR.dv) / 1000;
+    cx.drawImage(sl.canvas, g.X(x0), g.Y(y0), g.X(x1) - g.X(x0), g.Y(y1) - g.Y(y0));
+  } else {
+    const x0 = -(A.ap0 - BR.ap) / 1000, x1 = -(A.ap1 - BR.ap) / 1000, y0 = (A.dv0 - BR.dv) / 1000, y1 = (A.dv1 - BR.dv) / 1000;
+    cx.drawImage(sl.canvas, g.X(x0), g.Y(y0), g.X(x1) - g.X(x0), g.Y(y1) - g.Y(y0));
+  }
+  // region names
+  cx.font = '11px ' + getComputedStyle(document.body).fontFamily; cx.fillStyle = 'rgba(82,81,78,.85)';
+  for (const lab of DATA.region_labels[kind][si] || []) { const [x, y, t] = lab; cx.fillText(t, g.X(x), g.Y(y)); }
+  // Sexton's haze: the other placements that fit, each line as faint as it is unlikely
+  if (r.cand && r.cand.length) {
+    const wmax = r.cand[0][6];
+    cx.lineCap = 'round';
+    for (let i = r.cand.length - 1; i >= 0; i--) {
+      const c = r.cand[i]; const q = { ap: c[0], ml: c[1], top: c[2], tap: c[3], tml: c[4], st: c[5] };
+      const cs = contactsOf(q); const a = 0.03 + 0.16 * Math.pow(c[6] / wmax, 0.6);
+      cx.strokeStyle = `rgba(42,120,214,${a.toFixed(3)})`; cx.lineWidth = Math.max(1.5, Math.min(4, 0.03 * g.pxmm));
+      cx.beginPath(); cx.moveTo(g.X(kind === 'coronal' ? cs[0].ml : cs[0].ap), g.Y(cs[0].depth));
+      cx.lineTo(g.X(kind === 'coronal' ? cs[63].ml : cs[63].ap), g.Y(cs[63].depth)); cx.stroke();
+    }
+  }
+  const line = (q, color, w, dash) => {
+    const cs = contactsOf(q);
+    cx.setLineDash(dash || []); cx.lineCap = 'round';
+    cx.strokeStyle = '#ffffff'; cx.lineWidth = w + 3;
+    cx.beginPath(); cx.moveTo(g.X(kind === 'coronal' ? cs[0].ml : cs[0].ap), g.Y(cs[0].depth)); cx.lineTo(g.X(kind === 'coronal' ? cs[63].ml : cs[63].ap), g.Y(cs[63].depth)); cx.stroke();
+    cx.strokeStyle = color; cx.lineWidth = w; cx.stroke(); cx.setLineDash([]);
+    // contact ticks every 8 contacts
+    cx.fillStyle = color;
+    for (let k = 0; k < 64; k += 8) { const c = cs[k]; cx.beginPath(); cx.arc(g.X(kind === 'coronal' ? c.ml : c.ap), g.Y(c.depth), 1.6, 0, 7); cx.fill(); }
+    return cs;
+  };
+  if (pS) line(pS, r.call_source ? getCSS('--sexton') : '#7b8794', 2.4, pU ? [6, 4] : null);
+  let cs = null;
+  if (pU) cs = line(pU, getCSS('--you'), 2.6);
+  else if (pS) cs = contactsOf(pS);
+  if (cs) {
+    const X = c => g.X(kind === 'coronal' ? c.ml : c.ap);
+    // contact labels and the bottom handle
+    cx.font = '11px ' + getComputedStyle(document.body).fontFamily; cx.fillStyle = '#52606d';
+    cx.fillText('1', X(cs[0]) + 7, g.Y(cs[0].depth) + 4); cx.fillText('64', X(cs[63]) + 7, g.Y(cs[63].depth) + 4);
+    cx.fillStyle = pU ? getCSS('--you') : (r.call_source ? getCSS('--sexton') : '#7b8794'); cx.strokeStyle = '#fff'; cx.lineWidth = 2;
+    cx.beginPath(); cx.arc(X(cs[63]), g.Y(cs[63].depth), 6, 0, 7); cx.fill(); cx.stroke();
+    // the recording's own DS marks, beside the line
+    const off = -12;
+    for (const m of r.marks || []) {
+      const c = cs[m.c - 1]; if (!c) continue;
+      mark(cx, X(c) + off, g.Y(c.depth), m.m, m.col);
+    }
+  }
+  cx.restore();
+  // scale bar
+  cx.fillStyle = '#52606d'; cx.font = '11px ' + getComputedStyle(document.body).fontFamily;
+  const sb = 0.5 * g.pxmm; cx.fillRect(12, g.H - 18, sb, 2); cx.fillText('0.5 mm', 12, g.H - 24);
+  cx.fillText(kind === 'coronal' ? `Coronal section at AP ${A.coronal[si].ap_mm.toFixed(1)} mm (front view; midline at left)` : `Sagittal section at ML ${A.sagittal[si].ml_mm.toFixed(1)} mm (side view; front at left)`, 12, 16);
+  if (kind === 'coronal' && cs) await drawStrips(cx, g, r, cs, p);
+}
+function getCSS(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function mark(cx, x, y, m, col) {
+  cx.fillStyle = col; cx.strokeStyle = '#fff'; cx.lineWidth = 1.5; cx.beginPath();
+  if (m === 'v') { cx.moveTo(x - 5, y - 4); cx.lineTo(x + 5, y - 4); cx.lineTo(x, y + 5); }
+  else if (m === '^') { cx.moveTo(x - 5, y + 4); cx.lineTo(x + 5, y + 4); cx.lineTo(x, y - 5); }
+  else if (m === '*') { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 2.6 : 6.5; const px = x + rr * Math.cos(a), py = y + rr * Math.sin(a); i ? cx.lineTo(px, py) : cx.moveTo(px, py); } }
+  else cx.arc(x, y, 4.5, 0, 7);
+  cx.closePath(); cx.fill(); cx.stroke();
+}
+async function drawStrips(cx, g, r, cs, p) {
+  // right of the atlas: the layer under each contact at the current line, Sexton's call, and the DS CSD, one row per
+  // contact at the contact's own depth on screen (so the CSD is exactly as long as the probe)
+  const x0 = g.aw + 10, sw = 16, gap = 4;
+  const xs1 = x0, xs2 = x0 + sw + gap, xc = x0 + 2 * (sw + gap) + 6, wc = g.W - xc - 26;
+  const ys = cs.map(c => g.Y(c.depth));
+  const edges = ys.map((y, k) => [k ? (y + ys[k - 1]) / 2 : y - (ys[1] - ys[0]) / 2, k < 63 ? (y + ys[k + 1]) / 2 : y + (ys[63] - ys[62]) / 2]);
+  const lay = await atlasLayers(p);
+  cx.font = '11px ' + getComputedStyle(document.body).fontFamily; cx.fillStyle = '#52606d';
+  cx.fillText('atlas', xs1 - 4, Math.max(12, ys[0] - 14)); cx.fillText('Sexton', xs2, Math.max(24, ys[0] - 26));
+  for (let k = 0; k < 64; k++) {
+    const [a, b] = edges[k];
+    const ca = lay[k] === 16 ? '#ffffff' : (LAYER_COL[CLASSES[lay[k]]] || '#eeeeee');
+    cx.fillStyle = ca; cx.fillRect(xs1, a, sw, b - a + 0.5);
+    if (r.call && r.call_source) { cx.fillStyle = LAYER_COL[r.call[k]] || '#eeeeee'; cx.fillRect(xs2, a, sw, b - a + 0.5); }
+  }
+  if (!r.call_source) { cx.fillStyle = '#8a96a3'; cx.save(); cx.translate(xs2 + 11, (ys[0] + ys[63]) / 2); cx.rotate(-Math.PI / 2); cx.textAlign = 'center'; cx.fillText('no reading', 0, 0); cx.restore(); }
+  // bad contacts
+  cx.strokeStyle = '#111'; cx.lineWidth = 1.2;
+  for (const b of r.bad || []) { const y = ys[b - 1]; if (y == null) continue; cx.beginPath(); cx.moveTo(xc - 9, y - 3); cx.lineTo(xc - 3, y + 3); cx.moveTo(xc - 3, y - 3); cx.lineTo(xc - 9, y + 3); cx.stroke(); }
+  // the CSD
+  const arr = await arraysOf(r);
+  const key = csdMode === 'all' ? 'csd_all' : 'csd_' + csdMode;
+  const C = arr[key];
+  if (C) {
+    const [G, T] = C.shape; const cw = wc / T;
+    for (let k = 0; k < G; k++) {
+      const [a, b] = edges[k];
+      for (let t = 0; t < T; t++) { const v = C.v[k * T + t] / 127; const c = rdbu(v * 1.15); cx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; cx.fillRect(xc + t * cw, a, cw + 0.6, b - a + 0.6); }
+    }
+    cx.strokeStyle = '#c3ccd5'; cx.lineWidth = 1; cx.strokeRect(xc, edges[0][0], wc, edges[63][1] - edges[0][0]);
+    const t0 = xc + wc * (80 / 160); cx.strokeStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.moveTo(t0, edges[0][0]); cx.lineTo(t0, edges[63][1]); cx.stroke();
+    cx.fillStyle = '#52606d';
+    cx.fillText((csdMode === 'all' ? 'All DSs' : csdMode.toUpperCase()) + ', -80 to +80 ms', xc, Math.max(12, edges[0][0] - 6));
+    for (const m of r.marks || []) { const y = ys[m.c - 1]; if (y != null && m.m !== '*') mark(cx, xc + wc + 9, y, m.m, m.col); }
+  } else {
+    cx.fillStyle = '#8a96a3'; cx.fillText(csdMode === 'all' ? 'no DS reading' : 'no ' + csdMode.toUpperCase() + ' (not split)', xc, (ys[0] + ys[63]) / 2);
+  }
+  // contact numbers
+  cx.fillStyle = '#8a96a3';
+  for (const k of [0, 15, 31, 47, 63]) cx.fillText(String(k + 1), g.W - 20, ys[k] + 4);
+}
+
+// ------------------------------------------------------------------ DS separation panels
+async function drawDS(r) {
+  const arr = await arraysOf(r);
+  els('sepwhy').innerHTML = esc(r.ds && r.ds.why ? r.ds.why + '.' : 'No DS reading.') + (r.ds && r.ds.si != null ? ' Separation index ' + r.ds.si.toFixed(2) + ' (1 = no overlap).' : '') +
+    ' DS1 = a sink at least 1.3x farther out than this recording\'s typical DS on both blades at once (the m26/m61 signature); 4 or fewer DS1s = DS2 only.';
+  const marks = r.marks || [];
+  csdPanel(els('c-all'), arr.csd_all, marks);
+  csdPanel(els('c-ds1'), r.ds && r.ds.split ? arr.csd_ds1 : null, marks, r.ds && r.ds.split ? '' : 'not split');
+  csdPanel(els('c-ds2'), r.ds && r.ds.split ? arr.csd_ds2 : null, marks, r.ds && r.ds.split ? '' : 'not split');
+  posPanel(els('c-pos'), arr, r);
+  peaksPanel(els('c-peaks'), arr);
+  muaPanel(els('c-mua'), arr, r);
+}
+function csdPanel(cv, C, marks, msg) {
+  const cx = sizeCanvas(cv), W = cv.clientWidth, H = cv.clientHeight; cx.clearRect(0, 0, W, H);
+  const L = 22, R = 12, T0 = 6, B = 18;
+  if (!C) { cx.fillStyle = '#8a96a3'; cx.font = '12px ' + getComputedStyle(document.body).fontFamily; cx.fillText(msg || 'no DS reading', 12, H / 2); return; }
+  const [G, T] = C.shape, w = (W - L - R) / T, h = (H - T0 - B) / G;
+  for (let k = 0; k < G; k++) for (let t = 0; t < T; t++) { const c = rdbu(C.v[k * T + t] / 127 * 1.15); cx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; cx.fillRect(L + t * w, T0 + k * h, w + 0.5, h + 0.5); }
+  axes(cx, L, T0, W - L - R, H - T0 - B, G, '-80', '0', '+80 ms');
+  for (const m of marks) if (m.m !== '*') mark(cx, W - R + 5, T0 + (m.c - 0.5) * h, m.m, m.col);
+}
+function axes(cx, L, T0, w, h, G, a, b, c) {
+  cx.strokeStyle = '#c3ccd5'; cx.strokeRect(L, T0, w, h);
+  cx.fillStyle = '#8a96a3'; cx.font = '10px ' + getComputedStyle(document.body).fontFamily;
+  for (const k of [1, 16, 32, 48, 64]) cx.fillText(String(k), 2, T0 + (k - 0.5) / G * h + 3);
+  if (a != null) { cx.fillText(a, L, T0 + h + 12); cx.fillText(b, L + w / 2 - 3, T0 + h + 12); cx.fillText(c, L + w - 34, T0 + h + 12); }
+}
+function posPanel(cv, arr, r) {
+  const cx = sizeCanvas(cv), W = cv.clientWidth, H = cv.clientHeight; cx.clearRect(0, 0, W, H);
+  cx.font = '11px ' + getComputedStyle(document.body).fontFamily;
+  if (!arr.pos || !r.ds || (r.ds.dims || []).length < 2) { cx.fillStyle = '#8a96a3'; cx.fillText(r.ds && (r.ds.dims || []).length === 1 ? 'one blade read: not split' : 'no sink positions', 10, H / 2); return; }
+  const P = arr.pos.v, ty = arr.pos_type.v, n = ty.length;
+  const L = 34, B = 30, T0 = 8, R = 8;
+  let mx = 0, my = 0; for (let i = 0; i < n; i++) { if (P[2 * i] < 65535) mx = Math.max(mx, P[2 * i]); if (P[2 * i + 1] < 65535) my = Math.max(my, P[2 * i + 1]); }
+  mx = Math.min(520, mx * 1.05 + 10); my = Math.min(520, my * 1.05 + 10);
+  const X = v => L + v / mx * (W - L - R), Y = v => H - B - v / my * (H - B - T0);
+  cx.strokeStyle = '#c3ccd5'; cx.strokeRect(L, T0, W - L - R, H - B - T0);
+  if (r.ds.median_um) { cx.strokeStyle = getCSS('--ds1'); cx.setLineDash([4, 3]); const ox = X(1.3 * r.ds.median_um[0]), oy = Y(1.3 * r.ds.median_um[1]); cx.beginPath(); cx.moveTo(ox, T0); cx.lineTo(ox, H - B); cx.moveTo(L, oy); cx.lineTo(W - R, oy); cx.stroke(); cx.setLineDash([]); }
+  const col = { 1: getCSS('--ds1'), 2: getCSS('--ds2'), 3: getCSS('--ds3') };
+  for (const q of [2, 3, 1]) { cx.fillStyle = col[q]; cx.globalAlpha = q === 1 ? 0.95 : 0.55;
+    for (let i = 0; i < n; i++) if (ty[i] === q && P[2 * i] < 65535 && P[2 * i + 1] < 65535) { cx.beginPath(); cx.arc(X(P[2 * i]), Y(P[2 * i + 1]), q === 1 ? 2.6 : 1.8, 0, 7); cx.fill(); } }
+  cx.globalAlpha = 1; cx.fillStyle = '#52606d';
+  cx.fillText('upper-blade sink, um from the source', L, H - 6);
+  cx.save(); cx.translate(10, H - B); cx.rotate(-Math.PI / 2); cx.fillText('lower-blade sink, um', 0, 0); cx.restore();
+  cx.fillStyle = '#8a96a3'; cx.fillText('0', L - 8, H - B + 12); cx.fillText(String(Math.round(mx)), W - R - 22, H - B + 12); cx.fillText(String(Math.round(my)), 12, T0 + 10);
+}
+function peaksPanel(cv, arr) {
+  const cx = sizeCanvas(cv), W = cv.clientWidth, H = cv.clientHeight; cx.clearRect(0, 0, W, H);
+  if (!arr.peaks) { cx.fillStyle = '#8a96a3'; cx.font = '12px ' + getComputedStyle(document.body).fontFamily; cx.fillText('no DS reading', 10, H / 2); return; }
+  const [n, G] = arr.peaks.shape, ty = arr.peaks_type ? arr.peaks_type.v : new Int8Array(n).fill(2);
+  const order = []; for (const q of [1, 2, 3]) { const sel = []; for (let i = 0; i < n; i++) if (ty[i] === q) sel.push(i); if (sel.length) { if (order.length) order.push(-1, -1); order.push(...sel); } }
+  const L = 22, R = 4, T0 = 6, B = 18, w = (W - L - R) / order.length, h = (H - T0 - B) / G;
+  order.forEach((i, j) => { if (i < 0) return; for (let k = 0; k < G; k++) { const c = rdbu(arr.peaks.v[i * G + k] / 127 * 1.1); cx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; cx.fillRect(L + j * w, T0 + k * h, w + 0.4, h + 0.4); } });
+  axes(cx, L, T0, W - L - R, H - T0 - B, G);
+  cx.fillStyle = '#8a96a3'; cx.font = '10px ' + getComputedStyle(document.body).fontFamily;
+  const cnt = q => { let c = 0; for (let i = 0; i < n; i++) if (ty[i] === q) c++; return c; };
+  cx.fillText(['DS1 ' + cnt(1), 'DS2 ' + cnt(2), cnt(3) ? 'between ' + cnt(3) : ''].filter(Boolean).join(' | ') + (n >= 250 ? ' (a sample)' : ''), L, H - 5);
+}
+function muaPanel(cv, arr, r) {
+  const cx = sizeCanvas(cv), W = cv.clientWidth, H = cv.clientHeight; cx.clearRect(0, 0, W, H);
+  const L = 22, R = 6, T0 = 6, B = 18, h = (H - T0 - B) / 64;
+  const series = [['mua_all', '#333333'], ['mua_ds1', getCSS('--ds1')], ['mua_ds2', getCSS('--ds2')]].filter(s => arr[s[0]] && (s[0] === 'mua_all' || (r.ds && r.ds.split)));
+  if (!series.length) { cx.fillStyle = '#8a96a3'; cx.font = '12px ' + getComputedStyle(document.body).fontFamily; cx.fillText('no cells reading', 10, H / 2); return; }
+  let lo = 0, hi = 10; for (const [k] of series) for (const v of arr[k].v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const X = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  cx.strokeStyle = '#c3ccd5'; cx.strokeRect(L, T0, W - L - R, H - T0 - B);
+  cx.strokeStyle = '#d0d5da'; cx.beginPath(); cx.moveTo(X(0), T0); cx.lineTo(X(0), H - B); cx.stroke();
+  const bad = new Set(r.bad || []);
+  for (const [k, c] of series) {
+    cx.strokeStyle = c; cx.lineWidth = k === 'mua_all' ? 1.6 : 1.2; cx.beginPath(); let pen = false;
+    for (let i = 0; i < 64; i++) { if (bad.has(i + 1)) { pen = false; continue; } const x = X(arr[k].v[i]), y = T0 + (i + 0.5) * h; pen ? cx.lineTo(x, y) : cx.moveTo(x, y); pen = true; }
+    cx.stroke();
+  }
+  axes(cx, L, T0, W - L - R, H - T0 - B, 64);
+  cx.fillStyle = '#8a96a3'; cx.font = '10px ' + getComputedStyle(document.body).fontFamily; cx.fillText('% change; ' + series.map(s => s[0].replace('mua_', '')).join(', '), L, H - 5);
+}
+
+// ------------------------------------------------------------------ the KCNT1 tab, the report, send-back
+function renderSeven() {
+  const el = els('tab-seven');
+  const S = DATA.seven;
+  el.innerHTML = `<div class="card"><h2>The seven KCNT1 recordings that started this</h2>
+    <p class="note">${esc(S.intro)}</p></div>` + S.items.map((s, j) => {
+    const r = RECS[BYKEY[s.key]]; const f = FB.seven[s.key] || {};
+    return `<div class="card" id="seven-${j}">
+      <div class="rechead"><h2>${esc(s.title)}</h2>
+        <span class="chip ${s.old}">12-17 check: ${esc(s.old)}</span><span class="chip ${s.now}">Now: ${esc(s.now)}</span>
+        <div class="nav"><button class="btn small" data-open="${BYKEY[s.key]}">Open it in Recordings</button></div></div>
+      <p class="note">${esc(s.now_why)}</p>
+      <div class="cols2">
+        <div><h3>Before: the 12-17 picture</h3>${s.before ? `<img class="before" alt="12-17 picture of ${esc(s.title)}" src="${s.before}">` : '<p class="note">No 12-17 picture.</p>'}</div>
+        <div><h3>Now: the DS-triggered CSD (whole recording, artifacts out)</h3><canvas class="sevencsd" data-key="${s.key}" style="width:100%;height:300px;border:1px solid var(--line);border-radius:4px"></canvas>
+          <p class="note">${esc(r.ds && r.ds.why || '')}${r.ds && r.ds.si != null ? '; separation ' + r.ds.si.toFixed(2) : ''}</p></div>
+      </div>
+      <h3>What I found</h3><ul class="found">${(s.found || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="verdicts" style="margin-top:10px">
+        <div class="q"><div class="lab">Your call on this recording</div><div class="sub">For DS work: usable or not?</div>
+          <div class="seg" data-seven="${s.key}" data-f="verdict"><button data-v="Hit">Hit</button><button data-v="Miss">Miss</button><button data-v="unsure">Not sure</button></div></div>
+        <div class="q" style="grid-column: span 2"><div class="lab">Notes</div><textarea data-seven-note="${s.key}" placeholder="What you see here.">${esc(f.note || '')}</textarea></div>
+      </div></div>`;
+  }).join('');
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { showTab('rec'); go(+b.dataset.open); window.scrollTo(0, 0); });
+  el.querySelectorAll('.seg[data-seven]').forEach(seg => {
+    const k = seg.dataset.seven; const paint = () => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', (FB.seven[k] || {}).verdict === b.dataset.v));
+    paint();
+    seg.querySelectorAll('button').forEach(b => b.onclick = () => { const f = FB.seven[k] = FB.seven[k] || {}; f.verdict = f.verdict === b.dataset.v ? null : b.dataset.v; f.t = nowISO(); paint(); persist(); });
+  });
+  el.querySelectorAll('[data-seven-note]').forEach(t => { let tm; t.oninput = () => { const k = t.dataset.sevenNote; const f = FB.seven[k] = FB.seven[k] || {}; f.note = t.value; f.t = nowISO(); clearTimeout(tm); tm = setTimeout(persist, 400); }; });
+  requestAnimationFrame(async () => { for (const cv of el.querySelectorAll('canvas.sevencsd')) { const r = RECS[BYKEY[cv.dataset.key]]; const arr = await arraysOf(r); csdPanel(cv, arr.csd_all, r.marks || []); } });
+}
+function renderReport() {
+  const el = els('tab-report');
+  el.innerHTML = DATA.report_html + `<div class="card"><h2>Your notes on the report</h2><textarea id="rep-note" placeholder="Anything about the report as a whole, or what Sexton v4 should learn.">${esc(FB.general.report || '')}</textarea></div>`;
+  let tm; els('rep-note').oninput = e => { FB.general.report = e.target.value; clearTimeout(tm); tm = setTimeout(persist, 400); };
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { showTab('rec'); go(+b.dataset.open); window.scrollTo(0, 0); });
+}
+function renderSend() {
+  els('tab-send').innerHTML = DATA.send_html + `<div class="card"><h2>Anything else for the email back</h2><textarea id="send-note">${esc(FB.general.send || '')}</textarea>
+  <div class="btnrow"><button class="btn primary" id="s-html">Save a copy with my feedback</button><button class="btn" id="s-json">Download my feedback (.json)</button></div></div>`;
+  let tm; els('send-note').oninput = e => { FB.general.send = e.target.value; clearTimeout(tm); tm = setTimeout(persist, 400); };
+  els('s-html').onclick = exportHTML; els('s-json').onclick = exportJSON;
+}
+function showTab(t) {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + t));
+  if (t === 'rec') { renderList(); renderDetail(); }
+  if (t === 'seven') renderSeven();
+}
+
+// ------------------------------------------------------------------ start
+function start() {
+  const groups = [...new Set(RECS.map(r => r.group_label))];
+  els('f-group').innerHTML = '<option value="">Every group</option>' + groups.map(g => `<option>${esc(g)}</option>`).join('');
+  for (const id of ['f-q', 'f-group', 'f-verdict', 'f-done']) els(id).addEventListener('input', renderList);
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  els('btn-json').onclick = exportJSON; els('btn-html').onclick = exportHTML;
+  document.addEventListener('keydown', e => {
+    if (!els('tab-rec').classList.contains('on')) return;
+    if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+    if (e.key === 'j') step(1); else if (e.key === 'k') step(-1);
+    else if (e.key.startsWith('Arrow')) {
+      const r = RECS[cur]; const p = Object.assign({}, activeProbe(r) || {}); if (p.top == null) return;
+      const d = (e.shiftKey ? 50 : 10) / 1000;
+      if (e.key === 'ArrowUp') p.top -= d; if (e.key === 'ArrowDown') p.top += d;
+      if (e.key === 'ArrowLeft') p.ml -= d; if (e.key === 'ArrowRight') p.ml += d;
+      setUser(r, p); setupPlaceInputs(r); drawPlace(); e.preventDefault();
+    }
+  });
+  window.addEventListener('resize', () => { if (els('tab-rec').classList.contains('on')) { drawPlace(); drawDS(RECS[cur]); } });
+  renderReport(); renderSend(); showSaved();
+  const first = RECS.findIndex(r => !recDone(r));
+  cur = first >= 0 ? first : 0;
+  renderList(); renderDetail();
+}
+function setupPlaceInputs(r) { const p = activeProbe(r); if (!p) return; for (const k of ['ap', 'ml', 'top', 'tml', 'tap']) els('p-' + k).value = (k === 'tml' || k === 'tap') ? p[k].toFixed(1) : p[k].toFixed(k === 'ap' ? 2 : 3); showMoved(r); }
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>Sexton v4 · Probe localization</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#172e3c;font:15px/1.5 "Segoe UI",Arial,sans-serif;--ink:#132e40;--sub:#4d636f;--line:#dbe1df;--accent:#02695e}
+main,header>div{max-width:1280px;margin:auto;padding:0 32px}header{background:var(--ink);color:#fff}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header>div{min-height:62px;padding-block:12px}header strong{font-size:21px;font-weight:600;letter-spacing:-.6px}
+.logo{display:inline-block;color:#72d4b9;font-size:21px;letter-spacing:-4px;margin-right:12px}
+.small,small{font-size:13px;color:var(--sub)}header small{color:#cee2e3}
+main{padding-block:27px 60px}.eyebrow,th{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:1.35px;color:var(--sub)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.5vw,35px);letter-spacing:-1px;line-height:1.2;margin:5px 0 8px}h2{font-size:20px;letter-spacing:-.45px;font-weight:600}
+button,select{font:inherit;font-size:14px;padding:7px 12px;background:white;border:1px solid #bfcdca;color:var(--ink);border-radius:6px;cursor:pointer}button:hover{background:#e9f3f1}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #dd9637}nav{justify-content:flex-start;gap:6px}#sub{max-width:740px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;margin-top:19px;overflow:hidden}
+.top{padding:16px 21px;border-bottom:1px solid var(--line)}#answer{font-size:18px;font-weight:600;margin:5px 0 2px}
+#frame{display:grid;grid-template-columns:minmax(0,1fr) 296px}aside{border-left:1px solid var(--line);padding:20px;background:#fafbf9;min-width:0}#plot{width:100%;height:510px;display:block;cursor:crosshair}#track{min-width:0;padding:6px 15px 10px}
+#legend{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:12px;margin:5px 12px 10px}i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#channel{font-weight:600;font-size:18px;margin:6px 0}#layer{font-weight:650;font-size:22px;line-height:1.2;margin:10px 0 4px}#quality{font-weight:600;font-size:13px;color:#965211;margin:15px 0 5px}
+#bars{margin:12px 0 18px}.bar{display:flex;justify-content:space-between;font-size:13px;gap:8px}.rail{background:#e4e9e8;height:5px;border-radius:2px;margin:4px 0 9px}.rail span{display:block;height:100%;border-radius:2px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}#ref{color:var(--sub);font-size:14px}
+#range{width:100%;accent-color:var(--accent)}#foot{border-top:1px solid var(--line);padding:12px 20px;background:#fafbf9;overflow-wrap:anywhere}
+#performance{padding:20px 22px}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums;margin:15px 0}td,th{border-bottom:1px solid var(--line);padding:11px 8px}th{letter-spacing:.6px}td:first-child,th:first-child{text-align:left;padding-left:0}td strong{color:var(--accent)}
+#metrics{overflow:auto}#method{margin-top:16px;padding:0 3px;max-width:98ch}#id{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}
+@media(max-width:900px){main,header>div{padding-inline:14px}#frame{grid-template-columns:1fr}aside{border-top:1px solid var(--line);border-left:0}#track{padding-inline:4px}#plot{height:450px}#performance{padding:14px}td,th{font-size:12px;padding:8px 4px}.top{padding:13px}}
+@media print{body{background:white}button,#range,nav{display:none}header{background:white;color:black}header small{color:black}main{padding:10px}#plot{height:390px}.panel{break-inside:avoid}#frame{grid-template-columns:minmax(0,1fr) 235px}#performance{break-before:page}}
+body{background:linear-gradient(176deg,#e9f0ec 0,#f5f7f5 550px);min-height:100vh}
+header{background:linear-gradient(108deg,#112539,#143848 72%,#165254)}
+header strong{display:flex;align-items:center;gap:6px}header svg{margin-right:7px}
+.panel{box-shadow:0 8px 22px #1e484708}
+input,button{accent-color:var(--accent)}.top{background:linear-gradient(100deg,#fff,#f4f9f6)}
+#extra{padding:12px 21px;border-top:1px solid var(--line)}#signals{display:flex;gap:5px;flex-wrap:wrap}
+#signals button{font-size:13px}#explain{max-width:64ch}
+#source:empty,#rule:empty{display:none}#channel{font-variant-numeric:tabular-nums}
+#workspace[hidden]{display:none!important}
+#overview{padding:12px 21px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#coverage{flex:1;min-width:225px}#ruler{border-radius:3px;width:100%;height:13px;display:flex;overflow:hidden;cursor:crosshair}
+#ruler span{flex:1}#ruler span.dim{background-image:repeating-linear-gradient(120deg,#ffffff80 0 2px,transparent 2px 4px)}
+#ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:3px}
+#zones{flex:2;display:flex;gap:5px;flex-wrap:wrap}
+#zones button{font-size:13px;padding:4px 10px;text-align:left}
+#zones small{display:block;font-size:12px}
+#audit{color:#91ead7;margin-left:12px;text-underline-offset:4px}
+#history{border-top:1px solid var(--line);padding:13px 22px 16px}#past{height:134px;width:100%;display:block;margin:8px 0}
+#pastnote{max-width:82ch}#pastinfo{font-variant-numeric:tabular-nums}#steps button{padding-inline:9px}
+#limits{margin:0;padding:9px 20px;background:#fff4df;color:#694114;font-size:13px;border-bottom:1px solid #e8d6b7}
+#limits:empty{display:none}
+#support{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;align-items:center;border-bottom:1px solid var(--line);font-size:13px}
+#support:empty{display:none}#support span{padding:4px 9px;background:#edf1f4;color:#465c6a;border-radius:4px}
+#support .supported{background:#d8f3e8;color:#08584c}#support .review{background:#fff0cf;color:#754716}
+#support small{width:100%}#zones{flex:2.3}
+@media(max-width:740px){#overview{display:block;padding:10px 14px}#zones{margin-top:8px}#zones button{flex:1}}
+@media print{#dock,#runbar,#signals{display:none!important}}
+</style></head><body>
+<header><div><strong><svg width="38" height="36" viewBox="0 0 38 36" fill="none" aria-hidden="true"><path d="M2 18h6l3-8 4 15 4-21 4 28 4-19 3 5h6" stroke="#83e4c8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Sexton <span style="color:#80dbc1">v4</span></strong><small>Mouse hippocampus &nbsp; / &nbsp; Research preview</small></div></header>
+<main>
+<!--STUDIO-->
+<div id="workspace">
+<div class="row"><div><div class="eyebrow" id="context"></div><h1 id="title"></h1><p id="sub" class="small"></p></div><nav id="source" aria-label="Recording"></nav></div>
+<section class="panel"><div class="row top"><div><div class="eyebrow">Depth profile</div><div id="answer"></div><p id="watch" class="small"></p></div><nav id="rule" aria-label="Decision rule"></nav></div>
+<div id="overview"><div id="coverage"><div id="ruler" title="Select a contact. Hatched rows need review."></div><div id="ends"><span>Dorsal</span><span>Hatching · review</span><span>Ventral</span></div></div><div id="zones"></div></div>
+<div id="limits"></div>
+<div id="support"></div>
+<!--ANATOMY-->
+<div class="row" id="extra"><nav id="signals" aria-label="Signal evidence"></nav><small id="explain"></small></div>
+<div id="frame"><div id="track"><canvas id="plot" tabindex="0" role="img" aria-label="Layer calls and signal evidence. Select a contact with the arrow keys or pointer."></canvas><div id="legend"></div></div>
+<aside><div class="row"><span class="eyebrow">Inspect a contact</span><div><button id="up" aria-label="Previous contact">↑</button> <button id="down" aria-label="Next contact">↓</button></div></div>
+<div id="channel"></div><input type="range" id="range" min="0" aria-label="Selected depth row">
+<div id="layer"></div><div id="ref"></div><p id="quality"></p><div id="confidence" class="small"></div>
+<hr><div class="eyebrow">Layer probabilities</div><div id="bars"></div><p class="small" id="advice"></p></aside></div>
+<div class="row" id="foot"><div><div class="eyebrow">Awake signal used</div><div id="time" class="small"></div></div><nav id="steps" aria-label="Signal duration"></nav></div>
+<div id="history" hidden><div class="row"><div class="eyebrow">Placement over time</div><span id="pastinfo" class="small"></span></div>
+<canvas id="past" aria-label="Layer predictions across successive updates. Fainter rows have a review flag."></canvas>
+<p class="small" id="pastnote">Each column shows one estimate. Faded rows need review. The dashed line follows the selected contact. A change in the estimate alone cannot establish probe movement.</p></div></section>
+<section id="performance" class="panel"><div class="row"><h2 id="tableTitle">Matched development probes</h2><div class="small" id="mode"></div></div><div id="metrics"></div>
+<p class="small" id="caption"></p></section>
+<div id="method" class="small"><p id="id"></p><details open><summary>How to read this view</summary>
+<p>Depth increases from the top contact. The reference is the published atlas label when available. The theta trace shows relative power of a spatial second difference, a CSD proxy. Ripple power uses 125 to 230 Hz. Both are centered on the shank median. Missing measurements are left blank. The colored probability strip shows the fraction assigned to each layer. A dark tick flags a row for review.</p>
+<p id="notes"></p></details></div></div></main>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), db=JSON.parse($("data").textContent);
+let demo=!!db.reports, signalView=0;
+const palette=["#9aafbc","#657593","#91c0c6","#5295c3","#134883","#4cb2b2","#277c74","#efbc76","#ba4b1f","#975885","#e3a563","#7362ac","#484299","#b25478","#586469","#a5a49d"];
+const names=["Cortex","White matter","Alveus","CA1 oriens","CA1 pyramidale","CA1 radiatum","CA1 lacunosum-moleculare","Upper molecular","Granule layer","Hilus","Lower molecular","CA3","CA2","Subiculum","Thalamus","Other"];
+let recording=0,rule=0,step=0,row=0,ex,s,n;
+if(demo){
+ const audit=document.createElement("a");audit.href="Label%20audit.html";audit.textContent="Label audit ↗";audit.id="audit";
+ audit.target="_blank";audit.rel="noopener";document.querySelector("header small").append(audit)
+}
+/*ATLAS*/
+const pct=x=>(100*x).toFixed(1)+"%", name=k=>names[s.classes.indexOf(k)]||"Unlabeled", color=k=>palette[s.classes.indexOf(k)]||"#f2f3ef";
+function controls(id,labels,selected,action){
+ const node=$(id);node.replaceChildren();
+ labels.forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",String(i===selected));b.onclick=()=>{action(i);node.children[i]?.focus({preventScroll:true})};node.append(b)})
+}
+function spans(k){let spans=[];for(let i=0;i<n;i++){if(s.layers[i]!==k)continue;let j=i;while(j+1<n&&s.layers[j+1]===k)j++;spans.push(i===j?s.channels[i]:s.channels[i]+"–"+s.channels[j]);i=j}
+ return spans.length?spans.join(", "):"undetected"}
+function overview(){
+ $("support").replaceChildren();
+ if(s.support){
+ const title=document.createElement("b");title.textContent="Band check";$("support").append(title);
+ for(const [k,title] of Object.entries({cortex:"Cortex",pyramidal:"CA1 pyramidale",granule:"Granule",crossing:"Both bands in order",thalamus:"Thalamus"})){
+ const el=document.createElement("span");el.className=s.support[k];
+ el.textContent=title+" · "+({review:"review",weak:"weak evidence",supported:"supported"})[s.support[k]];
+ $("support").append(el)}
+ const foot=document.createElement("small");
+ foot.textContent="These thresholds check the model’s evidence for a band anywhere on the shank. They cannot verify the depth of a particular contact or rule out a miss.";
+ $("support").append(foot)}
+ const ruler=$("ruler"),zones=$("zones");ruler.replaceChildren();zones.replaceChildren();
+ s.layers.forEach((k,i)=>{const node=document.createElement("span");node.style.backgroundColor=color(k);if(s.review[i])node.className="dim";ruler.append(node)});
+ ruler.onpointerdown=e=>select(Math.floor(n*(e.clientX-ruler.getBoundingClientRect().left)/ruler.clientWidth));
+ const groups=[["Cortex",[0]],["White matter",[1,2]],["Hippocampus¹",[3,4,5,6,7,8,9,10,11,12,13]],["Thalamus",[14]]];
+ for(const [label,ids] of groups){
+ const indices=s.layers.flatMap((k,i)=>ids.includes(s.classes.indexOf(k))?[i]:[]),good=indices.filter(i=>!s.review[i]);
+ const b=document.createElement("button"),hint=document.createElement("small"),dot=document.createElement("i");
+ dot.style.background=palette[ids[0]];b.append(dot,label);b.disabled=!indices.length;
+ hint.textContent=!indices.length?"No call":good.length?good.length+" / "+indices.length+" unflagged":"Review all "+indices.length;
+ b.append(hint);b.title="Select the middle contact of this group"+(ids[0]===3?". Includes subiculum.":"");
+ b.onclick=()=>{const usable=good.length?good:indices;select(usable[Math.floor(usable.length/2)])};zones.append(b)
+ }
+}
+function select(i){row=Math.max(0,Math.min(n-1,i));$("range").value=row;
+ $("channel").textContent="Contact "+s.channels[row]+" · "+Math.round(s.depth[row])+" µm";
+ $("layer").textContent=name(s.layers[row]);$("ref").textContent=ex.reference?"Atlas label · "+name(ex.reference[row]):"No reference label";
+ $("quality").textContent=s.bad[row]?"Bad contact · interpolated context":s.review[row]?"Review recommended":"Consistent model votes";
+ $("quality").style.color=s.review[row]?"#914407":"#02695e";
+ $("confidence").textContent=pct(s.confidence[row])+" for this call · "+Math.round(100*s.agreement[row])+"% model agreement";
+ $("bars").replaceChildren();
+ s.probability[row].map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p).slice(0,4).forEach(({p,i})=>{
+ const b=document.createElement("div");b.innerHTML='<div class="bar"><span>'+names[i]+'</span><b>'+pct(p)+'</b></div><div class="rail"><span style="background:'+palette[i]+';width:'+100*p+'%"></span></div>';$("bars").append(b)});
+ $("advice").textContent="Review flags mark bad rows, calls below 50% probability, or agreement below two thirds. A sequence constraint can override the largest probability.";
+ paint();drawMaps()
+}
+function historyPlot(){
+ const snapshots=ex.history||ex.steps.map(u=>({elapsed:u.elapsed??u.seconds,review:u.review,codes:u.layers.map(k=>u.classes.indexOf(k))}));
+ const card=$("history");card.hidden=snapshots.length<2;if(card.hidden)return;
+ const cv=$("past"),w=cv.clientWidth,h=cv.clientHeight,scale=devicePixelRatio||1,c=cv.getContext("2d");
+ if(!w||!h)return;
+ cv.width=w*scale;cv.height=h*scale;c.scale(scale,scale);
+ const left=53,right=w-4,top=4,bot=h-22,dx=(right-left)/snapshots.length,dy=(bot-top)/n;
+ const tick= (t)=> t<100?t.toFixed(1)+" s":Math.floor(t/60)+"m "+String(Math.floor(t%60)).padStart(2,"0")+"s";
+ const current=s.elapsed??s.seconds;
+ let changes=0;
+ c.font="12px Segoe UI, sans-serif";
+ snapshots.forEach((snap,j)=>{
+ const x=left+j*dx,selected=snap.elapsed===current;
+ snap.codes.forEach((k,i)=>{
+ c.globalAlpha=snap.review[i]?.43:.95;c.fillStyle=palette[k];
+ c.fillRect(Math.round(x),Math.round(top+i*dy),Math.ceil(dx),Math.max(1,Math.ceil(dy)))});
+ c.globalAlpha=1;
+ if(j>0&&snap.codes[row]!==snapshots[j-1].codes[row])changes++;
+ if(selected){c.strokeStyle="#162e40";c.lineWidth=2;c.strokeRect(x+1,top-1,Math.max(1,dx-2),bot-top+2)}
+ if(j===0||j===snapshots.length-1||dx>=85){
+ c.fillStyle=selected?"#005a50":"#536871";c.textAlign=dx>=85?"center":j?"right":"left";
+ c.fillText(tick(snap.elapsed),dx>=85?x+dx*.5:j?right:left,h-3)}
+ if(dx>=3&&j>0){c.fillStyle="#ffffffce";c.fillRect(x-1,top,1,bot-top)}
+ });
+ c.textAlign="right";c.fillStyle="#506471";c.fillText("0 µm",left-6,top+10);c.fillText(Math.round(s.depth[n-1])+" µm",left-6,bot);
+ c.setLineDash([4,3]);c.lineWidth=1;c.strokeStyle="#122435";const y=top+(row+.5)*dy;c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();
+ $("pastinfo").textContent="Contact "+s.channels[row]+" · "+changes+" label change"+(changes===1?"":"s")+" across "+snapshots.length+" estimates";
+ cv.onpointerdown=e=>{
+  const a=snapshots[Math.max(0,Math.min(snapshots.length-1,Math.floor((e.offsetX-left)/dx)))];
+  const t=ex.steps.findIndex(u=>(u.elapsed??u.seconds)===a.elapsed);
+  if(t>=0){step=t;show()}
+  select(Math.floor((e.offsetY-top)/dy))
+ }
+}
+function paint(){
+ historyPlot();
+ const cv=$("plot"),w=cv.clientWidth,h=cv.clientHeight,scale=window.devicePixelRatio||1,c=cv.getContext("2d");
+ cv.width=w*scale;cv.height=h*scale;c.scale(scale,scale);
+ const y0=38,dy=(h-60)/n,y=i=>y0+(i+.5)*dy;
+ const l=w<500?38:55,t=w-l-16;const cols=[.07,.22,.43,.63,.86].map(v=>l+v*t);const rw=.132*t;
+ c.font=(w<500?"10":"12")+"px Segoe UI, sans-serif";c.fillStyle="#466071";c.textAlign="center";
+ const labels=w<500?["Atlas","Call","Theta","Ripple","Odds"]:["Atlas","v4 call","Theta CSD","Ripple","Probability"];
+ if(!ex.reference)labels[0]=w<500?"Votes":"Agreement";
+ if(signalView===1){labels[2]="30–50 Hz";labels[3]=w<500?"60 · 100":"60–80 / 100–150 Hz"}
+ if(signalView===2){labels[2]="Source";labels[3]="Sink"}
+ if(signalView===3){labels[2]="300–600 Hz";labels[3]=w<500?"MUA":"600–6,000 Hz"}
+ labels.forEach((a,j)=>c.fillText(a,cols[j],21));c.fillText("µm",l*.44,21);
+ for(let i=0;i<n;i++){
+  if(i%Math.ceil(n/11)===0){c.fillStyle="#ebefed";c.fillRect(l,y(i),t,1);c.fillStyle="#556b77";c.textAlign="right";c.fillText(Math.round(s.depth[i]),l-6,y(i)+4)}
+  const top=Math.round(y0+i*dy),bottom=Math.round(y0+(i+1)*dy);
+  c.fillStyle=ex.reference?color(ex.reference[i]):"#edf2f0";c.fillRect(cols[0]-rw/2,top,rw,bottom-top);
+  if(!ex.reference){c.fillStyle="#2e8482";c.fillRect(cols[0]-rw/2,top,rw*s.agreement[i],bottom-top)}
+  c.fillStyle=color(s.layers[i]);c.fillRect(cols[1]-rw/2,top,rw,bottom-top);
+  if(s.review[i]){c.fillStyle="#142c3c";c.fillRect(cols[1]+rw/2+2,top,3,dy)}
+  let x=cols[4]-t*.115;s.probability[i].forEach((p,j)=>{c.fillStyle=palette[j];c.fillRect(Math.round(x),top,Math.round(x+p*t*.23)-Math.round(x),bottom-top);x+=p*t*.23})
+ }
+ if(w>680){
+ const short=["CTX","WM","ALV","CA1 so","CA1 sp","CA1 sr","CA1 slm","DG ml","GCL","Hilus","DG ml","CA3","CA2","SUB","TH","Other"];
+ [ex.reference,s.layers].forEach((list,k)=>{if(!list)return;for(let i=0;i<n;i++){let last=i;while(list[last+1]===list[i]&&last<n-1)last++;
+ if((last-i+1)*dy>=17&&list[i]){const a=s.classes.indexOf(list[i]);c.fillStyle=[0,2,5,7,10,15].includes(a)?"#102e3f":"#fff";c.textAlign="center";c.font="600 11px Segoe UI, sans-serif";c.fillText(short[a],cols[k],y((i+last)/2)+4)}i=last}})}
+ const traces=signalView===0?[s.theta,s.ripple]:signalView===1?s.gamma:signalView===3?s.fast:[s.dsSource,s.dsSink];
+ traces.forEach((v,j)=>{
+ const center=cols[2+Math.min(j,1)],ink=["#066b77","#b15812","#6851b1"][j];c.fillStyle="#dbe2df";c.fillRect(center,y0,1,n*dy);c.strokeStyle=ink;c.lineWidth=w<500?1.25:1.8;c.beginPath();let move=true;
+ const m=Math.max(.25,...v.map(x=>Math.abs(x)));v.forEach((a,i)=>{if(a==null){move=true;return}const x=center+a*.084*t/m;c.fillStyle=ink+"18";c.fillRect(center,y(i)-dy/2,x-center,dy);if(move)c.moveTo(x,y(i));else c.lineTo(x,y(i));move=false});c.stroke()});
+ c.strokeStyle="#112535";c.lineWidth=1.3;c.setLineDash([5,3]);c.beginPath();c.moveTo(l-3,y(row));c.lineTo(w-9,y(row));c.stroke();c.setLineDash([]);
+ c.fillStyle="#112535";c.beginPath();c.arc(l,y(row),3.5,0,2*Math.PI);c.fill()
+}
+function table(){
+ $("performance").hidden=!demo;if(!demo)return;
+ if(recording===3){
+ $("tableTitle").textContent="Off-target probes · No hippocampus in the reference";
+ $("mode").textContent=rule?"Original training views":"Full and partial training views";
+ let html="<table><thead><tr><th>Reference</th><th>Held out</th><th>Views</th><th>Mice</th><th>False hippocampus</th><th>False cell layer</th><th>Within 1</th></tr></thead><tbody>";
+ for(const [key,label] of [["new_no_hippocampus","Whole probes"],["short_no_hippocampus","Short views"],["cortex_only","Cortex only"],["thalamus_only","Thalamus only"]]){
+ for(const split of ["source","folds"]){
+ const value=db.reports[3][split][key],g=value[rule?"depth1":"terrain"];
+ html+="<tr><td>"+label+"</td><td>"+(split==="source"?"Source":"Mouse")+"</td><td>"+g.probes+"</td><td>"+g.mice+"</td><td><strong>"+g.counts.false_hip+" · "+pct(g.counts.false_hip/g.probes)+"</strong></td><td>"+g.counts.false_cell+"</td><td>"+pct(g.within1)+"</td></tr>"}}
+ $("metrics").innerHTML=html+"</tbody></table>";
+ $("caption").textContent="A single hippocampal row counts as a false call, including subiculum. A false cell call means at least one CA1 pyramidal or DG granule row. The 98 whole probes are real additional insertions. Crops overlap, and cortex-only and thalamus-only views are subsets of the short views. Withholding a source tests transfer to unfamiliar data. Withholding a mouse permits training on other animals from that source. Counts include calls flagged for review.";
+ return}
+ if(recording===2){
+ const g=db.reports[2],k=rule?"base":"span",tag=rule?"Original training views":"Expanded training views";
+ $("tableTitle").textContent="Continuous evidence · 46 mice";
+ $("mode").textContent=tag+" · Same held-out mice at each duration";
+ let html="<table><thead><tr><th>Duration</th><th>Exact</th><th>Within 1</th><th>Within 2</th><th>Cell recall</th><th>Missed bands</th><th>Median</th></tr></thead><tbody>";
+ for(const r of g.time[k]){
+ const v=r.crossing;
+ html+="<tr><td>"+r.seconds.toFixed(1)+" s</td><td>"+pct(r.scores.exact)+"</td><td><strong>"+pct(r.scores.within1)+"</strong></td><td>"+pct(r.scores.within2)+"</td><td>"+pct(v.cell_recall)+"</td><td>"+pct(v.miss_rate)+"</td><td>"+v.median_found_um+" µm</td></tr>"}
+ $("metrics").innerHTML=html+"</tbody></table>";
+ $("caption").textContent="One Visual Coding probe per mouse. Cell results include only the 44 tracks with both reference layers. Median errors are conditional on detection. In the broader 246-probe comparison at 24.6 s, within-one agreement was "+pct(g.single.span.scores.within1)+" with expanded training and "+pct(g.single.base.scores.within1)+" with original training. Each network saw other mice from this source.";
+ return}
+ $("tableTitle").textContent="Matched development probes";
+ $("caption").textContent="Each row compares the same probes. The interval describes the change in within-one accuracy, in percentage points, from 3,000 paired mouse resamples. Cell recall requires the correct cell layer within one contact. The median error covers detected bands only. Missing bands are reported separately.";
+ const g=db.reports[rule];$("mode").textContent=rule?"Cell-sensitive decisions":"Standard decisions";
+ const labels=["IBL held out","Allen held out","Five folds · full-band sources","Five folds · LFP-only sources"];
+ let html="<table><thead><tr><th>Setting</th><th>Probes</th><th>v3 within 1</th><th>v4 within 1</th><th>95% interval</th><th>v4 cell recall</th><th>Median</th><th>Missing</th></tr></thead><tbody>";
+ ["ibl_paired","allen_paired","folds_full","folds_lfp"].forEach((k,i)=>{let r=g[k],v=r.v4;
+ const delta=r.paired_interval.within1.map(a=>(a>0?"+":"")+(100*a).toFixed(1));
+ html+="<tr><td>"+labels[i]+"</td><td>"+r.probes+"</td><td>"+pct(r.v3.within1)+"</td><td><strong>"+pct(v.within1)+"</strong></td><td>"+delta.join(" to ")+"</td><td>"+pct(v.cell_recall)+"</td><td>"+v.median_found_um+" µm</td><td>"+pct(v.miss_rate)+"</td></tr>"});
+ $("metrics").innerHTML=html+"</tbody></table>"
+}
+function show(reset=false){
+ const wide=demo&&recording===2;
+ const miss=demo&&recording===3;
+ ex=db.examples[miss?6+rule:wide?4+rule:recording+2*rule];if(reset)step=ex.steps.length-1;s=ex.steps[step];n=s.layers.length;
+ $("title").textContent=demo?(wide?"Allen · Full in-brain span":recording?"Allen Visual Coding":"IBL Brain Wide Map"):(ex.live?"Live placement":"Layer reading");
+ $("context").textContent=demo?"Held-out source · Development replay":"Local inference · Research use";
+ $("sub").textContent=demo?"This probe was selected by its identifier before inspecting predictions. Its entire source family was withheld from training.":"This experimental reading is based on the recording you supplied. Verify the channel order and scale.";
+ if(wide){
+ $("context").textContent="Held-out mouse · Development replay";
+ $("sub").textContent="One continuous interval from a probe with cortex and thalamus labels. Switch between training sets on the same signal. Both models trained on other Allen mice.";
+ }
+ if(miss){
+ $("title").textContent="IBL · Cortex only";
+ $("sub").textContent="All 144 published labels on this probe are cortical. Both models were trained without IBL. This example was selected by identifier before inspecting the calls."}
+ if(!demo)$("context").textContent=(ex.arm==="shape"?"Unknown or partial span · Spectral":ex.arm==="terrain"?"Unknown or partial span":ex.arm==="span"?"Full span":ex.gain>1?"Cell-sensitive":"Hippocampal window")+" · Local research reading";
+ if(reset)$("anatomy").open=!miss&&(!s.support||s.support.hippocampus==="supported")&&s.layers.some(k=>k==="ca1sp"||k==="gcl");
+ const band=k=>spans(k)+(s.layers.includes(k)&&(!s.layers.some((v,i)=>v===k&&!s.review[i])||
+   (s.support&&s.support[k==="ca1sp"?"pyramidal":"granule"]!=="supported"))?" (review all)":"");
+ $("answer").textContent="CA1 pyramidale · "+band("ca1sp")+"    /    Granule layer · "+band("gcl");
+ $("watch").textContent=s.review.filter(Boolean).length+" of "+n+" contacts flagged for review · ¹ Includes subiculum. Counts show unflagged / called contacts.";
+ overview();
+ $("limits").textContent=s.depth[n-1]<=1300?"Short view. Cortex or thalamus alone can resemble a hippocampal fragment. Confirm cell layers with independent landmarks before interpreting a track.":s.layers.every(k=>k!=="ca1sp"&&k!=="gcl")?"Neither target cell layer was resolved. Check surrounding tissue and the reference before interpreting the atlas projection.":"";
+ $("id").textContent="Recording · "+ex.unit;
+ $("time").textContent=wide||miss?"Continuous 24.576 s from 10 min into the session.":ex.live?"Last "+s.seconds.toFixed(1)+" s of signal at this update.":ex.reference||ex.source==="ibl"||ex.source.startsWith("allen_")||ex.source.includes("dandi")||ex.source.includes("shield")?"Selected windows can span a longer session.":"Cumulative windows from the selected start.";
+ if(miss)$("limits").textContent="The reference misses the hippocampus. The model still confuses much of the cortex with other tissue. A projected track from the default coordinates could be misleading.";
+ $("notes").textContent=demo?"The cell-sensitive setting changes the cost of missing a cell layer. The probabilities stay fixed. Both modes use LFP alone. The results are exploratory comparisons on held-out development mice. Surgery coordinates start at the lab default, independent of this probe’s reference. The one-time test remains sealed.":"The model estimates depth along the shank. The optional atlas projection is conditional on your coordinates. Confidence may be unreliable on an unfamiliar probe.";
+ if(wide)$("notes").textContent="The expanded model saw wider spans on other mice. The original model saw hippocampus-centered windows. Both receive the same contacts here. Atlas coordinates start at the lab default and can differ substantially from this probe’s trajectory.";
+ if(miss)$("notes").textContent="Training on partial views helps the model handle a probe that missed its target. Even a supported band can be wrong on unfamiliar hardware. Check independent physical landmarks before interpreting an insertion.";
+ if(!demo){$("source").replaceChildren();$("rule").replaceChildren()}
+ if(!s.gamma||signalView===3&&!s.fast)signalView=0;
+ const modes=s.gamma?["Theta & ripples","Gamma ICA","Dentate candidates"]:["Theta & ripples"];
+ if(s.fast)modes.push("Multiunit activity");
+ controls("signals",modes,signalView,i=>{signalView=i;show()});
+ $("explain").textContent=signalView===0?"Relative signal power along the shank. Select any depth to inspect.":signalView===1?(s.icaBlocks?s.icaBlocks+" blocks with gamma components. Slow in teal, mid in amber, fast in violet.":"No stable component resolved in these windows."):(s.eventCount+" candidate transients across segments. "+(s.dsBlocks?"Exploratory CSD evidence only.":"Too few consistent events to display."));
+ if(signalView===3)$("explain").textContent="Relative envelope amplitude in teal and amber. Sampled from broadband voltage for visual review only.";
+ if(demo){
+ controls("source",["IBL","Allen","Full span","Miss check"].slice(0,db.examples.length/2),recording,i=>{recording=i;if(i>=2||wide||miss)rule=0;show(true)});
+ controls("rule",miss?["Partial-view training","Original training"]:wide?["Expanded training","Original training"]:["Standard","Cell-sensitive"],rule,i=>{rule=i;show()})}
+ controls("steps",ex.steps.map(u=>(u.elapsed??u.seconds).toFixed(1)+" s"),step,i=>{step=i;show()});
+ refreshAtlas();$("legend").replaceChildren();
+ for(const k of s.classes.filter(k=>s.layers.includes(k)||ex.reference?.includes(k))){
+ const a=document.createElement("span");a.innerHTML='<i style="background:'+color(k)+'"></i>'+name(k);$("legend").append(a)}
+ $("range").max=n-1;if(reset){row=s.layers.indexOf("ca1sp");if(row<0)row=Math.floor(n/2)}select(row);table()
+}
+$("range").oninput=e=>select(+e.target.value);$("up").onclick=()=>select(row-1);$("down").onclick=()=>select(row+1);
+$("plot").onpointerdown=e=>select(Math.floor((e.offsetY-38)*n/($("plot").clientHeight-60)));
+$("plot").onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();select(row+(e.key==="ArrowDown"?1:-1))}};
+window.addEventListener("resize",paint);window.addEventListener("beforeprint",paint);window.addEventListener("afterprint",paint);show(true)
+</script></body></html>

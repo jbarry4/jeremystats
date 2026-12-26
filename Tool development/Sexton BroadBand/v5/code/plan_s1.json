@@ -1,0 +1,9 @@
+[
+ {"name": "base", "splits": ["f0", "f1", "ibl", "allen"]},
+ {"name": "long", "splits": ["f0", "f1", "ibl", "allen"], "steps": 6000},
+ {"name": "big", "splits": ["f0", "f1", "ibl", "allen"], "steps": 6000, "width": 192, "heads": 8, "layers": 4},
+ {"name": "stretch", "splits": ["f0", "f1", "ibl", "allen"], "stretch": 0.15, "jitter": 0.5},
+ {"name": "mix", "splits": ["f0", "f1", "ibl", "allen"], "mix": 0.5},
+ {"name": "pcat", "splits": ["f0", "f1", "ibl", "allen"], "pnorm": "cat"},
+ {"name": "dann", "splits": ["f0", "f1", "ibl", "allen"], "dann": 0.3}
+]
